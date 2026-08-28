@@ -1,0 +1,66 @@
+{
+  "commands": [
+    {
+      "command": "uv lock",
+      "exit_code": 0,
+      "result": "Resolved 66 packages; uv.lock written"
+    },
+    {
+      "command": "uv sync --frozen",
+      "exit_code": 0,
+      "result": "CPython 3.11.15 venv; torch 2.13.0 transformers 5.16.1"
+    },
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    {
+      "command": "uv run ruff format --check .",
+      "exit_code": 0,
+      "result": "44 files already formatted"
+    },
+    {
+      "command": "uv run mypy src",
+      "exit_code": 0,
+      "result": "Success: no issues found in 20 source files"
+    },
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "result": "28 passed"
+    },
+    {
+      "command": "bash scripts/resa_full/recreate_env.sh",
+      "exit_code": 0,
+      "result": "recreate_ok 0.1.0 2.13.0 5.16.1"
+    },
+    {
+      "accelerator_time_s": 0.2462708328384906,
+      "charged_cost_usd": 0.0,
+      "command": "uv run python scripts/resa_full/benchmark_sidecar.py",
+      "device": "mps",
+      "dtype": "float16",
+      "exit_code": 0,
+      "model": "Qwen/Qwen3-0.6B",
+      "result": "Qwen/Qwen3-0.6B rev c1899de289a04d12100db370d81485cdf75e47ca device=mps dtype=float16 tokens/s=1039.51 peak_MiB=1168.64 charged_usd=0.0",
+      "wall_time_s": 0.2462708328384906
+    },
+    {
+      "command": "uv run pytest -q tests/test_backbone_freeze.py::test_freeze_negative_detects_intentionally_unfrozen_parameter",
+      "exit_code": 0,
+      "result": "negative freeze test passed (guard rejects unfrozen param)"
+    },
+    {
+      "command": "uv run pytest -q tests/test_confirmatory_firewall.py::test_confirmatory_cli_negative tests/test_confirmatory_firewall.py::test_dev_command_cannot_open_confirmatory",
+      "exit_code": 0,
+      "result": "dev/full-track confirmatory access fails closed"
+    },
+    {
+      "command": "uv run pytest -q tests/test_resource_ledger.py",
+      "exit_code": 0,
+      "result": "Stage A $25 and $100/$200 gates enforced"
+    }
+  ],
+  "starting_commit": "8eb3bd7e96616c3da1eaac32b5b30b60645e928d"
+}

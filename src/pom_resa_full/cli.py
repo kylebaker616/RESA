@@ -1,0 +1,69 @@
+"""Ordinary RESA-Full command surface. Default role cannot open confirmatory data."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+
+from pom_resa_full.errors import ResaFullError
+from pom_resa_full.fixtures.firewall import open_fixture
+
+
+def _cmd_open_fixture(args: argparse.Namespace) -> int:
+    payload = open_fixture(Path(args.path), command_role=args.role)
+    json.dump(
+        {"ok": True, "partition": payload.get("partition"), "keys": sorted(payload)}, sys.stdout
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_doctor(args: argparse.Namespace) -> int:
+    from pom_resa_full.environment.doctor import main as doctor_main
+
+    return doctor_main(["--out", str(args.out)] if args.out else [])
+
+
+def _cmd_benchmark(args: argparse.Namespace) -> int:
+    from pom_resa_full.backbone.benchmark import main as bench_main
+
+    argv = []
+    if args.config:
+        argv.extend(["--config", str(args.config)])
+    return bench_main(argv)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="resa-full")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    open_p = sub.add_parser("open-fixture", help="Open a fixture (firewall enforced)")
+    open_p.add_argument("path")
+    open_p.add_argument("--role", default="full_track")
+    open_p.set_defaults(func=_cmd_open_fixture)
+
+    doctor_p = sub.add_parser("doctor", help="Write environment doctor JSON")
+    doctor_p.add_argument("--out", default=None)
+    doctor_p.set_defaults(func=_cmd_doctor)
+
+    bench_p = sub.add_parser("benchmark", help="Frozen-forward + sidecar-gradient benchmark")
+    bench_p.add_argument("--config", default=None)
+    bench_p.set_defaults(func=_cmd_benchmark)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(list(argv) if argv is not None else None)
+    try:
+        return int(args.func(args))
+    except ResaFullError as exc:
+        print(f"resa-full: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

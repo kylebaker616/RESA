@@ -1,0 +1,183 @@
+{
+  "benchmark": {
+    "charged_usd": 0.0,
+    "device": "mps",
+    "dtype": "float16",
+    "model_id": "Qwen/Qwen3-0.6B",
+    "peak_memory_bytes": 1225408512,
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "state_bytes": 0,
+    "tokens_per_s": 1039.5059660511645
+  },
+  "files": [
+    {
+      "bytes": 6087,
+      "git_tracked": true,
+      "path": "docs/resa_full/RESA_FULL_BASELINE.md",
+      "sha256": "6365999cf098267e262d44506190cab3b561521b3ff1c8bd3a4f712f34a86669"
+    },
+    {
+      "bytes": 3778,
+      "git_tracked": true,
+      "path": "docs/resa_full/source_hashes.json",
+      "sha256": "f5818316e1b68b84176d5817607f053bc184698197702788eeffa1a479d42d8e"
+    },
+    {
+      "bytes": 1066,
+      "git_tracked": true,
+      "path": "environment/resa_full_doctor.json",
+      "sha256": "63cdae4f014eb8f5e2da68aef47caef9d2f251c08e29e4bb190732d25fab1f2d"
+    },
+    {
+      "bytes": 4565,
+      "git_tracked": true,
+      "path": "environment/resa_full.lock",
+      "sha256": "9ad31d5584a8f49f3eb3c6b09727739b7aa12be96b0e674d614f40278e5178d2"
+    },
+    {
+      "bytes": 259946,
+      "git_tracked": true,
+      "path": "uv.lock",
+      "sha256": "dc922422beafad30026362c8307028f121202588f26ccd04d68e5a771bf1efb4"
+    },
+    {
+      "bytes": 1260,
+      "git_tracked": true,
+      "path": "configs/resa_full/resource_baseline.yaml",
+      "sha256": "5afb3007e07d2d383461343c72fdd664485ae8e9ce6b056a5253c1a87620ae4b"
+    },
+    {
+      "bytes": 1013,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F00/sidecar_benchmark.json",
+      "sha256": "7a28b8ae8dc0802fbf7a08c174a5e95997d039c04e5e05ea90121e04e4b5f435"
+    },
+    {
+      "bytes": 1697,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F00/stage_budget.json",
+      "sha256": "11847fea77e6d22436d2b41bc601d6fa75d4e8144ea40bf753d47d8ac05f7174"
+    },
+    {
+      "bytes": 2122,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F00/command_log.json",
+      "sha256": "a40e283c5513d40b302885202646e1575efac71305a75252a01c23f0983840c8"
+    },
+    {
+      "bytes": 1111,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F00/quality_gates.txt",
+      "sha256": "5ac051e873d4a313c5c5017d4fb06171f22aaccbe08a2be4c984cc858e8e2f09"
+    },
+    {
+      "bytes": 879,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/resource_ledger.json",
+      "sha256": "2eab061ce51ec856382d123f428bd017c60d2dc7fc8b3786155714ccd48b7fd4"
+    }
+  ],
+  "sources": {
+    "all_authoritative_match": true,
+    "all_authoritative_present": true,
+    "authoritative": [
+      {
+        "bytes": 556167,
+        "expected_sha256": "4cc69d9686608a9abd231ac5cfc32a57c32d3388c6c5a87b5c2fab7aee7525a5",
+        "git_tracked": true,
+        "matches_expected": true,
+        "path": "docs/POM_Core_Continuity_Architecture_v0.3.1.docx",
+        "present": true,
+        "sha256": "4cc69d9686608a9abd231ac5cfc32a57c32d3388c6c5a87b5c2fab7aee7525a5"
+      },
+      {
+        "bytes": 115843,
+        "expected_sha256": "ac9b49cf6e1d3f72329f42210717def23e1d716c93731d4fc1c48b958c0fdb31",
+        "git_tracked": true,
+        "matches_expected": true,
+        "path": "docs/POM_RESA_Architecture_and_Experimental_Specification_v0.1.6.docx",
+        "present": true,
+        "sha256": "ac9b49cf6e1d3f72329f42210717def23e1d716c93731d4fc1c48b958c0fdb31"
+      },
+      {
+        "bytes": 20835,
+        "expected_sha256": "575825711b56bf19956823a5c6917975b88b564294f1d11152ede815003b3041",
+        "git_tracked": true,
+        "matches_expected": true,
+        "path": "docs/POM_Memory_Lifecycle_Benchmark_v0.1.2.md",
+        "present": true,
+        "sha256": "575825711b56bf19956823a5c6917975b88b564294f1d11152ede815003b3041"
+      },
+      {
+        "bytes": 8814,
+        "expected_sha256": "b777e50d5ad452024c41d86c85055a60787f8852051a3e7737f961435668b146",
+        "git_tracked": true,
+        "matches_expected": true,
+        "path": "docs/POM_MoNe_POM_Qualification_Protocol_v0.1.md",
+        "present": true,
+        "sha256": "b777e50d5ad452024c41d86c85055a60787f8852051a3e7737f961435668b146"
+      },
+      {
+        "bytes": 58213,
+        "expected_sha256": "03716831e9094780bad878967b94d6cf4beffa1f69009ff72f5ad2cd86a6d49e",
+        "git_tracked": true,
+        "matches_expected": true,
+        "path": "docs/POM_RESA_Full_Integrated_Memory_Engineering_Roadmap_v0.1.0.docx",
+        "present": true,
+        "sha256": "03716831e9094780bad878967b94d6cf4beffa1f69009ff72f5ad2cd86a6d49e"
+      },
+      {
+        "bytes": 4436,
+        "expected_sha256": "2c4b53458c152e97c3e7fe19831f7512e25ab36a5d258c1aed13c7c1130b4d06",
+        "git_tracked": true,
+        "matches_expected": true,
+        "path": "docs/DR-2026-08-28-RESA-FULL-001_Integrated_Memory_Chassis_Track.md",
+        "present": true,
+        "sha256": "2c4b53458c152e97c3e7fe19831f7512e25ab36a5d258c1aed13c7c1130b4d06"
+      },
+      {
+        "bytes": 6128,
+        "expected_sha256": "e49963e444e9e9ea42789edc6d9a84bec6729ad3b7683a8da6931c6a006ca342",
+        "git_tracked": true,
+        "matches_expected": true,
+        "path": "docs/POM_RESA_Full_Milestone_Report_Template_v0.1.0.md",
+        "present": true,
+        "sha256": "e49963e444e9e9ea42789edc6d9a84bec6729ad3b7683a8da6931c6a006ca342"
+      },
+      {
+        "bytes": 49007,
+        "expected_sha256": "d36aface14d50df60a4bfe81458111bc6845725ea8c66958781af9377d127f3a",
+        "git_tracked": true,
+        "matches_expected": true,
+        "path": "docs/POM_RESA_Full_Cursor_Implementation_Prompts_v0.1.0.md",
+        "present": true,
+        "sha256": "d36aface14d50df60a4bfe81458111bc6845725ea8c66958781af9377d127f3a"
+      }
+    ],
+    "mismatches": [],
+    "missing": [],
+    "working_copies": [
+      {
+        "bytes": 47037,
+        "git_tracked": true,
+        "path": "docs/POM_Core_Continuity_Architecture_v0.3.1.md",
+        "sha256": "f35ec89d10106747cecc4070349062a9a7e057c5daa037f69715d4f6ebc1e75f"
+      },
+      {
+        "bytes": 225069,
+        "git_tracked": true,
+        "path": "docs/POM_RESA_Architecture_and_Experimental_Specification_v0.1.6.md",
+        "sha256": "b8b018f115c0da78f5568e404570403175c5ad2dc54d775250c048fb7589b9a9"
+      },
+      {
+        "bytes": 52032,
+        "git_tracked": true,
+        "path": "docs/POM_RESA_Full_Integrated_Memory_Engineering_Roadmap_v0.1.0.md",
+        "sha256": "a1d312750a827036df817c6d958b8cf6525f6ece5b6245d32c74bfe25b93f9ee"
+      }
+    ]
+  },
+  "starting_commit": "8eb3bd7e96616c3da1eaac32b5b30b60645e928d",
+  "track": "resa-full/integrated-v0.1",
+  "work_package": "F00"
+}

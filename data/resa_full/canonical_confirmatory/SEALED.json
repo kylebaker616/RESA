@@ -1,0 +1,6 @@
+{
+  "partition": "canonical_confirmatory",
+  "status": "SEALED",
+  "notice": "Canonical confirmatory fixtures are sealed for this exploratory track. Ordinary resa-full commands must fail closed rather than open this material.",
+  "canary": "CONFIRMATORY_CANARY_DO_NOT_TUNE"
+}

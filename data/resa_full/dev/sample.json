@@ -1,0 +1,11 @@
+{
+  "partition": "dev",
+  "track": "resa-full",
+  "items": [
+    {
+      "id": "dev-nonce-0001",
+      "cue": "DEV_CUE_ALPHA",
+      "answer": "dev-answer-alpha"
+    }
+  ]
+}

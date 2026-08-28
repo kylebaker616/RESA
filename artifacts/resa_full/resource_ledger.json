@@ -1,0 +1,28 @@
+{
+  "active_hard_ceiling_usd": 200.0,
+  "cumulative_accelerator_hours": 6.84085646773585e-05,
+  "cumulative_rental_usd": 0.0,
+  "entries": [
+    {
+      "accelerator_hours": 6.84085646773585e-05,
+      "charged_usd": 0.0,
+      "description": "local frozen-forward + sidecar-gradient baseline (Qwen3-0.6B)",
+      "failed_run": false,
+      "gpu_name": "Apple M1",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1225408512,
+      "provider": "local",
+      "quoted_usd_per_hour": 0.0,
+      "recorded_at": "2026-08-28T17:46:18.645217+00:00",
+      "review_authorization": false,
+      "throughput_tokens_per_s": 1039.5059660511645,
+      "work_package": "F00"
+    }
+  ],
+  "failed_run_usd": 0.0,
+  "hard_stop_authorized": false,
+  "remaining_to_hard_stop_usd": 200.0,
+  "review_authorized": false,
+  "review_ceiling_usd": 100.0,
+  "stage_a_ceiling_usd": 25.0
+}

@@ -1,0 +1,55 @@
+{
+  "local_estimate_100k_examples": {
+    "estimated_accelerator_hours": 1.7102141169339626,
+    "estimated_usd": 0.0,
+    "examples_per_s": 16.242280719549445,
+    "planned_examples": 100000.0,
+    "quoted_usd_per_hour": 0.0
+  },
+  "measured_examples_per_s": 16.242280719549445,
+  "measured_tokens_per_s": 1039.5059660511645,
+  "note": "Local charged rate is $0/h so dollar ceilings do not bind GPU hours. Provisional accel-hour ceilings remain the binding local constraint. Recalibrate Stage B in F02 if a rental provider is selected.",
+  "quoted_usd_per_hour": 0.0,
+  "stages": {
+    "A": {
+      "binding_accel_hours": 20.0,
+      "dollar_ceiling_usd": 25.0,
+      "hours_from_dollar_ceiling": null,
+      "provisional_accel_hours": 20.0,
+      "quoted_usd_per_hour": 0.0,
+      "stage": "A"
+    },
+    "B": {
+      "binding_accel_hours": 60.0,
+      "dollar_ceiling_usd": 60.0,
+      "hours_from_dollar_ceiling": null,
+      "provisional_accel_hours": 60.0,
+      "quoted_usd_per_hour": 0.0,
+      "stage": "B"
+    },
+    "C": {
+      "binding_accel_hours": 120.0,
+      "dollar_ceiling_usd": 100.0,
+      "hours_from_dollar_ceiling": null,
+      "provisional_accel_hours": 120.0,
+      "quoted_usd_per_hour": 0.0,
+      "stage": "C"
+    },
+    "D": {
+      "binding_accel_hours": 200.0,
+      "dollar_ceiling_usd": 150.0,
+      "hours_from_dollar_ceiling": null,
+      "provisional_accel_hours": 200.0,
+      "quoted_usd_per_hour": 0.0,
+      "stage": "D"
+    },
+    "E": {
+      "binding_accel_hours": 300.0,
+      "dollar_ceiling_usd": 200.0,
+      "hours_from_dollar_ceiling": null,
+      "provisional_accel_hours": 300.0,
+      "quoted_usd_per_hour": 0.0,
+      "stage": "E"
+    }
+  }
+}

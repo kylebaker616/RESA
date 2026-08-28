@@ -1,0 +1,28 @@
+=== ruff check ===
+[1;32mAll checks passed![0m
+ruff_check	0	1787939120.092237	1787939120.539238
+=== ruff format ===
+44 files already formatted
+ruff_format	0	1787939120.575148	1787939120.6379762
+=== mypy ===
+Success: no issues found in 20 source files
+mypy	0	1787939120.70482	1787939124.144166
+=== pytest ===
+............................                                             [100%]
+pytest	0	1787939124.180458	1787939128.3135219
+=== recreate ===
+Checked 45 packages in 1ms
+recreate_ok 0.1.0 2.13.0 5.16.1
+{
+  "wrote": "/Users/kylebaker/POM/pom-resa-full/environment/resa_full_doctor.json"
+}
+recreate	0	1787939128.348507	1787939130.9164999
+=== freeze negative (pytest subset) ===
+.                                                                        [100%]
+freeze_neg	0	1787939130.95133	1787939131.975765
+=== firewall negative ===
+..                                                                       [100%]
+firewall_neg	0	1787939132.010912	1787939132.229365
+=== ledger ===
+.......                                                                  [100%]
+ledger	0	1787939132.265279	1787939132.461011
