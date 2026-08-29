@@ -39,7 +39,11 @@ class MemoryInterface:
 
 
 class NoOpMemoryInterface(MemoryInterface):
-    """Explicit identity: never injects E/S/F into the decoder hidden state."""
+    """Explicit identity: never injects E/S/F into the decoder hidden state.
+
+    When governance selected NONE (including ``force_no_memory``), the returned
+    hidden tensor is the decoder's own hidden state with ``injected=False``.
+    """
 
     variant = VARIANT_NOOP
 
@@ -50,4 +54,6 @@ class NoOpMemoryInterface(MemoryInterface):
         decision: GovernanceDecision,
     ) -> MemoryReadResult:
         _ = state
+        if decision.source == "NONE" or decision.injection_strength == 0.0:
+            return MemoryReadResult(hidden=hidden, injected=False, source="NONE")
         return MemoryReadResult(hidden=hidden, injected=False, source=decision.source)

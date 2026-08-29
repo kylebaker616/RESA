@@ -48,6 +48,9 @@ flags:
   enable_retention: false
   enable_F: false
   enable_joint_arbitration: false
+  # Causal override (Roadmap §4.1). Compatible with joint arbitration.
+  # When true: governance result is NONE / zero injection; writes are unchanged
+  # unless freeze_E_writes / freeze_S / freeze_F are also set.
   force_no_memory: false
   freeze_E_writes: false
   freeze_S: false

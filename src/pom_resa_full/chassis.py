@@ -11,12 +11,17 @@ from pom_resa_full.backbone.freeze import assert_no_backbone_grads
 from pom_resa_full.backbone.frozen_decoder import FrozenDecoder, build_tiny_gpt2
 from pom_resa_full.backbone.memory_interface import MemoryReadResult, NoOpMemoryInterface
 from pom_resa_full.config import ChassisConfig
+from pom_resa_full.errors import InvalidConfigError
 from pom_resa_full.memory.admission import NoOpAdmission
 from pom_resa_full.memory.consolidator import NoOpConsolidator
 from pom_resa_full.memory.context_state import NoOpContextState
 from pom_resa_full.memory.episodic_bank import NoOpEpisodicBank
 from pom_resa_full.memory.fast_plastic import NoOpFastPlastic
-from pom_resa_full.memory.governance import GovernanceDecision, NoOpMemoryGovernance
+from pom_resa_full.memory.governance import (
+    GovernanceDecision,
+    NoOpMemoryGovernance,
+    assert_force_no_memory_honored,
+)
 from pom_resa_full.memory.metadata import NoOpMetadataStore
 from pom_resa_full.memory.retention import NoOpRetention
 from pom_resa_full.memory.sparse_router import NoOpSparseRouter
@@ -136,16 +141,28 @@ class IntegratedChassis:
         undeclared.extend(scan_object_hidden_carriers(self, declared=self._declared_attr_tensors))
         return sorted(set(undeclared))
 
+    def _governed_read(self, hidden: torch.Tensor) -> tuple[GovernanceDecision, MemoryReadResult]:
+        """Apply governance then the memory interface. Decoder is not re-entered.
+
+        ``force_no_memory`` forces NONE at governance. Write/update path is
+        unchanged by this override. Fast-plastic read output is discarded and
+        must not be supplied as a decoder input.
+        """
+        force = self.config.flags.force_no_memory
+        decision = self.governance.decide(hidden, self.state, force_no_memory=force)
+        assert_force_no_memory_honored(decision, force_no_memory=force)
+        read = self.memory_interface.read(hidden, self.state, decision)
+        if force and (read.injected or read.source != "NONE"):
+            raise InvalidConfigError(
+                "force_no_memory forbids a memory-derived tensor reaching the decoder"
+            )
+        return decision, read
+
     def probe(self, input_ids: torch.Tensor) -> torch.Tensor:
         """Read-only continuation from current canonical state. Does not commit."""
         decoded = self.decoder.forward(input_ids)
-        decision = self.governance.decide(
-            decoded.hidden,
-            self.state,
-            force_no_memory=self.config.flags.force_no_memory,
-        )
-        self.memory_interface.read(decoded.hidden, self.state, decision)
-        self.fast_plastic.read(decoded.hidden, self.state.F)
+        _decision, _read = self._governed_read(decoded.hidden)
+        _ = self.fast_plastic.read(decoded.hidden, self.state.F)
         self.decoder.assert_still_frozen()
         return decoded.logits
 
@@ -161,12 +178,7 @@ class IntegratedChassis:
             generated_ids=None,
             past_key_values=None,
         )
-        decision = self.governance.decide(
-            decoded.hidden,
-            self.state,
-            force_no_memory=self.config.flags.force_no_memory,
-        )
-        read = self.memory_interface.read(decoded.hidden, self.state, decision)
+        decision, read = self._governed_read(decoded.hidden)
         _ = self.fast_plastic.read(decoded.hidden, self.state.F)
         proposal = self.router.route(decoded.hidden, self.state.E)
         bank_proposal = self.episodic.propose_write(decoded.hidden, self.state.E)

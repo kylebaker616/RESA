@@ -3,6 +3,16 @@
 Roadmap §4.1 flags are exhaustive. Unknown keys and scientifically
 inconsistent combinations raise InvalidConfigError. Capability modules
 that are not yet implemented cannot be enabled (no silent no-op fallback).
+
+``force_no_memory`` is a causal-baseline *intervention*, not an architectural
+incompatibility. Precedence:
+
+- ``force_no_memory=true`` forces the memory-use result to NONE / zero
+  contribution at the memory-governance boundary.
+- It does not require disabling E, S, F, or ``enable_joint_arbitration``.
+- It does not by itself change write/update semantics; ``freeze_E_writes``,
+  ``freeze_S``, and ``freeze_F`` remain the explicit write/update freezes.
+- While it is true, no memory-derived tensor may be injected into the decoder.
 """
 
 from __future__ import annotations
@@ -132,7 +142,7 @@ class FeatureFlags:
     enable_retention: bool = False
     enable_F: bool = False
     enable_joint_arbitration: bool = False
-    force_no_memory: bool = False
+    force_no_memory: bool = False  # causal override; compatible with joint arbitration
     freeze_E_writes: bool = False
     freeze_S: bool = False
     freeze_F: bool = False
@@ -225,8 +235,13 @@ class ChassisConfig:
         }
 
 
-def validate_flags(flags: FeatureFlags) -> None:
-    """Fail closed on illegal or scientifically inconsistent combinations."""
+def validate_flag_consistency(flags: FeatureFlags) -> None:
+    """Fail closed on illegal architectural combinations.
+
+    ``force_no_memory`` may be combined with ``enable_joint_arbitration``
+    whenever E and F are also enabled. The override forces NONE at the
+    governance boundary without dismantling the configured chassis.
+    """
     if flags.enable_Cpsi and not flags.enable_E:
         raise InvalidConfigError("enable_Cpsi requires enable_E")
     if flags.enable_S and not flags.enable_E:
@@ -247,9 +262,10 @@ def validate_flags(flags: FeatureFlags) -> None:
         raise InvalidConfigError("freeze_S requires enable_S")
     if flags.freeze_F and not flags.enable_F:
         raise InvalidConfigError("freeze_F requires enable_F")
-    if flags.force_no_memory and flags.enable_joint_arbitration:
-        raise InvalidConfigError("force_no_memory is inconsistent with enable_joint_arbitration")
 
+
+def validate_implemented_capabilities(flags: FeatureFlags) -> None:
+    """Refuse capability flags whose modules are not yet implemented."""
     enabled_unimplemented = [
         name for name in UNIMPLEMENTED_ENABLE_FLAGS if bool(getattr(flags, name))
     ]
@@ -258,6 +274,12 @@ def validate_flags(flags: FeatureFlags) -> None:
             "capability flag(s) ON but not implemented in F01 (no silent no-op): "
             + ", ".join(enabled_unimplemented)
         )
+
+
+def validate_flags(flags: FeatureFlags) -> None:
+    """Fail closed on illegal combinations, then on unimplemented enables."""
+    validate_flag_consistency(flags)
+    validate_implemented_capabilities(flags)
 
 
 def parse_flags(raw: dict[str, Any]) -> FeatureFlags:

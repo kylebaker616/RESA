@@ -5,7 +5,13 @@ from pathlib import Path
 import pytest
 import yaml
 
-from pom_resa_full.config import load_chassis_config, parse_flags, validate_flags
+from pom_resa_full.config import (
+    FeatureFlags,
+    load_chassis_config,
+    parse_flags,
+    validate_flag_consistency,
+    validate_flags,
+)
 from pom_resa_full.errors import InvalidConfigError, ModuleNotActivatedError
 from pom_resa_full.paths import repo_root
 
@@ -94,6 +100,23 @@ def test_force_no_memory_is_legal_on_noop_chassis() -> None:
     flags = parse_flags(_flags(force_no_memory=True))
     validate_flags(flags)
     assert flags.force_no_memory is True
+
+
+def test_force_no_memory_plus_joint_arbitration_accepted_when_e_and_f_valid() -> None:
+    flags = FeatureFlags(
+        enable_E=True,
+        enable_F=True,
+        enable_joint_arbitration=True,
+        force_no_memory=True,
+    )
+    validate_flag_consistency(flags)
+
+
+def test_joint_without_e_and_f_still_rejected_with_force_no_memory() -> None:
+    with pytest.raises(
+        InvalidConfigError, match="enable_joint_arbitration requires enable_E and enable_F"
+    ):
+        parse_flags(_flags(force_no_memory=True, enable_joint_arbitration=True))
 
 
 def test_unknown_top_level_key_rejected(tmp_path: Path) -> None:
