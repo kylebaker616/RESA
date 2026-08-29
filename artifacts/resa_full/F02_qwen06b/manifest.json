@@ -1,0 +1,72 @@
+{
+  "correction": "qwen3-0.6b",
+  "files": [
+    {
+      "bytes": 2744,
+      "git_tracked": true,
+      "path": "configs/resa_full/frozen_reader.yaml",
+      "sha256": "f949c8b61de610ac567117c2595f91ca34b6857dd918ee840bd9f6054cfaec6d"
+    },
+    {
+      "bytes": 2815,
+      "git_tracked": true,
+      "path": "configs/resa_full/frozen_reader_qwen06b.yaml",
+      "sha256": "9f104c69ba0738f10292e9c439e16ae1e81f663123aba904967964056c0a1146"
+    },
+    {
+      "bytes": 13602,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_qwen06b/oracle_selectivity.csv",
+      "sha256": "76230af005c67ee01036b5e44882e0fcd4001137829d8c1cde5923e0aee75d87"
+    },
+    {
+      "bytes": 21238,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_qwen06b/slot_swap_matrix.csv",
+      "sha256": "aaa6010415376acd4b10caaee4b5c478a56dffca4bc1a9a663cb6fd68c9f1f30"
+    },
+    {
+      "bytes": 1281,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_qwen06b/key_geometry.json",
+      "sha256": "25033fa502285291db70995f5d1668c5c899c5d6ca6bbdb82bb6240e6dde1c36"
+    },
+    {
+      "bytes": 5776,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_qwen06b/summary.json",
+      "sha256": "da2621c261ee3847ee2329fe5c2369decf5675462f65ab99ec46326c00fccd1a"
+    },
+    {
+      "bytes": 186,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_qwen06b/quality_gates.txt",
+      "sha256": "9dcfafcb42d070db563998f73ab0da75e6a08825241e870ffd6706b6be969fd5"
+    },
+    {
+      "bytes": 682,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_qwen06b/command_log.json",
+      "sha256": "6aefe1cd6bb47a3058f2a8a3195fb43ccc8220e8ae9c5dc50591a8cc76816333"
+    },
+    {
+      "bytes": 1582,
+      "git_tracked": true,
+      "path": "docs/resa_full/RESA_FULL_RESOURCE_FORECAST.md",
+      "sha256": "f230517acc9db1f838a7fdfe3bebebaff177dbdb7e23acc2f26e903ef9f601a4"
+    },
+    {
+      "bytes": 2097,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/resource_ledger.json",
+      "sha256": "1fdeb51cebaa8a448beb97d1d7d5cde69d2c58e568f063afc128bb6e75a833ff"
+    },
+    {
+      "bytes": 5383,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02/summary.json",
+      "sha256": "a87b79acad8914aaabd8ff50e360513f1e933e611743314a03bba68d3478ac75"
+    }
+  ],
+  "work_package": "F02"
+}

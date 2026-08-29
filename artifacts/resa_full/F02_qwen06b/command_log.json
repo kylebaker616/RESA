@@ -1,0 +1,28 @@
+{
+  "work_package": "F02",
+  "correction": "qwen3-0.6b",
+  "commands": [
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run ruff format --check .",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run mypy src",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "result": "82 passed"
+    },
+    {
+      "command": "uv run python -m pom_resa_full qualify-reader --config configs/resa_full/frozen_reader_qwen06b.yaml --out artifacts/resa_full/F02_qwen06b",
+      "exit_code": 1,
+      "result": "FAIL all interfaces INJECTION_FAILURE; restore logits max_abs=0.0"
+    }
+  ]
+}

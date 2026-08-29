@@ -9,7 +9,7 @@ from typing import Any
 import torch
 
 from pom_resa_full.backbone.freeze import assert_no_backbone_grads
-from pom_resa_full.backbone.frozen_decoder import FrozenDecoder, build_tiny_gpt2
+from pom_resa_full.backbone.frozen_decoder import FrozenDecoder, build_decoder
 from pom_resa_full.backbone.memory_interface import (
     MemoryInterface,
     MemoryReadResult,
@@ -363,7 +363,7 @@ def build_chassis(
     decoder: FrozenDecoder | None = None,
     memory_interface: MemoryInterface | None = None,
 ) -> IntegratedChassis:
-    frozen = decoder if decoder is not None else build_tiny_gpt2(config.backbone)
+    frozen = decoder if decoder is not None else build_decoder(config.backbone)
     interface = (
         memory_interface if memory_interface is not None else build_memory_interface(config.reader)
     )
@@ -391,7 +391,7 @@ def build_noop_chassis(
     state: IntegratedMemoryState | None = None,
     decoder: FrozenDecoder | None = None,
 ) -> IntegratedChassis:
-    frozen = decoder if decoder is not None else build_tiny_gpt2(config.backbone)
+    frozen = decoder if decoder is not None else build_decoder(config.backbone)
     return IntegratedChassis(config, frozen, state=state)
 
 

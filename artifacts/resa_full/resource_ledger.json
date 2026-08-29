@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 6.84085646773585e-05,
+  "cumulative_accelerator_hours": 0.013075249363288194,
   "cumulative_rental_usd": 0.0,
   "entries": [
     {
@@ -47,6 +47,12 @@
       "review_authorization": false,
       "throughput_tokens_per_s": 1514.8049463246668,
       "work_package": "F02"
+    },
+    {
+      "accelerator_hours": 0.013006840798610836,
+      "charged_usd": 0.0,
+      "description": "oracle reader qualification on Qwen3-0.6B (external-review correction)",
+      "failed_run": true,
     }
   ],
   "failed_run_usd": 0.0,

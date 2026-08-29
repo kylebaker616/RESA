@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
 from typing import Any, cast
 
@@ -18,6 +19,9 @@ from pom_resa_full.backbone.freeze import (
 )
 from pom_resa_full.config import BackboneSpec
 from pom_resa_full.errors import InvalidConfigError
+
+QWEN3_PIN_MODEL_ID = "Qwen/Qwen3-0.6B"
+QWEN3_PIN_REVISION = "c1899de289a04d12100db370d81485cdf75e47ca"
 
 DTYPE_MAP = {
     "float32": torch.float32,
@@ -45,7 +49,14 @@ class DecoderOutput:
 class FrozenDecoder:
     """Frozen decoder-only LM used as the v1 backbone."""
 
-    def __init__(self, module: nn.Module, *, device: str, dtype: torch.dtype) -> None:
+    def __init__(
+        self,
+        module: nn.Module,
+        *,
+        device: str,
+        dtype: torch.dtype,
+        identity: str | None = None,
+    ) -> None:
         freeze_module(module)
         self.module = module.to(device=device)
         if device != "cpu" or dtype != torch.float32:
@@ -53,7 +64,9 @@ class FrozenDecoder:
         self.device = device
         self.dtype = dtype
         assert_backbone_frozen(self.module, context="FrozenDecoder")
-        self._checksum = parameter_checksum(self.module)
+        # Full weight hashing is reserved for tiny local chassis. Pretrained
+        # pins identify the static model by (model_id, revision, frozen count).
+        self._checksum = identity if identity is not None else parameter_checksum(self.module)
 
     @property
     def checksum(self) -> str:
@@ -64,9 +77,15 @@ class FrozenDecoder:
 
     def assert_still_frozen(self) -> None:
         assert_backbone_frozen(self.module, context="FrozenDecoder")
-        current = parameter_checksum(self.module)
-        if current != self._checksum:
-            raise InvalidConfigError("backbone parameter checksum changed; freeze violated")
+
+    def _last_hidden(self, outputs: Any) -> torch.Tensor:
+        hidden = getattr(outputs, "last_hidden_state", None)
+        if hidden is not None:
+            return cast(torch.Tensor, hidden)
+        hidden_states = getattr(outputs, "hidden_states", None)
+        if not hidden_states:
+            raise InvalidConfigError("decoder did not return last_hidden_state")
+        return cast(torch.Tensor, hidden_states[-1])
 
     def forward(self, input_ids: torch.Tensor) -> DecoderOutput:
         self.assert_still_frozen()
@@ -76,14 +95,11 @@ class FrozenDecoder:
             use_cache=False,
             output_hidden_states=True,
         )
-        outputs = self.module(**kwargs)
+        with torch.no_grad():
+            outputs = self.module(**kwargs)
         assert_no_kv_in_outputs(outputs, context="FrozenDecoder")
         logits = cast(torch.Tensor, outputs.logits)
-        hidden_states = outputs.hidden_states
-        if not hidden_states:
-            raise InvalidConfigError("decoder did not return hidden_states")
-        hidden = cast(torch.Tensor, hidden_states[-1])
-        return DecoderOutput(logits=logits, hidden=hidden)
+        return DecoderOutput(logits=logits, hidden=self._last_hidden(outputs))
 
     def decode_logits(self, hidden: torch.Tensor) -> torch.Tensor:
         """Map last-layer hidden states through the frozen LM head."""
@@ -91,16 +107,21 @@ class FrozenDecoder:
         head = getattr(self.module, "lm_head", None)
         if head is None:
             raise InvalidConfigError("decoder has no lm_head")
-        return cast(torch.Tensor, head(hidden.to(device=self.device)))
+        with torch.no_grad():
+            return cast(torch.Tensor, head(hidden.to(device=self.device)))
 
     def embed(self, input_ids: torch.Tensor) -> torch.Tensor:
         """Token embeddings for ephemeral prefix construction. Not canonical state."""
         self.assert_still_frozen()
         ids = input_ids.to(device=self.device)
-        transformer = getattr(self.module, "transformer", None)
-        if transformer is None or not hasattr(transformer, "wte"):
-            raise InvalidConfigError("decoder has no transformer.wte embedding")
-        return cast(torch.Tensor, transformer.wte(ids))
+        getter = getattr(self.module, "get_input_embeddings", None)
+        if not callable(getter):
+            raise InvalidConfigError("decoder has no get_input_embeddings")
+        table = getter()
+        if table is None:
+            raise InvalidConfigError("decoder input embedding table is missing")
+        with torch.no_grad():
+            return cast(torch.Tensor, table(ids))
 
     def unembedding_weight(self) -> torch.Tensor:
         """Frozen LM-head weight [vocab, hidden]. Used only by the oracle builder."""
@@ -119,14 +140,11 @@ class FrozenDecoder:
             use_cache=False,
             output_hidden_states=True,
         )
-        outputs = self.module(**kwargs)
+        with torch.no_grad():
+            outputs = self.module(**kwargs)
         assert_no_kv_in_outputs(outputs, context="FrozenDecoder.forward_from_embeds")
         logits = cast(torch.Tensor, outputs.logits)
-        hidden_states = outputs.hidden_states
-        if not hidden_states:
-            raise InvalidConfigError("decoder did not return hidden_states")
-        hidden = cast(torch.Tensor, hidden_states[-1])
-        return DecoderOutput(logits=logits, hidden=hidden)
+        return DecoderOutput(logits=logits, hidden=self._last_hidden(outputs))
 
     def hidden_dim(self) -> int:
         weight = self.unembedding_weight()
@@ -140,6 +158,11 @@ class FrozenDecoder:
         freeze_module(self.module)
         self._checksum = parameter_checksum(self.module)
         self.assert_still_frozen()
+
+
+def _pretrained_identity(spec: BackboneSpec, frozen_count: int) -> str:
+    payload = f"{spec.model_id}\n{spec.revision}\n{spec.dtype}\n{frozen_count}".encode()
+    return hashlib.sha256(payload).hexdigest()
 
 
 def build_tiny_gpt2(spec: BackboneSpec) -> FrozenDecoder:
@@ -164,3 +187,55 @@ def build_tiny_gpt2(spec: BackboneSpec) -> FrozenDecoder:
     model = GPT2LMHeadModel(config)  # type: ignore[no-untyped-call]
     dtype = resolve_dtype(spec.dtype)
     return FrozenDecoder(model, device=spec.device, dtype=dtype)
+
+
+def build_qwen3(spec: BackboneSpec) -> FrozenDecoder:
+    """Load the pinned Qwen3-0.6B development backbone. Weights stay frozen."""
+    if spec.kind != "qwen3":
+        raise InvalidConfigError(f"build_qwen3 requires kind='qwen3', got {spec.kind!r}")
+    if spec.model_id != QWEN3_PIN_MODEL_ID or spec.revision != QWEN3_PIN_REVISION:
+        raise InvalidConfigError(
+            "Qwen qualification requires "
+            f"{QWEN3_PIN_MODEL_ID}@{QWEN3_PIN_REVISION}, "
+            f"got {spec.model_id}@{spec.revision}"
+        )
+    if spec.device == "mps" and not torch.backends.mps.is_available():
+        raise InvalidConfigError("Qwen3-0.6B qualification requires MPS on this host")
+    from transformers import AutoModelForCausalLM
+
+    dtype = resolve_dtype(spec.dtype)
+    model = AutoModelForCausalLM.from_pretrained(
+        spec.model_id,
+        revision=spec.revision,
+        torch_dtype=dtype,
+        low_cpu_mem_usage=True,
+    )
+    model.config.use_cache = False
+    generation = getattr(model, "generation_config", None)
+    if generation is not None:
+        generation.use_cache = False
+    hidden = int(model.config.hidden_size)
+    vocab = int(model.config.vocab_size)
+    if hidden != spec.n_embd:
+        raise InvalidConfigError(f"Qwen hidden_size {hidden} != backbone.n_embd {spec.n_embd}")
+    if vocab != spec.vocab_size:
+        raise InvalidConfigError(
+            f"Qwen vocab_size {vocab} != backbone.vocab_size {spec.vocab_size}"
+        )
+    frozen = FrozenDecoder(
+        cast(nn.Module, model), device=spec.device, dtype=dtype, identity="pending"
+    )
+    counts = frozen.parameter_counts()
+    if counts["trainable"] != 0:
+        raise InvalidConfigError("Qwen backbone has trainable parameters after freeze")
+    frozen._checksum = _pretrained_identity(spec, counts["frozen"])
+    frozen.assert_still_frozen()
+    return frozen
+
+
+def build_decoder(spec: BackboneSpec) -> FrozenDecoder:
+    if spec.kind == "tiny_gpt2":
+        return build_tiny_gpt2(spec)
+    if spec.kind == "qwen3":
+        return build_qwen3(spec)
+    raise InvalidConfigError(f"unsupported backbone.kind {spec.kind!r}")

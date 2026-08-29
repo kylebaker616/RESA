@@ -7,7 +7,7 @@ from typing import Any
 
 import torch
 
-from pom_resa_full.backbone.frozen_decoder import FrozenDecoder, build_tiny_gpt2
+from pom_resa_full.backbone.frozen_decoder import FrozenDecoder, build_decoder
 from pom_resa_full.config import ChassisConfig, load_chassis_config
 from pom_resa_full.errors import RestoreMismatchError
 from pom_resa_full.state.hashing import hash_state
@@ -35,24 +35,27 @@ def write_restore_snapshot(
     state: IntegratedMemoryState,
     input_ids: torch.Tensor,
     logits: torch.Tensor,
-    backbone_state: dict[str, Any],
+    backbone_state: dict[str, Any] | None = None,
 ) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     save_state(state, directory)
     torch.save(input_ids.detach().cpu(), directory / SNAPSHOT_INPUT)
     torch.save(logits.detach().cpu(), directory / SNAPSHOT_LOGITS)
-    torch.save(backbone_state, directory / SNAPSHOT_BACKBONE)
+    if backbone_state is not None:
+        torch.save(backbone_state, directory / SNAPSHOT_BACKBONE)
     return directory
 
 
 def load_restore_snapshot(directory: Path) -> dict[str, Any]:
+    backbone_path = directory / SNAPSHOT_BACKBONE
+    backbone = None
+    if backbone_path.is_file():
+        backbone = torch.load(backbone_path, map_location="cpu", weights_only=True)
     return {
         "state": load_state(directory),
         "input_ids": torch.load(directory / SNAPSHOT_INPUT, map_location="cpu", weights_only=True),
         "logits": torch.load(directory / SNAPSHOT_LOGITS, map_location="cpu", weights_only=True),
-        "backbone": torch.load(
-            directory / SNAPSHOT_BACKBONE, map_location="cpu", weights_only=True
-        ),
+        "backbone": backbone,
     }
 
 
@@ -62,8 +65,10 @@ def rebuild_chassis_from_snapshot(
     from pom_resa_full.chassis import build_chassis
 
     payload = load_restore_snapshot(directory)
-    decoder = build_tiny_gpt2(config.backbone)
-    decoder.load_state_dict(payload["backbone"])
+    decoder = build_decoder(config.backbone)
+    backbone = payload.get("backbone")
+    if backbone is not None:
+        decoder.load_state_dict(backbone)
     chassis = build_chassis(config, state=payload["state"], decoder=decoder)
     return chassis, payload["input_ids"], payload["logits"]
 

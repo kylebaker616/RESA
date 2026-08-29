@@ -457,8 +457,8 @@ def parse_flags(raw: dict[str, Any]) -> FeatureFlags:
 def _parse_backbone(raw: dict[str, Any]) -> BackboneSpec:
     _reject_unknown(raw, ALLOWED_BACKBONE_KEYS, where="backbone")
     kind = _require_str(raw.get("kind", "tiny_gpt2"), "backbone.kind")
-    if kind != "tiny_gpt2":
-        raise InvalidConfigError(f"F01 chassis backbone.kind must be 'tiny_gpt2', got {kind!r}")
+    if kind not in {"tiny_gpt2", "qwen3"}:
+        raise InvalidConfigError(f"backbone.kind must be 'tiny_gpt2' or 'qwen3', got {kind!r}")
     frozen = _require_bool(raw.get("frozen", True), "backbone.frozen")
     if not frozen:
         raise InvalidConfigError("backbone.frozen must be true in v1")
