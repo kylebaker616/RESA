@@ -79,7 +79,7 @@ def test_admission_without_e_rejected() -> None:
 
 def test_joint_arbitration_requires_e_and_f() -> None:
     with pytest.raises(InvalidConfigError, match="enable_joint_arbitration"):
-        parse_flags(_flags(enable_joint_arbitration=True, enable_E=True))
+        parse_flags(_flags(enable_joint_arbitration=True, enable_E=True, enable_admission=True))
 
 
 def test_freeze_flags_require_parent_module() -> None:
@@ -91,9 +91,20 @@ def test_freeze_flags_require_parent_module() -> None:
         parse_flags(_flags(freeze_F=True))
 
 
-def test_enable_e_fails_closed_as_unimplemented() -> None:
-    with pytest.raises(ModuleNotActivatedError, match="enable_E"):
+def test_enable_e_requires_admission() -> None:
+    with pytest.raises(InvalidConfigError, match="enable_E requires enable_admission"):
         parse_flags(_flags(enable_E=True))
+
+
+def test_enable_e_and_admission_allowed() -> None:
+    flags = parse_flags(_flags(enable_E=True, enable_admission=True))
+    assert flags.enable_E is True
+    assert flags.enable_admission is True
+
+
+def test_enable_cpsi_still_unimplemented() -> None:
+    with pytest.raises(ModuleNotActivatedError, match="enable_Cpsi"):
+        parse_flags(_flags(enable_E=True, enable_admission=True, enable_Cpsi=True))
 
 
 def test_force_no_memory_is_legal_on_noop_chassis() -> None:
@@ -106,6 +117,7 @@ def test_force_no_memory_plus_joint_arbitration_accepted_when_e_and_f_valid() ->
     flags = FeatureFlags(
         enable_E=True,
         enable_F=True,
+        enable_admission=True,
         enable_joint_arbitration=True,
         force_no_memory=True,
     )

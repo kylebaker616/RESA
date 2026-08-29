@@ -1,4 +1,4 @@
-"""Admission policy. F01 ships explicit always-skip / no-op."""
+"""Admission policy. F01 no-op skip; F03 always-write."""
 
 from __future__ import annotations
 
@@ -25,3 +25,15 @@ class NoOpAdmission(AdmissionPolicy):
     def admit(self, proposal: WriteProposal) -> WriteProposal:
         _ = proposal
         return WriteProposal()
+
+
+class AlwaysWriteAdmission(AdmissionPolicy):
+    """F03 no-pressure policy: admit the proposal unchanged."""
+
+    variant = "always_write"
+
+    def is_noop(self) -> bool:
+        return False
+
+    def admit(self, proposal: WriteProposal) -> WriteProposal:
+        return proposal

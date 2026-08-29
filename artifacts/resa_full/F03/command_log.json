@@ -1,0 +1,27 @@
+[
+  {
+    "command": "uv run ruff check .",
+    "exit_code": 0,
+    "result": "All checks passed"
+  },
+  {
+    "command": "uv run ruff format --check .",
+    "exit_code": 0,
+    "result": "136 files already formatted"
+  },
+  {
+    "command": "uv run mypy src",
+    "exit_code": 0,
+    "result": "Success: no issues found in 77 source files"
+  },
+  {
+    "command": "uv run pytest -q",
+    "exit_code": 0,
+    "result": "112 passed"
+  },
+  {
+    "command": "uv run python -m pom_resa_full train-e --config configs/resa_full/phase_e.yaml --out artifacts/resa_full/F03",
+    "exit_code": 0,
+    "result": "status=PASS; held-out sparse-E accuracy 1.0; DirectEOpt not promoted"
+  }
+]

@@ -1,7 +1,222 @@
-"""Training curriculum is not authorized until F03."""
+"""F03 nonce-binding curriculum. Every persistence episode includes a hard boundary."""
 
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import torch
+
+from pom_resa_full.config import CurriculumSpec
 from pom_resa_full.errors import InvalidConfigError
+from pom_resa_full.fixtures.holdout import derive_holdout_seed
 
 
-def build_curriculum(*_args: object, **_kwargs: object) -> None:
-    raise InvalidConfigError("curriculum is not authorized until F03")
+@dataclass(frozen=True)
+class BindingEvent:
+    cue_token: int
+    answer_token: int
+    cue_repeat: int = 1
+    role: str = "target"
+
+
+@dataclass(frozen=True)
+class PersistenceEpisode:
+    bindings: tuple[BindingEvent, ...]
+    probes: tuple[BindingEvent, ...]
+    delay_steps: int
+    variant: str
+    n_bindings: int
+    seed: int
+    partition: str
+
+
+def _token_pair(
+    index: int, *, cue_start: int, answer_start: int, vocab_size: int
+) -> tuple[int, int]:
+    cue = cue_start + index
+    answer = answer_start + index
+    if cue >= vocab_size or answer >= vocab_size:
+        raise InvalidConfigError(
+            f"nonce token {cue}/{answer} exceeds vocab_size {vocab_size}; shrink curriculum"
+        )
+    if cue == answer:
+        raise InvalidConfigError("cue and answer tokens must differ")
+    return cue, answer
+
+
+def make_bindings(
+    n: int,
+    *,
+    cue_start: int,
+    answer_start: int,
+    vocab_size: int,
+    offset: int = 0,
+    cue_repeat: int = 1,
+    role: str = "target",
+) -> tuple[BindingEvent, ...]:
+    items: list[BindingEvent] = []
+    for i in range(n):
+        cue, answer = _token_pair(
+            offset + i, cue_start=cue_start, answer_start=answer_start, vocab_size=vocab_size
+        )
+        items.append(
+            BindingEvent(cue_token=cue, answer_token=answer, cue_repeat=cue_repeat, role=role)
+        )
+    return tuple(items)
+
+
+def cue_ids(event: BindingEvent) -> torch.Tensor:
+    tokens = [event.cue_token] * max(1, event.cue_repeat)
+    return torch.tensor([tokens], dtype=torch.long)
+
+
+def similar_key_bindings(
+    base: tuple[BindingEvent, ...], *, vocab_size: int
+) -> tuple[BindingEvent, ...]:
+    """Adjacent cue ids as similar-key interferers; answers stay disjoint."""
+    extra: list[BindingEvent] = []
+    used_cues = {b.cue_token for b in base}
+    used_answers = {b.answer_token for b in base}
+    for binding in base:
+        neighbor = binding.cue_token + 1
+        if neighbor in used_cues or neighbor >= vocab_size:
+            neighbor = binding.cue_token - 1
+        if neighbor < 0 or neighbor in used_cues:
+            continue
+        answer = binding.answer_token + 64
+        if answer >= vocab_size or answer in used_answers:
+            answer = binding.answer_token - 64
+        if answer < 0 or answer in used_answers or answer == neighbor:
+            continue
+        extra.append(
+            BindingEvent(cue_token=neighbor, answer_token=answer, cue_repeat=1, role="similar_key")
+        )
+        used_cues.add(neighbor)
+        used_answers.add(answer)
+    return tuple(extra)
+
+
+def build_episode(
+    n_bindings: int,
+    spec: CurriculumSpec,
+    *,
+    vocab_size: int,
+    seed: int,
+    variant: str,
+    partition: str,
+    offset: int = 0,
+) -> PersistenceEpisode:
+    cue_start = spec.cue_token_start if partition == "dev" else spec.holdout_cue_token_start
+    answer_start = (
+        spec.answer_token_start if partition == "dev" else spec.holdout_answer_token_start
+    )
+    targets = make_bindings(
+        n_bindings,
+        cue_start=cue_start,
+        answer_start=answer_start,
+        vocab_size=vocab_size,
+        offset=offset,
+        cue_repeat=2 if variant == "partial_cue" else 1,
+    )
+    writes: list[BindingEvent] = list(targets)
+    probes: list[BindingEvent] = [
+        BindingEvent(
+            cue_token=b.cue_token,
+            answer_token=b.answer_token,
+            cue_repeat=1 if variant == "partial_cue" else b.cue_repeat,
+            role="target",
+        )
+        for b in targets
+    ]
+    delay = spec.delay_steps if variant == "delayed_probe" else 0
+    if variant == "distractor":
+        distractors = make_bindings(
+            spec.n_distractors,
+            cue_start=cue_start,
+            answer_start=answer_start,
+            vocab_size=vocab_size,
+            offset=offset + n_bindings + 8,
+            role="distractor",
+        )
+        writes.extend(distractors)
+    if variant == "similar_key":
+        writes.extend(similar_key_bindings(targets, vocab_size=vocab_size))
+    return PersistenceEpisode(
+        bindings=tuple(writes),
+        probes=tuple(probes),
+        delay_steps=delay,
+        variant=variant,
+        n_bindings=n_bindings,
+        seed=seed,
+        partition=partition,
+    )
+
+
+def iter_dev_episodes(
+    spec: CurriculumSpec, *, vocab_size: int, seed: int, episodes_per_load: int
+) -> list[PersistenceEpisode]:
+    episodes: list[PersistenceEpisode] = []
+    variants = ["plain"]
+    if spec.include_distractors:
+        variants.append("distractor")
+    if spec.include_partial_cues:
+        variants.append("partial_cue")
+    if spec.include_delayed_probes:
+        variants.append("delayed_probe")
+    if spec.include_similar_key:
+        variants.append("similar_key")
+    ep_i = 0
+    for n in spec.n_bindings:
+        for k in range(episodes_per_load):
+            variant = variants[k % len(variants)]
+            episodes.append(
+                build_episode(
+                    n,
+                    spec,
+                    vocab_size=vocab_size,
+                    seed=seed + ep_i,
+                    variant=variant,
+                    partition="dev",
+                    offset=k * max(spec.n_bindings),
+                )
+            )
+            ep_i += 1
+    return episodes
+
+
+def iter_holdout_episodes(
+    spec: CurriculumSpec, *, vocab_size: int, n_per_load: int = 2
+) -> list[PersistenceEpisode]:
+    """Engineering-holdout episodes from committed namespace seeds. Not for tuning."""
+    episodes: list[PersistenceEpisode] = []
+    ep_i = 0
+    for n in spec.n_bindings:
+        for _k in range(n_per_load):
+            digest = derive_holdout_seed(ep_i)
+            max_n = max(spec.n_bindings)
+            cue_room = max(1, vocab_size - spec.holdout_cue_token_start - max_n)
+            ans_room = max(1, vocab_size - spec.holdout_answer_token_start - max_n)
+            offset = int(digest[:8], 16) % max(1, min(cue_room, ans_room))
+            episodes.append(
+                build_episode(
+                    n,
+                    spec,
+                    vocab_size=vocab_size,
+                    seed=int(digest[8:16], 16),
+                    variant="plain",
+                    partition="engineering_holdout",
+                    offset=offset,
+                )
+            )
+            ep_i += 1
+    return episodes
+
+
+def assert_dev_holdout_disjoint(
+    dev: list[PersistenceEpisode], holdout: list[PersistenceEpisode]
+) -> None:
+    dev_cues = {b.cue_token for ep in dev for b in ep.bindings}
+    hold_cues = {b.cue_token for ep in holdout for b in ep.bindings}
+    overlap = dev_cues.intersection(hold_cues)
+    if overlap:
+        raise InvalidConfigError(f"dev/holdout cue overlap: {sorted(overlap)[:8]}")

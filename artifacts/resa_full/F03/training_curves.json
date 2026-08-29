@@ -1,0 +1,124 @@
+{
+  "episodes": [
+    {
+      "accuracy": 1.0,
+      "episode": 0,
+      "n_bindings": 1,
+      "nll": 0.004873065743595362,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 1,
+      "variant": "plain"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 1,
+      "n_bindings": 1,
+      "nll": 0.005971330218017101,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 4,
+      "variant": "distractor"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 2,
+      "n_bindings": 2,
+      "nll": 0.002436532871797681,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 6,
+      "variant": "plain"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 3,
+      "n_bindings": 2,
+      "nll": 0.06352173676714301,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 10,
+      "variant": "distractor"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 4,
+      "n_bindings": 4,
+      "nll": 0.0022108576957293735,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 12,
+      "variant": "plain"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 5,
+      "n_bindings": 4,
+      "nll": 0.03250238188775256,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 16,
+      "variant": "distractor"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 6,
+      "n_bindings": 8,
+      "nll": 0.007222592863314503,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 20,
+      "variant": "plain"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 7,
+      "n_bindings": 8,
+      "nll": 0.017207849874466774,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 21,
+      "variant": "distractor"
+    },
+    {
+      "accuracy": 0.9375,
+      "episode": 8,
+      "n_bindings": 16,
+      "nll": 0.08275852848687704,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 24,
+      "variant": "plain"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 9,
+      "n_bindings": 16,
+      "nll": 0.009021164823934669,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 27,
+      "variant": "distractor"
+    },
+    {
+      "accuracy": 0.96875,
+      "episode": 10,
+      "n_bindings": 32,
+      "nll": 0.04451895862388411,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 32,
+      "variant": "plain"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 11,
+      "n_bindings": 32,
+      "nll": 0.005629210451012057,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unique_slots_so_far": 32,
+      "variant": "distractor"
+    }
+  ]
+}

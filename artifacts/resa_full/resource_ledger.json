@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 0.024354434236066078,
+  "cumulative_accelerator_hours": 0.09288080274563021,
   "cumulative_rental_usd": 0.0,
   "entries": [
     {
@@ -77,6 +77,36 @@
       "review_authorization": false,
       "throughput_tokens_per_s": 22.36312800550062,
       "work_package": "F02-R01"
+    },
+    {
+      "accelerator_hours": 0.0372052710583537,
+      "charged_usd": 0.0,
+      "description": "sparse episodic E training + held-out eval",
+      "failed_run": false,
+      "gpu_name": "cuda",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1244000256,
+      "provider": "local",
+      "quoted_usd_per_hour": 0.0,
+      "recorded_at": "2026-08-29T18:53:24.442327+00:00",
+      "review_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F03"
+    },
+    {
+      "accelerator_hours": 0.031321097451210436,
+      "charged_usd": 0.0,
+      "description": "sparse episodic E training + held-out eval",
+      "failed_run": false,
+      "gpu_name": "cuda",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1244000256,
+      "provider": "local",
+      "quoted_usd_per_hour": 0.0,
+      "recorded_at": "2026-08-29T18:56:26.769277+00:00",
+      "review_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F03"
     }
   ],
   "failed_run_usd": 0.0,

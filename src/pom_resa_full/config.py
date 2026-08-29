@@ -45,14 +45,12 @@ FEATURE_FLAG_NAMES: tuple[str, ...] = (
 )
 
 # Implemented as live capability in a later work package. Enabling any of
-# these in F01 would silently no-op; refuse instead.
+# these would silently no-op; refuse instead. F03 activates E + always-write.
 UNIMPLEMENTED_ENABLE_FLAGS: tuple[str, ...] = (
-    "enable_E",
     "enable_Cpsi",
     "enable_S",
     "enable_context_gate",
     "enable_trust_gate",
-    "enable_admission",
     "enable_retention",
     "enable_F",
     "enable_joint_arbitration",
@@ -99,17 +97,28 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "oracle",
         "thresholds",
         "geometry",
+        "writer",
+        "training",
+        "curriculum",
+        "comparator",
+        "direct_eopt",
     }
 )
 
-CHASSIS_ONLY_TOP_LEVEL_KEYS = ALLOWED_TOP_LEVEL_KEYS - {
-    "reader",
-    "oracle",
-    "thresholds",
-    "geometry",
-}
+PHASE_E_EXTRA_KEYS = frozenset({"writer", "training", "curriculum", "comparator", "direct_eopt"})
 
-FROZEN_READER_TOP_LEVEL_KEYS = ALLOWED_TOP_LEVEL_KEYS
+CHASSIS_ONLY_TOP_LEVEL_KEYS = (
+    ALLOWED_TOP_LEVEL_KEYS
+    - {
+        "reader",
+        "oracle",
+        "thresholds",
+        "geometry",
+    }
+    - PHASE_E_EXTRA_KEYS
+)
+
+FROZEN_READER_TOP_LEVEL_KEYS = ALLOWED_TOP_LEVEL_KEYS - PHASE_E_EXTRA_KEYS
 
 ALLOWED_BACKBONE_KEYS = frozenset(
     {
@@ -189,6 +198,48 @@ ALLOWED_GEOMETRY_KEYS = frozenset(
         "projection_search_budget",
     }
 )
+ALLOWED_WRITER_KEYS = frozenset(
+    {
+        "kind",
+        "top_k",
+        "key_from",
+        "value_from",
+        "value_scale",
+        "router",
+        "collapse_min_unique_frac",
+    }
+)
+ALLOWED_TRAINING_KEYS = frozenset(
+    {
+        "seed",
+        "lr",
+        "episodes_per_load",
+        "aux_entropy_weight",
+        "device_override",
+    }
+)
+ALLOWED_CURRICULUM_KEYS = frozenset(
+    {
+        "n_bindings",
+        "include_distractors",
+        "include_partial_cues",
+        "include_delayed_probes",
+        "include_similar_key",
+        "n_distractors",
+        "delay_steps",
+        "cue_token_start",
+        "answer_token_start",
+        "holdout_cue_token_start",
+        "holdout_answer_token_start",
+    }
+)
+ALLOWED_COMPARATOR_KEYS = frozenset({"kind"})
+ALLOWED_DIRECT_EOPT_KEYS = frozenset({"enabled", "steps", "lr"})
+WRITER_KIND_SPARSE = "sparse_routed_kv"
+WRITER_KIND_GMEM = "gmem_matched"
+ROUTER_INDEPENDENT_TOPK = "independent_slot_scores"
+KEY_FROM_CUE_LAST_HIDDEN = "cue_last_hidden"
+VALUE_FROM_UNIT_UNEMBED = "unit_unembed"
 
 
 def _reject_unknown(mapping: dict[str, Any], allowed: frozenset[str], *, where: str) -> None:
@@ -386,11 +437,71 @@ class ChassisConfig:
 
 
 @dataclass(frozen=True)
+class WriterSpec:
+    kind: str = WRITER_KIND_SPARSE
+    top_k: int = 1
+    key_from: str = KEY_FROM_CUE_LAST_HIDDEN
+    value_from: str = VALUE_FROM_UNIT_UNEMBED
+    value_scale: float = 50.0
+    router: str = ROUTER_INDEPENDENT_TOPK
+    collapse_min_unique_frac: float = 0.25
+
+
+@dataclass(frozen=True)
+class TrainingSpec:
+    seed: int = 0
+    lr: float = 1.0e-3
+    episodes_per_load: int = 4
+    aux_entropy_weight: float = 0.05
+    device_override: str | None = None
+
+
+@dataclass(frozen=True)
+class CurriculumSpec:
+    n_bindings: tuple[int, ...] = (1, 2, 4, 8, 16, 32)
+    include_distractors: bool = True
+    include_partial_cues: bool = True
+    include_delayed_probes: bool = True
+    include_similar_key: bool = True
+    n_distractors: int = 2
+    delay_steps: int = 2
+    cue_token_start: int = 1000
+    answer_token_start: int = 3000
+    holdout_cue_token_start: int = 5000
+    holdout_answer_token_start: int = 7000
+
+
+@dataclass(frozen=True)
+class ComparatorSpec:
+    kind: str = WRITER_KIND_GMEM
+
+
+@dataclass(frozen=True)
+class DirectEOptSpec:
+    enabled: bool = False
+    steps: int = 50
+    lr: float = 0.05
+
+
+@dataclass(frozen=True)
 class FrozenReaderConfig:
     chassis: ChassisConfig
     oracle: OracleSpec
     thresholds: ThresholdSpec
     geometry: GeometrySpec
+
+
+@dataclass(frozen=True)
+class PhaseEConfig:
+    chassis: ChassisConfig
+    oracle: OracleSpec
+    thresholds: ThresholdSpec
+    geometry: GeometrySpec
+    writer: WriterSpec
+    training: TrainingSpec
+    curriculum: CurriculumSpec
+    comparator: ComparatorSpec
+    direct_eopt: DirectEOptSpec
 
 
 def validate_flag_consistency(flags: FeatureFlags) -> None:
@@ -420,6 +531,10 @@ def validate_flag_consistency(flags: FeatureFlags) -> None:
         raise InvalidConfigError("freeze_S requires enable_S")
     if flags.freeze_F and not flags.enable_F:
         raise InvalidConfigError("freeze_F requires enable_F")
+    if flags.enable_E and not flags.enable_admission:
+        raise InvalidConfigError(
+            "enable_E requires enable_admission (F03 always-write; learned admission is F07)"
+        )
 
 
 def validate_reader_spec(reader: ReaderSpec) -> None:
@@ -667,6 +782,121 @@ def parse_geometry_spec(raw: dict[str, Any]) -> GeometrySpec:
     )
 
 
+def parse_writer_spec(raw: dict[str, Any]) -> WriterSpec:
+    _reject_unknown(raw, ALLOWED_WRITER_KEYS, where="writer")
+    kind = _require_str(raw.get("kind", WRITER_KIND_SPARSE), "writer.kind")
+    if kind not in {WRITER_KIND_SPARSE, WRITER_KIND_GMEM}:
+        raise InvalidConfigError(f"unknown writer.kind {kind!r}")
+    key_from = _require_str(raw.get("key_from", KEY_FROM_CUE_LAST_HIDDEN), "writer.key_from")
+    if key_from != KEY_FROM_CUE_LAST_HIDDEN:
+        raise InvalidConfigError("writer.key_from is sealed as cue_last_hidden (matched encoder)")
+    value_from = _require_str(raw.get("value_from", VALUE_FROM_UNIT_UNEMBED), "writer.value_from")
+    if value_from != VALUE_FROM_UNIT_UNEMBED:
+        raise InvalidConfigError("writer.value_from is sealed as unit_unembed")
+    router = _require_str(raw.get("router", ROUTER_INDEPENDENT_TOPK), "writer.router")
+    if kind == WRITER_KIND_SPARSE and router != ROUTER_INDEPENDENT_TOPK:
+        raise InvalidConfigError("sparse writer requires independent_slot_scores router")
+    return WriterSpec(
+        kind=kind,
+        top_k=_require_int(raw.get("top_k", 1), "writer.top_k"),
+        key_from=key_from,
+        value_from=value_from,
+        value_scale=_require_float(raw.get("value_scale", 50.0), "writer.value_scale"),
+        router=router,
+        collapse_min_unique_frac=_require_float(
+            raw.get("collapse_min_unique_frac", 0.25), "writer.collapse_min_unique_frac"
+        ),
+    )
+
+
+def parse_training_spec(raw: dict[str, Any]) -> TrainingSpec:
+    _reject_unknown(raw, ALLOWED_TRAINING_KEYS, where="training")
+    override_raw = raw.get("device_override", None)
+    override: str | None
+    if override_raw is None or override_raw == "":
+        override = None
+    else:
+        override = _require_str(override_raw, "training.device_override")
+    return TrainingSpec(
+        seed=int(raw.get("seed", 0)),
+        lr=_require_float(raw.get("lr", 1.0e-3), "training.lr"),
+        episodes_per_load=_require_int(
+            raw.get("episodes_per_load", 4), "training.episodes_per_load"
+        ),
+        aux_entropy_weight=_require_float(
+            raw.get("aux_entropy_weight", 0.05), "training.aux_entropy_weight"
+        ),
+        device_override=override,
+    )
+
+
+def parse_curriculum_spec(raw: dict[str, Any]) -> CurriculumSpec:
+    _reject_unknown(raw, ALLOWED_CURRICULUM_KEYS, where="curriculum")
+    loads_raw = raw.get("n_bindings", [1, 2, 4, 8, 16, 32])
+    if not isinstance(loads_raw, list) or not all(
+        isinstance(x, int) and not isinstance(x, bool) for x in loads_raw
+    ):
+        raise InvalidConfigError("curriculum.n_bindings must be a list of ints")
+    loads = tuple(int(x) for x in loads_raw)
+    if not loads:
+        raise InvalidConfigError("curriculum.n_bindings must be non-empty")
+    for n in loads:
+        if n < 1:
+            raise InvalidConfigError("curriculum.n_bindings entries must be >= 1")
+    return CurriculumSpec(
+        n_bindings=loads,
+        include_distractors=_require_bool(
+            raw.get("include_distractors", True), "curriculum.include_distractors"
+        ),
+        include_partial_cues=_require_bool(
+            raw.get("include_partial_cues", True), "curriculum.include_partial_cues"
+        ),
+        include_delayed_probes=_require_bool(
+            raw.get("include_delayed_probes", True), "curriculum.include_delayed_probes"
+        ),
+        include_similar_key=_require_bool(
+            raw.get("include_similar_key", True), "curriculum.include_similar_key"
+        ),
+        n_distractors=_require_int(
+            raw.get("n_distractors", 2), "curriculum.n_distractors", min_value=0
+        ),
+        delay_steps=_require_int(raw.get("delay_steps", 2), "curriculum.delay_steps", min_value=0),
+        cue_token_start=_require_int(
+            raw.get("cue_token_start", 1000), "curriculum.cue_token_start", min_value=0
+        ),
+        answer_token_start=_require_int(
+            raw.get("answer_token_start", 3000), "curriculum.answer_token_start", min_value=0
+        ),
+        holdout_cue_token_start=_require_int(
+            raw.get("holdout_cue_token_start", 5000),
+            "curriculum.holdout_cue_token_start",
+            min_value=0,
+        ),
+        holdout_answer_token_start=_require_int(
+            raw.get("holdout_answer_token_start", 7000),
+            "curriculum.holdout_answer_token_start",
+            min_value=0,
+        ),
+    )
+
+
+def parse_comparator_spec(raw: dict[str, Any]) -> ComparatorSpec:
+    _reject_unknown(raw, ALLOWED_COMPARATOR_KEYS, where="comparator")
+    kind = _require_str(raw.get("kind", WRITER_KIND_GMEM), "comparator.kind")
+    if kind != WRITER_KIND_GMEM:
+        raise InvalidConfigError("F03 comparator is sealed as gmem_matched")
+    return ComparatorSpec(kind=kind)
+
+
+def parse_direct_eopt_spec(raw: dict[str, Any]) -> DirectEOptSpec:
+    _reject_unknown(raw, ALLOWED_DIRECT_EOPT_KEYS, where="direct_eopt")
+    return DirectEOptSpec(
+        enabled=_require_bool(raw.get("enabled", False), "direct_eopt.enabled"),
+        steps=_require_int(raw.get("steps", 50), "direct_eopt.steps"),
+        lr=_require_float(raw.get("lr", 0.05), "direct_eopt.lr"),
+    )
+
+
 def _parse_chassis_mapping(loaded: dict[str, Any], *, allowed: frozenset[str]) -> ChassisConfig:
     _reject_unknown(loaded, allowed, where="chassis")
     schema_version = _require_str(loaded.get("schema_version", SCHEMA_VERSION), "schema_version")
@@ -713,6 +943,9 @@ def _parse_chassis_mapping(loaded: dict[str, Any], *, allowed: frozenset[str]) -
         raise InvalidConfigError("external archive is a stub and must remain disabled for F01")
 
     reader = parse_reader_spec(reader_raw) if reader_raw else ReaderSpec()
+    flags = parse_flags(flags_raw)
+    if flags.enable_E and reader.interface == "noop":
+        raise InvalidConfigError("enable_E requires a qualified non-noop reader interface")
     return ChassisConfig(
         schema_version=schema_version,
         track=_require_str(loaded.get("track", "resa-full"), "track"),
@@ -738,7 +971,7 @@ def _parse_chassis_mapping(loaded: dict[str, Any], *, allowed: frozenset[str]) -
             hidden_dim=_require_int(controller_raw.get("hidden_dim", 16), "controller.hidden_dim"),
             dtype=_require_str(controller_raw.get("dtype", "float32"), "controller.dtype"),
         ),
-        flags=parse_flags(flags_raw),
+        flags=flags,
         restore_tolerance=RestoreTolerance(
             logits_max_abs=_require_float(tol_raw.get("logits_max_abs", 1.0e-5), "logits_max_abs"),
             logits_rtol=_require_float(tol_raw.get("logits_rtol", 0.0), "logits_rtol"),
@@ -792,11 +1025,79 @@ def default_frozen_reader_config_path() -> Path:
     return repo_root() / "configs" / "resa_full" / "frozen_reader.yaml"
 
 
-def load_work_config(path: Path) -> ChassisConfig:
-    """Load chassis or frozen-reader YAML, returning the chassis portion."""
+def default_phase_e_config_path() -> Path:
+    from pom_resa_full.paths import repo_root
+
+    return repo_root() / "configs" / "resa_full" / "phase_e.yaml"
+
+
+def load_phase_e_config(path: Path) -> PhaseEConfig:
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
         raise InvalidConfigError(f"expected mapping in {path}")
+    chassis = _parse_chassis_mapping(loaded, allowed=ALLOWED_TOP_LEVEL_KEYS)
+    if not chassis.flags.enable_E:
+        raise InvalidConfigError("phase_e requires enable_E")
+    if chassis.flags.enable_S or chassis.flags.enable_F:
+        raise InvalidConfigError("phase_e forces S/F OFF")
+    if chassis.flags.enable_Cpsi:
+        raise InvalidConfigError("phase_e uses Fixed Raw Commit; enable_Cpsi must be false")
+    if chassis.flags.enable_retention:
+        raise InvalidConfigError("phase_e retention is no-op; enable_retention must be false")
+    if chassis.reader.interface != "gated_residual":
+        raise InvalidConfigError("phase_e reader is frozen as gated_residual")
+    oracle_raw = loaded.get("oracle", {})
+    thresh_raw = loaded.get("thresholds", {})
+    geom_raw = loaded.get("geometry", {})
+    writer_raw = loaded.get("writer", {})
+    training_raw = loaded.get("training", {})
+    curriculum_raw = loaded.get("curriculum", {})
+    comparator_raw = loaded.get("comparator", {})
+    direct_raw = loaded.get("direct_eopt", {})
+    if not isinstance(oracle_raw, dict):
+        raise InvalidConfigError("oracle must be a mapping")
+    if not isinstance(thresh_raw, dict):
+        raise InvalidConfigError("thresholds must be a mapping")
+    if not isinstance(geom_raw, dict):
+        raise InvalidConfigError("geometry must be a mapping")
+    if not isinstance(writer_raw, dict):
+        raise InvalidConfigError("writer must be a mapping")
+    if not isinstance(training_raw, dict):
+        raise InvalidConfigError("training must be a mapping")
+    if not isinstance(curriculum_raw, dict):
+        raise InvalidConfigError("curriculum must be a mapping")
+    if not isinstance(comparator_raw, dict):
+        raise InvalidConfigError("comparator must be a mapping")
+    if not isinstance(direct_raw, dict):
+        raise InvalidConfigError("direct_eopt must be a mapping")
+    writer = parse_writer_spec(writer_raw)
+    oracle = parse_oracle_spec(oracle_raw)
+    if abs(writer.value_scale - oracle.value_scale) > 0.0:
+        raise InvalidConfigError("writer.value_scale must match sealed oracle.value_scale")
+    curriculum = parse_curriculum_spec(curriculum_raw)
+    max_load = max(curriculum.n_bindings)
+    if chassis.episodic.n_slots < max_load:
+        raise InvalidConfigError("episodic.n_slots must be >= max curriculum n_bindings")
+    return PhaseEConfig(
+        chassis=chassis,
+        oracle=oracle,
+        thresholds=parse_threshold_spec(thresh_raw),
+        geometry=parse_geometry_spec(geom_raw),
+        writer=writer,
+        training=parse_training_spec(training_raw),
+        curriculum=curriculum,
+        comparator=parse_comparator_spec(comparator_raw),
+        direct_eopt=parse_direct_eopt_spec(direct_raw),
+    )
+
+
+def load_work_config(path: Path) -> ChassisConfig:
+    """Load chassis, frozen-reader, or phase_e YAML, returning the chassis portion."""
+    loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(loaded, dict):
+        raise InvalidConfigError(f"expected mapping in {path}")
+    if "writer" in loaded or "curriculum" in loaded:
+        return load_phase_e_config(path).chassis
     if any(key in loaded for key in ("oracle", "thresholds", "geometry")):
         return load_frozen_reader_config(path).chassis
     return load_chassis_config(path)

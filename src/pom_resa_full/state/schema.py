@@ -249,6 +249,22 @@ class IntegratedMemoryState:
         return nxt
 
 
+def empty_episodic(
+    *,
+    n_slots: int,
+    key_dim: int,
+    value_dim: int,
+    dtype: torch.dtype = torch.float32,
+) -> EpisodicState:
+    """Zeroed E bank: unoccupied slots, byte-identical empty keys/values."""
+    return EpisodicState(
+        keys=torch.zeros(n_slots, key_dim, dtype=dtype),
+        values=torch.zeros(n_slots, value_dim, dtype=dtype),
+        occupancy=torch.zeros(n_slots, dtype=dtype),
+        strength=torch.zeros(n_slots, dtype=dtype),
+    )
+
+
 def empty_state(
     *, work_package: str = "F01", metadata: Mapping[str, str] | None = None
 ) -> IntegratedMemoryState:

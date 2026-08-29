@@ -38,6 +38,24 @@ class EpisodicBank:
         raise NotImplementedError
 
 
+def slot_checksums(state: EpisodicState) -> dict[int, str]:
+    from pom_resa_full.state.hashing import hash_tensor
+
+    checksums: dict[int, str] = {}
+    n_slots = int(state.keys.shape[0])
+    for i in range(n_slots):
+        payload = torch.cat(
+            [
+                state.keys[i].reshape(-1),
+                state.values[i].reshape(-1),
+                state.occupancy[i].reshape(-1),
+                state.strength[i].reshape(-1),
+            ]
+        )
+        checksums[i] = hash_tensor(f"E.slot.{i}", payload)
+    return checksums
+
+
 class NoOpEpisodicBank(EpisodicBank):
     """Explicit identity: no read, no write, never a silent fallback for enable_E."""
 
@@ -54,18 +72,35 @@ class NoOpEpisodicBank(EpisodicBank):
         return WriteProposal()
 
     def untouched_checksum(self, state: EpisodicState) -> dict[int, str]:
-        from pom_resa_full.state.hashing import hash_tensor
+        return slot_checksums(state)
 
-        checksums: dict[int, str] = {}
-        n_slots = int(state.keys.shape[0])
-        for i in range(n_slots):
-            payload = torch.cat(
-                [
-                    state.keys[i].reshape(-1),
-                    state.values[i].reshape(-1),
-                    state.occupancy[i].reshape(-1),
-                    state.strength[i].reshape(-1),
-                ]
-            )
-            checksums[i] = hash_tensor(f"E.slot.{i}", payload)
-        return checksums
+
+class SparseEpisodicBank(EpisodicBank):
+    """Live E bank. Writes are proposed by the sparse router + matched encoder."""
+
+    variant = "sparse_kv"
+
+    def is_noop(self) -> bool:
+        return False
+
+    def read(self, query: torch.Tensor, state: EpisodicState | None) -> EpisodicRead:
+        _ = query
+        if state is None:
+            return EpisodicRead(keys=None, values=None, scores=None, selected_slots=())
+        occupied = tuple(
+            i for i in range(int(state.occupancy.numel())) if float(state.occupancy[i]) > 0
+        )
+        return EpisodicRead(
+            keys=state.keys,
+            values=state.values,
+            scores=None,
+            selected_slots=occupied,
+        )
+
+    def propose_write(self, hidden: torch.Tensor, state: EpisodicState | None) -> WriteProposal:
+        _ = hidden
+        _ = state
+        return WriteProposal()
+
+    def untouched_checksum(self, state: EpisodicState) -> dict[int, str]:
+        return slot_checksums(state)

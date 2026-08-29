@@ -101,14 +101,21 @@ class FrozenDecoder:
         logits = cast(torch.Tensor, outputs.logits)
         return DecoderOutput(logits=logits, hidden=self._last_hidden(outputs))
 
-    def decode_logits(self, hidden: torch.Tensor) -> torch.Tensor:
-        """Map last-layer hidden states through the frozen LM head."""
+    def decode_logits(self, hidden: torch.Tensor, *, allow_grad: bool = False) -> torch.Tensor:
+        """Map last-layer hidden states through the frozen LM head.
+
+        ``allow_grad`` is training-only (DirectEOpt / sidecar). Backbone weights
+        remain frozen; the graph may flow to injected memory tensors.
+        """
         self.assert_still_frozen()
         head = getattr(self.module, "lm_head", None)
         if head is None:
             raise InvalidConfigError("decoder has no lm_head")
+        hidden_dev = hidden.to(device=self.device)
+        if allow_grad:
+            return cast(torch.Tensor, head(hidden_dev))
         with torch.no_grad():
-            return cast(torch.Tensor, head(hidden.to(device=self.device)))
+            return cast(torch.Tensor, head(hidden_dev))
 
     def embed(self, input_ids: torch.Tensor) -> torch.Tensor:
         """Token embeddings for ephemeral prefix construction. Not canonical state."""
@@ -200,7 +207,9 @@ def build_qwen3(spec: BackboneSpec) -> FrozenDecoder:
             f"got {spec.model_id}@{spec.revision}"
         )
     if spec.device == "mps" and not torch.backends.mps.is_available():
-        raise InvalidConfigError("Qwen3-0.6B qualification requires MPS on this host")
+        raise InvalidConfigError("Qwen3-0.6B requires MPS on this host")
+    if spec.device == "cuda" and not torch.cuda.is_available():
+        raise InvalidConfigError("Qwen3-0.6B requires CUDA on this host")
     from transformers import AutoModelForCausalLM
 
     dtype = resolve_dtype(spec.dtype)

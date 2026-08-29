@@ -117,6 +117,15 @@ def _cmd_diagnose_addressability(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_train_e(args: argparse.Namespace) -> int:
+    from pom_resa_full.f03_runner import run_f03
+
+    summary = run_f03(config_path=Path(args.config), out_dir=Path(args.out), persist_ledger=True)
+    json.dump({"ok": summary["status"] == "PASS", "status": summary["status"]}, sys.stdout)
+    sys.stdout.write("\n")
+    return 0 if summary["status"] == "PASS" else 1
+
+
 def _cmd_intervene(args: argparse.Namespace) -> int:
     from pom_resa_full.interventions.whole_state import (
         apply_wrong_donor,
@@ -235,6 +244,17 @@ def build_parser() -> argparse.ArgumentParser:
         default=str(artifacts_dir() / "F02_repair_addressability_001"),
     )
     repair_p.set_defaults(func=_cmd_qualify_address_repair)
+
+    train_e = sub.add_parser(
+        "train-e",
+        help="F03 train sparse episodic E and run held-out engineering evaluation",
+    )
+    train_e.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_e.yaml"),
+    )
+    train_e.add_argument("--out", default=str(artifacts_dir() / "F03"))
+    train_e.set_defaults(func=_cmd_train_e)
 
     intervene_p = sub.add_parser(
         "intervene", help="Whole-state neutralize / wrong-donor / sham plumbing"

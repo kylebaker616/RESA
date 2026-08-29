@@ -16,13 +16,13 @@ from pom_resa_full.backbone.memory_interface import (
     NoOpMemoryInterface,
 )
 from pom_resa_full.backbone.read_interfaces import build_memory_interface
-from pom_resa_full.config import ChassisConfig, FeatureFlags
+from pom_resa_full.config import ChassisConfig, FeatureFlags, WriterSpec
 from pom_resa_full.errors import InvalidConfigError
 from pom_resa_full.interventions.runtime import RuntimeOverrides, apply_runtime_kind
-from pom_resa_full.memory.admission import NoOpAdmission
-from pom_resa_full.memory.consolidator import NoOpConsolidator
+from pom_resa_full.memory.admission import AlwaysWriteAdmission, NoOpAdmission
+from pom_resa_full.memory.consolidator import FixedRawCommit, NoOpConsolidator
 from pom_resa_full.memory.context_state import NoOpContextState
-from pom_resa_full.memory.episodic_bank import NoOpEpisodicBank
+from pom_resa_full.memory.episodic_bank import NoOpEpisodicBank, SparseEpisodicBank
 from pom_resa_full.memory.fast_plastic import NoOpFastPlastic
 from pom_resa_full.memory.governance import (
     AlwaysUseEGovernance,
@@ -30,10 +30,16 @@ from pom_resa_full.memory.governance import (
     NoOpMemoryGovernance,
     assert_force_no_memory_honored,
 )
+from pom_resa_full.memory.kv_writer import MatchedKVWriter, NoOpKVWriter
 from pom_resa_full.memory.metadata import NoOpMetadataStore
 from pom_resa_full.memory.pattern_sep import PatternSeparator
 from pom_resa_full.memory.retention import NoOpRetention
-from pom_resa_full.memory.sparse_router import NoOpSparseRouter
+from pom_resa_full.memory.sparse_router import (
+    IndependentScoreTopKRouter,
+    NoOpSparseRouter,
+    SparseRouter,
+    routing_entropy,
+)
 from pom_resa_full.state.census import census_state, scan_undeclared_tensors
 from pom_resa_full.state.hashing import domain_hash, hash_state, hash_tensor_map
 from pom_resa_full.state.sanitation import (
@@ -45,11 +51,12 @@ from pom_resa_full.state.sanitation import (
     sanitize_namespace,
     scan_object_hidden_carriers,
 )
-from pom_resa_full.state.schema import IntegratedMemoryState, empty_state
+from pom_resa_full.state.schema import IntegratedMemoryState, empty_episodic, empty_state
 from pom_resa_full.telemetry.traces import (
     BoundaryTrace,
     ReadTrace,
     StateTrace,
+    WriteTrace,
     empty_read_trace,
     empty_write_trace,
 )
@@ -79,33 +86,65 @@ class IntegratedChassis:
         memory_interface: MemoryInterface | None = None,
         governance: NoOpMemoryGovernance | AlwaysUseEGovernance | None = None,
         pattern_sep: PatternSeparator | None = None,
+        writer: MatchedKVWriter | NoOpKVWriter | None = None,
+        router: SparseRouter | None = None,
+        writer_spec: WriterSpec | None = None,
     ) -> None:
         self.config = config
         self.decoder = decoder
+        self.writer_spec = writer_spec or WriterSpec()
         if memory_interface is None:
             self.memory_interface: MemoryInterface = NoOpMemoryInterface()
         else:
             self.memory_interface = memory_interface
-        self.episodic = NoOpEpisodicBank()
-        self.router = NoOpSparseRouter()
-        self.consolidator = NoOpConsolidator()
+        if config.flags.enable_E:
+            self.episodic: SparseEpisodicBank | NoOpEpisodicBank = SparseEpisodicBank()
+            if router is None:
+                self.router: SparseRouter = IndependentScoreTopKRouter(
+                    hidden_dim=decoder.hidden_dim(),
+                    n_slots=config.episodic.n_slots,
+                    top_k=self.writer_spec.top_k,
+                )
+            else:
+                self.router = router
+            self.consolidator: FixedRawCommit | NoOpConsolidator = FixedRawCommit()
+            self.admission: AlwaysWriteAdmission | NoOpAdmission = AlwaysWriteAdmission()
+            self.writer: MatchedKVWriter | NoOpKVWriter = writer or MatchedKVWriter(
+                value_scale=self.writer_spec.value_scale
+            )
+        else:
+            self.episodic = NoOpEpisodicBank()
+            self.router = router if router is not None else NoOpSparseRouter()
+            self.consolidator = NoOpConsolidator()
+            self.admission = NoOpAdmission()
+            self.writer = writer if writer is not None else NoOpKVWriter()
         self.context = NoOpContextState()
         if governance is None:
             self.governance: NoOpMemoryGovernance | AlwaysUseEGovernance = NoOpMemoryGovernance()
         else:
             self.governance = governance
         self.metadata = NoOpMetadataStore()
-        self.admission = NoOpAdmission()
         self.retention = NoOpRetention()
         self.fast_plastic = NoOpFastPlastic()
         self.pattern_sep = pattern_sep or PatternSeparator(
             enabled=config.reader.p_sep_enabled,
             geometry_failure_authorized=config.reader.geometry_failure_authorized,
         )
-        self.state = state if state is not None else empty_state(work_package=config.work_package)
+        if state is None:
+            state = empty_state(work_package=config.work_package)
+        if config.flags.enable_E and state.E is None:
+            dtype = torch.float32 if config.episodic.dtype == "float32" else torch.float32
+            state.E = empty_episodic(
+                n_slots=config.episodic.n_slots,
+                key_dim=config.episodic.key_dim,
+                value_dim=config.episodic.value_dim,
+                dtype=dtype,
+            )
+        self.state = state
         self.workspace: Workspace | None = None
         self.write_proposal: WriteProposal | None = None
         self.runtime = RuntimeOverrides()
+        self.slots_written: list[int] = []
         self._declared_attr_tensors = {
             "state",
             "config",
@@ -122,6 +161,9 @@ class IntegratedChassis:
             "fast_plastic",
             "pattern_sep",
             "runtime",
+            "writer",
+            "writer_spec",
+            "slots_written",
         }
 
     def module_variants(self) -> dict[str, str]:
@@ -129,6 +171,7 @@ class IntegratedChassis:
             "memory_interface": self.memory_interface.variant,
             "episodic": self.episodic.variant,
             "router": self.router.variant,
+            "writer": self.writer.variant,
             "consolidator": self.consolidator.variant,
             "context": self.context.variant,
             "governance": self.governance.variant,
@@ -144,6 +187,148 @@ class IntegratedChassis:
 
     def apply_intervention(self, kind: str, **payload: str) -> str:
         return apply_runtime_kind(self.runtime, kind, **payload)
+
+    def reset_episodic(self) -> None:
+        """Fresh empty E. Used at episode start; not a hidden carrier."""
+        dtype = torch.float32
+        self.state.E = empty_episodic(
+            n_slots=self.config.episodic.n_slots,
+            key_dim=self.config.episodic.key_dim,
+            value_dim=self.config.episodic.value_dim,
+            dtype=dtype,
+        )
+        self.slots_written = []
+
+    def hard_boundary(self) -> None:
+        """Logical hard reset: destroy W/P/KV/tokens; keep only canonical state."""
+        parent_hash = hash_state(self.state)
+        child = self.state.with_parent(parent_hash, increment=True)
+        self._boundary_sanitize(child)
+        self.state = child
+        self.decoder.assert_still_frozen()
+
+    def _interference(self, new_key: torch.Tensor) -> dict[str, float]:
+        if self.state.E is None:
+            return {"max_cosine_occupied": 0.0, "n_occupied": 0.0}
+        occ = [
+            i
+            for i in range(int(self.state.E.occupancy.numel()))
+            if float(self.state.E.occupancy[i].item()) > 0.0
+        ]
+        if not occ:
+            return {"max_cosine_occupied": 0.0, "n_occupied": 0.0}
+        key = new_key.detach().float().cpu().reshape(-1)
+        key = key / key.norm().clamp_min(1e-12)
+        best = -1.0
+        for i in occ:
+            other = self.state.E.keys[i].detach().float().cpu().reshape(-1)
+            other = other / other.norm().clamp_min(1e-12)
+            best = max(best, float((key * other).sum().item()))
+        return {"max_cosine_occupied": best, "n_occupied": float(len(occ))}
+
+    def _write_trace(self, proposal: WriteProposal, before_e_checksum: str | None) -> WriteTrace:
+        scores = proposal.slot_scores
+        entropy = 0.0
+        if scores is not None and self.state.E is not None:
+            entropy = routing_entropy(scores, self.state.E.occupancy)
+        return WriteTrace(
+            admission_score=1.0 if proposal.selected_slots else 0.0,
+            selected_slots=list(proposal.selected_slots),
+            candidate_k_present=proposal.candidate_keys is not None,
+            candidate_v_present=proposal.candidate_values is not None,
+            gate_values=[entropy],
+            retention_score=None,
+            cpsi_delta=0.0,
+            untouched_slot_checksum=before_e_checksum,
+        )
+
+    def commit_write(
+        self, cue_ids: torch.Tensor, answer_token: int
+    ) -> tuple[WriteProposal, dict[str, float], str]:
+        """Encode K/V from the write event, route Top-K, always-write, raw-commit."""
+        if self.state.E is None:
+            raise InvalidConfigError("commit_write requires E")
+        flags = self.effective_flags()
+        if flags.freeze_E_writes:
+            return WriteProposal(), {"max_cosine_occupied": 0.0, "n_occupied": 0.0}, ""
+        before = self.state.E.clone()
+        checksums = self.episodic.untouched_checksum(before)
+        h_cue = self.decoder.forward(cue_ids).hidden
+        key = self.writer.encode_key(self.decoder, cue_ids)
+        value = self.writer.encode_value(self.decoder, int(answer_token))
+        inter = self._interference(key)
+        proposal = self.router.route(
+            h_cue, self.state.E, candidate_keys=key, candidate_values=value
+        )
+        admitted = self.admission.admit(proposal)
+        committed = self.consolidator.commit(self.state, admitted)
+        self.state = committed
+        self.write_proposal = admitted
+        for slot in admitted.selected_slots:
+            self.slots_written.append(int(slot))
+        untouched = ",".join(
+            checksums[i] for i in sorted(checksums) if i not in set(admitted.selected_slots)
+        )
+        return admitted, inter, untouched
+
+    def write_binding(self, cue_ids: torch.Tensor, answer_token: int) -> ChassisOutput:
+        """One-shot write then hard boundary. Does not probe."""
+        parent = self.state.clone()
+        parent_hash = hash_state(parent)
+        flags = self.effective_flags()
+        before_trace = _state_trace(parent)
+        decoded = self.decoder.forward(cue_ids)
+        self.workspace = Workspace(
+            input_ids=cue_ids.detach(),
+            hidden=decoded.hidden,
+            logits=decoded.logits,
+            token_history=cue_ids.detach().cpu().reshape(-1).tolist(),
+        )
+        decision, read = self._governed_read(decoded.hidden, input_ids=cue_ids)
+        logits = self._logits_from_read(decoded.logits, read)
+        proposal, _inter, untouched = self.commit_write(cue_ids, answer_token)
+        write_trace = self._write_trace(proposal, untouched)
+        child = self.state.with_parent(parent_hash, increment=True)
+        sanitation = self._boundary_sanitize(child)
+        self.state = child
+        child_hash = hash_state(child)
+        self.decoder.assert_still_frozen()
+        assert_no_backbone_grads(self.decoder.module, context="IntegratedChassis.write_binding")
+        census = census_state(child, undeclared=self.hidden_carrier_scan())
+        after_trace = _state_trace(child)
+        after_trace.e_before_hash = before_trace.e_after_hash
+        after_trace.e_before_norm = before_trace.e_after_norm
+        counts = self.decoder.parameter_counts()
+        trace = BoundaryTrace(
+            parent_hash=parent_hash,
+            child_hash=child_hash,
+            serialized_bytes_by_class=census.serialized_bytes_by_class,
+            logical_bytes_by_class=census.logical_bytes_by_class,
+            process_id=_pid(),
+            sanitation_result="PASS" if sanitation.ok else "FAIL",
+            hidden_carrier_scan=census.hidden_carrier_scan,
+            feature_flags=flags.as_dict(),
+            intervention_id=child.metadata.get("intervention_id") or self.runtime.intervention_id,
+            read=self._read_trace(decision, read),
+            write=write_trace,
+            state=after_trace,
+        )
+        trace.training.trainable_parameter_count = counts["trainable"] + len(
+            list(self.router.parameters())
+        )
+        trace.training.frozen_parameter_count = counts["frozen"]
+        trace.training.detach_sites = ["hard_boundary", "workspace", "write_proposal"]
+        trace.training.tbptt_horizon = 1
+        return ChassisOutput(
+            logits=logits,
+            state=child,
+            parent_hash=parent_hash,
+            child_hash=child_hash,
+            sanitation=sanitation,
+            decision=decision,
+            read=read,
+            trace=trace,
+        )
 
     def _logits_from_read(
         self, decoded_logits: torch.Tensor, read: MemoryReadResult
@@ -248,14 +433,20 @@ class IntegratedChassis:
             self.workspace.ephemeral_prefix = read.ephemeral_prefix
         logits = self._logits_from_read(decoded.logits, read)
         _ = self.fast_plastic.read(decoded.hidden, self.state.F)
-        proposal = self.router.route(decoded.hidden, self.state.E)
-        bank_proposal = self.episodic.propose_write(decoded.hidden, self.state.E)
-        self.write_proposal = proposal if proposal.candidate_keys is not None else bank_proposal
-        admitted = self.admission.admit(self.write_proposal)
+        write_trace = empty_write_trace()
+        if flags.enable_E and not flags.freeze_E_writes and int(input_ids.shape[-1]) >= 1:
+            cue = input_ids[:, :-1] if int(input_ids.shape[-1]) > 1 else input_ids
+            answer = int(input_ids.reshape(-1)[-1].item())
+            proposal, _, untouched = self.commit_write(cue, answer)
+            committed = self.state.clone()
+            write_trace = self._write_trace(proposal, untouched)
+        else:
+            proposal = self.router.route(decoded.hidden, self.state.E)
+            bank_proposal = self.episodic.propose_write(decoded.hidden, self.state.E)
+            self.write_proposal = proposal if proposal.candidate_keys is not None else bank_proposal
+            admitted = self.admission.admit(self.write_proposal)
+            committed = self.consolidator.commit(self.state, admitted)
         _ = self.context.step(decoded.hidden, self.state.S)
-        retained_e = self.retention.retain(self.state.E)
-        _ = retained_e
-        committed = self.consolidator.commit(self.state, admitted)
         if flags.freeze_E_writes:
             committed.E = parent.E.clone() if parent.E is not None else None
         if flags.freeze_S:
@@ -301,7 +492,7 @@ class IntegratedChassis:
             feature_flags=flags.as_dict(),
             intervention_id=child.metadata.get("intervention_id") or self.runtime.intervention_id,
             read=self._read_trace(decision, read),
-            write=empty_write_trace(),
+            write=write_trace,
             state=after_trace,
         )
         trace.training.trainable_parameter_count = counts["trainable"]
@@ -362,12 +553,14 @@ def build_chassis(
     state: IntegratedMemoryState | None = None,
     decoder: FrozenDecoder | None = None,
     memory_interface: MemoryInterface | None = None,
+    writer_spec: WriterSpec | None = None,
+    router: SparseRouter | None = None,
 ) -> IntegratedChassis:
     frozen = decoder if decoder is not None else build_decoder(config.backbone)
     interface = (
         memory_interface if memory_interface is not None else build_memory_interface(config.reader)
     )
-    if config.reader.interface == "noop":
+    if config.reader.interface == "noop" and not config.flags.enable_E:
         governance: NoOpMemoryGovernance | AlwaysUseEGovernance = NoOpMemoryGovernance()
     else:
         governance = AlwaysUseEGovernance()
@@ -382,6 +575,8 @@ def build_chassis(
         memory_interface=interface,
         governance=governance,
         pattern_sep=pattern_sep,
+        writer_spec=writer_spec,
+        router=router,
     )
 
 
