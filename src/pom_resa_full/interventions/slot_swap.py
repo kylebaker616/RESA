@@ -64,3 +64,40 @@ def assert_untouched_slots(before: EpisodicState, after: EpisodicState, touched:
             raise CanonicalStateError(f"untouched slot {idx} occupancy changed")
         if not torch.equal(before.strength[idx].cpu(), after.strength[idx].cpu()):
             raise CanonicalStateError(f"untouched slot {idx} strength changed")
+
+
+def substitute_slot(
+    recipient: IntegratedMemoryState,
+    donor: IntegratedMemoryState,
+    slot: int,
+    *,
+    intervention_id: str | None = None,
+) -> IntegratedMemoryState:
+    """Copy donor slot ``slot`` into the recipient bank. Other slots stay byte-identical."""
+    if recipient.E is None or donor.E is None:
+        raise CanonicalStateError("slot substitution requires E on recipient and donor")
+    n = int(recipient.E.keys.shape[0])
+    if donor.E.keys.shape[0] != n:
+        raise CanonicalStateError("donor/recipient slot counts differ")
+    if slot < 0 or slot >= n:
+        raise CanonicalStateError(f"slot {slot} out of range for n_slots={n}")
+    e = recipient.E.clone()
+    e.keys = e.keys.clone()
+    e.values = e.values.clone()
+    e.occupancy = e.occupancy.clone()
+    e.strength = e.strength.clone()
+    e.keys[slot] = donor.E.keys[slot].detach().clone()
+    e.values[slot] = donor.E.values[slot].detach().clone()
+    e.occupancy[slot] = donor.E.occupancy[slot].detach().clone()
+    e.strength[slot] = donor.E.strength[slot].detach().clone()
+    parent = hash_state(recipient)
+    swapped = replace_component(
+        recipient,
+        E=e,
+        metadata={
+            **recipient.metadata,
+            "intervention_id": intervention_id or f"slot-substitute:{slot}",
+            "donor_hash": hash_state(donor),
+        },
+    )
+    return swapped.with_parent(parent, increment=True)

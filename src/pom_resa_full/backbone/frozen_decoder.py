@@ -85,6 +85,53 @@ class FrozenDecoder:
         hidden = cast(torch.Tensor, hidden_states[-1])
         return DecoderOutput(logits=logits, hidden=hidden)
 
+    def decode_logits(self, hidden: torch.Tensor) -> torch.Tensor:
+        """Map last-layer hidden states through the frozen LM head."""
+        self.assert_still_frozen()
+        head = getattr(self.module, "lm_head", None)
+        if head is None:
+            raise InvalidConfigError("decoder has no lm_head")
+        return cast(torch.Tensor, head(hidden.to(device=self.device)))
+
+    def embed(self, input_ids: torch.Tensor) -> torch.Tensor:
+        """Token embeddings for ephemeral prefix construction. Not canonical state."""
+        self.assert_still_frozen()
+        ids = input_ids.to(device=self.device)
+        transformer = getattr(self.module, "transformer", None)
+        if transformer is None or not hasattr(transformer, "wte"):
+            raise InvalidConfigError("decoder has no transformer.wte embedding")
+        return cast(torch.Tensor, transformer.wte(ids))
+
+    def unembedding_weight(self) -> torch.Tensor:
+        """Frozen LM-head weight [vocab, hidden]. Used only by the oracle builder."""
+        self.assert_still_frozen()
+        head = getattr(self.module, "lm_head", None)
+        if head is None:
+            raise InvalidConfigError("decoder has no lm_head")
+        return cast(torch.Tensor, head.weight.detach())
+
+    def forward_from_embeds(self, inputs_embeds: torch.Tensor) -> DecoderOutput:
+        """Scientific-path forward from embeddings (ephemeral prefix; no KV cache)."""
+        self.assert_still_frozen()
+        embeds = inputs_embeds.to(device=self.device)
+        kwargs = scientific_forward_kwargs(
+            inputs_embeds=embeds,
+            use_cache=False,
+            output_hidden_states=True,
+        )
+        outputs = self.module(**kwargs)
+        assert_no_kv_in_outputs(outputs, context="FrozenDecoder.forward_from_embeds")
+        logits = cast(torch.Tensor, outputs.logits)
+        hidden_states = outputs.hidden_states
+        if not hidden_states:
+            raise InvalidConfigError("decoder did not return hidden_states")
+        hidden = cast(torch.Tensor, hidden_states[-1])
+        return DecoderOutput(logits=logits, hidden=hidden)
+
+    def hidden_dim(self) -> int:
+        weight = self.unembedding_weight()
+        return int(weight.shape[1])
+
     def state_dict(self) -> dict[str, Any]:
         return {k: v.detach().cpu() for k, v in self.module.state_dict().items()}
 

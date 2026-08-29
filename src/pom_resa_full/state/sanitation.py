@@ -44,6 +44,7 @@ TRANSIENT_EXACT = frozenset(
         "kv_cache",
         "session",
         "logits_history",
+        "ephemeral_prefix",
     }
 )
 
@@ -69,6 +70,7 @@ class Workspace:
     token_history: list[int] = field(default_factory=list)
     generated_ids: torch.Tensor | None = None
     past_key_values: Any = None
+    ephemeral_prefix: torch.Tensor | None = None
 
 
 @dataclass
@@ -115,6 +117,7 @@ def destroy_workspace(workspace: Workspace | None) -> Workspace | None:
     workspace.token_history.clear()
     workspace.generated_ids = None
     workspace.past_key_values = None
+    workspace.ephemeral_prefix = None
     return None
 
 
@@ -187,6 +190,8 @@ def assert_workspace_clean(workspace: Workspace | None) -> None:
         raise HiddenCarrierError("workspace still holds token_history")
     if workspace.generated_ids is not None:
         raise HiddenCarrierError("workspace still holds generated_ids")
+    if workspace.ephemeral_prefix is not None:
+        raise HiddenCarrierError("workspace still holds ephemeral_prefix")
 
 
 def scan_object_hidden_carriers(obj: Any, *, declared: set[str]) -> list[str]:

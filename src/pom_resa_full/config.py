@@ -58,6 +58,13 @@ UNIMPLEMENTED_ENABLE_FLAGS: tuple[str, ...] = (
     "enable_joint_arbitration",
 )
 
+READER_INTERFACE_NAMES: tuple[str, ...] = (
+    "noop",
+    "gated_residual",
+    "cross_attention",
+    "kv_prefix",
+)
+
 ALLOWED_TOP_LEVEL_KEYS = frozenset(
     {
         "schema_version",
@@ -71,8 +78,21 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "flags",
         "restore_tolerance",
         "external_archive",
+        "reader",
+        "oracle",
+        "thresholds",
+        "geometry",
     }
 )
+
+CHASSIS_ONLY_TOP_LEVEL_KEYS = ALLOWED_TOP_LEVEL_KEYS - {
+    "reader",
+    "oracle",
+    "thresholds",
+    "geometry",
+}
+
+FROZEN_READER_TOP_LEVEL_KEYS = ALLOWED_TOP_LEVEL_KEYS
 
 ALLOWED_BACKBONE_KEYS = frozenset(
     {
@@ -99,6 +119,56 @@ ALLOWED_FAST_PLASTIC_KEYS = frozenset({"n_layers", "rank", "hidden_dim", "dtype"
 ALLOWED_CONTROLLER_KEYS = frozenset({"hidden_dim", "dtype"})
 ALLOWED_TOLERANCE_KEYS = frozenset({"logits_max_abs", "logits_rtol", "state_bytes_must_match"})
 ALLOWED_ARCHIVE_KEYS = frozenset({"enabled"})
+ALLOWED_READER_KEYS = frozenset(
+    {
+        "selected_interface",
+        "candidates",
+        "injection_layer",
+        "gating",
+        "gate",
+        "softmax_temperature",
+        "n_heads",
+        "trainable_parameter_count",
+        "p_sep_enabled",
+        "geometry_failure_authorized",
+        "interface",
+    }
+)
+ALLOWED_ORACLE_KEYS = frozenset(
+    {
+        "partition",
+        "n_bindings",
+        "seed",
+        "cue_token_start",
+        "answer_token_start",
+        "value_scale",
+        "key_from",
+        "value_from",
+        "payload_rule",
+    }
+)
+ALLOWED_THRESHOLD_KEYS = frozenset(
+    {
+        "o1_require_argmax",
+        "o1_min_logprob_lift",
+        "o2_min_diagonal_accuracy",
+        "o2_min_logprob_margin",
+        "slot_swap_target_must_change",
+        "slot_swap_unrelated_argmax_must_hold",
+        "slot_swap_unrelated_max_logprob_abs_delta",
+        "control_max_accuracy",
+        "restore_logits_max_abs",
+    }
+)
+ALLOWED_GEOMETRY_KEYS = frozenset(
+    {
+        "tap",
+        "paraphrase_mode",
+        "max_mean_cosine_distinct",
+        "min_paraphrase_minus_distinct",
+        "projection_search_budget",
+    }
+)
 
 
 def _reject_unknown(mapping: dict[str, Any], allowed: frozenset[str], *, where: str) -> None:
@@ -206,6 +276,58 @@ class RestoreTolerance:
 
 
 @dataclass(frozen=True)
+class ReaderSpec:
+    """Frozen-decoder read/injection interface (F02). Default is explicit no-op."""
+
+    interface: str = "noop"
+    selected_interface: str | None = None
+    candidates: tuple[str, ...] = ("gated_residual", "cross_attention", "kv_prefix")
+    injection_layer: int = -1
+    gating: str = "fixed_one"
+    gate: float = 1.0
+    softmax_temperature: float = 0.1
+    n_heads: int = 2
+    trainable_parameter_count: int = 0
+    p_sep_enabled: bool = False
+    geometry_failure_authorized: bool = False
+
+
+@dataclass(frozen=True)
+class OracleSpec:
+    partition: str = "dev"
+    n_bindings: int = 8
+    seed: int = 0
+    cue_token_start: int = 8
+    answer_token_start: int = 24
+    value_scale: float = 50.0
+    key_from: str = "frozen_last_hidden"
+    value_from: str = "unit_unembed"
+    payload_rule: str = ""
+
+
+@dataclass(frozen=True)
+class ThresholdSpec:
+    o1_require_argmax: bool = True
+    o1_min_logprob_lift: float = 0.25
+    o2_min_diagonal_accuracy: float = 1.0
+    o2_min_logprob_margin: float = 0.0
+    slot_swap_target_must_change: bool = True
+    slot_swap_unrelated_argmax_must_hold: bool = True
+    slot_swap_unrelated_max_logprob_abs_delta: float = 2.0
+    control_max_accuracy: float = 0.375
+    restore_logits_max_abs: float = 1.0e-5
+
+
+@dataclass(frozen=True)
+class GeometrySpec:
+    tap: str = "last_hidden"
+    paraphrase_mode: str = "repeat_token"
+    max_mean_cosine_distinct: float = 0.85
+    min_paraphrase_minus_distinct: float = 0.05
+    projection_search_budget: int = 0
+
+
+@dataclass(frozen=True)
 class ChassisConfig:
     schema_version: str
     track: str
@@ -218,6 +340,7 @@ class ChassisConfig:
     flags: FeatureFlags
     restore_tolerance: RestoreTolerance
     external_archive_enabled: bool = False
+    reader: ReaderSpec = ReaderSpec()
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -232,7 +355,19 @@ class ChassisConfig:
             "flags": self.flags.as_dict(),
             "restore_tolerance": self.restore_tolerance.__dict__,
             "external_archive_enabled": self.external_archive_enabled,
+            "reader": {
+                **{k: v for k, v in self.reader.__dict__.items() if k != "candidates"},
+                "candidates": list(self.reader.candidates),
+            },
         }
+
+
+@dataclass(frozen=True)
+class FrozenReaderConfig:
+    chassis: ChassisConfig
+    oracle: OracleSpec
+    thresholds: ThresholdSpec
+    geometry: GeometrySpec
 
 
 def validate_flag_consistency(flags: FeatureFlags) -> None:
@@ -262,6 +397,35 @@ def validate_flag_consistency(flags: FeatureFlags) -> None:
         raise InvalidConfigError("freeze_S requires enable_S")
     if flags.freeze_F and not flags.enable_F:
         raise InvalidConfigError("freeze_F requires enable_F")
+
+
+def validate_reader_spec(reader: ReaderSpec) -> None:
+    """Fail closed on illegal reader / P_sep combinations."""
+    iface = reader.interface
+    if iface not in READER_INTERFACE_NAMES:
+        raise InvalidConfigError(f"unknown reader.interface {iface!r}")
+    if reader.selected_interface is not None and reader.selected_interface not in {
+        *READER_INTERFACE_NAMES,
+        "gated_residual",
+        "cross_attention",
+        "kv_prefix",
+    }:
+        raise InvalidConfigError(f"unknown selected_interface {reader.selected_interface!r}")
+    if reader.p_sep_enabled and not reader.geometry_failure_authorized:
+        raise InvalidConfigError(
+            "P_sep may be enabled only after the preregistered KeyGeometry-v1 failure criterion"
+        )
+    if reader.gate < 0.0:
+        raise InvalidConfigError("reader.gate must be >= 0")
+    if reader.softmax_temperature <= 0.0:
+        raise InvalidConfigError("reader.softmax_temperature must be > 0")
+    if reader.gating != "fixed_one":
+        raise InvalidConfigError("F02 gating form is sealed as 'fixed_one'")
+    if reader.trainable_parameter_count != 0:
+        raise InvalidConfigError("F02 candidate interfaces are sealed at 0 trainable parameters")
+    for name in reader.candidates:
+        if name not in {"gated_residual", "cross_attention", "kv_prefix"}:
+            raise InvalidConfigError(f"unauthorized reader candidate {name!r}")
 
 
 def validate_implemented_capabilities(flags: FeatureFlags) -> None:
@@ -319,11 +483,134 @@ def _parse_backbone(raw: dict[str, Any]) -> BackboneSpec:
     )
 
 
-def load_chassis_config(path: Path) -> ChassisConfig:
-    loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if not isinstance(loaded, dict):
-        raise InvalidConfigError(f"expected mapping in {path}")
-    _reject_unknown(loaded, ALLOWED_TOP_LEVEL_KEYS, where="chassis")
+def parse_reader_spec(raw: dict[str, Any]) -> ReaderSpec:
+    _reject_unknown(raw, ALLOWED_READER_KEYS, where="reader")
+    selected_raw = raw.get("selected_interface", None)
+    selected: str | None
+    if selected_raw is None or selected_raw == "":
+        selected = None
+    else:
+        selected = _require_str(selected_raw, "reader.selected_interface")
+    if raw.get("interface"):
+        interface = _require_str(raw.get("interface"), "reader.interface")
+    elif selected is not None:
+        interface = selected
+    else:
+        interface = "noop"
+    candidates_raw = raw.get("candidates", ["gated_residual", "cross_attention", "kv_prefix"])
+    if not isinstance(candidates_raw, list) or not all(isinstance(x, str) for x in candidates_raw):
+        raise InvalidConfigError("reader.candidates must be a list of strings")
+    candidates = tuple(str(x) for x in candidates_raw)
+    reader = ReaderSpec(
+        interface=interface,
+        selected_interface=selected,
+        candidates=candidates,
+        injection_layer=int(raw.get("injection_layer", -1)),
+        gating=_require_str(raw.get("gating", "fixed_one"), "reader.gating"),
+        gate=_require_float(raw.get("gate", 1.0), "reader.gate"),
+        softmax_temperature=_require_float(
+            raw.get("softmax_temperature", 0.1), "reader.softmax_temperature"
+        ),
+        n_heads=_require_int(raw.get("n_heads", 2), "reader.n_heads"),
+        trainable_parameter_count=int(raw.get("trainable_parameter_count", 0)),
+        p_sep_enabled=_require_bool(raw.get("p_sep_enabled", False), "reader.p_sep_enabled"),
+        geometry_failure_authorized=_require_bool(
+            raw.get("geometry_failure_authorized", False), "reader.geometry_failure_authorized"
+        ),
+    )
+    if reader.interface not in READER_INTERFACE_NAMES:
+        raise InvalidConfigError(f"unknown reader.interface {reader.interface!r}")
+    validate_reader_spec(reader)
+    return reader
+
+
+def parse_oracle_spec(raw: dict[str, Any]) -> OracleSpec:
+    _reject_unknown(raw, ALLOWED_ORACLE_KEYS, where="oracle")
+    partition = _require_str(raw.get("partition", "dev"), "oracle.partition")
+    if partition != "dev":
+        raise InvalidConfigError("oracle fixtures must use the development partition")
+    key_from = _require_str(raw.get("key_from", "frozen_last_hidden"), "oracle.key_from")
+    value_from = _require_str(raw.get("value_from", "unit_unembed"), "oracle.value_from")
+    if key_from != "frozen_last_hidden":
+        raise InvalidConfigError("oracle.key_from is sealed as frozen_last_hidden")
+    if value_from != "unit_unembed":
+        raise InvalidConfigError("oracle.value_from is sealed as unit_unembed")
+    return OracleSpec(
+        partition=partition,
+        n_bindings=_require_int(raw.get("n_bindings", 8), "oracle.n_bindings"),
+        seed=int(raw.get("seed", 0)),
+        cue_token_start=_require_int(
+            raw.get("cue_token_start", 8), "oracle.cue_token_start", min_value=0
+        ),
+        answer_token_start=_require_int(
+            raw.get("answer_token_start", 24), "oracle.answer_token_start", min_value=0
+        ),
+        value_scale=_require_float(raw.get("value_scale", 50.0), "oracle.value_scale"),
+        key_from=key_from,
+        value_from=value_from,
+        payload_rule=str(raw.get("payload_rule", "")),
+    )
+
+
+def parse_threshold_spec(raw: dict[str, Any]) -> ThresholdSpec:
+    _reject_unknown(raw, ALLOWED_THRESHOLD_KEYS, where="thresholds")
+    return ThresholdSpec(
+        o1_require_argmax=_require_bool(raw.get("o1_require_argmax", True), "o1_require_argmax"),
+        o1_min_logprob_lift=_require_float(
+            raw.get("o1_min_logprob_lift", 0.25), "o1_min_logprob_lift"
+        ),
+        o2_min_diagonal_accuracy=_require_float(
+            raw.get("o2_min_diagonal_accuracy", 1.0), "o2_min_diagonal_accuracy"
+        ),
+        o2_min_logprob_margin=_require_float(
+            raw.get("o2_min_logprob_margin", 0.0), "o2_min_logprob_margin"
+        ),
+        slot_swap_target_must_change=_require_bool(
+            raw.get("slot_swap_target_must_change", True), "slot_swap_target_must_change"
+        ),
+        slot_swap_unrelated_argmax_must_hold=_require_bool(
+            raw.get("slot_swap_unrelated_argmax_must_hold", True),
+            "slot_swap_unrelated_argmax_must_hold",
+        ),
+        slot_swap_unrelated_max_logprob_abs_delta=_require_float(
+            raw.get("slot_swap_unrelated_max_logprob_abs_delta", 2.0),
+            "slot_swap_unrelated_max_logprob_abs_delta",
+        ),
+        control_max_accuracy=_require_float(
+            raw.get("control_max_accuracy", 0.375), "control_max_accuracy"
+        ),
+        restore_logits_max_abs=_require_float(
+            raw.get("restore_logits_max_abs", 1.0e-5), "restore_logits_max_abs"
+        ),
+    )
+
+
+def parse_geometry_spec(raw: dict[str, Any]) -> GeometrySpec:
+    _reject_unknown(raw, ALLOWED_GEOMETRY_KEYS, where="geometry")
+    tap = _require_str(raw.get("tap", "last_hidden"), "geometry.tap")
+    if tap != "last_hidden":
+        raise InvalidConfigError("F02 KeyGeometry tap is sealed as last_hidden")
+    mode = _require_str(raw.get("paraphrase_mode", "repeat_token"), "geometry.paraphrase_mode")
+    if mode != "repeat_token":
+        raise InvalidConfigError("F02 paraphrase_mode is sealed as repeat_token")
+    budget = int(raw.get("projection_search_budget", 0))
+    if budget != 0:
+        raise InvalidConfigError("F02 projection-search budget is sealed at 0")
+    return GeometrySpec(
+        tap=tap,
+        paraphrase_mode=mode,
+        max_mean_cosine_distinct=_require_float(
+            raw.get("max_mean_cosine_distinct", 0.85), "max_mean_cosine_distinct"
+        ),
+        min_paraphrase_minus_distinct=_require_float(
+            raw.get("min_paraphrase_minus_distinct", 0.05), "min_paraphrase_minus_distinct"
+        ),
+        projection_search_budget=budget,
+    )
+
+
+def _parse_chassis_mapping(loaded: dict[str, Any], *, allowed: frozenset[str]) -> ChassisConfig:
+    _reject_unknown(loaded, allowed, where="chassis")
     schema_version = _require_str(loaded.get("schema_version", SCHEMA_VERSION), "schema_version")
     if schema_version != SCHEMA_VERSION:
         raise InvalidConfigError(f"unsupported schema_version {schema_version!r}")
@@ -336,6 +623,7 @@ def load_chassis_config(path: Path) -> ChassisConfig:
     flags_raw = loaded.get("flags", {})
     tol_raw = loaded.get("restore_tolerance", {})
     archive_raw = loaded.get("external_archive", {})
+    reader_raw = loaded.get("reader", {})
     if not isinstance(backbone_raw, dict):
         raise InvalidConfigError("backbone must be a mapping")
     if not isinstance(episodic_raw, dict):
@@ -352,6 +640,8 @@ def load_chassis_config(path: Path) -> ChassisConfig:
         raise InvalidConfigError("restore_tolerance must be a mapping")
     if not isinstance(archive_raw, dict):
         raise InvalidConfigError("external_archive must be a mapping")
+    if not isinstance(reader_raw, dict):
+        raise InvalidConfigError("reader must be a mapping")
 
     _reject_unknown(episodic_raw, ALLOWED_EPISODIC_KEYS, where="episodic")
     _reject_unknown(context_raw, ALLOWED_CONTEXT_KEYS, where="context")
@@ -364,6 +654,7 @@ def load_chassis_config(path: Path) -> ChassisConfig:
     if archive_enabled:
         raise InvalidConfigError("external archive is a stub and must remain disabled for F01")
 
+    reader = parse_reader_spec(reader_raw) if reader_raw else ReaderSpec()
     return ChassisConfig(
         schema_version=schema_version,
         track=_require_str(loaded.get("track", "resa-full"), "track"),
@@ -398,6 +689,36 @@ def load_chassis_config(path: Path) -> ChassisConfig:
             ),
         ),
         external_archive_enabled=archive_enabled,
+        reader=reader,
+    )
+
+
+def load_chassis_config(path: Path) -> ChassisConfig:
+    loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(loaded, dict):
+        raise InvalidConfigError(f"expected mapping in {path}")
+    return _parse_chassis_mapping(loaded, allowed=CHASSIS_ONLY_TOP_LEVEL_KEYS | {"reader"})
+
+
+def load_frozen_reader_config(path: Path) -> FrozenReaderConfig:
+    loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(loaded, dict):
+        raise InvalidConfigError(f"expected mapping in {path}")
+    chassis = _parse_chassis_mapping(loaded, allowed=FROZEN_READER_TOP_LEVEL_KEYS)
+    oracle_raw = loaded.get("oracle", {})
+    thresh_raw = loaded.get("thresholds", {})
+    geom_raw = loaded.get("geometry", {})
+    if not isinstance(oracle_raw, dict):
+        raise InvalidConfigError("oracle must be a mapping")
+    if not isinstance(thresh_raw, dict):
+        raise InvalidConfigError("thresholds must be a mapping")
+    if not isinstance(geom_raw, dict):
+        raise InvalidConfigError("geometry must be a mapping")
+    return FrozenReaderConfig(
+        chassis=chassis,
+        oracle=parse_oracle_spec(oracle_raw),
+        thresholds=parse_threshold_spec(thresh_raw),
+        geometry=parse_geometry_spec(geom_raw),
     )
 
 
@@ -405,3 +726,19 @@ def default_chassis_config_path() -> Path:
     from pom_resa_full.paths import repo_root
 
     return repo_root() / "configs" / "resa_full" / "chassis.yaml"
+
+
+def default_frozen_reader_config_path() -> Path:
+    from pom_resa_full.paths import repo_root
+
+    return repo_root() / "configs" / "resa_full" / "frozen_reader.yaml"
+
+
+def load_work_config(path: Path) -> ChassisConfig:
+    """Load chassis or frozen-reader YAML, returning the chassis portion."""
+    loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(loaded, dict):
+        raise InvalidConfigError(f"expected mapping in {path}")
+    if any(key in loaded for key in ("oracle", "thresholds", "geometry")):
+        return load_frozen_reader_config(path).chassis
+    return load_chassis_config(path)

@@ -8,7 +8,6 @@ from typing import Any
 import torch
 
 from pom_resa_full.backbone.frozen_decoder import FrozenDecoder, build_tiny_gpt2
-from pom_resa_full.chassis import IntegratedChassis, build_noop_chassis
 from pom_resa_full.config import ChassisConfig, load_chassis_config
 from pom_resa_full.errors import RestoreMismatchError
 from pom_resa_full.state.hashing import hash_state
@@ -59,11 +58,13 @@ def load_restore_snapshot(directory: Path) -> dict[str, Any]:
 
 def rebuild_chassis_from_snapshot(
     config: ChassisConfig, directory: Path
-) -> tuple[IntegratedChassis, torch.Tensor, torch.Tensor]:
+) -> tuple[Any, torch.Tensor, torch.Tensor]:
+    from pom_resa_full.chassis import build_chassis
+
     payload = load_restore_snapshot(directory)
     decoder = build_tiny_gpt2(config.backbone)
     decoder.load_state_dict(payload["backbone"])
-    chassis = build_noop_chassis(config, state=payload["state"], decoder=decoder)
+    chassis = build_chassis(config, state=payload["state"], decoder=decoder)
     return chassis, payload["input_ids"], payload["logits"]
 
 
@@ -83,7 +84,9 @@ def compare_logits(
     return {"max_abs": max_abs, "atol": atol, "rtol": rtol}
 
 
-def chassis_from_config_path(path: Path, decoder: FrozenDecoder | None = None) -> IntegratedChassis:
+def chassis_from_config_path(path: Path, decoder: FrozenDecoder | None = None) -> Any:
+    from pom_resa_full.chassis import build_noop_chassis
+
     config = load_chassis_config(path)
     return build_noop_chassis(config, decoder=decoder)
 

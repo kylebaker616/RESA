@@ -1,0 +1,375 @@
+"""RESA v0.1.6 low-complexity read interfaces (F02).
+
+Authorized candidates, all 0 trainable parameters:
+(a) gated_residual — fixed-layer gated residual/readback
+(b) cross_attention — small parallel cross-attention/memory branch
+(c) kv_prefix — ephemeral memory-derived K/V prefix
+
+Synthesized prefix tensors are current-forward only and must be destroyed
+at the accepted boundary; only canonical E crosses transitions.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Protocol, cast
+
+import torch
+import torch.nn.functional as F
+
+from pom_resa_full.backbone.frozen_decoder import DecoderOutput
+from pom_resa_full.backbone.memory_interface import MemoryInterface, MemoryReadResult
+from pom_resa_full.config import ReaderSpec
+from pom_resa_full.errors import InvalidConfigError
+from pom_resa_full.memory.governance import GovernanceDecision
+from pom_resa_full.state.schema import EpisodicState, IntegratedMemoryState
+from pom_resa_full.telemetry.traces import ReadTrace
+
+
+class DecoderReadView(Protocol):
+    def decode_logits(self, hidden: torch.Tensor) -> torch.Tensor: ...
+
+    def embed(self, input_ids: torch.Tensor) -> torch.Tensor: ...
+
+    def forward_from_embeds(self, inputs_embeds: torch.Tensor) -> DecoderOutput: ...
+
+
+def occupied_indices(state: EpisodicState) -> list[int]:
+    occ = state.occupancy.detach().cpu()
+    return [i for i in range(int(occ.numel())) if float(occ[i].item()) > 0.0]
+
+
+def content_addressed_mix(
+    query: torch.Tensor,
+    episodic: EpisodicState,
+    *,
+    temperature: float,
+) -> tuple[torch.Tensor, torch.Tensor, list[int]]:
+    """Softmax mix of occupied slots. query: [B, D], keys/values: [N, D]."""
+    keys = episodic.keys.to(device=query.device, dtype=query.dtype)
+    values = episodic.values.to(device=query.device, dtype=query.dtype)
+    occ = episodic.occupancy.to(device=query.device)
+    occupied = occupied_indices(episodic)
+    if not occupied:
+        zeros = torch.zeros_like(query)
+        empty = torch.zeros(query.shape[0], keys.shape[0], device=query.device, dtype=query.dtype)
+        return zeros, empty, []
+    dim = query.shape[-1]
+    if keys.shape[-1] != dim or values.shape[-1] != dim:
+        raise InvalidConfigError("oracle reader requires key_dim == value_dim == hidden_dim")
+    scale = math.sqrt(dim) * temperature
+    scores = query @ keys.transpose(0, 1) / scale
+    mask = occ <= 0
+    scores = scores.masked_fill(mask.unsqueeze(0), torch.finfo(scores.dtype).min)
+    alpha = torch.softmax(scores, dim=-1)
+    retrieved = alpha @ values
+    return retrieved, alpha, occupied
+
+
+def _trace(
+    *,
+    interface: str,
+    occupied: list[int],
+    alpha: torch.Tensor | None,
+    decision: GovernanceDecision,
+    injected: bool,
+    layer: int,
+) -> ReadTrace:
+    selected: list[int] = []
+    similarity: float | None = None
+    if alpha is not None and occupied:
+        idx = int(alpha[0].argmax().item())
+        selected = [idx]
+        similarity = float(alpha[0, idx].item())
+    source = decision.source if injected else "NONE"
+    return ReadTrace(
+        candidate_slots=occupied,
+        candidate_sources=["E"] if occupied else [],
+        content_similarity=similarity,
+        context_score=None,
+        trust_score=decision.trust,
+        null_score=0.0 if injected else 1.0,
+        selected_source=source,
+        selected_slots=selected,
+        injection_strength=decision.injection_strength if injected else 0.0,
+        injection_layer=layer if injected else None,
+        interface=interface,
+    )
+
+
+class GatedResidualInterface(MemoryInterface):
+    """(a) Last-token residual: h <- h + g * mix(V). Identity projections."""
+
+    variant = "gated_residual"
+    name = "gated_residual"
+
+    def __init__(self, spec: ReaderSpec) -> None:
+        self.spec = spec
+
+    def is_noop(self) -> bool:
+        return False
+
+    def read(
+        self,
+        hidden: torch.Tensor,
+        state: IntegratedMemoryState,
+        decision: GovernanceDecision,
+        *,
+        decoder: object | None = None,
+        input_ids: torch.Tensor | None = None,
+    ) -> MemoryReadResult:
+        _ = decoder
+        _ = input_ids
+        if decision.source == "NONE" or decision.injection_strength == 0.0 or state.E is None:
+            return MemoryReadResult(
+                hidden=hidden,
+                injected=False,
+                source="NONE",
+                trace=_trace(
+                    interface=self.variant,
+                    occupied=[],
+                    alpha=None,
+                    decision=decision,
+                    injected=False,
+                    layer=self.spec.injection_layer,
+                ),
+            )
+        query = hidden[:, -1, :]
+        retrieved, alpha, occupied = content_addressed_mix(
+            query, state.E, temperature=self.spec.softmax_temperature
+        )
+        if not occupied:
+            return MemoryReadResult(
+                hidden=hidden,
+                injected=False,
+                source="NONE",
+                trace=_trace(
+                    interface=self.variant,
+                    occupied=[],
+                    alpha=alpha,
+                    decision=decision,
+                    injected=False,
+                    layer=self.spec.injection_layer,
+                ),
+            )
+        injected_hidden = hidden.clone()
+        injected_hidden[:, -1, :] = query + self.spec.gate * decision.injection_strength * retrieved
+        return MemoryReadResult(
+            hidden=injected_hidden,
+            injected=True,
+            source="E",
+            trace=_trace(
+                interface=self.variant,
+                occupied=occupied,
+                alpha=alpha,
+                decision=decision,
+                injected=True,
+                layer=self.spec.injection_layer,
+            ),
+        )
+
+
+class CrossAttentionInterface(MemoryInterface):
+    """(b) Parallel single-query cross-attention branch over occupied slots."""
+
+    variant = "cross_attention"
+    name = "cross_attention"
+
+    def __init__(self, spec: ReaderSpec) -> None:
+        self.spec = spec
+
+    def is_noop(self) -> bool:
+        return False
+
+    def read(
+        self,
+        hidden: torch.Tensor,
+        state: IntegratedMemoryState,
+        decision: GovernanceDecision,
+        *,
+        decoder: object | None = None,
+        input_ids: torch.Tensor | None = None,
+    ) -> MemoryReadResult:
+        _ = decoder
+        _ = input_ids
+        if decision.source == "NONE" or decision.injection_strength == 0.0 or state.E is None:
+            return MemoryReadResult(
+                hidden=hidden,
+                injected=False,
+                source="NONE",
+                trace=_trace(
+                    interface=self.variant,
+                    occupied=[],
+                    alpha=None,
+                    decision=decision,
+                    injected=False,
+                    layer=self.spec.injection_layer,
+                ),
+            )
+        query = hidden[:, -1:, :]
+        keys = state.E.keys.to(device=hidden.device, dtype=hidden.dtype).unsqueeze(0)
+        values = state.E.values.to(device=hidden.device, dtype=hidden.dtype).unsqueeze(0)
+        occupied = occupied_indices(state.E)
+        if not occupied:
+            return MemoryReadResult(
+                hidden=hidden,
+                injected=False,
+                source="NONE",
+                trace=_trace(
+                    interface=self.variant,
+                    occupied=[],
+                    alpha=None,
+                    decision=decision,
+                    injected=False,
+                    layer=self.spec.injection_layer,
+                ),
+            )
+        # Identity in-projections; occupancy mask on keys.
+        occ = state.E.occupancy.to(device=hidden.device)
+        key_padding = occ <= 0
+        n_heads = self.spec.n_heads
+        dim = hidden.shape[-1]
+        if dim % n_heads != 0:
+            raise InvalidConfigError("hidden dim must be divisible by reader.n_heads")
+        # Manual multi-head split of identity Q/K/V.
+        head_dim = dim // n_heads
+        q = query.view(query.shape[0], 1, n_heads, head_dim).transpose(1, 2)
+        k = keys.view(keys.shape[0], keys.shape[1], n_heads, head_dim).transpose(1, 2)
+        v = values.view(values.shape[0], values.shape[1], n_heads, head_dim).transpose(1, 2)
+        scores = torch.matmul(q, k.transpose(-2, -1)) / (
+            math.sqrt(head_dim) * self.spec.softmax_temperature
+        )
+        scores = scores.masked_fill(key_padding.view(1, 1, 1, -1), torch.finfo(scores.dtype).min)
+        alpha_heads = torch.softmax(scores, dim=-1)
+        attended = torch.matmul(alpha_heads, v)
+        attended = attended.transpose(1, 2).contiguous().view(query.shape[0], 1, dim)
+        # Mean attention over heads for telemetry.
+        alpha = alpha_heads.mean(dim=1).squeeze(1)
+        injected_hidden = hidden.clone()
+        injected_hidden[:, -1:, :] = query + self.spec.gate * decision.injection_strength * attended
+        return MemoryReadResult(
+            hidden=injected_hidden,
+            injected=True,
+            source="E",
+            trace=_trace(
+                interface=self.variant,
+                occupied=occupied,
+                alpha=alpha,
+                decision=decision,
+                injected=True,
+                layer=self.spec.injection_layer,
+            ),
+        )
+
+
+class KvPrefixInterface(MemoryInterface):
+    """(c) Ephemeral prefix: occupied V rows prepended as embeddings, then re-forward."""
+
+    variant = "kv_prefix"
+    name = "kv_prefix"
+
+    def __init__(self, spec: ReaderSpec) -> None:
+        self.spec = spec
+
+    def is_noop(self) -> bool:
+        return False
+
+    def read(
+        self,
+        hidden: torch.Tensor,
+        state: IntegratedMemoryState,
+        decision: GovernanceDecision,
+        *,
+        decoder: object | None = None,
+        input_ids: torch.Tensor | None = None,
+    ) -> MemoryReadResult:
+        if (
+            decision.source == "NONE"
+            or decision.injection_strength == 0.0
+            or state.E is None
+            or decoder is None
+            or input_ids is None
+        ):
+            return MemoryReadResult(
+                hidden=hidden,
+                injected=False,
+                source="NONE",
+                trace=_trace(
+                    interface=self.variant,
+                    occupied=[],
+                    alpha=None,
+                    decision=decision,
+                    injected=False,
+                    layer=self.spec.injection_layer,
+                ),
+            )
+        occupied = occupied_indices(state.E)
+        if not occupied:
+            return MemoryReadResult(
+                hidden=hidden,
+                injected=False,
+                source="NONE",
+                trace=_trace(
+                    interface=self.variant,
+                    occupied=[],
+                    alpha=None,
+                    decision=decision,
+                    injected=False,
+                    layer=self.spec.injection_layer,
+                ),
+            )
+        prefix = state.E.values[occupied].to(device=hidden.device, dtype=hidden.dtype)
+        prefix = prefix.unsqueeze(0) * (self.spec.gate * decision.injection_strength)
+        view = cast(DecoderReadView, decoder)
+        token_embeds = view.embed(input_ids)
+        full = torch.cat([prefix, token_embeds], dim=1)
+        decoded = view.forward_from_embeds(full)
+        # Drop prefix positions; keep current-input hidden.
+        n_prefix = prefix.shape[1]
+        kept = decoded.hidden[:, n_prefix:, :]
+        # Content similarity: mean cosine of last hidden vs occupied values.
+        last = F.normalize(kept[:, -1, :], dim=-1)
+        vals = F.normalize(state.E.values[occupied].to(last.device, last.dtype), dim=-1)
+        sims = last @ vals.transpose(0, 1)
+        alpha = torch.softmax(sims / self.spec.softmax_temperature, dim=-1)
+        return MemoryReadResult(
+            hidden=kept,
+            injected=True,
+            source="E",
+            logits=decoded.logits[:, n_prefix:, :],
+            ephemeral_prefix=prefix,
+            trace=_trace(
+                interface=self.variant,
+                occupied=occupied,
+                alpha=alpha,
+                decision=decision,
+                injected=True,
+                layer=self.spec.injection_layer,
+            ),
+        )
+
+
+def build_memory_interface(spec: ReaderSpec) -> MemoryInterface:
+    if spec.interface == "noop":
+        from pom_resa_full.backbone.memory_interface import NoOpMemoryInterface
+
+        return NoOpMemoryInterface()
+    if spec.interface == "gated_residual":
+        return GatedResidualInterface(spec)
+    if spec.interface == "cross_attention":
+        return CrossAttentionInterface(spec)
+    if spec.interface == "kv_prefix":
+        return KvPrefixInterface(spec)
+    raise InvalidConfigError(f"unknown reader.interface {spec.interface!r}")
+
+
+INTERFACE_COMPLEXITY: dict[str, tuple[int, int]] = {
+    "gated_residual": (0, 0),
+    "cross_attention": (0, 1),
+    "kv_prefix": (0, 2),
+}
+
+
+def complexity_rank(name: str) -> tuple[int, int, str]:
+    params, extra = INTERFACE_COMPLEXITY.get(name, (99, 99))
+    return (params, extra, name)

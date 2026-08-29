@@ -1,1 +1,1 @@
-"""Evaluation subpackage. F02+ suites are not activated in F01."""
+"""Evaluation subpackage. Oracle reader qualification is F02."""

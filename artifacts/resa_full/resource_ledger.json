@@ -32,6 +32,21 @@
       "review_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "F01"
+    },
+    {
+      "accelerator_hours": 0.0,
+      "charged_usd": 0.0,
+      "description": "oracle reader qualification + telemetry (tiny GPT-2, CPU)",
+      "failed_run": false,
+      "gpu_name": "none-cpu",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 0,
+      "provider": "local",
+      "quoted_usd_per_hour": 0.0,
+      "recorded_at": "2026-08-29T15:33:39.248021+00:00",
+      "review_authorization": false,
+      "throughput_tokens_per_s": 1514.8049463246668,
+      "work_package": "F02"
     }
   ],
   "failed_run_usd": 0.0,

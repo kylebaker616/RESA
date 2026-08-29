@@ -1,0 +1,201 @@
+{
+  "accelerator_time_s": 0.0,
+  "charged_cost_usd": 0.0,
+  "classifications": {
+    "cross_attention": "NONSELECTIVE_USE",
+    "gated_residual": "SELECTIVE_PASS",
+    "kv_prefix": "INJECTION_FAILURE"
+  },
+  "device": "cpu",
+  "dtype": "float32",
+  "gating": "fixed_one",
+  "geometry_failure": true,
+  "injection_layer": -1,
+  "model": "tiny-gpt2-chassis",
+  "p_sep_enabled": false,
+  "reports": [
+    {
+      "classification": "SELECTIVE_PASS",
+      "complexity": [
+        0,
+        0,
+        "gated_residual"
+      ],
+      "erased_accuracy": 0.0,
+      "gating": "fixed_one",
+      "injection_layer": -1,
+      "intact_accuracy": 1.0,
+      "interface": "gated_residual",
+      "o1": {
+        "force_no_memory_id": "force-no-memory:185e458146c801e6",
+        "interface": "gated_residual",
+        "logprob_lift": 2.8829182386398315,
+        "passed": true,
+        "with_memory_correct": true,
+        "with_memory_logprob": -1.2830454111099243,
+        "with_memory_predicted": 24,
+        "without_memory_logprob": -4.165963649749756,
+        "without_memory_predicted": 37
+      },
+      "permuted_accuracy": 0.0,
+      "random_accuracy": 0.0,
+      "swap_ok": true,
+      "trainable_parameter_count": 0,
+      "wrong_donor_accuracy": 0.0
+    },
+    {
+      "classification": "NONSELECTIVE_USE",
+      "complexity": [
+        0,
+        1,
+        "cross_attention"
+      ],
+      "erased_accuracy": 0.0,
+      "gating": "fixed_one",
+      "injection_layer": -1,
+      "intact_accuracy": 0.625,
+      "interface": "cross_attention",
+      "o1": {
+        "force_no_memory_id": "force-no-memory:185e458146c801e6",
+        "interface": "cross_attention",
+        "logprob_lift": 2.8481388092041016,
+        "passed": true,
+        "with_memory_correct": true,
+        "with_memory_logprob": -1.3178248405456543,
+        "with_memory_predicted": 24,
+        "without_memory_logprob": -4.165963649749756,
+        "without_memory_predicted": 37
+      },
+      "permuted_accuracy": 0.125,
+      "random_accuracy": 0.0,
+      "swap_ok": false,
+      "trainable_parameter_count": 0,
+      "wrong_donor_accuracy": 0.125
+    },
+    {
+      "classification": "INJECTION_FAILURE",
+      "complexity": [
+        0,
+        2,
+        "kv_prefix"
+      ],
+      "erased_accuracy": 0.0,
+      "gating": "fixed_one",
+      "injection_layer": -1,
+      "intact_accuracy": 0.0,
+      "interface": "kv_prefix",
+      "o1": {
+        "force_no_memory_id": "force-no-memory:185e458146c801e6",
+        "interface": "kv_prefix",
+        "logprob_lift": 0.050844669342041016,
+        "passed": false,
+        "with_memory_correct": false,
+        "with_memory_logprob": -4.115118980407715,
+        "with_memory_predicted": 8,
+        "without_memory_logprob": -4.165963649749756,
+        "without_memory_predicted": 37
+      },
+      "permuted_accuracy": 0.0,
+      "random_accuracy": 0.0,
+      "swap_ok": false,
+      "trainable_parameter_count": 0,
+      "wrong_donor_accuracy": 0.0
+    }
+  ],
+  "restore": {
+    "census": {
+      "extras": {},
+      "hidden_carrier_scan": "PASS_declared_only",
+      "lineage_parent_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "logical_bytes_by_class": {
+        "E": 1088,
+        "F": 0,
+        "R_state": 0,
+        "S": 0
+      },
+      "notes": "",
+      "present": {
+        "E": true,
+        "F": false,
+        "R_state": false,
+        "S": false
+      },
+      "schema_version": "0.1",
+      "serialized_bytes_by_class": {
+        "E": 1368,
+        "F": 0,
+        "R_state": 0,
+        "S": 0,
+        "json": 1102,
+        "safetensors": 1368
+      },
+      "state_hash": "94d45cedb3cad043b13abd923d542cc9b04a2419916e6930991745c022ec0ec2",
+      "tensors": [
+        {
+          "declared": true,
+          "device": "cpu",
+          "dtype": "float32",
+          "logical_bytes": 512,
+          "name": "E.keys",
+          "shape": [
+            8,
+            16
+          ]
+        },
+        {
+          "declared": true,
+          "device": "cpu",
+          "dtype": "float32",
+          "logical_bytes": 32,
+          "name": "E.occupancy",
+          "shape": [
+            8
+          ]
+        },
+        {
+          "declared": true,
+          "device": "cpu",
+          "dtype": "float32",
+          "logical_bytes": 32,
+          "name": "E.strength",
+          "shape": [
+            8
+          ]
+        },
+        {
+          "declared": true,
+          "device": "cpu",
+          "dtype": "float32",
+          "logical_bytes": 512,
+          "name": "E.values",
+          "shape": [
+            8,
+            16
+          ]
+        }
+      ],
+      "total_logical_bytes": 1088,
+      "total_serialized_bytes": 2470,
+      "transition_index": 0,
+      "undeclared": []
+    },
+    "hidden_carriers": [],
+    "logits_max_abs": 0.0,
+    "parent_pid": 9395,
+    "restored_state_hash": "94d45cedb3cad043b13abd923d542cc9b04a2419916e6930991745c022ec0ec2",
+    "state_hash": "94d45cedb3cad043b13abd923d542cc9b04a2419916e6930991745c022ec0ec2",
+    "worker_pid": 9396
+  },
+  "seed": 0,
+  "selected_interface": "gated_residual",
+  "status": "PASS",
+  "throughput": {
+    "examples_per_s": 1514.8049463246668,
+    "n": 8.0,
+    "tokens_per_s": 1514.8049463246668,
+    "wall_s": 0.005281207999360049
+  },
+  "trainable_parameter_count": 0,
+  "wall_time_s": 2.5793756249995567,
+  "work_package": "F02"
+}

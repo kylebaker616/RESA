@@ -96,3 +96,36 @@ class NoOpMemoryGovernance(MemoryGovernance):
         decision = apply_force_no_memory_override(base, force_no_memory=force_no_memory)
         assert_force_no_memory_honored(decision, force_no_memory=force_no_memory)
         return decision
+
+
+class AlwaysUseEGovernance(MemoryGovernance):
+    """Trivial always-use-E policy for oracle reader qualification (not a learned R).
+
+    ``force_no_memory`` still forces NONE. Absent E yields NONE. Writes are not
+    authorized by this policy.
+    """
+
+    variant = "always_use_e"
+
+    def is_noop(self) -> bool:
+        return False
+
+    def decide(
+        self,
+        hidden: torch.Tensor,
+        state: IntegratedMemoryState,
+        *,
+        force_no_memory: bool,
+    ) -> GovernanceDecision:
+        _ = hidden
+        r_state = state.R_state.clone() if state.R_state is not None else None
+        if force_no_memory or state.E is None:
+            decision = none_decision(r_state)
+            assert_force_no_memory_honored(decision, force_no_memory=force_no_memory)
+            return decision
+        return GovernanceDecision(
+            source="E",
+            trust=1.0,
+            injection_strength=1.0,
+            r_state=r_state,
+        )

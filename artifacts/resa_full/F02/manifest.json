@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "bytes": 2744,
+      "git_tracked": true,
+      "path": "configs/resa_full/frozen_reader.yaml",
+      "sha256": "f949c8b61de610ac567117c2595f91ca34b6857dd918ee840bd9f6054cfaec6d"
+    },
+    {
+      "bytes": 13627,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02/oracle_selectivity.csv",
+      "sha256": "96c85e3acd5572dff37befb2cdaa31f50f0f730b1653452300c4f2bdae3cfab2"
+    },
+    {
+      "bytes": 23540,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02/slot_swap_matrix.csv",
+      "sha256": "72a499d8ac17c02d0b1072b70685b01bdc836efc6f49f858e8fc756e6b7b2f3b"
+    },
+    {
+      "bytes": 1570,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02/key_geometry.json",
+      "sha256": "b61769fbd9cc5550647002a37e40f22a9028418b07c7b9eca8ca9c03fb66c4fd"
+    },
+    {
+      "bytes": 5383,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02/summary.json",
+      "sha256": "a87b79acad8914aaabd8ff50e360513f1e933e611743314a03bba68d3478ac75"
+    },
+    {
+      "bytes": 186,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02/quality_gates.txt",
+      "sha256": "1fa714bec343384d65d71fb010721beb11d83be967caa788406f9ff0f9a71467"
+    },
+    {
+      "bytes": 605,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02/command_log.json",
+      "sha256": "b99a26b21b5fff33c5624b65b6b5250a440dbed296bcde02d441047a1a2060d1"
+    },
+    {
+      "bytes": 1183,
+      "git_tracked": true,
+      "path": "docs/resa_full/RESA_FULL_RESOURCE_FORECAST.md",
+      "sha256": "d40e9f22de4389422a62d9fe83089cf390ebd5a77c03178190262aee4bac8b10"
+    },
+    {
+      "bytes": 1888,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/resource_ledger.json",
+      "sha256": "b1b4050addd517a025ac1e1316209e033d527436539649f5263e586d15e85bb6"
+    }
+  ],
+  "work_package": "F02"
+}
