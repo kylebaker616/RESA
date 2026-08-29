@@ -1,0 +1,461 @@
+{
+  "accelerator_time_s": 0.0,
+  "backbone_checksum": "b3c443e8075eab36d2ab278f91d76315008609a4a02c05275c04dc9f10a37603",
+  "charged_cost_usd": 0.0,
+  "child_hash": "f2f4bf60619a1ffaf13764c517a38c8316551be9ac9dde0abc8ed22f6c3c1b1c",
+  "device": "cpu",
+  "dtype": "float32",
+  "feature_flags": {
+    "enable_Cpsi": false,
+    "enable_E": false,
+    "enable_F": false,
+    "enable_S": false,
+    "enable_admission": false,
+    "enable_context_gate": false,
+    "enable_joint_arbitration": false,
+    "enable_retention": false,
+    "enable_trust_gate": false,
+    "force_no_memory": false,
+    "freeze_E_writes": false,
+    "freeze_F": false,
+    "freeze_S": false,
+    "restore_pre_event_state": false
+  },
+  "interventions": {
+    "component_swap_hash": "32507708876f0eb68e1c399bebcf85ef175c6c5a02ff05b77c7b4e1582fb89d0",
+    "donor_a_hash": "994c8ca4c60faa69c2ee112981ab982f34667fbaea6b355d0e481ec773314ceb",
+    "donor_b_hash": "c9c121c360cdaacf1b401681f94ec450af6fc72739508832878659387eb4fdeb",
+    "neutralize_hash": "ecc0504958479128a8019425d9ef9ec813256e741e28c361b4121805d60755ed",
+    "sham_hash": "26d9ebc287740735e28a595f45ffd9842fd1c44f54f841e53673e3027b53f9fa",
+    "slot_swap_hash": "3be8fa2cee643777ad093abbe302f2417bed8db7c624e4c12ed44fd95ba63861",
+    "wrong_donor_hash": "f3c17c0eda580a0d1fe33838d7c8d3b4f8eda15b924e84dbb7a4dbcadd2e0caf"
+  },
+  "live_census": {
+    "extras": {},
+    "hidden_carrier_scan": "PASS",
+    "lineage_parent_hash": "d19932708a269c01a9c663938d6ff7560611d70cba695bc57fa6a6e614a42e8a",
+    "logical_bytes_by_class": {
+      "E": 0,
+      "F": 0,
+      "R_state": 0,
+      "S": 0
+    },
+    "notes": "",
+    "present": {
+      "E": false,
+      "F": false,
+      "R_state": false,
+      "S": false
+    },
+    "schema_version": "0.1",
+    "serialized_bytes_by_class": {
+      "E": 0,
+      "F": 0,
+      "R_state": 0,
+      "S": 0,
+      "json": 297,
+      "safetensors": 0
+    },
+    "state_hash": "f2f4bf60619a1ffaf13764c517a38c8316551be9ac9dde0abc8ed22f6c3c1b1c",
+    "tensors": [],
+    "total_logical_bytes": 0,
+    "total_serialized_bytes": 297,
+    "transition_index": 1,
+    "undeclared": []
+  },
+  "logits_atol": 1e-05,
+  "logits_max_abs": 0.0,
+  "model": "tiny-gpt2-chassis",
+  "module_variants": {
+    "admission": "noop",
+    "consolidator": "noop",
+    "context": "noop",
+    "episodic": "noop",
+    "fast_plastic": "noop",
+    "governance": "noop",
+    "memory_interface": "noop",
+    "metadata": "noop",
+    "retention": "noop",
+    "router": "noop"
+  },
+  "optional_combinations": [
+    {
+      "combo": "empty",
+      "logical_bytes_by_class": {
+        "E": 0,
+        "F": 0,
+        "R_state": 0,
+        "S": 0
+      },
+      "present": {
+        "E": false,
+        "F": false,
+        "R_state": false,
+        "S": false
+      },
+      "state_hash": "d19932708a269c01a9c663938d6ff7560611d70cba695bc57fa6a6e614a42e8a",
+      "total_logical_bytes": 0,
+      "total_serialized_bytes": 297
+    },
+    {
+      "combo": "R",
+      "logical_bytes_by_class": {
+        "E": 0,
+        "F": 0,
+        "R_state": 40,
+        "S": 0
+      },
+      "present": {
+        "E": false,
+        "F": false,
+        "R_state": true,
+        "S": false
+      },
+      "state_hash": "d0b020bcb5269501fffbdfbb07c57b260c71736dea5fd489c3a742c5e07e39c0",
+      "total_logical_bytes": 40,
+      "total_serialized_bytes": 841
+    },
+    {
+      "combo": "F",
+      "logical_bytes_by_class": {
+        "E": 0,
+        "F": 392,
+        "R_state": 0,
+        "S": 0
+      },
+      "present": {
+        "E": false,
+        "F": true,
+        "R_state": false,
+        "S": false
+      },
+      "state_hash": "a5781d2f37dabdd4fae01524c9deb4c5dd3f565f9c24fef8e259ccb9d8531ea0",
+      "total_logical_bytes": 392,
+      "total_serialized_bytes": 1747
+    },
+    {
+      "combo": "F+R",
+      "logical_bytes_by_class": {
+        "E": 0,
+        "F": 392,
+        "R_state": 40,
+        "S": 0
+      },
+      "present": {
+        "E": false,
+        "F": true,
+        "R_state": true,
+        "S": false
+      },
+      "state_hash": "037eb975d68aeceba7062916c04e85bc98d6f8924fe65b203d2b632e24dd89e3",
+      "total_logical_bytes": 432,
+      "total_serialized_bytes": 2281
+    },
+    {
+      "combo": "S",
+      "logical_bytes_by_class": {
+        "E": 0,
+        "F": 0,
+        "R_state": 0,
+        "S": 32
+      },
+      "present": {
+        "E": false,
+        "F": false,
+        "R_state": false,
+        "S": true
+      },
+      "state_hash": "2b71b464755c81f357372fb6e71b0df39cbd71e142adca6881be04bc7e8b5a36",
+      "total_logical_bytes": 32,
+      "total_serialized_bytes": 578
+    },
+    {
+      "combo": "S+R",
+      "logical_bytes_by_class": {
+        "E": 0,
+        "F": 0,
+        "R_state": 40,
+        "S": 32
+      },
+      "present": {
+        "E": false,
+        "F": false,
+        "R_state": true,
+        "S": true
+      },
+      "state_hash": "46f645286d31c95f927daa1a630abad4a5608c0545d5008d3e2341c94bb7c546",
+      "total_logical_bytes": 72,
+      "total_serialized_bytes": 1112
+    },
+    {
+      "combo": "S+F",
+      "logical_bytes_by_class": {
+        "E": 0,
+        "F": 392,
+        "R_state": 0,
+        "S": 32
+      },
+      "present": {
+        "E": false,
+        "F": true,
+        "R_state": false,
+        "S": true
+      },
+      "state_hash": "bd0470ece5c30e224ab855075cdef776de9203b0e3541efcce98dab69a8c6001",
+      "total_logical_bytes": 424,
+      "total_serialized_bytes": 2018
+    },
+    {
+      "combo": "S+F+R",
+      "logical_bytes_by_class": {
+        "E": 0,
+        "F": 392,
+        "R_state": 40,
+        "S": 32
+      },
+      "present": {
+        "E": false,
+        "F": true,
+        "R_state": true,
+        "S": true
+      },
+      "state_hash": "ede95361ef5953b5c916d667bcee664b942062d8794dd52a4ef0bae22f49bc4f",
+      "total_logical_bytes": 464,
+      "total_serialized_bytes": 2552
+    },
+    {
+      "combo": "E",
+      "logical_bytes_by_class": {
+        "E": 416,
+        "F": 0,
+        "R_state": 0,
+        "S": 0
+      },
+      "present": {
+        "E": true,
+        "F": false,
+        "R_state": false,
+        "S": false
+      },
+      "state_hash": "0df4f385bd291adf32815939d1b0338a7f511275a77117aa03fbcce0a1a538c1",
+      "total_logical_bytes": 416,
+      "total_serialized_bytes": 1716
+    },
+    {
+      "combo": "E+R",
+      "logical_bytes_by_class": {
+        "E": 416,
+        "F": 0,
+        "R_state": 40,
+        "S": 0
+      },
+      "present": {
+        "E": true,
+        "F": false,
+        "R_state": true,
+        "S": false
+      },
+      "state_hash": "0c99fe26de6534b4aaaa366b90557d86d5e1dad7e7f0f71f1e5b0f28615794ee",
+      "total_logical_bytes": 456,
+      "total_serialized_bytes": 2250
+    },
+    {
+      "combo": "E+F",
+      "logical_bytes_by_class": {
+        "E": 416,
+        "F": 392,
+        "R_state": 0,
+        "S": 0
+      },
+      "present": {
+        "E": true,
+        "F": true,
+        "R_state": false,
+        "S": false
+      },
+      "state_hash": "2fe3b63cd30edb26818cd6df02f884446875a566220d5503d61d40e7e6a13655",
+      "total_logical_bytes": 808,
+      "total_serialized_bytes": 3156
+    },
+    {
+      "combo": "E+F+R",
+      "logical_bytes_by_class": {
+        "E": 416,
+        "F": 392,
+        "R_state": 40,
+        "S": 0
+      },
+      "present": {
+        "E": true,
+        "F": true,
+        "R_state": true,
+        "S": false
+      },
+      "state_hash": "350e3b76da6a0cbab67b9cb5ece80d3a3e5f3cbd54cfe5f20e0e9c1d609a6555",
+      "total_logical_bytes": 848,
+      "total_serialized_bytes": 3690
+    },
+    {
+      "combo": "E+S",
+      "logical_bytes_by_class": {
+        "E": 416,
+        "F": 0,
+        "R_state": 0,
+        "S": 32
+      },
+      "present": {
+        "E": true,
+        "F": false,
+        "R_state": false,
+        "S": true
+      },
+      "state_hash": "552673a18824d22f57f8508ae9e5e220c68e7358e75e8fb005a5e375cc755fba",
+      "total_logical_bytes": 448,
+      "total_serialized_bytes": 1987
+    },
+    {
+      "combo": "E+S+R",
+      "logical_bytes_by_class": {
+        "E": 416,
+        "F": 0,
+        "R_state": 40,
+        "S": 32
+      },
+      "present": {
+        "E": true,
+        "F": false,
+        "R_state": true,
+        "S": true
+      },
+      "state_hash": "693c90785c95b0e40f9e7d63ea4c4838e7ba37c4dc7fd111a50a01cf0b443600",
+      "total_logical_bytes": 488,
+      "total_serialized_bytes": 2521
+    },
+    {
+      "combo": "E+S+F",
+      "logical_bytes_by_class": {
+        "E": 416,
+        "F": 392,
+        "R_state": 0,
+        "S": 32
+      },
+      "present": {
+        "E": true,
+        "F": true,
+        "R_state": false,
+        "S": true
+      },
+      "state_hash": "ec7801f0b4e0abfd5ad3401351e40502aae45b503022d535fd6c48ba5b3485de",
+      "total_logical_bytes": 840,
+      "total_serialized_bytes": 3427
+    },
+    {
+      "combo": "E+S+F+R",
+      "logical_bytes_by_class": {
+        "E": 416,
+        "F": 392,
+        "R_state": 40,
+        "S": 32
+      },
+      "present": {
+        "E": true,
+        "F": true,
+        "R_state": true,
+        "S": true
+      },
+      "state_hash": "72009dd0f0dad6c969e730355b80ff741c0d4110e03ff48ba547e80ba1183a57",
+      "total_logical_bytes": 880,
+      "total_serialized_bytes": 3961
+    }
+  ],
+  "parameter_counts": {
+    "frozen": 3792,
+    "total": 3792,
+    "trainable": 0
+  },
+  "parent_hash": "d19932708a269c01a9c663938d6ff7560611d70cba695bc57fa6a6e614a42e8a",
+  "parent_pid": 5366,
+  "restored_state_hash": "f2f4bf60619a1ffaf13764c517a38c8316551be9ac9dde0abc8ed22f6c3c1b1c",
+  "sanitation": {
+    "destroyed": [
+      "P",
+      "W",
+      "past_key_values",
+      "token_history",
+      "workspace",
+      "write_proposal"
+    ],
+    "hidden_carriers_found": [],
+    "notes": "W/P/token history/ordinary KV/session carriers destroyed",
+    "ok": true,
+    "preserved": [
+      "canonical_state"
+    ]
+  },
+  "seed": 0,
+  "status": "PASS",
+  "trace": {
+    "child_hash": "f2f4bf60619a1ffaf13764c517a38c8316551be9ac9dde0abc8ed22f6c3c1b1c",
+    "feature_flags": {
+      "enable_Cpsi": false,
+      "enable_E": false,
+      "enable_F": false,
+      "enable_S": false,
+      "enable_admission": false,
+      "enable_context_gate": false,
+      "enable_joint_arbitration": false,
+      "enable_retention": false,
+      "enable_trust_gate": false,
+      "force_no_memory": false,
+      "freeze_E_writes": false,
+      "freeze_F": false,
+      "freeze_S": false,
+      "restore_pre_event_state": false
+    },
+    "hidden_carrier_scan": "PASS_declared_only",
+    "intervention_id": null,
+    "logical_bytes_by_class": {
+      "E": 0,
+      "F": 0,
+      "R_state": 0,
+      "S": 0
+    },
+    "parent_hash": "d19932708a269c01a9c663938d6ff7560611d70cba695bc57fa6a6e614a42e8a",
+    "process_id": 5366,
+    "read": {
+      "candidate_slots": [],
+      "candidate_sources": [],
+      "content_similarity": null,
+      "context_score": null,
+      "injection_layer": null,
+      "injection_strength": 0.0,
+      "null_score": 1.0,
+      "selected_slots": [],
+      "selected_source": "NONE",
+      "trust_score": 0.0
+    },
+    "sanitation_result": "PASS",
+    "serialized_bytes_by_class": {
+      "E": 0,
+      "F": 0,
+      "R_state": 0,
+      "S": 0,
+      "json": 0,
+      "safetensors": 0
+    },
+    "write": {
+      "admission_score": null,
+      "candidate_k_present": false,
+      "candidate_v_present": false,
+      "cpsi_delta": 0.0,
+      "gate_values": [],
+      "retention_score": null,
+      "selected_slots": [],
+      "untouched_slot_checksum": null
+    }
+  },
+  "wall_time_s": 2.3384942910001882,
+  "work_package": "F01",
+  "worker_pid": 5368,
+  "worker_wall_time_s": 2.297824458999912
+}

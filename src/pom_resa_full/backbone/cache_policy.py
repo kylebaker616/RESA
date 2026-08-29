@@ -12,7 +12,7 @@ from typing import Any
 
 from pom_resa_full.errors import ScientificPathCacheError
 
-_FORBIDDEN_CACHE_KEYS = frozenset(
+FORBIDDEN_CACHE_KEYS = frozenset(
     {
         "past_key_values",
         "past_key_value",
@@ -28,7 +28,7 @@ def scientific_forward_kwargs(**kwargs: Any) -> dict[str, Any]:
     """Return decoder kwargs that fail closed if a cache is requested."""
     if kwargs.get("use_cache", False):
         raise ScientificPathCacheError("scientific path requires use_cache=False")
-    for key in _FORBIDDEN_CACHE_KEYS:
+    for key in FORBIDDEN_CACHE_KEYS:
         value = kwargs.get(key)
         if value is not None:
             raise ScientificPathCacheError(
@@ -52,6 +52,6 @@ def assert_no_kv_in_outputs(outputs: Any, *, context: str = "forward") -> None:
 
 def assert_no_session_carriers(namespace: Mapping[str, Any]) -> None:
     """Fail closed if a Python/session namespace retains hidden sequence state."""
-    for key in _FORBIDDEN_CACHE_KEYS:
+    for key in FORBIDDEN_CACHE_KEYS:
         if namespace.get(key) is not None:
             raise ScientificPathCacheError(f"session carrier {key!r} is not reset")

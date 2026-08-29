@@ -1,0 +1,36 @@
+{
+  "commands": [
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    {
+      "command": "uv run ruff format --check .",
+      "exit_code": 0,
+      "result": "94 files already formatted"
+    },
+    {
+      "command": "uv run mypy src",
+      "exit_code": 0,
+      "result": "Success: no issues found in 60 source files"
+    },
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "result": "64 passed"
+    },
+    {
+      "accelerator_time_s": 0.0,
+      "charged_cost_usd": 0.0,
+      "command": "uv run python -m pom_resa_full chassis-fresh-restore --config configs/resa_full/chassis.yaml --out artifacts/resa_full/F01",
+      "device": "cpu",
+      "dtype": "float32",
+      "exit_code": 0,
+      "model": "tiny-gpt2-chassis",
+      "result": "no-op chassis fresh-process restore PASS; logits max_abs=0.0; logical bytes=0; serialized=297",
+      "wall_time_s": 2.338494
+    }
+  ],
+  "starting_commit": "e4d0cfcffb0c6845b5937802dfca4c8478602940"
+}

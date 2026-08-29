@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "bytes": 1029,
+      "git_tracked": true,
+      "path": "configs/resa_full/chassis.yaml",
+      "sha256": "2abbbbe25e68a11360080ac0186b21cbcc4269b5b9e5b6326e4e904906dfa2ad"
+    },
+    {
+      "bytes": 7443,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F01/state_census.json",
+      "sha256": "15e76d0802d292b35f4029153272a24cf466236633290a104b2a3b2a3f74ae7f"
+    },
+    {
+      "bytes": 2150,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F01/fresh_restore_report.md",
+      "sha256": "517db33752109d8d577942ba686be61e69e4645b61db7d3e2f1399ef63916d5d"
+    },
+    {
+      "bytes": 11661,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F01/fresh_restore.json",
+      "sha256": "1aa0d077cbd1fd97d31094ee6ed6a4d52cbd2265d42baff11671bf224664e8bc"
+    },
+    {
+      "bytes": 291,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F01/quality_gates.txt",
+      "sha256": "d3bfd1a852b68bebb78660ef5b37f746e269dca5f46916d3047c5f8bccb2567e"
+    },
+    {
+      "bytes": 1374,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/resource_ledger.json",
+      "sha256": "15f73e1fe4b5a9520a1c8ca643c50093d39c95a213fb33a52220b5c1507c3b69"
+    }
+  ],
+  "schema_version": "0.1",
+  "work_package": "F01"
+}

@@ -36,6 +36,49 @@ def _cmd_benchmark(args: argparse.Namespace) -> int:
     return bench_main(argv)
 
 
+def _cmd_chassis_fresh_restore(args: argparse.Namespace) -> int:
+    from pom_resa_full.f01_runner import run_f01
+
+    run_f01(config_path=Path(args.config), out_dir=Path(args.out), persist_ledger=True)
+    return 0
+
+
+def _cmd_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.config import load_chassis_config
+    from pom_resa_full.f01_runner import restore_worker_main
+
+    config = load_chassis_config(Path(args.config))
+    restore_worker_main(Path(args.snapshot), Path(args.out), config)
+    return 0
+
+
+def _cmd_intervene(args: argparse.Namespace) -> int:
+    from pom_resa_full.interventions.whole_state import (
+        apply_wrong_donor,
+        neutralize_state,
+        sham_restore,
+    )
+    from pom_resa_full.state.hashing import hash_state
+    from pom_resa_full.state.serializer import load_state, save_state
+
+    recipient = load_state(Path(args.recipient))
+    if args.mode == "neutralize":
+        result = neutralize_state(recipient)
+    elif args.mode == "sham":
+        result = sham_restore(recipient, sham_pair_id=args.sham_pair_id)
+    elif args.mode == "wrong-donor":
+        if not args.donor:
+            raise ResaFullError("wrong-donor requires --donor")
+        donor = load_state(Path(args.donor))
+        result = apply_wrong_donor(recipient, donor)
+    else:
+        raise ResaFullError(f"unknown intervention mode {args.mode!r}")
+    save_state(result, Path(args.out))
+    json.dump({"ok": True, "state_hash": hash_state(result)}, sys.stdout)
+    sys.stdout.write("\n")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="resa-full")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -52,6 +95,38 @@ def build_parser() -> argparse.ArgumentParser:
     bench_p = sub.add_parser("benchmark", help="Frozen-forward + sidecar-gradient benchmark")
     bench_p.add_argument("--config", default=None)
     bench_p.set_defaults(func=_cmd_benchmark)
+
+    from pom_resa_full.paths import artifacts_dir, repo_root
+
+    restore_p = sub.add_parser(
+        "chassis-fresh-restore",
+        help="No-op chassis save/kill/restore across a process boundary",
+    )
+    restore_p.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "chassis.yaml"),
+    )
+    restore_p.add_argument("--out", default=str(artifacts_dir() / "F01"))
+    restore_p.set_defaults(func=_cmd_chassis_fresh_restore)
+
+    worker_p = sub.add_parser("restore-worker", help="Internal fresh-process restore worker")
+    worker_p.add_argument("--snapshot", required=True)
+    worker_p.add_argument("--out", required=True)
+    worker_p.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "chassis.yaml"),
+    )
+    worker_p.set_defaults(func=_cmd_restore_worker)
+
+    intervene_p = sub.add_parser(
+        "intervene", help="Whole-state neutralize / wrong-donor / sham plumbing"
+    )
+    intervene_p.add_argument("--mode", required=True, choices=("neutralize", "wrong-donor", "sham"))
+    intervene_p.add_argument("--recipient", required=True)
+    intervene_p.add_argument("--donor", default=None)
+    intervene_p.add_argument("--out", required=True)
+    intervene_p.add_argument("--sham-pair-id", default="sham-default")
+    intervene_p.set_defaults(func=_cmd_intervene)
     return parser
 
 

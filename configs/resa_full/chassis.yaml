@@ -1,0 +1,63 @@
+schema_version: "0.1"
+track: resa-full
+work_package: F01
+
+backbone:
+  kind: tiny_gpt2
+  n_layer: 1
+  n_head: 2
+  n_embd: 16
+  vocab_size: 64
+  n_positions: 32
+  n_inner: 32
+  frozen: true
+  scientific_use_cache: false
+  seed: 0
+  model_id: tiny-gpt2-chassis
+  revision: local-untrained
+  dtype: float32
+  device: cpu
+
+episodic:
+  n_slots: 32
+  key_dim: 64
+  value_dim: 128
+  dtype: float32
+
+context:
+  hidden_dim: 32
+  dtype: float32
+
+fast_plastic:
+  n_layers: 1
+  rank: 8
+  hidden_dim: 16
+  dtype: float32
+
+controller:
+  hidden_dim: 16
+  dtype: float32
+
+flags:
+  enable_E: false
+  enable_Cpsi: false
+  enable_S: false
+  enable_context_gate: false
+  enable_trust_gate: false
+  enable_admission: false
+  enable_retention: false
+  enable_F: false
+  enable_joint_arbitration: false
+  force_no_memory: false
+  freeze_E_writes: false
+  freeze_S: false
+  freeze_F: false
+  restore_pre_event_state: false
+
+restore_tolerance:
+  logits_max_abs: 1.0e-5
+  logits_rtol: 0.0
+  state_bytes_must_match: true
+
+external_archive:
+  enabled: false

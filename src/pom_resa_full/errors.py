@@ -29,3 +29,23 @@ class BudgetExceededError(ResaFullError):
 
 class InvalidConfigError(ResaFullError):
     """Raised when a configuration combination is illegal."""
+
+
+class CanonicalStateError(ResaFullError):
+    """Raised when canonical state is incomplete, corrupt, or undeclared."""
+
+
+class UnknownStateFieldError(CanonicalStateError):
+    """Raised when serialize/restore encounters a field outside the schema."""
+
+
+class HiddenCarrierError(CanonicalStateError):
+    """Raised when sanitation finds an undeclared trajectory carrier."""
+
+
+class RestoreMismatchError(CanonicalStateError):
+    """Raised when fresh-process restore diverges beyond declared tolerance."""
+
+
+class ModuleNotActivatedError(InvalidConfigError):
+    """Raised when a capability flag is ON but the module is not yet implemented."""
