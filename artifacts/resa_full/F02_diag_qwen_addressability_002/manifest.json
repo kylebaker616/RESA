@@ -1,0 +1,104 @@
+{
+  "d02_classification": "ADDRESSABILITY_FAILURE",
+  "diagnostic": "D02",
+  "f02_qwen_status_unchanged": "FAIL",
+  "files": [
+    {
+      "bytes": 4701,
+      "git_tracked": true,
+      "path": "docs/resa_full/DR-2026-08-29-RESA-FULL-003_O1_Semantics_and_Addressability_Diagnosis.md",
+      "sha256": "a5336cda28d40f110d51a095ca81ac3446f52b25d619b4699f21818774cbe127"
+    },
+    {
+      "bytes": 2815,
+      "git_tracked": true,
+      "path": "configs/resa_full/frozen_reader_qwen06b.yaml",
+      "sha256": "9f104c69ba0738f10292e9c439e16ae1e81f663123aba904967964056c0a1146"
+    },
+    {
+      "bytes": 68865,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_addressability_002/summary.json",
+      "sha256": "9142a1ece9e1a76a97572de6e58042f7027edbf01efdf627e46a97f1fa751df7"
+    },
+    {
+      "bytes": 38557,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_addressability_002/true_single_o1.json",
+      "sha256": "f8962be38b0fad67eeb77f15c58352afd82d2ed1024fcb52abe78d4cb3ca0d37"
+    },
+    {
+      "bytes": 3566,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_addressability_002/correct_slot_bypass.json",
+      "sha256": "0313f7c89c82f57522212a625edf8777155b58d40e4519763fd41925b32d264e"
+    },
+    {
+      "bytes": 16929,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_addressability_002/read_distribution.json",
+      "sha256": "8f67dd223c15823c3b70f0c98f08fb23f7a78389d74589d312b117711e447bf9"
+    },
+    {
+      "bytes": 1990,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_addressability_002/o2_reference.json",
+      "sha256": "a448bd0132282cf43f610e3a1e7358ef74889d738161ba9af72c9a415c2da06a"
+    },
+    {
+      "bytes": 1184,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_addressability_002/invariants.json",
+      "sha256": "533ce8319b552896b0ca7040ff319dc69b0785d614a80cf7d3c637d170258582"
+    },
+    {
+      "bytes": 13602,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_addressability_002/oracle_selectivity.csv",
+      "sha256": "76230af005c67ee01036b5e44882e0fcd4001137829d8c1cde5923e0aee75d87"
+    },
+    {
+      "bytes": 21238,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_addressability_002/slot_swap_matrix.csv",
+      "sha256": "aaa6010415376acd4b10caaee4b5c478a56dffca4bc1a9a663cb6fd68c9f1f30"
+    },
+    {
+      "bytes": 186,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_addressability_002/quality_gates.txt",
+      "sha256": "397e0ba07e6df981068015d6c857347618efce2cb5152ae763f277da4c973447"
+    },
+    {
+      "bytes": 816,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_addressability_002/command_log.json",
+      "sha256": "9a31c489c606c1df8055c33738a0c7ef04049fae9274d77fc3d6f82f13bbd389"
+    },
+    {
+      "bytes": 5776,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_qwen06b/summary.json",
+      "sha256": "da2621c261ee3847ee2329fe5c2369decf5675462f65ab99ec46326c00fccd1a"
+    },
+    {
+      "bytes": 1281,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_qwen06b/key_geometry.json",
+      "sha256": "25033fa502285291db70995f5d1668c5c899c5d6ca6bbdb82bb6240e6dde1c36"
+    },
+    {
+      "bytes": 27273,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_injection_001/summary.json",
+      "sha256": "e1380c48693dd96fe8112872b0c050b93b2cefaa0600561225664f1fbd05b3cc"
+    },
+    {
+      "bytes": 5383,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02/summary.json",
+      "sha256": "a87b79acad8914aaabd8ff50e360513f1e933e611743314a03bba68d3478ac75"
+    }
+  ],
+  "work_package": "F02"
+}

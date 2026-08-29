@@ -99,6 +99,24 @@ def build_oracle_episodic(
     return EpisodicState(keys=keys, values=values, occupancy=occupancy, strength=strength)
 
 
+def isolate_occupied_slot(episodic: EpisodicState, slot: int) -> EpisodicState:
+    """Canonical E with exactly one occupied K/V; other slots zeroed and unoccupied."""
+    n = int(episodic.occupancy.numel())
+    if slot < 0 or slot >= n:
+        raise InvalidConfigError(f"slot {slot} out of range")
+    if float(episodic.occupancy[slot].item()) <= 0.0:
+        raise InvalidConfigError(f"slot {slot} is not occupied in the source bank")
+    keys = torch.zeros_like(episodic.keys)
+    values = torch.zeros_like(episodic.values)
+    occupancy = torch.zeros_like(episodic.occupancy)
+    strength = torch.zeros_like(episodic.strength)
+    keys[slot] = episodic.keys[slot]
+    values[slot] = episodic.values[slot]
+    occupancy[slot] = 1.0
+    strength[slot] = 1.0
+    return EpisodicState(keys=keys, values=values, occupancy=occupancy, strength=strength)
+
+
 def oracle_state_from_e(
     episodic: EpisodicState, *, work_package: str = "F02"
 ) -> IntegratedMemoryState:

@@ -1,0 +1,29 @@
+{
+  "backbone_frozen": true,
+  "bypass_is_not_candidate": true,
+  "canonical_e_logical_bytes": 65600,
+  "confirmatory_not_opened": true,
+  "enable_Cpsi": false,
+  "enable_E": false,
+  "enable_F": false,
+  "enable_S": false,
+  "engineering_holdout_not_opened": true,
+  "frozen": 596049920,
+  "hidden_carriers": [],
+  "injection_layer": -1,
+  "p_sep_enabled": false,
+  "past_key_values": null,
+  "prior_evidence_unchanged": true,
+  "prior_hashes": {
+    "artifacts/resa_full/F02/summary.json": "a87b79acad8914aaabd8ff50e360513f1e933e611743314a03bba68d3478ac75",
+    "artifacts/resa_full/F02_diag_qwen_injection_001/summary.json": "e1380c48693dd96fe8112872b0c050b93b2cefaa0600561225664f1fbd05b3cc",
+    "artifacts/resa_full/F02_qwen06b/key_geometry.json": "25033fa502285291db70995f5d1668c5c899c5d6ca6bbdb82bb6240e6dde1c36",
+    "artifacts/resa_full/F02_qwen06b/summary.json": "da2621c261ee3847ee2329fe5c2369decf5675462f65ab99ec46326c00fccd1a",
+    "configs/resa_full/frozen_reader_qwen06b.yaml": "9f104c69ba0738f10292e9c439e16ae1e81f663123aba904967964056c0a1146"
+  },
+  "sanitation_ok": true,
+  "softmax_temperature": 0.1,
+  "trainable": 0,
+  "use_cache": false,
+  "value_scale": 50.0
+}

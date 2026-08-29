@@ -1,0 +1,29 @@
+{
+  "commands": [
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run ruff format --check .",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run mypy src",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "result": "93 passed"
+    },
+    {
+      "command": "uv run python -m pom_resa_full diagnose-addressability --config configs/resa_full/frozen_reader_qwen06b.yaml --out artifacts/resa_full/F02_diag_qwen_addressability_002",
+      "exit_code": 0,
+      "result": "D02 ok; f02_status_unchanged=FAIL; selective_pass_claimed=false; d02_classification=ADDRESSABILITY_FAILURE; wall_time_s=34.21896229199956"
+    }
+  ],
+  "diagnostic": "D02",
+  "f02_qwen_status_unchanged": "FAIL",
+  "work_package": "F02"
+}

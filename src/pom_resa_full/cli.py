@@ -79,6 +79,25 @@ def _cmd_diagnose_injection(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_diagnose_addressability(args: argparse.Namespace) -> int:
+    from pom_resa_full.f02_diag_d02 import run_d02
+
+    summary = run_d02(config_path=Path(args.config), out_dir=Path(args.out))
+    json.dump(
+        {
+            "ok": True,
+            "diagnostic": "D02",
+            "f02_status_unchanged": "FAIL",
+            "selective_pass_claimed": False,
+            "d02_classification": summary["d02_classification"],
+            "wall_time_s": summary["wall_time_s"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_intervene(args: argparse.Namespace) -> int:
     from pom_resa_full.interventions.whole_state import (
         apply_wrong_donor,
@@ -169,6 +188,20 @@ def build_parser() -> argparse.ArgumentParser:
         default=str(artifacts_dir() / "F02_diag_qwen_injection_001"),
     )
     diag_p.set_defaults(func=_cmd_diagnose_injection)
+
+    addr_p = sub.add_parser(
+        "diagnose-addressability",
+        help="F02-D02 true single-memory O1 and addressability autopsy (does not change F02)",
+    )
+    addr_p.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "frozen_reader_qwen06b.yaml"),
+    )
+    addr_p.add_argument(
+        "--out",
+        default=str(artifacts_dir() / "F02_diag_qwen_addressability_002"),
+    )
+    addr_p.set_defaults(func=_cmd_diagnose_addressability)
 
     intervene_p = sub.add_parser(
         "intervene", help="Whole-state neutralize / wrong-donor / sham plumbing"

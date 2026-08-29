@@ -1,0 +1,65 @@
+[
+  {
+    "classification": "INJECTION_FAILURE",
+    "erased_accuracy": 0.0,
+    "intact_accuracy": 0.125,
+    "interface": "gated_residual",
+    "o1_historical_8slot": {
+      "force_no_memory_id": "force-no-memory:185e458146c801e6",
+      "interface": "gated_residual",
+      "logprob_lift": -28.97475814819336,
+      "passed": false,
+      "with_memory_correct": false,
+      "with_memory_logprob": -39.98828125,
+      "with_memory_predicted": 30,
+      "without_memory_logprob": -11.01352310180664,
+      "without_memory_predicted": 9
+    },
+    "permuted_accuracy": 0.125,
+    "random_accuracy": 0.0,
+    "swap_ok": false,
+    "wrong_donor_accuracy": 0.125
+  },
+  {
+    "classification": "INJECTION_FAILURE",
+    "erased_accuracy": 0.0,
+    "intact_accuracy": 0.25,
+    "interface": "cross_attention",
+    "o1_historical_8slot": {
+      "force_no_memory_id": "force-no-memory:185e458146c801e6",
+      "interface": "cross_attention",
+      "logprob_lift": -28.97475814819336,
+      "passed": false,
+      "with_memory_correct": false,
+      "with_memory_logprob": -39.98828125,
+      "with_memory_predicted": 30,
+      "without_memory_logprob": -11.01352310180664,
+      "without_memory_predicted": 9
+    },
+    "permuted_accuracy": 0.125,
+    "random_accuracy": 0.0,
+    "swap_ok": false,
+    "wrong_donor_accuracy": 0.125
+  },
+  {
+    "classification": "INJECTION_FAILURE",
+    "erased_accuracy": 0.0,
+    "intact_accuracy": 0.0,
+    "interface": "kv_prefix",
+    "o1_historical_8slot": {
+      "force_no_memory_id": "force-no-memory:185e458146c801e6",
+      "interface": "kv_prefix",
+      "logprob_lift": -3.7552309036254883,
+      "passed": false,
+      "with_memory_correct": false,
+      "with_memory_logprob": -14.768754005432129,
+      "with_memory_predicted": 8,
+      "without_memory_logprob": -11.01352310180664,
+      "without_memory_predicted": 9
+    },
+    "permuted_accuracy": 0.0,
+    "random_accuracy": 0.0,
+    "swap_ok": false,
+    "wrong_donor_accuracy": 0.0
+  }
+]
