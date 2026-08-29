@@ -35,7 +35,11 @@ from pom_resa_full.state.census import census_state
 from pom_resa_full.state.hashing import hash_state
 from pom_resa_full.state.schema import IntegratedMemoryState
 from pom_resa_full.telemetry.artifact_manifest import file_record, write_json, write_manifest
-from pom_resa_full.telemetry.resource_ledger import ResourceLedger, SpendEntry
+from pom_resa_full.telemetry.resource_ledger import (
+    ResourceLedger,
+    load_provider_quote,
+    scientific_spend_entry,
+)
 from pom_resa_full.training.curriculum import (
     PersistenceEpisode,
     assert_dev_holdout_disjoint,
@@ -441,15 +445,13 @@ def run_f03(
     write_json(out / "key_geometry.json", geometry)
 
     if persist_ledger:
+        quote = load_provider_quote()
         ResourceLedger().record(
-            SpendEntry(
+            scientific_spend_entry(
+                quote,
                 work_package="F03",
                 description="sparse episodic E training + held-out eval",
-                provider="local",
-                gpu_name=cfg.chassis.backbone.device,
                 accelerator_hours=wall / 3600.0,
-                quoted_usd_per_hour=0.0,
-                charged_usd=0.0,
                 peak_vram_bytes=peak,
                 throughput_tokens_per_s=0.0,
             )

@@ -1,0 +1,72 @@
+{
+  "canonical_E_logical_bytes": 262400,
+  "canonical_E_serialized_bytes": 262704,
+  "canonical_e_provenance": "exact_copy_of_original_PASS_snapshot",
+  "canonical_state_hash": "c0671e9628bc28060f27e0639f26ba297a3658b99583877112dc9a32201598f8",
+  "canonical_state_json_sha256": "e914846960245e44cdb5e4ea6142aa9b1543e53e528db8ae1a4b433e221bb9d6",
+  "canonical_state_tensors_sha256": "d9252813ce6d8b0a875a378f3524d94c7b6a1a5591dc4f79312b19b70cca8296",
+  "checkpoint_name": "F03_E_only_v1",
+  "exact_original_router_identity_established": false,
+  "f02_r01_reader_config_sha256": "5d267fd6042e4e070f4cc7511acf026b770540dae42608420dca4ad052379fb3",
+  "frozen_reader": "gated_residual+cosine_top1_v1",
+  "historical_heldout_binding_csv_sha256": "ff3dbcad5a01f06ecd04c45cdd38f8cb28c40d5798a9f8564d7abbbb3df76fdf",
+  "historical_heldout_excerpt": [
+    "n_bindings,variant,seed,sparse_e,gmem,no_state,erased,random,wrong_valid_donor,full_context_ceiling,n",
+    "1,plain,1227328287,1.0,1.0,0.0,0.0,0.0,1.0,0.0,1",
+    "2,plain,3300541883,1.0,1.0,0.0,0.0,0.0,0.0,0.0,2",
+    "4,plain,2383859948,1.0,1.0,0.0,0.0,0.0,0.0,0.25,4",
+    "8,plain,4265522802,1.0,1.0,0.0,0.0,0.0,0.0,0.125,8",
+    "16,plain,215113517,1.0,1.0,0.0,0.0,0.0,0.0,0.0625,16",
+    "32,plain,957995569,1.0,1.0,0.0,0.0,0.0,0.0,0.09375,32"
+  ],
+  "model_id": "Qwen/Qwen3-0.6B",
+  "original_snapshot_audit_recoverable": {
+    "A_canonical_E_trajectory_state": true,
+    "B_sparse_router_trainable_weights": false,
+    "C_reader_configuration": false,
+    "D_writer_configuration": false,
+    "E_qwen_model_revision_identity": false,
+    "F_optimizer_state": false,
+    "G_rng_state": false
+  },
+  "originating_f03_implementation_commit": "8ad06267b95fcae199f306a363de14475e9e782f",
+  "originating_f03_report_commit": "67555b5c5e8493d29372248be582035c5a1d3c61",
+  "phase_e_config_sha256": "56995ef4647ddc306a9a1986898e0ed5c60b457da19cb80c69987df3d9935a81",
+  "reader_parameter_count": 0,
+  "regression_rows": [
+    {
+      "accuracy": 1.0,
+      "n": 1,
+      "n_bindings": 1,
+      "variant": "plain"
+    },
+    {
+      "accuracy": 1.0,
+      "n": 4,
+      "n_bindings": 4,
+      "variant": "plain"
+    },
+    {
+      "accuracy": 1.0,
+      "n": 8,
+      "n_bindings": 8,
+      "variant": "plain"
+    }
+  ],
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "scientific_use_cache": false,
+  "sparse_router_architecture": {
+    "class": "IndependentScoreTopKRouter",
+    "hidden_dim": 1024,
+    "layer": "Linear(1024, 32)",
+    "n_slots": 32,
+    "top_k": 1,
+    "trainable_parameters": 32800,
+    "variant": "independent_topk"
+  },
+  "static_module_hashes": {
+    "sparse_router.safetensors": "b4b3a7021e08c0be06cf0393315b6d36aa865c8b436d07d704e6a0c1b236f1e2"
+  },
+  "static_router_provenance": "later_deterministic_rematerialization",
+  "work_package": "F03"
+}

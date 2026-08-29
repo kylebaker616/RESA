@@ -17,6 +17,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from pom_resa_full.errors import BudgetExceededError, InvalidConfigError
 from pom_resa_full.paths import artifacts_dir, repo_root
 from pom_resa_full.telemetry.artifact_manifest import write_json
@@ -61,6 +63,24 @@ STAGE_PROVISIONAL_ACCEL_HOURS = {
     "E": 300.0,
 }
 
+ENTRY_KIND_SCIENTIFIC = "scientific"
+ENTRY_KIND_ACCOUNTING = "accounting_reconciliation"
+CHARGED_STATUS_FINAL = "final"
+CHARGED_STATUS_PENDING = "pending_user_observed_billing"
+CHARGED_STATUS_NOT_APPORTIONED = "not_apportioned"
+LOCAL_PROVIDER_NAMES = frozenset({"local", "none", ""})
+
+
+@dataclass(frozen=True)
+class ProviderQuote:
+    """Declared execution provider. Rented quotes must not collapse to local/$0."""
+
+    name: str
+    gpu_name: str
+    quoted_usd_per_hour: float
+    rented: bool
+    rate_source: str = ""
+
 
 @dataclass(frozen=True)
 class SpendEntry:
@@ -77,6 +97,8 @@ class SpendEntry:
     review_authorization: bool = False
     hard_stop_authorization: bool = False
     recorded_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
+    entry_kind: str = ENTRY_KIND_SCIENTIFIC
+    charged_usd_status: str = CHARGED_STATUS_FINAL
 
 
 @dataclass
@@ -130,6 +152,117 @@ def estimate_stage_hours_from_rate(quoted_usd_per_hour: float, stage: str) -> di
         "provisional_accel_hours": provisional,
         "binding_accel_hours": binding,
     }
+
+
+def provider_quote_path() -> Path:
+    return repo_root() / "configs" / "resa_full" / "resource_provider.yaml"
+
+
+def baseline_provider_path() -> Path:
+    return repo_root() / "configs" / "resa_full" / "resource_baseline.yaml"
+
+
+def load_provider_quote(path: Path | None = None) -> ProviderQuote:
+    """Load the declared execution provider. Prefer live pin over F00 baseline."""
+    target = path or provider_quote_path()
+    if not target.is_file():
+        target = baseline_provider_path()
+    loaded = yaml.safe_load(target.read_text(encoding="utf-8"))
+    if not isinstance(loaded, dict):
+        raise InvalidConfigError(f"provider config {target} is not a mapping")
+    raw = loaded.get("provider", loaded)
+    if not isinstance(raw, dict):
+        raise InvalidConfigError("provider config missing provider mapping")
+    name = str(raw.get("name", "local"))
+    rented_raw = raw.get("rented")
+    rented = (
+        bool(rented_raw)
+        if rented_raw is not None
+        else name.strip().lower() not in LOCAL_PROVIDER_NAMES
+    )
+    quoted = float(raw.get("quoted_usd_per_hour", 0.0))
+    return ProviderQuote(
+        name=name,
+        gpu_name=str(raw.get("gpu_name", "")),
+        quoted_usd_per_hour=quoted,
+        rented=rented,
+        rate_source=str(raw.get("rate_source", "")),
+    )
+
+
+def assert_rented_provider_not_silent_local(
+    quote: ProviderQuote, *, provider: str, quoted_usd_per_hour: float
+) -> None:
+    """Fail closed when a rented quote would be recorded as local / $0/h."""
+    if not quote.rented:
+        return
+    if provider.strip().lower() in LOCAL_PROVIDER_NAMES:
+        raise InvalidConfigError(
+            f"rented provider {quote.name!r} forbids recording provider={provider!r}"
+        )
+    if quoted_usd_per_hour == 0.0:
+        raise InvalidConfigError(
+            f"rented provider {quote.name!r} forbids recording quoted_usd_per_hour=0"
+        )
+
+
+def scientific_spend_entry(
+    quote: ProviderQuote,
+    *,
+    work_package: str,
+    description: str,
+    accelerator_hours: float,
+    peak_vram_bytes: int = 0,
+    throughput_tokens_per_s: float = 0.0,
+    failed_run: bool = False,
+    gpu_name: str | None = None,
+    charged_usd: float = 0.0,
+    charged_usd_status: str = CHARGED_STATUS_NOT_APPORTIONED,
+) -> SpendEntry:
+    """Build a scientific run entry that cannot silently default a rental to local/$0."""
+    provider = quote.name
+    quoted = quote.quoted_usd_per_hour
+    assert_rented_provider_not_silent_local(quote, provider=provider, quoted_usd_per_hour=quoted)
+    status = CHARGED_STATUS_FINAL if not quote.rented else charged_usd_status
+    return SpendEntry(
+        work_package=work_package,
+        description=description,
+        provider=provider,
+        gpu_name=gpu_name if gpu_name is not None else quote.gpu_name,
+        accelerator_hours=accelerator_hours,
+        quoted_usd_per_hour=quoted,
+        charged_usd=charged_usd,
+        peak_vram_bytes=peak_vram_bytes,
+        throughput_tokens_per_s=throughput_tokens_per_s,
+        failed_run=failed_run,
+        entry_kind=ENTRY_KIND_SCIENTIFIC,
+        charged_usd_status=status,
+    )
+
+
+def accounting_spend_entry(
+    *,
+    work_package: str,
+    description: str,
+    provider: str,
+    gpu_name: str,
+    quoted_usd_per_hour: float,
+    charged_usd: float,
+) -> SpendEntry:
+    """Pod/allocation billing that must not inflate accelerator-active hours."""
+    if charged_usd < 0:
+        raise InvalidConfigError("accounting charged_usd must be >= 0")
+    return SpendEntry(
+        work_package=work_package,
+        description=description,
+        provider=provider,
+        gpu_name=gpu_name,
+        accelerator_hours=0.0,
+        quoted_usd_per_hour=quoted_usd_per_hour,
+        charged_usd=charged_usd,
+        entry_kind=ENTRY_KIND_ACCOUNTING,
+        charged_usd_status=CHARGED_STATUS_FINAL,
+    )
 
 
 class ResourceLedger:
@@ -191,6 +324,11 @@ class ResourceLedger:
             )
 
     def record(self, entry: SpendEntry, *, persist: bool = True) -> LedgerState:
+        if entry.entry_kind == ENTRY_KIND_ACCOUNTING and entry.accelerator_hours != 0.0:
+            raise InvalidConfigError(
+                "accounting_reconciliation entries must use accelerator_hours=0; "
+                "do not add Pod allocation duration to scientific accelerator-active hours"
+            )
         self._enforce(entry)
         if entry.review_authorization:
             self.state.review_authorized = True
@@ -198,7 +336,8 @@ class ResourceLedger:
             self.state.hard_stop_authorized = True
         self.state.entries.append(asdict(entry))
         self.state.cumulative_rental_usd += entry.charged_usd
-        self.state.cumulative_accelerator_hours += entry.accelerator_hours
+        if entry.entry_kind != ENTRY_KIND_ACCOUNTING:
+            self.state.cumulative_accelerator_hours += entry.accelerator_hours
         if entry.failed_run:
             self.state.failed_run_usd += entry.charged_usd
         if persist:
@@ -206,9 +345,10 @@ class ResourceLedger:
         return self.state
 
     def as_dict(self) -> dict[str, Any]:
+        rental = self.state.cumulative_rental_usd
         return {
             "entries": self.state.entries,
-            "cumulative_rental_usd": self.state.cumulative_rental_usd,
+            "cumulative_rental_usd": rental,
             "cumulative_accelerator_hours": self.state.cumulative_accelerator_hours,
             "failed_run_usd": self.state.failed_run_usd,
             "review_authorized": self.state.review_authorized,
@@ -216,7 +356,9 @@ class ResourceLedger:
             "active_hard_ceiling_usd": HARD_STOP_USD,
             "review_ceiling_usd": REVIEW_USD,
             "stage_a_ceiling_usd": STAGE_A_USD,
-            "remaining_to_hard_stop_usd": HARD_STOP_USD - self.state.cumulative_rental_usd,
+            "stage_b_ceiling_usd": STAGE_B_USD,
+            "remaining_stage_b_usd": STAGE_B_USD - rental,
+            "remaining_to_hard_stop_usd": HARD_STOP_USD - rental,
         }
 
     def save(self) -> None:

@@ -1,0 +1,15 @@
+# Live Stage B execution provider pin. Does not overwrite F00 resource_baseline.yaml.
+# Per-run charged USD is not invented from accelerator-active seconds: RunPod bills
+# allocated Pod time (setup, downloads, tests, idle, and training).
+track: resa-full
+schema_version: "0.1"
+
+provider:
+  name: RunPod
+  gpu_name: NVIDIA GeForce RTX 4090
+  quoted_usd_per_hour: 0.74
+  rented: true
+  rate_source: >-
+    RunPod quoted GPU rate shown at F03 deployment. Observed Pod spend through
+    F03 review is recorded as an accounting_reconciliation entry, not as
+    hours * rate.

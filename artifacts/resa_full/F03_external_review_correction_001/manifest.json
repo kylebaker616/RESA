@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "bytes": 3986,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03_external_review_correction_001/resource_ledger_pre_correction.json",
+      "sha256": "9ee9e5604914ca22a6119bb910847aaa1fb2f86088106cdb4fb758336f80a856"
+    },
+    {
+      "bytes": 2709,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03_external_review_correction_001/snapshot_audit.json",
+      "sha256": "9cbede6ba50e1cfd7d69282522fdad978269f66bed050b09f69ff0cc073f09eb"
+    },
+    {
+      "bytes": 1648,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03_external_review_correction_001/checkpoint_manifest.json",
+      "sha256": "191671ceeb980984d321feed99845ed18ad0966758383a844a092135118134ae"
+    },
+    {
+      "bytes": 2829,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03_external_review_correction_001/checkpoint_metadata.json",
+      "sha256": "e1d1a5bc10c8c4c0f00be6d292f8ecfc95ef59dbad07e8ce5910fdb8ebbeac8c"
+    },
+    {
+      "bytes": 537,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03_external_review_correction_001/basic_binding_regression.json",
+      "sha256": "d89e2aea2f67cb3d702ea24375d973888bf2aee3e1987d592821eae302dfd08b"
+    },
+    {
+      "bytes": 3283,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03_external_review_correction_001/summary.json",
+      "sha256": "95727e677432ade4bca66ed013e91c1d74b2fe989fe3b9c3927ed12c321942f4"
+    }
+  ],
+  "status": "APPLIED",
+  "work_package": "F03-C01"
+}

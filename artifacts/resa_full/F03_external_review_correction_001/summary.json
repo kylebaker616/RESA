@@ -1,0 +1,94 @@
+{
+  "audit_recoverable": {
+    "A_canonical_E_trajectory_state": true,
+    "B_sparse_router_trainable_weights": false,
+    "C_reader_configuration": false,
+    "D_writer_configuration": false,
+    "E_qwen_model_revision_identity": false,
+    "F_optimizer_state": false,
+    "G_rng_state": false
+  },
+  "checkpoint": {
+    "canonical_state_hash": "c0671e9628bc28060f27e0639f26ba297a3658b99583877112dc9a32201598f8",
+    "dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F03_E_only_v1",
+    "router_sha256": "b4b3a7021e08c0be06cf0393315b6d36aa865c8b436d07d704e6a0c1b236f1e2"
+  },
+  "f03_pass_unchanged": true,
+  "ledger": {
+    "cumulative_accelerator_hours": 0.09288080274563021,
+    "cumulative_rental_usd_after": 1.27,
+    "cumulative_rental_usd_before": 0.0,
+    "f03_scientific_entries_patched": 2,
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "pre_correction_bytes": 3986,
+    "pre_correction_path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03_external_review_correction_001/resource_ledger_pre_correction.json",
+    "pre_correction_sha256": "9ee9e5604914ca22a6119bb910847aaa1fb2f86088106cdb4fb758336f80a856",
+    "provider": "RunPod",
+    "quoted_usd_per_hour": 0.74,
+    "reconciliation_usd": 1.27,
+    "remaining_stage_b_usd": 58.73
+  },
+  "parent_pid": 34670,
+  "regression": {
+    "historical_sparse_e_all_loads": 1.0,
+    "kind": "small_basic_binding_regression",
+    "not_a_new_f03_qualification": true,
+    "original_router_byte_identical": false,
+    "original_router_identity_cannot_be_established": true,
+    "rows": [
+      {
+        "accuracy": 1.0,
+        "n": 1,
+        "n_bindings": 1,
+        "variant": "plain"
+      },
+      {
+        "accuracy": 1.0,
+        "n": 4,
+        "n_bindings": 4,
+        "variant": "plain"
+      },
+      {
+        "accuracy": 1.0,
+        "n": 8,
+        "n_bindings": 8,
+        "variant": "plain"
+      }
+    ]
+  },
+  "rematerialization_peak_alloc_bytes": 1202154496,
+  "rematerialization_wall_time_s": 45.870304610580206,
+  "restore_worker": {
+    "expected_router_sha256": "b4b3a7021e08c0be06cf0393315b6d36aa865c8b436d07d704e6a0c1b236f1e2",
+    "expected_state_hash": "c0671e9628bc28060f27e0639f26ba297a3658b99583877112dc9a32201598f8",
+    "hash_match": true,
+    "hidden_carriers": [],
+    "model_id": "Qwen/Qwen3-0.6B",
+    "module_variants": {
+      "admission": "always_write",
+      "consolidator": "fixed_raw_commit",
+      "context": "noop",
+      "episodic": "sparse_kv",
+      "fast_plastic": "noop",
+      "governance": "always_use_e",
+      "memory_interface": "gated_residual",
+      "metadata": "noop",
+      "pattern_sep": "noop",
+      "retention": "noop",
+      "router": "independent_topk",
+      "writer": "matched_cue_unembed"
+    },
+    "pid": 34974,
+    "reader_address_mode": "cosine_top1_v1",
+    "reader_interface": "gated_residual",
+    "reader_parameter_count": 0,
+    "restored_state_hash": "c0671e9628bc28060f27e0639f26ba297a3658b99583877112dc9a32201598f8",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "router_file_sha256": "b4b3a7021e08c0be06cf0393315b6d36aa865c8b436d07d704e6a0c1b236f1e2",
+    "router_variant": "independent_topk",
+    "scientific_use_cache": false
+  },
+  "status": "APPLIED",
+  "work_package": "F03",
+  "worker_pid": 34974
+}

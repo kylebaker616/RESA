@@ -88,6 +88,15 @@ class IndependentScoreTopKRouter(SparseRouter):
     def parameters(self) -> list[nn.Parameter]:
         return list(self.scorer.parameters())
 
+    def state_dict(self) -> dict[str, torch.Tensor]:
+        return {k: v.detach().cpu().contiguous() for k, v in self.scorer.state_dict().items()}
+
+    def load_state_dict(self, state_dict: dict[str, torch.Tensor]) -> None:
+        mapped = {
+            key: value.to(device=self.scorer.weight.device) for key, value in state_dict.items()
+        }
+        self.scorer.load_state_dict(mapped)
+
     def train(self, mode: bool = True) -> None:
         self.scorer.train(mode)
 

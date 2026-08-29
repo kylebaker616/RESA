@@ -1,0 +1,77 @@
+{
+  "exact_original_router_identity_can_be_established": false,
+  "files": [
+    {
+      "bytes": 1591,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03/snapshot/input_ids.pt",
+      "sha256": "4a338d6810e87c5838147bcab7e6ebd1c11c3db57831ccc14bca04c1c7ac7a41"
+    },
+    {
+      "bytes": 305378,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03/snapshot/logits.pt",
+      "sha256": "3f587f83d1fb6a69cc88f229b0eaa0a2602a6ce77e518eae4f7e883a59125ee4"
+    },
+    {
+      "bytes": 1039,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03/snapshot/state.json",
+      "sha256": "e914846960245e44cdb5e4ea6142aa9b1543e53e528db8ae1a4b433e221bb9d6"
+    },
+    {
+      "bytes": 262704,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03/snapshot/tensors.safetensors",
+      "sha256": "d9252813ce6d8b0a875a378f3524d94c7b6a1a5591dc4f79312b19b70cca8296"
+    },
+    {
+      "bytes": 305378,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03/worker/logits.pt",
+      "sha256": "3f587f83d1fb6a69cc88f229b0eaa0a2602a6ce77e518eae4f7e883a59125ee4"
+    },
+    {
+      "bytes": 855,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03/worker/worker_result.json",
+      "sha256": "11211c824a7d22ea4f01be0d3cc95ca7636dbfee28c5dd5bec24fc344b523d50"
+    }
+  ],
+  "notes": {
+    "A": "tensors.safetensors holds E.keys/values/occupancy/strength only.",
+    "B": "No router/scorer tensors in snapshot or worker dumps.",
+    "C": "Reader class is not in the snapshot; see phase_e.yaml / F02-R01.",
+    "D": "Writer is a matched K/V rule with no trainable weights.",
+    "E": "Qwen pin is not inside tensors.safetensors.",
+    "F": "No optimizer/Adam state file is present.",
+    "G": "No RNG state file is present."
+  },
+  "occupancy_occupied": 32,
+  "recoverable": {
+    "A_canonical_E_trajectory_state": true,
+    "B_sparse_router_trainable_weights": false,
+    "C_reader_configuration": false,
+    "D_writer_configuration": false,
+    "E_qwen_model_revision_identity": false,
+    "F_optimizer_state": false,
+    "G_rng_state": false
+  },
+  "safetensors_keys": [
+    "E.keys",
+    "E.occupancy",
+    "E.strength",
+    "E.values"
+  ],
+  "snapshot_dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03/snapshot",
+  "state_json_keys": [
+    "lineage_parent_hash",
+    "metadata",
+    "present",
+    "schema_version",
+    "tensors",
+    "transition_index",
+    "work_package"
+  ],
+  "worker_dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/F03/worker"
+}

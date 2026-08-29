@@ -1,0 +1,27 @@
+{
+  "historical_sparse_e_all_loads": 1.0,
+  "kind": "small_basic_binding_regression",
+  "not_a_new_f03_qualification": true,
+  "original_router_byte_identical": false,
+  "original_router_identity_cannot_be_established": true,
+  "rows": [
+    {
+      "accuracy": 1.0,
+      "n": 1,
+      "n_bindings": 1,
+      "variant": "plain"
+    },
+    {
+      "accuracy": 1.0,
+      "n": 4,
+      "n_bindings": 4,
+      "variant": "plain"
+    },
+    {
+      "accuracy": 1.0,
+      "n": 8,
+      "n_bindings": 8,
+      "variant": "plain"
+    }
+  ]
+}
