@@ -46,10 +46,8 @@ FEATURE_FLAG_NAMES: tuple[str, ...] = (
 
 # Implemented as live capability in a later work package. Enabling any of
 # these would silently no-op; refuse instead. F03 activates E + always-write.
-# F04 activates Cpsi (learned boundary consolidator).
+# F04 activates Cpsi (learned boundary consolidator). F05 activates S.
 UNIMPLEMENTED_ENABLE_FLAGS: tuple[str, ...] = (
-    "enable_S",
-    "enable_context_gate",
     "enable_trust_gate",
     "enable_retention",
     "enable_F",
@@ -104,11 +102,17 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "direct_eopt",
         "consolidator",
         "f03_checkpoint",
+        "f04_checkpoint",
+        "s_operator",
+        "context_curriculum",
     }
 )
 
 PHASE_E_EXTRA_KEYS = frozenset({"writer", "training", "curriculum", "comparator", "direct_eopt"})
 PHASE_C_EXTRA_KEYS = PHASE_E_EXTRA_KEYS | frozenset({"consolidator", "f03_checkpoint"})
+PHASE_S_EXTRA_KEYS = PHASE_C_EXTRA_KEYS | frozenset(
+    {"f04_checkpoint", "s_operator", "context_curriculum"}
+)
 
 CHASSIS_ONLY_TOP_LEVEL_KEYS = (
     ALLOWED_TOP_LEVEL_KEYS
@@ -196,6 +200,12 @@ ALLOWED_THRESHOLD_KEYS = frozenset(
         "f03_regression_min_accuracy",
         "unrelated_max_drop",
         "revision_metric_variants",
+        "squal_readout_min_accuracy",
+        "squal_donor_min_accuracy",
+        "squal_sham_max_accuracy",
+        "s_geometry_max_mean_cosine",
+        "s_geometry_min_effective_rank",
+        "s_e_duplicate_max_drop",
     }
 )
 ALLOWED_GEOMETRY_KEYS = frozenset(
@@ -228,6 +238,8 @@ ALLOWED_TRAINING_KEYS = frozenset(
         "cpsi_lr",
         "freeze_router",
         "gate_aux_weight",
+        "s_lr",
+        "n_epochs",
     }
 )
 ALLOWED_CURRICULUM_KEYS = frozenset(
@@ -251,6 +263,33 @@ ALLOWED_CURRICULUM_KEYS = frozenset(
         "revision_n_bindings",
         "n_unrelated",
         "correction_answer_offset",
+    }
+)
+ALLOWED_S_OPERATOR_KEYS = frozenset(
+    {
+        "kind",
+        "n_contexts",
+        "erase_init_bias",
+        "write_init_bias",
+    }
+)
+ALLOWED_CONTEXT_CURRICULUM_KEYS = frozenset(
+    {
+        "n_schemas",
+        "history_len",
+        "n_tokens_per_schema",
+        "episodes_per_schema",
+        "holdout_per_schema",
+        "schema_a_marker",
+        "schema_b_marker",
+        "schema_a_token_start",
+        "schema_b_token_start",
+        "holdout_schema_a_token_start",
+        "holdout_schema_b_token_start",
+        "ambiguous_probe_token",
+        "distractor_token_start",
+        "n_distractors",
+        "delay_steps",
     }
 )
 ALLOWED_COMPARATOR_KEYS = frozenset({"kind"})
@@ -461,6 +500,12 @@ class ThresholdSpec:
         "delayed_correction",
         "partial_cue_update",
     )
+    squal_readout_min_accuracy: float = 0.875
+    squal_donor_min_accuracy: float = 0.875
+    squal_sham_max_accuracy: float = 0.625
+    s_geometry_max_mean_cosine: float = 0.99
+    s_geometry_min_effective_rank: float = 1.5
+    s_e_duplicate_max_drop: float = 0.05
 
 
 @dataclass(frozen=True)
@@ -528,6 +573,8 @@ class TrainingSpec:
     cpsi_lr: float = 1.0e-3
     freeze_router: bool = True
     gate_aux_weight: float = 1.0
+    s_lr: float = 1.0e-2
+    n_epochs: int = 1
 
 
 @dataclass(frozen=True)
@@ -613,6 +660,50 @@ class PhaseCConfig:
     direct_eopt: DirectEOptSpec
     consolidator: ConsolidatorSpec
     f03_checkpoint: str
+
+
+@dataclass(frozen=True)
+class SOperatorSpec:
+    kind: str = "gdn2"
+    n_contexts: int = 2
+    erase_init_bias: float = 2.0
+    write_init_bias: float = 0.0
+
+
+@dataclass(frozen=True)
+class ContextCurriculumSpec:
+    n_schemas: int = 2
+    history_len: int = 2
+    n_tokens_per_schema: int = 8
+    episodes_per_schema: int = 8
+    holdout_per_schema: int = 8
+    schema_a_marker: int = 11000
+    schema_b_marker: int = 11100
+    schema_a_token_start: int = 11001
+    schema_b_token_start: int = 11101
+    holdout_schema_a_token_start: int = 12001
+    holdout_schema_b_token_start: int = 12101
+    ambiguous_probe_token: int = 13000
+    distractor_token_start: int = 14000
+    n_distractors: int = 2
+    delay_steps: int = 1
+
+
+@dataclass(frozen=True)
+class PhaseSConfig:
+    chassis: ChassisConfig
+    oracle: OracleSpec
+    thresholds: ThresholdSpec
+    geometry: GeometrySpec
+    writer: WriterSpec
+    training: TrainingSpec
+    curriculum: CurriculumSpec
+    comparator: ComparatorSpec
+    direct_eopt: DirectEOptSpec
+    consolidator: ConsolidatorSpec
+    f04_checkpoint: str
+    s_operator: SOperatorSpec
+    context_curriculum: ContextCurriculumSpec
 
 
 def validate_flag_consistency(flags: FeatureFlags) -> None:
@@ -886,6 +977,24 @@ def parse_threshold_spec(raw: dict[str, Any]) -> ThresholdSpec:
             ),
             where="thresholds.revision_metric_variants",
         ),
+        squal_readout_min_accuracy=_require_float(
+            raw.get("squal_readout_min_accuracy", 0.875), "squal_readout_min_accuracy"
+        ),
+        squal_donor_min_accuracy=_require_float(
+            raw.get("squal_donor_min_accuracy", 0.875), "squal_donor_min_accuracy"
+        ),
+        squal_sham_max_accuracy=_require_float(
+            raw.get("squal_sham_max_accuracy", 0.625), "squal_sham_max_accuracy"
+        ),
+        s_geometry_max_mean_cosine=_require_float(
+            raw.get("s_geometry_max_mean_cosine", 0.99), "s_geometry_max_mean_cosine"
+        ),
+        s_geometry_min_effective_rank=_require_float(
+            raw.get("s_geometry_min_effective_rank", 1.5), "s_geometry_min_effective_rank"
+        ),
+        s_e_duplicate_max_drop=_require_float(
+            raw.get("s_e_duplicate_max_drop", 0.05), "s_e_duplicate_max_drop"
+        ),
     )
 
 
@@ -961,6 +1070,8 @@ def parse_training_spec(raw: dict[str, Any]) -> TrainingSpec:
         cpsi_lr=_require_float(raw.get("cpsi_lr", 1.0e-3), "training.cpsi_lr"),
         freeze_router=_require_bool(raw.get("freeze_router", True), "training.freeze_router"),
         gate_aux_weight=_require_float(raw.get("gate_aux_weight", 1.0), "training.gate_aux_weight"),
+        s_lr=_require_float(raw.get("s_lr", raw.get("lr", 1.0e-2)), "training.s_lr"),
+        n_epochs=_require_int(raw.get("n_epochs", 1), "training.n_epochs"),
     )
 
 
@@ -1074,6 +1185,84 @@ def parse_consolidator_spec(raw: dict[str, Any]) -> ConsolidatorSpec:
         max_touched=_require_int(raw.get("max_touched", 1), "consolidator.max_touched"),
         match_min_cosine=_require_float(
             raw.get("match_min_cosine", 0.9995), "consolidator.match_min_cosine"
+        ),
+    )
+
+
+def parse_s_operator_spec(raw: dict[str, Any]) -> SOperatorSpec:
+    _reject_unknown(raw, ALLOWED_S_OPERATOR_KEYS, where="s_operator")
+    kind = _require_str(raw.get("kind", "gdn2"), "s_operator.kind")
+    if kind != "gdn2":
+        raise InvalidConfigError("F05 s_operator.kind is sealed as gdn2 (Mamba-3 is deferred)")
+    n_contexts = _require_int(raw.get("n_contexts", 2), "s_operator.n_contexts")
+    if n_contexts != 2:
+        raise InvalidConfigError("F05 s_operator.n_contexts is sealed at 2")
+    return SOperatorSpec(
+        kind=kind,
+        n_contexts=n_contexts,
+        erase_init_bias=float(raw.get("erase_init_bias", 2.0)),
+        write_init_bias=float(raw.get("write_init_bias", 0.0)),
+    )
+
+
+def parse_context_curriculum_spec(raw: dict[str, Any]) -> ContextCurriculumSpec:
+    _reject_unknown(raw, ALLOWED_CONTEXT_CURRICULUM_KEYS, where="context_curriculum")
+    n_schemas = _require_int(raw.get("n_schemas", 2), "context_curriculum.n_schemas")
+    if n_schemas != 2:
+        raise InvalidConfigError("F05 context_curriculum.n_schemas is sealed at 2")
+    return ContextCurriculumSpec(
+        n_schemas=n_schemas,
+        history_len=_require_int(raw.get("history_len", 2), "context_curriculum.history_len"),
+        n_tokens_per_schema=_require_int(
+            raw.get("n_tokens_per_schema", 8), "context_curriculum.n_tokens_per_schema"
+        ),
+        episodes_per_schema=_require_int(
+            raw.get("episodes_per_schema", 8), "context_curriculum.episodes_per_schema"
+        ),
+        holdout_per_schema=_require_int(
+            raw.get("holdout_per_schema", 8), "context_curriculum.holdout_per_schema"
+        ),
+        schema_a_marker=_require_int(
+            raw.get("schema_a_marker", 11000), "context_curriculum.schema_a_marker", min_value=0
+        ),
+        schema_b_marker=_require_int(
+            raw.get("schema_b_marker", 11100), "context_curriculum.schema_b_marker", min_value=0
+        ),
+        schema_a_token_start=_require_int(
+            raw.get("schema_a_token_start", 11001),
+            "context_curriculum.schema_a_token_start",
+            min_value=0,
+        ),
+        schema_b_token_start=_require_int(
+            raw.get("schema_b_token_start", 11101),
+            "context_curriculum.schema_b_token_start",
+            min_value=0,
+        ),
+        holdout_schema_a_token_start=_require_int(
+            raw.get("holdout_schema_a_token_start", 12001),
+            "context_curriculum.holdout_schema_a_token_start",
+            min_value=0,
+        ),
+        holdout_schema_b_token_start=_require_int(
+            raw.get("holdout_schema_b_token_start", 12101),
+            "context_curriculum.holdout_schema_b_token_start",
+            min_value=0,
+        ),
+        ambiguous_probe_token=_require_int(
+            raw.get("ambiguous_probe_token", 13000),
+            "context_curriculum.ambiguous_probe_token",
+            min_value=0,
+        ),
+        distractor_token_start=_require_int(
+            raw.get("distractor_token_start", 14000),
+            "context_curriculum.distractor_token_start",
+            min_value=0,
+        ),
+        n_distractors=_require_int(
+            raw.get("n_distractors", 2), "context_curriculum.n_distractors", min_value=0
+        ),
+        delay_steps=_require_int(
+            raw.get("delay_steps", 1), "context_curriculum.delay_steps", min_value=0
         ),
     )
 
@@ -1218,6 +1407,12 @@ def default_phase_c_config_path() -> Path:
     return repo_root() / "configs" / "resa_full" / "phase_c.yaml"
 
 
+def default_phase_s_config_path() -> Path:
+    from pom_resa_full.paths import repo_root
+
+    return repo_root() / "configs" / "resa_full" / "phase_s.yaml"
+
+
 def load_phase_e_config(path: Path) -> PhaseEConfig:
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
@@ -1360,11 +1555,94 @@ def load_phase_c_config(path: Path) -> PhaseCConfig:
     )
 
 
+def load_phase_s_config(path: Path) -> PhaseSConfig:
+    loaded, chassis = _load_shared_phase_mapping(path)
+    if chassis.work_package != "F05":
+        raise InvalidConfigError("phase_s work_package must be F05")
+    if not chassis.flags.enable_E:
+        raise InvalidConfigError("phase_s requires enable_E")
+    if not chassis.flags.enable_Cpsi:
+        raise InvalidConfigError("phase_s preserves earned Cpsi; enable_Cpsi must be true")
+    if not chassis.flags.enable_S:
+        raise InvalidConfigError("phase_s requires enable_S")
+    if chassis.flags.enable_F:
+        raise InvalidConfigError("phase_s forces F OFF")
+    if chassis.flags.enable_retention:
+        raise InvalidConfigError("phase_s retention is no-op; enable_retention must be false")
+    if chassis.flags.enable_context_gate:
+        raise InvalidConfigError(
+            "phase_s trains S with context_gate OFF; enable only after SQUAL_PASS"
+        )
+    if not chassis.flags.freeze_E_writes:
+        raise InvalidConfigError("phase_s freezes E/C writer; freeze_E_writes must be true")
+    if chassis.reader.interface != "gated_residual":
+        raise InvalidConfigError("phase_s reader is frozen as gated_residual")
+    if chassis.reader.address_mode != "cosine_top1_v1":
+        raise InvalidConfigError("phase_s address_mode is frozen as cosine_top1_v1")
+    if chassis.reader.p_sep_enabled:
+        raise InvalidConfigError("phase_s does not authorize P_sep")
+    oracle_raw = loaded.get("oracle", {})
+    thresh_raw = loaded.get("thresholds", {})
+    geom_raw = loaded.get("geometry", {})
+    writer_raw = loaded.get("writer", {})
+    training_raw = loaded.get("training", {})
+    curriculum_raw = loaded.get("curriculum", {})
+    comparator_raw = loaded.get("comparator", {})
+    direct_raw = loaded.get("direct_eopt", {})
+    consolidator_raw = loaded.get("consolidator", {})
+    s_op_raw = loaded.get("s_operator", {})
+    ctx_raw = loaded.get("context_curriculum", {})
+    ckpt = loaded.get("f04_checkpoint", "artifacts/resa_full/checkpoints/F04_E_Cpsi_v1")
+    for name, raw in (
+        ("oracle", oracle_raw),
+        ("thresholds", thresh_raw),
+        ("geometry", geom_raw),
+        ("writer", writer_raw),
+        ("training", training_raw),
+        ("curriculum", curriculum_raw),
+        ("comparator", comparator_raw),
+        ("direct_eopt", direct_raw),
+        ("consolidator", consolidator_raw),
+        ("s_operator", s_op_raw),
+        ("context_curriculum", ctx_raw),
+    ):
+        if not isinstance(raw, dict):
+            raise InvalidConfigError(f"{name} must be a mapping")
+    if not isinstance(ckpt, str) or not ckpt:
+        raise InvalidConfigError("f04_checkpoint must be a non-empty string")
+    writer = parse_writer_spec(writer_raw)
+    oracle = parse_oracle_spec(oracle_raw)
+    if abs(writer.value_scale - oracle.value_scale) > 0.0:
+        raise InvalidConfigError("writer.value_scale must match sealed oracle.value_scale")
+    consolidator = parse_consolidator_spec(consolidator_raw)
+    if consolidator.kind != CONSOLIDATOR_KIND_LEARNED:
+        raise InvalidConfigError("phase_s consolidator.kind must remain learned_boundary")
+    if chassis.context.hidden_dim < 8:
+        raise InvalidConfigError("phase_s context.hidden_dim must be >= 8")
+    return PhaseSConfig(
+        chassis=chassis,
+        oracle=oracle,
+        thresholds=parse_threshold_spec(thresh_raw),
+        geometry=parse_geometry_spec(geom_raw),
+        writer=writer,
+        training=parse_training_spec(training_raw),
+        curriculum=parse_curriculum_spec(curriculum_raw),
+        comparator=parse_comparator_spec(comparator_raw),
+        direct_eopt=parse_direct_eopt_spec(direct_raw),
+        consolidator=consolidator,
+        f04_checkpoint=ckpt,
+        s_operator=parse_s_operator_spec(s_op_raw),
+        context_curriculum=parse_context_curriculum_spec(ctx_raw),
+    )
+
+
 def load_work_config(path: Path) -> ChassisConfig:
-    """Load chassis, frozen-reader, phase_e, or phase_c YAML, returning the chassis portion."""
+    """Load chassis, frozen-reader, phase_e, phase_c, or phase_s YAML."""
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
         raise InvalidConfigError(f"expected mapping in {path}")
+    if loaded.get("work_package") == "F05" or "s_operator" in loaded:
+        return load_phase_s_config(path).chassis
     if loaded.get("work_package") == "F04" or "consolidator" in loaded:
         return load_phase_c_config(path).chassis
     if "writer" in loaded or "curriculum" in loaded:

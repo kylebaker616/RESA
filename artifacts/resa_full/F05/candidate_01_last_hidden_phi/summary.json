@@ -1,0 +1,78 @@
+{
+  "census": {
+    "hidden_carrier_scan": "PASS",
+    "logical_bytes": 262528,
+    "logical_bytes_by_class": {
+      "E": 262400,
+      "F": 0,
+      "R_state": 0,
+      "S": 128
+    },
+    "serialized_bytes": 0,
+    "undeclared": []
+  },
+  "device": "cuda",
+  "donor_accuracy": 0.5,
+  "dtype": "float16",
+  "duplicate_e": {
+    "e_occupied": 0,
+    "e_present": true,
+    "empty_e_readout_accuracy": 0.5,
+    "s_readout_is_not_vocab_e_target": true,
+    "s_readout_n_classes": 2
+  },
+  "e_hash_unchanged": true,
+  "enable_context_gate": false,
+  "f03_regression": {
+    "min_accuracy": 0.95,
+    "passed": true,
+    "rows": [
+      {
+        "accuracy": 1.0,
+        "n": 1,
+        "n_bindings": 1,
+        "variant": "plain"
+      },
+      {
+        "accuracy": 1.0,
+        "n": 4,
+        "n_bindings": 4,
+        "variant": "plain"
+      },
+      {
+        "accuracy": 1.0,
+        "n": 8,
+        "n_bindings": 8,
+        "variant": "plain"
+      }
+    ],
+    "weighted_accuracy": 1.0
+  },
+  "flattened_probe_accuracy": 0.5,
+  "frozen_backbone_parameters": 596049920,
+  "frozen_query_bias_parameters": 33793,
+  "model_id": "Qwen/Qwen3-0.6B",
+  "oracle_canary": {
+    "accuracy": 1.0,
+    "n": 8,
+    "passed": true
+  },
+  "p_sep_enabled": false,
+  "peak_alloc_bytes": 1211619328,
+  "readout_accuracy": 0.5,
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "s_active": false,
+  "s_geometry_warning": true,
+  "s_may_condition_e": false,
+  "s_off_canonical_hash": "c0671e9628bc28060f27e0639f26ba297a3658b99583877112dc9a32201598f8",
+  "s_off_checkpoint": "F05_S_off_v1",
+  "s_qualified_checkpoint": "F05_S_qualified_v1",
+  "sham_accuracy": 0.5,
+  "squal": "SQUAL_FAIL_READOUT",
+  "state_hash": "770e12761a8aecd1c5c620ebc6f397b0db805878eceb565157cd95d8e5a9f9c6",
+  "status": "FAIL",
+  "tbptt_horizon": 1,
+  "trainable_s_parameters": 100483,
+  "wall_time_s": 31.07329573109746,
+  "work_package": "F05"
+}

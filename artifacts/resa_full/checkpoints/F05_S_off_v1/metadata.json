@@ -1,0 +1,47 @@
+{
+  "canonical_E_logical_bytes": 262400,
+  "canonical_E_serialized_bytes": 263743,
+  "canonical_e_provenance": "exact_copy_of_F03_E_only_v1_canonical_E; not a claim that an F04 evaluation episode ended in this state; F04 never serialized a restore snapshot",
+  "canonical_state_hash": "c0671e9628bc28060f27e0639f26ba297a3658b99583877112dc9a32201598f8",
+  "canonical_state_json_sha256": "e914846960245e44cdb5e4ea6142aa9b1543e53e528db8ae1a4b433e221bb9d6",
+  "canonical_state_tensors_sha256": "d9252813ce6d8b0a875a378f3524d94c7b6a1a5591dc4f79312b19b70cca8296",
+  "checkpoint_name": "F05_S_off_v1",
+  "component_roles": {
+    "canonical_E": "canonical trajectory state",
+    "cpsi": "static trained parameter",
+    "f02_r01_reader_yaml": "static configuration",
+    "f04_provenance_json": "research metadata",
+    "phase_c_yaml": "static configuration",
+    "phase_e_yaml": "static configuration",
+    "qwen_backbone": "frozen model parameter",
+    "reader_interface": "static configuration",
+    "sparse_router": "static trained parameter"
+  },
+  "cpsi_parameters": {
+    "match_bias": -9994.94140625,
+    "match_scale": 10000.05859375,
+    "residual_scale": 0.0
+  },
+  "cpsi_provenance": "promoted_F04_candidate_02",
+  "exact_original_router_identity_established": false,
+  "f02_r01_reader_config_sha256": "5d267fd6042e4e070f4cc7511acf026b770540dae42608420dca4ad052379fb3",
+  "f03_checkpoint_manifest_sha256": "191671ceeb980984d321feed99845ed18ad0966758383a844a092135118134ae",
+  "frozen_reader": "gated_residual+cosine_top1_v1",
+  "match_min_cosine": 0.9995,
+  "model_id": "Qwen/Qwen3-0.6B",
+  "originating_f04_implementation_commit": "71d39b4bb856ddaac35987d582adc7cd435f1b95",
+  "originating_f04_report_commit": "6643694f3c281b81e6445245afd38237b7a9153e",
+  "phase_c_config_sha256": "f97fb92710e6d424611d396269ac7b2e7fd0b22bcc2d65f95ed708f45892903c",
+  "phase_e_config_sha256": "56995ef4647ddc306a9a1986898e0ed5c60b457da19cb80c69987df3d9935a81",
+  "provenance": "full S-off copy of F04_E_Cpsi_v1; E/Cpsi/router unchanged",
+  "reader_parameter_count": 0,
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "s_enabled": false,
+  "scientific_use_cache": false,
+  "static_module_hashes": {
+    "cpsi.safetensors": "00a2330d2ecebb31126d0009fb96a8864deddaa68a3aacc7fed35ace4fb086ea",
+    "sparse_router.safetensors": "b4b3a7021e08c0be06cf0393315b6d36aa865c8b436d07d704e6a0c1b236f1e2"
+  },
+  "static_router_provenance": "inherited_F03_E_only_v1_rematerialized_router; exact original F03 router identity was not recoverable",
+  "work_package": "F05"
+}

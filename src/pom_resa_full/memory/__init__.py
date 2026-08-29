@@ -6,7 +6,7 @@ from pom_resa_full.memory.consolidator import (
     LearnedBoundaryConsolidator,
     NoOpConsolidator,
 )
-from pom_resa_full.memory.context_state import NoOpContextState
+from pom_resa_full.memory.context_state import GDN2ContextState, NoOpContextState
 from pom_resa_full.memory.episodic_bank import NoOpEpisodicBank, SparseEpisodicBank
 from pom_resa_full.memory.fast_plastic import NoOpFastPlastic
 from pom_resa_full.memory.governance import AlwaysUseEGovernance, NoOpMemoryGovernance
@@ -20,6 +20,7 @@ __all__ = [
     "AlwaysUseEGovernance",
     "AlwaysWriteAdmission",
     "FixedRawCommit",
+    "GDN2ContextState",
     "IndependentScoreTopKRouter",
     "LearnedBoundaryConsolidator",
     "MatchedKVWriter",

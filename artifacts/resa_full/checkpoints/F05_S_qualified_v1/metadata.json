@@ -1,0 +1,10 @@
+{
+  "checkpoint_name": "F05_S_qualified_v1",
+  "context_gate_scale": 0.0,
+  "logical_s_bytes": 128,
+  "s_enabled": true,
+  "s_operator": "gdn2",
+  "s_state_dim": 32,
+  "squal": "SQUAL_PASS",
+  "work_package": "F05"
+}

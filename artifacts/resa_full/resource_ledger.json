@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 0.20219826949471553,
+  "cumulative_accelerator_hours": 0.21576280207084436,
   "cumulative_rental_usd": 3.48,
   "entries": [
     {
@@ -215,6 +215,42 @@
       "stage_c_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "F04"
+    },
+    {
+      "accelerator_hours": 0.00863147103641596,
+      "charged_usd": 0.0,
+      "charged_usd_status": "not_apportioned",
+      "description": "GDN2 S candidate 01 last-hidden \u03c6 (FAIL: SQUAL_FAIL_READOUT; S collapsed to ~0). charged_usd not invented from accelerator-active seconds; pending user-observed billing beyond the $3.48 F04-review reconciliation.",
+      "entry_kind": "scientific",
+      "failed_run": true,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1211619328,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-29T23:24:20.744506+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F05"
+    },
+    {
+      "accelerator_hours": 0.004933061539712879,
+      "charged_usd": 0.0,
+      "charged_usd_status": "not_apportioned",
+      "description": "GDN2 S candidate 02 frozen-embedding \u03c6 + shared schema markers (PASS: SQUAL_PASS). charged_usd not invented; pending user-observed billing beyond the $3.48 F04-review reconciliation.",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1211619328,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-29T23:29:48.099317+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F05"
     }
   ],
   "failed_run_usd": 0.0,

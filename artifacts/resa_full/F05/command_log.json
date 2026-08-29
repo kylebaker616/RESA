@@ -1,0 +1,32 @@
+[
+  {
+    "command": "uv run ruff check .",
+    "exit_code": 0,
+    "result": "All checks passed"
+  },
+  {
+    "command": "uv run ruff format --check .",
+    "exit_code": 0,
+    "result": "154 files already formatted"
+  },
+  {
+    "command": "uv run mypy src",
+    "exit_code": 0,
+    "result": "Success: no issues found in 83 source files"
+  },
+  {
+    "command": "uv run pytest -q",
+    "exit_code": 0,
+    "result": "153 passed"
+  },
+  {
+    "command": "uv run python -m pom_resa_full train-s --config configs/resa_full/phase_s.yaml --out artifacts/resa_full/F05",
+    "exit_code": 1,
+    "result": "candidate 01 last-hidden φ; status=FAIL; squal=SQUAL_FAIL_READOUT; readout 0.5; S collapsed; copied to candidate_01_last_hidden_phi/"
+  },
+  {
+    "command": "uv run python -m pom_resa_full train-s --config configs/resa_full/phase_s.yaml --out artifacts/resa_full/F05",
+    "exit_code": 0,
+    "result": "candidate 02 frozen-embedding φ + shared schema markers; status=PASS; squal=SQUAL_PASS; s_active=true; readout 1.0; donor 1.0; sham 0.444"
+  }
+]

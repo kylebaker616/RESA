@@ -108,9 +108,22 @@ def test_enable_cpsi_allowed_with_e() -> None:
     assert flags.enable_E is True
 
 
-def test_enable_s_still_unimplemented() -> None:
-    with pytest.raises(ModuleNotActivatedError, match="enable_S"):
-        parse_flags(_flags(enable_E=True, enable_admission=True, enable_S=True))
+def test_enable_s_allowed_with_e() -> None:
+    flags = parse_flags(_flags(enable_E=True, enable_admission=True, enable_S=True))
+    assert flags.enable_S is True
+    assert flags.enable_E is True
+
+
+def test_enable_context_gate_allowed_with_s() -> None:
+    flags = parse_flags(
+        _flags(enable_E=True, enable_admission=True, enable_S=True, enable_context_gate=True)
+    )
+    assert flags.enable_context_gate is True
+
+
+def test_enable_f_still_unimplemented() -> None:
+    with pytest.raises(ModuleNotActivatedError, match="enable_F"):
+        parse_flags(_flags(enable_E=True, enable_admission=True, enable_F=True))
 
 
 def test_force_no_memory_is_legal_on_noop_chassis() -> None:

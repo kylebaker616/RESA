@@ -126,6 +126,23 @@ def _cmd_train_e(args: argparse.Namespace) -> int:
     return 0 if summary["status"] == "PASS" else 1
 
 
+def _cmd_train_s(args: argparse.Namespace) -> int:
+    from pom_resa_full.f05_runner import run_f05
+
+    summary = run_f05(config_path=Path(args.config), out_dir=Path(args.out), persist_ledger=True)
+    json.dump(
+        {
+            "ok": summary["status"] == "PASS",
+            "status": summary["status"],
+            "squal": summary["squal"],
+            "s_active": summary["s_active"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if summary["status"] == "PASS" else 1
+
+
 def _cmd_train_cpsi(args: argparse.Namespace) -> int:
     from pom_resa_full.f04_runner import run_f04
 
@@ -318,6 +335,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     train_c.add_argument("--out", default=str(artifacts_dir() / "F04"))
     train_c.set_defaults(func=_cmd_train_cpsi)
+
+    train_s = sub.add_parser(
+        "train-s",
+        help="F05 train GDN2 context state S and run SQualification-v1",
+    )
+    train_s.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_s.yaml"),
+    )
+    train_s.add_argument("--out", default=str(artifacts_dir() / "F05"))
+    train_s.set_defaults(func=_cmd_train_s)
 
     correct_p = sub.add_parser(
         "correct-f03-handoff",

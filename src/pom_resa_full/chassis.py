@@ -16,7 +16,13 @@ from pom_resa_full.backbone.memory_interface import (
     NoOpMemoryInterface,
 )
 from pom_resa_full.backbone.read_interfaces import build_memory_interface
-from pom_resa_full.config import ChassisConfig, ConsolidatorSpec, FeatureFlags, WriterSpec
+from pom_resa_full.config import (
+    ChassisConfig,
+    ConsolidatorSpec,
+    FeatureFlags,
+    SOperatorSpec,
+    WriterSpec,
+)
 from pom_resa_full.errors import InvalidConfigError
 from pom_resa_full.interventions.runtime import RuntimeOverrides, apply_runtime_kind
 from pom_resa_full.memory.admission import AlwaysWriteAdmission, NoOpAdmission
@@ -26,7 +32,7 @@ from pom_resa_full.memory.consolidator import (
     LearnedBoundaryConsolidator,
     NoOpConsolidator,
 )
-from pom_resa_full.memory.context_state import NoOpContextState
+from pom_resa_full.memory.context_state import GDN2ContextState, NoOpContextState
 from pom_resa_full.memory.episodic_bank import NoOpEpisodicBank, SparseEpisodicBank
 from pom_resa_full.memory.fast_plastic import NoOpFastPlastic
 from pom_resa_full.memory.governance import (
@@ -56,7 +62,13 @@ from pom_resa_full.state.sanitation import (
     sanitize_namespace,
     scan_object_hidden_carriers,
 )
-from pom_resa_full.state.schema import IntegratedMemoryState, empty_episodic, empty_state
+from pom_resa_full.state.schema import (
+    ContextState,
+    IntegratedMemoryState,
+    empty_context,
+    empty_episodic,
+    empty_state,
+)
 from pom_resa_full.telemetry.traces import (
     BoundaryTrace,
     ReadTrace,
@@ -95,11 +107,13 @@ class IntegratedChassis:
         router: SparseRouter | None = None,
         writer_spec: WriterSpec | None = None,
         consolidator_spec: ConsolidatorSpec | None = None,
+        s_operator: SOperatorSpec | None = None,
     ) -> None:
         self.config = config
         self.decoder = decoder
         self.writer_spec = writer_spec or WriterSpec()
         self.consolidator_spec = consolidator_spec or ConsolidatorSpec()
+        self.s_operator = s_operator or SOperatorSpec()
         if memory_interface is None:
             self.memory_interface: MemoryInterface = NoOpMemoryInterface()
         else:
@@ -138,7 +152,18 @@ class IntegratedChassis:
             self.consolidator = NoOpConsolidator()
             self.admission = NoOpAdmission()
             self.writer = writer if writer is not None else NoOpKVWriter()
-        self.context = NoOpContextState()
+        if config.flags.enable_S:
+            self.context: GDN2ContextState | NoOpContextState = GDN2ContextState(
+                input_dim=decoder.hidden_dim(),
+                state_dim=config.context.hidden_dim,
+                n_contexts=self.s_operator.n_contexts,
+                erase_init_bias=self.s_operator.erase_init_bias,
+                write_init_bias=self.s_operator.write_init_bias,
+            )
+            self.context.to(decoder.device)
+            self.context.freeze_query_bias()
+        else:
+            self.context = NoOpContextState()
         if governance is None:
             self.governance: NoOpMemoryGovernance | AlwaysUseEGovernance = NoOpMemoryGovernance()
         else:
@@ -159,6 +184,11 @@ class IntegratedChassis:
                 key_dim=config.episodic.key_dim,
                 value_dim=config.episodic.value_dim,
                 dtype=dtype,
+            )
+        if config.flags.enable_S and state.S is None:
+            state.S = empty_context(
+                hidden_dim=config.context.hidden_dim,
+                dtype=torch.float32,
             )
         self.state = state
         self.workspace: Workspace | None = None
@@ -184,6 +214,7 @@ class IntegratedChassis:
             "writer",
             "writer_spec",
             "consolidator_spec",
+            "s_operator",
             "slots_written",
         }
 
@@ -219,6 +250,52 @@ class IntegratedChassis:
             dtype=dtype,
         )
         self.slots_written = []
+
+    def reset_context(self) -> None:
+        """Fresh zero S. Used at episode start; not a hidden carrier."""
+        if not self.config.flags.enable_S:
+            self.state.S = None
+            return
+        self.state.S = empty_context(
+            hidden_dim=self.config.context.hidden_dim,
+            dtype=torch.float32,
+        )
+
+    def freeze_cpsi(self) -> None:
+        """Preserve F04 Cpsi weights: no consolidator gradient/update."""
+        for param in self.consolidator.parameters():
+            param.requires_grad_(False)
+
+    def observe_context(self, input_ids: torch.Tensor, *, persist: bool = True) -> ContextState:
+        """Update S from current input without writing E. Hard boundary optional."""
+        flags = self.effective_flags()
+        if not flags.enable_S:
+            raise InvalidConfigError("observe_context requires enable_S")
+        if flags.freeze_S:
+            if self.state.S is None:
+                raise InvalidConfigError("freeze_S requires an existing S")
+            return self.state.S
+        phi = (
+            self.decoder.embed(input_ids)
+            if isinstance(self.context, GDN2ContextState)
+            else self.decoder.forward(input_ids).hidden
+        )
+        decoded = self.decoder.forward(input_ids)
+        self.workspace = Workspace(
+            input_ids=input_ids.detach(),
+            hidden=decoded.hidden,
+            logits=decoded.logits,
+            token_history=input_ids.detach().cpu().reshape(-1).tolist(),
+        )
+        new_s = self.context.step(phi, self.state.S)
+        if new_s is None:
+            raise InvalidConfigError("GDN2 step returned no S")
+        self.state.S = new_s
+        if persist:
+            self.hard_boundary()
+        else:
+            self.workspace = destroy_workspace(self.workspace)
+        return new_s
 
     def hard_boundary(self) -> None:
         """Logical hard reset: destroy W/P/KV/tokens; keep only canonical state."""
@@ -431,7 +508,19 @@ class IntegratedChassis:
         force = self.effective_flags().force_no_memory
         decision = self.governance.decide(hidden, self.state, force_no_memory=force)
         assert_force_no_memory_honored(decision, force_no_memory=force)
-        query = self.pattern_sep.project(hidden)
+        query_hidden = hidden
+        flags = self.effective_flags()
+        if (
+            flags.enable_context_gate
+            and flags.enable_S
+            and self.state.S is not None
+            and isinstance(self.context, GDN2ContextState)
+        ):
+            bias = self.context.query_bias(self.state.S)
+            query_hidden = hidden.clone()
+            last = query_hidden[:, -1, :]
+            query_hidden[:, -1, :] = last + bias.to(device=last.device, dtype=last.dtype)
+        query = self.pattern_sep.project(query_hidden)
         read = self.memory_interface.read(
             query, self.state, decision, decoder=self.decoder, input_ids=input_ids
         )
@@ -489,7 +578,15 @@ class IntegratedChassis:
             self.write_proposal = proposal if proposal.candidate_keys is not None else bank_proposal
             admitted = self.admission.admit(self.write_proposal)
             committed = self.consolidator.commit(self.state, admitted)
-        _ = self.context.step(decoded.hidden, self.state.S)
+        prior_s = committed.S if committed.S is not None else self.state.S
+        phi = (
+            self.decoder.embed(input_ids)
+            if isinstance(self.context, GDN2ContextState)
+            else decoded.hidden
+        )
+        updated_s = self.context.step(phi, prior_s)
+        if flags.enable_S:
+            committed.S = updated_s
         if flags.freeze_E_writes:
             committed.E = parent.E.clone() if parent.E is not None else None
         if flags.freeze_S:
@@ -599,6 +696,7 @@ def build_chassis(
     writer_spec: WriterSpec | None = None,
     router: SparseRouter | None = None,
     consolidator_spec: ConsolidatorSpec | None = None,
+    s_operator: SOperatorSpec | None = None,
 ) -> IntegratedChassis:
     frozen = decoder if decoder is not None else build_decoder(config.backbone)
     interface = (
@@ -622,6 +720,7 @@ def build_chassis(
         writer_spec=writer_spec,
         router=router,
         consolidator_spec=consolidator_spec,
+        s_operator=s_operator,
     )
 
 

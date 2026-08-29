@@ -265,6 +265,15 @@ def empty_episodic(
     )
 
 
+def empty_context(
+    *,
+    hidden_dim: int,
+    dtype: torch.dtype = torch.float32,
+) -> ContextState:
+    """Zeroed compact S. No convolutional / SSM buffer beyond ``hidden``."""
+    return ContextState(hidden=torch.zeros(hidden_dim, dtype=dtype))
+
+
 def empty_state(
     *, work_package: str = "F01", metadata: Mapping[str, str] | None = None
 ) -> IntegratedMemoryState:

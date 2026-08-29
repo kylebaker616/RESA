@@ -1,0 +1,85 @@
+{
+  "files": [
+    {
+      "bytes": 3668,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/s_geometry.json",
+      "sha256": "223171bfa02c482ef3ffe0f13cd5a77c1549528c6b9c2995a2841c69ea7e4c69"
+    },
+    {
+      "bytes": 1404,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/s_readout.csv",
+      "sha256": "636bda9064dda42be29931c1c29c683c462bd27328ac7b3956f08b4fc1322dd0"
+    },
+    {
+      "bytes": 1582,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/s_donor_swap.csv",
+      "sha256": "1cf756d8c11e6c27327b8edc41502ad63e7143a9daff46809e0b05a2904bb10d"
+    },
+    {
+      "bytes": 2130,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/training_curves.json",
+      "sha256": "0b4bd918c854ee0d153bfb0e155bde3ed2926c8c75861ea228fbb1a039ee19ac"
+    },
+    {
+      "bytes": 1923,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/summary.json",
+      "sha256": "43ef8b5d80fabc2583209631264b052760841bb37515451718606324d03b6743"
+    },
+    {
+      "bytes": 148,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/quality_gates.txt",
+      "sha256": "6f3ef8ec863d9b672eeeca209293fc29f188fd3344d0502a562295a1145c64e1"
+    },
+    {
+      "bytes": 1055,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/command_log.json",
+      "sha256": "13c2b27599e9462192e79ec6c01365b9a7b590c069ce2b7846a961a2fe53f82b"
+    },
+    {
+      "bytes": 1917,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/candidate_01_last_hidden_phi/summary.json",
+      "sha256": "801253d83856a318ae9e624d5e8da788043522e4f5f304a7247d4de4d53952fb"
+    },
+    {
+      "bytes": 1745,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/candidate_01_last_hidden_phi/s_geometry.json",
+      "sha256": "f402f161f4de7e352486eb1ec194c56e891c8cff0c1732514cec8c7152fbfa7a"
+    },
+    {
+      "bytes": 1462,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/candidate_01_last_hidden_phi/s_readout.csv",
+      "sha256": "1ae214e695759e25cfd126e8c8bd75770b774530dc3923725a7b770235d3ce2c"
+    },
+    {
+      "bytes": 1637,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/candidate_01_last_hidden_phi/s_donor_swap.csv",
+      "sha256": "4c39fc224c1811ee7fa51f2314d94b3daf5966005ef728d6de8509395de6f95f"
+    },
+    {
+      "bytes": 1691,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/candidate_01_last_hidden_phi/training_curves.json",
+      "sha256": "caea09e84a3b10b34fdb28ec65a23975e36f7e0dfd2ab7c039610105cea97897"
+    },
+    {
+      "bytes": 538168,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05/s_gdn2.safetensors",
+      "sha256": "99eaf56bc2bd0b99cbbea3b7362fb864c986b69cfebad3125dfe2e7451792e74"
+    }
+  ],
+  "squal": "SQUAL_PASS",
+  "status": "PASS",
+  "work_package": "F05"
+}

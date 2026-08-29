@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import torch
 
-from pom_resa_full.config import CurriculumSpec
+from pom_resa_full.config import ContextCurriculumSpec, CurriculumSpec
 from pom_resa_full.errors import InvalidConfigError
 from pom_resa_full.fixtures.holdout import derive_holdout_seed
 
@@ -435,3 +435,175 @@ def assert_dev_holdout_disjoint(
     overlap = _cues(dev).intersection(_cues(holdout))
     if overlap:
         raise InvalidConfigError(f"dev/holdout cue overlap: {sorted(overlap)[:8]}")
+
+
+@dataclass(frozen=True)
+class ContextSchemaEpisode:
+    """Ambiguous/context-dependent episode. Facts stay in E; S carries schema."""
+
+    schema_id: int
+    context_tokens: tuple[int, ...]
+    probe_token: int
+    distractor_tokens: tuple[int, ...]
+    delay_steps: int
+    seed: int
+    partition: str
+    variant: str
+
+
+def _schema_marker(spec: ContextCurriculumSpec, *, schema_id: int) -> int:
+    return spec.schema_a_marker if schema_id == 0 else spec.schema_b_marker
+
+
+def _schema_pool(spec: ContextCurriculumSpec, *, schema_id: int, partition: str) -> tuple[int, ...]:
+    if partition == "dev":
+        start = spec.schema_a_token_start if schema_id == 0 else spec.schema_b_token_start
+    else:
+        start = (
+            spec.holdout_schema_a_token_start
+            if schema_id == 0
+            else spec.holdout_schema_b_token_start
+        )
+    return tuple(start + i for i in range(spec.n_tokens_per_schema))
+
+
+def context_ids(token: int) -> torch.Tensor:
+    return torch.tensor([[int(token)]], dtype=torch.long)
+
+
+def build_context_episode(
+    spec: ContextCurriculumSpec,
+    *,
+    schema_id: int,
+    seed: int,
+    partition: str,
+    variant: str,
+    offset: int,
+    vocab_size: int,
+) -> ContextSchemaEpisode:
+    if schema_id not in (0, 1):
+        raise InvalidConfigError("F05 schema_id must be 0 or 1")
+    pool = _schema_pool(spec, schema_id=schema_id, partition=partition)
+    marker = _schema_marker(spec, schema_id=schema_id)
+    tokens_needed = (
+        marker,
+        spec.ambiguous_probe_token,
+        spec.distractor_token_start,
+        spec.schema_a_marker,
+        spec.schema_b_marker,
+        *pool,
+    )
+    for tok in tokens_needed:
+        if int(tok) >= vocab_size:
+            raise InvalidConfigError(
+                f"context token {tok} exceeds vocab_size {vocab_size}; shrink curriculum"
+            )
+    if spec.history_len < 1:
+        raise InvalidConfigError("context history_len must be >= 1")
+    rng = torch.Generator().manual_seed(int(seed) + 17 * schema_id + offset)
+    history: list[int] = [marker]
+    for i in range(max(0, spec.history_len - 1)):
+        idx = int(torch.randint(0, len(pool), (1,), generator=rng).item())
+        history.append(pool[(idx + offset + i) % len(pool)])
+    distractors: tuple[int, ...] = ()
+    delay = 0
+    if variant == "distractor":
+        distractors = tuple(
+            spec.distractor_token_start + i + 8 * schema_id for i in range(spec.n_distractors)
+        )
+        for tok in distractors:
+            if tok >= vocab_size:
+                raise InvalidConfigError(f"distractor token {tok} exceeds vocab_size {vocab_size}")
+        delay = spec.delay_steps
+    elif variant == "delayed":
+        delay = spec.delay_steps
+    return ContextSchemaEpisode(
+        schema_id=schema_id,
+        context_tokens=tuple(history),
+        probe_token=spec.ambiguous_probe_token,
+        distractor_tokens=distractors,
+        delay_steps=delay,
+        seed=seed,
+        partition=partition,
+        variant=variant,
+    )
+
+
+def context_variants() -> tuple[str, ...]:
+    return ("plain", "distractor", "delayed")
+
+
+def iter_context_dev_episodes(
+    spec: ContextCurriculumSpec, *, vocab_size: int, seed: int
+) -> list[ContextSchemaEpisode]:
+    variants = context_variants()
+    episodes: list[ContextSchemaEpisode] = []
+    ep_i = 0
+    for schema_id in range(spec.n_schemas):
+        for k in range(spec.episodes_per_schema):
+            variant = variants[k % len(variants)]
+            episodes.append(
+                build_context_episode(
+                    spec,
+                    schema_id=schema_id,
+                    seed=seed + ep_i,
+                    partition="dev",
+                    variant=variant,
+                    offset=k,
+                    vocab_size=vocab_size,
+                )
+            )
+            ep_i += 1
+    return episodes
+
+
+def iter_context_holdout_episodes(
+    spec: ContextCurriculumSpec, *, vocab_size: int
+) -> list[ContextSchemaEpisode]:
+    variants = context_variants()
+    episodes: list[ContextSchemaEpisode] = []
+    ep_i = 0
+    for schema_id in range(spec.n_schemas):
+        for k in range(spec.holdout_per_schema):
+            variant = variants[k % len(variants)]
+            digest = derive_holdout_seed(20_000 + ep_i)
+            episodes.append(
+                build_context_episode(
+                    spec,
+                    schema_id=schema_id,
+                    seed=int(digest[8:16], 16),
+                    partition="engineering_holdout",
+                    variant=variant,
+                    offset=k,
+                    vocab_size=vocab_size,
+                )
+            )
+            ep_i += 1
+    return episodes
+
+
+def assert_context_dev_holdout_disjoint(
+    spec: ContextCurriculumSpec,
+) -> None:
+    """Schema token pools must not overlap across partitions or schemas."""
+    pools = [
+        set(_schema_pool(spec, schema_id=0, partition="dev")),
+        set(_schema_pool(spec, schema_id=1, partition="dev")),
+        set(_schema_pool(spec, schema_id=0, partition="engineering_holdout")),
+        set(_schema_pool(spec, schema_id=1, partition="engineering_holdout")),
+    ]
+    reserved = {
+        spec.ambiguous_probe_token,
+        spec.schema_a_marker,
+        spec.schema_b_marker,
+        *[spec.distractor_token_start + i for i in range(max(1, spec.n_distractors * 2))],
+    }
+    if spec.schema_a_marker == spec.schema_b_marker:
+        raise InvalidConfigError("schema markers must differ")
+    for i, left in enumerate(pools):
+        if left & reserved:
+            raise InvalidConfigError("context filler pool overlaps marker/probe/distractor tokens")
+        for right in pools[i + 1 :]:
+            overlap = left & right
+            if overlap:
+                raise InvalidConfigError(f"context schema pool overlap: {sorted(overlap)[:8]}")
