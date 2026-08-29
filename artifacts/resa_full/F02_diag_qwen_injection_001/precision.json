@@ -1,0 +1,68 @@
+[
+  {
+    "cpu_fallback": false,
+    "device": "mps",
+    "dtype": "float16",
+    "o1": {
+      "force_no_memory_id": "force-no-memory:185e458146c801e6",
+      "logprob_lift": -28.97475814819336,
+      "passed": false,
+      "with_memory_correct": false,
+      "with_memory_logprob": -39.98828125,
+      "with_memory_predicted": 30,
+      "without_memory_logprob": -11.01352310180664,
+      "without_memory_predicted": 9
+    },
+    "parameter_counts": {
+      "frozen": 596049920,
+      "total": 596049920,
+      "trainable": 0
+    },
+    "required": true,
+    "status": "RAN"
+  },
+  {
+    "cpu_fallback": false,
+    "device": "cpu",
+    "dtype": "float32",
+    "o1": {
+      "force_no_memory_id": "force-no-memory:185e458146c801e6",
+      "logprob_lift": -28.978890419006348,
+      "passed": false,
+      "with_memory_correct": false,
+      "with_memory_logprob": -39.995609283447266,
+      "with_memory_predicted": 30,
+      "without_memory_logprob": -11.016718864440918,
+      "without_memory_predicted": 9
+    },
+    "parameter_counts": {
+      "frozen": 596049920,
+      "total": 596049920,
+      "trainable": 0
+    },
+    "required": true,
+    "status": "RAN"
+  },
+  {
+    "cpu_fallback": false,
+    "device": "mps",
+    "dtype": "float32",
+    "o1": {
+      "force_no_memory_id": "force-no-memory:185e458146c801e6",
+      "logprob_lift": -28.978875160217285,
+      "passed": false,
+      "with_memory_correct": false,
+      "with_memory_logprob": -39.9956169128418,
+      "with_memory_predicted": 30,
+      "without_memory_logprob": -11.016741752624512,
+      "without_memory_predicted": 9
+    },
+    "parameter_counts": {
+      "frozen": 596049920,
+      "total": 596049920,
+      "trainable": 0
+    },
+    "required": false,
+    "status": "RAN"
+  }
+]

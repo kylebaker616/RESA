@@ -1,0 +1,91 @@
+{
+  "diagnostic": "D01",
+  "f02_qwen_status_unchanged": "FAIL",
+  "files": [
+    {
+      "bytes": 4836,
+      "git_tracked": true,
+      "path": "docs/resa_full/DR-2026-08-29-RESA-FULL-002_Qwen_Reader_Injection_Diagnosis.md",
+      "sha256": "53c9b6699e9fcfbcaeadb595963d27078aa4bddce4c99b1f912ba132347d0585"
+    },
+    {
+      "bytes": 2815,
+      "git_tracked": true,
+      "path": "configs/resa_full/frozen_reader_qwen06b.yaml",
+      "sha256": "9f104c69ba0738f10292e9c439e16ae1e81f663123aba904967964056c0a1146"
+    },
+    {
+      "bytes": 27273,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_injection_001/summary.json",
+      "sha256": "e1380c48693dd96fe8112872b0c050b93b2cefaa0600561225664f1fbd05b3cc"
+    },
+    {
+      "bytes": 1679,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_injection_001/injection_path.json",
+      "sha256": "37c180337680c84371f01c5914df4824bb9dc30ccdfc66376c461ff4faebb0ff"
+    },
+    {
+      "bytes": 5920,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_injection_001/algebra_canary.json",
+      "sha256": "e786faec5f8894de93f9ce4332d587a6dee39b9520da6ff749a588a9b0d074f6"
+    },
+    {
+      "bytes": 8983,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_injection_001/scale_response.json",
+      "sha256": "37c88a948d4924a0911fae5bd8167583af6f79260dc9be4ad4034a4f212fe3d7"
+    },
+    {
+      "bytes": 1760,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_injection_001/precision.json",
+      "sha256": "973bb2a78d7f9407b719ef99397d4760ddad268de538424a34d4a12b693d542e"
+    },
+    {
+      "bytes": 6433,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_injection_001/tokenizer_audit.json",
+      "sha256": "f4aa5c0d066d31f3ee66712ed4fa12d30cd31ca69eb7293489d7c405aaa2c12b"
+    },
+    {
+      "bytes": 401,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_injection_001/invariants.json",
+      "sha256": "ade5e96bbba6a9e9888c35266026d66414e11fb188986532e8c196919c4754c7"
+    },
+    {
+      "bytes": 186,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_injection_001/quality_gates.txt",
+      "sha256": "416ad94faa8832a4214f5e2c7b6da66c48e1fc6bbd9b6ff14ef4415d3e8e5e6e"
+    },
+    {
+      "bytes": 763,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_diag_qwen_injection_001/command_log.json",
+      "sha256": "21f8d35d3d028bc635c95d2ce29e634c34ed7ecab69ef109287c8f13ca5da30b"
+    },
+    {
+      "bytes": 5776,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_qwen06b/summary.json",
+      "sha256": "da2621c261ee3847ee2329fe5c2369decf5675462f65ab99ec46326c00fccd1a"
+    },
+    {
+      "bytes": 1281,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02_qwen06b/key_geometry.json",
+      "sha256": "25033fa502285291db70995f5d1668c5c899c5d6ca6bbdb82bb6240e6dde1c36"
+    },
+    {
+      "bytes": 5383,
+      "git_tracked": true,
+      "path": "artifacts/resa_full/F02/summary.json",
+      "sha256": "a87b79acad8914aaabd8ff50e360513f1e933e611743314a03bba68d3478ac75"
+    }
+  ],
+  "work_package": "F02"
+}

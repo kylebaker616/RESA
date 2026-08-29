@@ -1,0 +1,47 @@
+{
+  "backbone": "Qwen3ForCausalLM",
+  "final_norm": "Qwen3RMSNorm model.norm before last_hidden_state",
+  "frozen_decoder_tap": "outputs.last_hidden_state (post-RMSNorm)",
+  "frozen_trainable": {
+    "frozen": 596049920,
+    "total": 596049920,
+    "trainable": 0
+  },
+  "interfaces": {
+    "cross_attention": {
+      "lm_head_applied_to": "injected last-hidden (decode_logits)",
+      "norm_after_injection": false,
+      "query": "hidden[:, -1:, :] post-final-RMSNorm",
+      "relative_to_final_rmsnorm": "after",
+      "transformer_block_after_injection": false,
+      "value_enters": "identity multi-head attn over occupied V, residual add"
+    },
+    "gated_residual": {
+      "lm_head_applied_to": "injected last-hidden (decode_logits)",
+      "norm_after_injection": false,
+      "query": "hidden[:, -1, :] post-final-RMSNorm",
+      "relative_to_final_rmsnorm": "after",
+      "transformer_block_after_injection": false,
+      "value_enters": "last-token residual add: h <- h + g * mix(V)"
+    },
+    "kv_prefix": {
+      "lm_head_applied_to": "re-forward logits with prefix positions dropped",
+      "norm_after_injection": true,
+      "query": "none at last-hidden; V rows become prefix inputs_embeds",
+      "relative_to_final_rmsnorm": "before (prefix exists prior to all 28 layers and RMSNorm)",
+      "transformer_block_after_injection": true,
+      "value_enters": "cat(V_occupied, token_embeds) then full transformer re-forward"
+    }
+  },
+  "lm_head": "Linear hidden->vocab, bias=False, tied to embed_tokens",
+  "measured_hidden": {
+    "dtype": "float16",
+    "shape": [
+      1,
+      1,
+      1024
+    ]
+  },
+  "past_key_values": null,
+  "use_cache": false
+}

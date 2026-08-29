@@ -1,0 +1,305 @@
+{
+  "V_norms": {
+    "dtype": "float16",
+    "l2": 49.999759674072266,
+    "numel": 1024,
+    "rms": 1.5624924898147583,
+    "shape": [
+      1024
+    ]
+  },
+  "algebra_direction_call": "A_REJECTED_direction_increases_target_logit",
+  "answer_token": 24,
+  "competing_logit_changes": [
+    {
+      "id": 9,
+      "logit_h": 8.6953125,
+      "logit_h_plus_V": 15.234375
+    },
+    {
+      "id": 16,
+      "logit_h": 4.515625,
+      "logit_h_plus_V": 29.078125
+    },
+    {
+      "id": 18,
+      "logit_h": 4.48828125,
+      "logit_h_plus_V": 28.84375
+    },
+    {
+      "id": 19,
+      "logit_h": 3.69140625,
+      "logit_h_plus_V": 27.84375
+    },
+    {
+      "id": 20,
+      "logit_h": 3.515625,
+      "logit_h_plus_V": 28.28125
+    },
+    {
+      "id": 21,
+      "logit_h": 3.595703125,
+      "logit_h_plus_V": 29.46875
+    },
+    {
+      "id": 22,
+      "logit_h": 2.880859375,
+      "logit_h_plus_V": 30.296875
+    },
+    {
+      "id": 23,
+      "logit_h": 3.390625,
+      "logit_h_plus_V": 32.5625
+    },
+    {
+      "id": 24,
+      "logit_h": 1.986328125,
+      "logit_h_plus_V": 43.15625
+    },
+    {
+      "id": 198,
+      "logit_h": 7.625,
+      "logit_h_plus_V": 16.40625
+    },
+    {
+      "id": 353,
+      "logit_h": 8.3828125,
+      "logit_h_plus_V": 13.6328125
+    },
+    {
+      "id": 3988,
+      "logit_h": 7.734375,
+      "logit_h_plus_V": 7.27734375
+    },
+    {
+      "id": 12478,
+      "logit_h": 7.46875,
+      "logit_h_plus_V": 4.8828125
+    },
+    {
+      "id": 15846,
+      "logit_h": 7.390625,
+      "logit_h_plus_V": 5.2734375
+    },
+    {
+      "id": 21806,
+      "logit_h": 7.5390625,
+      "logit_h_plus_V": 4.99609375
+    },
+    {
+      "id": 38297,
+      "logit_h": 7.49609375,
+      "logit_h_plus_V": 4.88671875
+    }
+  ],
+  "cosine_h_V": 0.028426090255379677,
+  "dot_W_target_V": 41.17933654785156,
+  "dot_W_target_h": 1.9867864847183228,
+  "h_norms": {
+    "dtype": "float16",
+    "l2": 84.88884735107422,
+    "numel": 1024,
+    "rms": 2.6527764797210693,
+    "shape": [
+      1,
+      1024
+    ]
+  },
+  "hidden_from_forward_matches_last_token": true,
+  "measured_shapes": {
+    "hidden": [
+      1,
+      1,
+      1024
+    ],
+    "hidden_dtype": "float16",
+    "logits_native": [
+      1,
+      1,
+      151936
+    ],
+    "logits_native_dtype": "float16"
+  },
+  "target_logit_delta_h_plus_V": 41.169921875,
+  "unembedding_row_norm": 0.8235905766487122,
+  "unit_unembed_norms": {
+    "dtype": "float32",
+    "l2": 1.0000001192092896,
+    "numel": 1024,
+    "rms": 0.0312500037252903,
+    "shape": [
+      1024
+    ]
+  },
+  "value_scale": 50.0,
+  "variants": {
+    "h": {
+      "argmax": 9,
+      "argmax_logit": 8.6953125,
+      "finite": true,
+      "has_inf": false,
+      "has_nan": false,
+      "hidden_norms": {
+        "dtype": "float16",
+        "l2": 84.88884735107422,
+        "numel": 1024,
+        "rms": 2.6527764797210693,
+        "shape": [
+          1,
+          1024
+        ]
+      },
+      "max_abs_logit": 11.09375,
+      "saturated": false,
+      "target_id": 24,
+      "target_logit": 1.986328125,
+      "target_logprob": -11.01352310180664,
+      "top": [
+        {
+          "id": 9,
+          "logit": 8.6953125
+        },
+        {
+          "id": 353,
+          "logit": 8.3828125
+        },
+        {
+          "id": 3988,
+          "logit": 7.734375
+        },
+        {
+          "id": 198,
+          "logit": 7.625
+        },
+        {
+          "id": 21806,
+          "logit": 7.5390625
+        },
+        {
+          "id": 38297,
+          "logit": 7.49609375
+        },
+        {
+          "id": 12478,
+          "logit": 7.46875
+        },
+        {
+          "id": 15846,
+          "logit": 7.390625
+        }
+      ]
+    },
+    "h_minus_V": {
+      "argmax": 85926,
+      "argmax_logit": 15.1328125,
+      "finite": true,
+      "has_inf": false,
+      "has_nan": false,
+      "hidden_norms": {
+        "dtype": "float16",
+        "l2": 97.28363037109375,
+        "numel": 1024,
+        "rms": 3.0401134490966797,
+        "shape": [
+          1,
+          1024
+        ]
+      },
+      "max_abs_logit": 39.1875,
+      "saturated": false,
+      "target_id": 24,
+      "target_logit": -39.1875,
+      "target_logprob": -57.38555145263672,
+      "top": [
+        {
+          "id": 85926,
+          "logit": 15.1328125
+        },
+        {
+          "id": 61832,
+          "logit": 14.5859375
+        },
+        {
+          "id": 68360,
+          "logit": 13.2890625
+        },
+        {
+          "id": 45243,
+          "logit": 13.15625
+        },
+        {
+          "id": 87318,
+          "logit": 13.140625
+        },
+        {
+          "id": 81452,
+          "logit": 12.9921875
+        },
+        {
+          "id": 45118,
+          "logit": 12.9296875
+        },
+        {
+          "id": 98900,
+          "logit": 12.78125
+        }
+      ]
+    },
+    "h_plus_V": {
+      "argmax": 24,
+      "argmax_logit": 43.15625,
+      "finite": true,
+      "has_inf": false,
+      "has_nan": false,
+      "hidden_norms": {
+        "dtype": "float16",
+        "l2": 99.73966217041016,
+        "numel": 1024,
+        "rms": 3.1168644428253174,
+        "shape": [
+          1,
+          1024
+        ]
+      },
+      "max_abs_logit": 43.15625,
+      "saturated": false,
+      "target_id": 24,
+      "target_logit": 43.15625,
+      "target_logprob": -3.099393507000059e-05,
+      "top": [
+        {
+          "id": 24,
+          "logit": 43.15625
+        },
+        {
+          "id": 23,
+          "logit": 32.5625
+        },
+        {
+          "id": 22,
+          "logit": 30.296875
+        },
+        {
+          "id": 21,
+          "logit": 29.46875
+        },
+        {
+          "id": 16,
+          "logit": 29.078125
+        },
+        {
+          "id": 18,
+          "logit": 28.84375
+        },
+        {
+          "id": 20,
+          "logit": 28.28125
+        },
+        {
+          "id": 19,
+          "logit": 27.84375
+        }
+      ]
+    }
+  }
+}

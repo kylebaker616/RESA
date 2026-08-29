@@ -1,0 +1,17 @@
+{
+  "backbone_frozen": true,
+  "confirmatory_not_opened": true,
+  "enable_Cpsi": false,
+  "enable_E": false,
+  "enable_F": false,
+  "enable_S": false,
+  "engineering_holdout_not_opened": true,
+  "f02_qwen_fail_not_overwritten": true,
+  "frozen": 596049920,
+  "hidden_carriers": [],
+  "p_sep_enabled": false,
+  "past_key_values": null,
+  "sanitation_ok": true,
+  "trainable": 0,
+  "use_cache": false
+}

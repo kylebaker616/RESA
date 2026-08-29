@@ -61,6 +61,24 @@ def _cmd_qualify_reader(args: argparse.Namespace) -> int:
     return 0 if summary["status"] == "PASS" else 1
 
 
+def _cmd_diagnose_injection(args: argparse.Namespace) -> int:
+    from pom_resa_full.f02_diag_d01 import run_d01
+
+    summary = run_d01(config_path=Path(args.config), out_dir=Path(args.out))
+    json.dump(
+        {
+            "ok": True,
+            "diagnostic": "D01",
+            "f02_status_unchanged": "FAIL",
+            "selective_pass_claimed": False,
+            "wall_time_s": summary["wall_time_s"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_intervene(args: argparse.Namespace) -> int:
     from pom_resa_full.interventions.whole_state import (
         apply_wrong_donor,
@@ -137,6 +155,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     qualify_p.add_argument("--out", default=str(artifacts_dir() / "F02"))
     qualify_p.set_defaults(func=_cmd_qualify_reader)
+
+    diag_p = sub.add_parser(
+        "diagnose-injection",
+        help="F02-D01 development-only Qwen injection autopsy (does not change F02)",
+    )
+    diag_p.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "frozen_reader_qwen06b.yaml"),
+    )
+    diag_p.add_argument(
+        "--out",
+        default=str(artifacts_dir() / "F02_diag_qwen_injection_001"),
+    )
+    diag_p.set_defaults(func=_cmd_diagnose_injection)
 
     intervene_p = sub.add_parser(
         "intervene", help="Whole-state neutralize / wrong-donor / sham plumbing"

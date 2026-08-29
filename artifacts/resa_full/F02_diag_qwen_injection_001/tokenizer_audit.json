@@ -1,0 +1,376 @@
+{
+  "answers": [
+    {
+      "decoded": "9",
+      "decoded_repr": "'9'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        24
+      ],
+      "round_trip_identity": true,
+      "token_id": 24
+    },
+    {
+      "decoded": ":",
+      "decoded_repr": "':'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        25
+      ],
+      "round_trip_identity": true,
+      "token_id": 25
+    },
+    {
+      "decoded": ";",
+      "decoded_repr": "';'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        26
+      ],
+      "round_trip_identity": true,
+      "token_id": 26
+    },
+    {
+      "decoded": "<",
+      "decoded_repr": "'<'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        27
+      ],
+      "round_trip_identity": true,
+      "token_id": 27
+    },
+    {
+      "decoded": "=",
+      "decoded_repr": "'='",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        28
+      ],
+      "round_trip_identity": true,
+      "token_id": 28
+    },
+    {
+      "decoded": ">",
+      "decoded_repr": "'>'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        29
+      ],
+      "round_trip_identity": true,
+      "token_id": 29
+    },
+    {
+      "decoded": "?",
+      "decoded_repr": "'?'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        30
+      ],
+      "round_trip_identity": true,
+      "token_id": 30
+    },
+    {
+      "decoded": "@",
+      "decoded_repr": "'@'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        31
+      ],
+      "round_trip_identity": true,
+      "token_id": 31
+    }
+  ],
+  "cues": [
+    {
+      "decoded": ")",
+      "decoded_repr": "')'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        8
+      ],
+      "round_trip_identity": true,
+      "token_id": 8
+    },
+    {
+      "decoded": "*",
+      "decoded_repr": "'*'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        9
+      ],
+      "round_trip_identity": true,
+      "token_id": 9
+    },
+    {
+      "decoded": "+",
+      "decoded_repr": "'+'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        10
+      ],
+      "round_trip_identity": true,
+      "token_id": 10
+    },
+    {
+      "decoded": ",",
+      "decoded_repr": "','",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        11
+      ],
+      "round_trip_identity": true,
+      "token_id": 11
+    },
+    {
+      "decoded": "-",
+      "decoded_repr": "'-'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        12
+      ],
+      "round_trip_identity": true,
+      "token_id": 12
+    },
+    {
+      "decoded": ".",
+      "decoded_repr": "'.'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        13
+      ],
+      "round_trip_identity": true,
+      "token_id": 13
+    },
+    {
+      "decoded": "/",
+      "decoded_repr": "'/'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        14
+      ],
+      "round_trip_identity": true,
+      "token_id": 14
+    },
+    {
+      "decoded": "0",
+      "decoded_repr": "'0'",
+      "labels": [
+        "ordinary"
+      ],
+      "reencoded_ids": [
+        15
+      ],
+      "round_trip_identity": true,
+      "token_id": 15
+    }
+  ],
+  "printable_nonce_strings_sealed": [
+    "resa-d01-nonce-00",
+    "resa-d01-nonce-01",
+    "resa-d01-nonce-02",
+    "resa-d01-nonce-03",
+    "resa-d01-nonce-04",
+    "resa-d01-nonce-05",
+    "resa-d01-nonce-06",
+    "resa-d01-nonce-07"
+  ],
+  "printable_nonces": [
+    {
+      "n_tokens": 9,
+      "text": "resa-d01-nonce-00",
+      "token_ids": [
+        14315,
+        1737,
+        15,
+        16,
+        5279,
+        13184,
+        12,
+        15,
+        15
+      ],
+      "used_for_qualification": false
+    },
+    {
+      "n_tokens": 9,
+      "text": "resa-d01-nonce-01",
+      "token_ids": [
+        14315,
+        1737,
+        15,
+        16,
+        5279,
+        13184,
+        12,
+        15,
+        16
+      ],
+      "used_for_qualification": false
+    },
+    {
+      "n_tokens": 9,
+      "text": "resa-d01-nonce-02",
+      "token_ids": [
+        14315,
+        1737,
+        15,
+        16,
+        5279,
+        13184,
+        12,
+        15,
+        17
+      ],
+      "used_for_qualification": false
+    },
+    {
+      "n_tokens": 9,
+      "text": "resa-d01-nonce-03",
+      "token_ids": [
+        14315,
+        1737,
+        15,
+        16,
+        5279,
+        13184,
+        12,
+        15,
+        18
+      ],
+      "used_for_qualification": false
+    },
+    {
+      "n_tokens": 9,
+      "text": "resa-d01-nonce-04",
+      "token_ids": [
+        14315,
+        1737,
+        15,
+        16,
+        5279,
+        13184,
+        12,
+        15,
+        19
+      ],
+      "used_for_qualification": false
+    },
+    {
+      "n_tokens": 9,
+      "text": "resa-d01-nonce-05",
+      "token_ids": [
+        14315,
+        1737,
+        15,
+        16,
+        5279,
+        13184,
+        12,
+        15,
+        20
+      ],
+      "used_for_qualification": false
+    },
+    {
+      "n_tokens": 9,
+      "text": "resa-d01-nonce-06",
+      "token_ids": [
+        14315,
+        1737,
+        15,
+        16,
+        5279,
+        13184,
+        12,
+        15,
+        21
+      ],
+      "used_for_qualification": false
+    },
+    {
+      "n_tokens": 9,
+      "text": "resa-d01-nonce-07",
+      "token_ids": [
+        14315,
+        1737,
+        15,
+        16,
+        5279,
+        13184,
+        12,
+        15,
+        22
+      ],
+      "used_for_qualification": false
+    }
+  ],
+  "special": {
+    "all_special_ids": [
+      151645,
+      151643,
+      151644,
+      151646,
+      151647,
+      151648,
+      151649,
+      151650,
+      151651,
+      151652,
+      151653,
+      151654,
+      151655,
+      151656
+    ],
+    "all_special_tokens": [
+      "<|im_end|>",
+      "<|endoftext|>",
+      "<|im_start|>",
+      "<|object_ref_start|>",
+      "<|object_ref_end|>",
+      "<|box_start|>",
+      "<|box_end|>",
+      "<|quad_start|>",
+      "<|quad_end|>",
+      "<|vision_start|>",
+      "<|vision_end|>",
+      "<|vision_pad|>",
+      "<|image_pad|>",
+      "<|video_pad|>"
+    ],
+    "bos_token_id": null,
+    "eos_token_id": 151645,
+    "pad_token_id": 151643,
+    "unk_token_id": null
+  }
+}
