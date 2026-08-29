@@ -1,7 +1,7 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 0.19115683284635704,
-  "cumulative_rental_usd": 1.27,
+  "cumulative_accelerator_hours": 0.20219826949471553,
+  "cumulative_rental_usd": 3.48,
   "entries": [
     {
       "accelerator_hours": 6.84085646773585e-05,
@@ -179,14 +179,53 @@
       "review_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "F04"
+    },
+    {
+      "accelerator_hours": 0.0,
+      "charged_usd": 2.21,
+      "charged_usd_status": "final",
+      "description": "RunPod Pod allocation spend observed by user through F04 review = $3.48 cumulative (prior F03-review reconciliation $1.27; delta +$2.21). This $2.21 may include F03 checkpoint rematerialization, F04 candidate 01, F04 candidate 02, tests, model/environment use, idle allocation, and review/setup time. It is not apportioned across individual experiments. Accelerator-active hours are preserved separately. Stage C cumulative rental review ceiling $100 is authorized for later F05-F07 after P-F05 is separately authorized; $200 hard stop unchanged. review_authorized remains false so spend past $100 still fail-closes.",
+      "entry_kind": "accounting_reconciliation",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 0,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-29T22:43:15.957098+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": true,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F04"
+    },
+    {
+      "accelerator_hours": 0.011041436648358487,
+      "charged_usd": 0.0,
+      "charged_usd_status": "pending_user_observed_billing",
+      "description": "F04 handoff/restore verification (not a new F04 qualification). charged_usd left pending user-observed RunPod billing after the $3.48 F04-review reconciliation; not estimated from accelerator-active seconds.",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1202154496,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-29T22:43:55.756860+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F04"
     }
   ],
   "failed_run_usd": 0.0,
   "hard_stop_authorized": false,
-  "remaining_stage_b_usd": 58.73,
-  "remaining_to_hard_stop_usd": 198.73,
+  "remaining_stage_b_usd": 56.52,
+  "remaining_to_hard_stop_usd": 196.52,
+  "remaining_to_review_usd": 96.52,
   "review_authorized": false,
   "review_ceiling_usd": 100.0,
   "stage_a_ceiling_usd": 25.0,
-  "stage_b_ceiling_usd": 60.0
+  "stage_b_ceiling_usd": 60.0,
+  "stage_c_authorized": true,
+  "stage_c_ceiling_usd": 100.0
 }

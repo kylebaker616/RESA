@@ -1,0 +1,37 @@
+[
+  {
+    "command": "uv run ruff check .",
+    "exit_code": 0,
+    "result": "All checks passed"
+  },
+  {
+    "command": "uv run ruff format --check .",
+    "exit_code": 0,
+    "result": "148 files already formatted"
+  },
+  {
+    "command": "uv run mypy src",
+    "exit_code": 0,
+    "result": "Success: no issues found in 81 source files"
+  },
+  {
+    "command": "uv run pytest -q",
+    "exit_code": 0,
+    "result": "139 passed"
+  },
+  {
+    "command": "python -m json.tool artifacts/resa_full/resource_ledger.json >/dev/null",
+    "exit_code": 0,
+    "result": "valid JSON"
+  },
+  {
+    "command": "git status -sb",
+    "exit_code": 0,
+    "result": "ahead 6; F04 scientific artifacts not listed as modified"
+  },
+  {
+    "command": "uv run python -m pom_resa_full correct-f04-handoff",
+    "exit_code": 0,
+    "result": "status=APPLIED; F04 PASS unchanged; F04_E_Cpsi_v1; restore hash match"
+  }
+]

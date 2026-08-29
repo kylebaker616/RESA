@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 7895,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04_external_review_correction_001/resource_ledger_pre_correction.json",
+      "sha256": "1f1c842a9947ece698bf124fea9eb5beaf1a2c682742cd87d2206473b32d44a8"
+    },
+    {
+      "bytes": 1026,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04_external_review_correction_001/historical_f04_hashes.json",
+      "sha256": "9e61bb163a37eec79fe83a397ed708f00d7b72a14cd9cccb8906f7ea582ba7bf"
+    },
+    {
+      "bytes": 4491,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04_external_review_correction_001/source_inventory.json",
+      "sha256": "fd648c53d2d5de5f13f176a9be83ada7c51c25fcf50553d87f97594172cd8ec7"
+    },
+    {
+      "bytes": 522,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04_external_review_correction_001/billing.json",
+      "sha256": "458675df904bc5d79ccee954427d1c5d74cf5628568f4f84b566dd61f8d6aa4d"
+    },
+    {
+      "bytes": 2071,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04_external_review_correction_001/checkpoint_manifest.json",
+      "sha256": "8ab92f677cef50b04b739d232558a5fda2d042a34c0a1669424b80bdcf54c501"
+    },
+    {
+      "bytes": 2456,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04_external_review_correction_001/checkpoint_metadata.json",
+      "sha256": "c045ebb785916c416ebb1374e8b4249cc901fc3c4e62070e47b86f08244ca15a"
+    },
+    {
+      "bytes": 4804,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04_external_review_correction_001/summary.json",
+      "sha256": "c2885a9a25c535a71852abb4075e09bec1bbbbdfbce71267f4e998c46fb8d369"
+    },
+    {
+      "bytes": 101,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04_external_review_correction_001/quality_gates.txt",
+      "sha256": "311126eeb3c06edd730a2e72ad08e094669cab088118b168920745b5a21f806a"
+    },
+    {
+      "bytes": 903,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04_external_review_correction_001/command_log.json",
+      "sha256": "be7b6ff3a4590051cc49f6d4cb6eb7e95a00c2af5af1e345f65a65e5c130d92a"
+    }
+  ],
+  "status": "APPLIED",
+  "work_package": "F04-C01"
+}

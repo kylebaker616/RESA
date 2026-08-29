@@ -1,0 +1,11 @@
+{
+  "artifacts/resa_full/F04/cpsi_lesion.csv": "b9a051247a84f6c3d3949b8c905a1b3e9c9c3cd4dc9f50af8f0fe1fddecacf1f",
+  "artifacts/resa_full/F04/cpsi_weights.json": "a80ef0ab0b597500d58ee84abf61140c2b34f53bd4b4f3163523e2b25f6559a4",
+  "artifacts/resa_full/F04/manifest.json": "ed6708a5b0026b94503029133917e11e518fd1ee7797889d7bcc817b96ad5669",
+  "artifacts/resa_full/F04/provenance.json": "04d0b2217cc8ce33f9663569534a7b96706e7d45e64067fd1ecef3c4ab0421bb",
+  "artifacts/resa_full/F04/raw_commit_baseline.csv": "b9a051247a84f6c3d3949b8c905a1b3e9c9c3cd4dc9f50af8f0fe1fddecacf1f",
+  "artifacts/resa_full/F04/revision_results.csv": "b33f93499e29fafb5509603b79b34be2028e7e28d364e0b5c8272a93d648e6cb",
+  "artifacts/resa_full/F04/summary.json": "630f275802d041c292b069d6e26ac315f89350bf8664176392e7a67d51c3af89",
+  "artifacts/resa_full/F04/training_curves.json": "8cb6f2fbb8ca8f7c9116b7c4aca7a9ef288373fd2a02dac62ab8952548a08926",
+  "configs/resa_full/phase_c.yaml": "f97fb92710e6d424611d396269ac7b2e7fd0b22bcc2d65f95ed708f45892903c"
+}

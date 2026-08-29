@@ -151,6 +151,24 @@ def _cmd_correct_f03_handoff(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_correct_f04_handoff(args: argparse.Namespace) -> int:
+    from pom_resa_full.f04_correction import run_f04_external_review_correction
+
+    summary = run_f04_external_review_correction(persist_ledger=not args.no_ledger)
+    json.dump({"ok": True, "status": summary["status"]}, sys.stdout)
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_f04_handoff_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.f04_correction import handoff_worker_main
+
+    result = handoff_worker_main(Path(args.checkpoint), Path(args.out), Path(args.config))
+    json.dump({"ok": True, "hash_match": result.get("hash_match")}, sys.stdout)
+    sys.stdout.write("\n")
+    return 0 if result.get("hash_match") else 1
+
+
 def _cmd_f03_handoff_worker(args: argparse.Namespace) -> int:
     from pom_resa_full.f03_correction import handoff_worker_main
 
@@ -308,6 +326,13 @@ def build_parser() -> argparse.ArgumentParser:
     correct_p.add_argument("--no-ledger", action="store_true")
     correct_p.set_defaults(func=_cmd_correct_f03_handoff)
 
+    correct_f04 = sub.add_parser(
+        "correct-f04-handoff",
+        help="F04 external-review handoff correction (billing + E/Cpsi checkpoint)",
+    )
+    correct_f04.add_argument("--no-ledger", action="store_true")
+    correct_f04.set_defaults(func=_cmd_correct_f04_handoff)
+
     handoff_w = sub.add_parser(
         "f03-handoff-worker",
         help="Internal fresh-process F03_E_only_v1 checkpoint worker",
@@ -319,6 +344,18 @@ def build_parser() -> argparse.ArgumentParser:
         default=str(repo_root() / "configs" / "resa_full" / "phase_e.yaml"),
     )
     handoff_w.set_defaults(func=_cmd_f03_handoff_worker)
+
+    handoff_f04 = sub.add_parser(
+        "f04-handoff-worker",
+        help="Internal fresh-process F04_E_Cpsi_v1 checkpoint worker",
+    )
+    handoff_f04.add_argument("--checkpoint", required=True)
+    handoff_f04.add_argument("--out", required=True)
+    handoff_f04.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_c.yaml"),
+    )
+    handoff_f04.set_defaults(func=_cmd_f04_handoff_worker)
 
     intervene_p = sub.add_parser(
         "intervene", help="Whole-state neutralize / wrong-donor / sham plumbing"

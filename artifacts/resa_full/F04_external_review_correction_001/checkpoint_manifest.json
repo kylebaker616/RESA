@@ -1,0 +1,44 @@
+{
+  "canonical_e_provenance": "exact_copy_of_F03_E_only_v1_canonical_E; not a claim that an F04 evaluation episode ended in this state; F04 never serialized a restore snapshot",
+  "checkpoint": "F04_E_Cpsi_v1",
+  "cpsi_provenance": "promoted_F04_candidate_02",
+  "files": [
+    {
+      "bytes": 2456,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F04_E_Cpsi_v1/metadata.json",
+      "sha256": "c045ebb785916c416ebb1374e8b4249cc901fc3c4e62070e47b86f08244ca15a"
+    },
+    {
+      "bytes": 1039,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F04_E_Cpsi_v1/canonical_state/state.json",
+      "sha256": "e914846960245e44cdb5e4ea6142aa9b1543e53e528db8ae1a4b433e221bb9d6"
+    },
+    {
+      "bytes": 262704,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F04_E_Cpsi_v1/canonical_state/tensors.safetensors",
+      "sha256": "d9252813ce6d8b0a875a378f3524d94c7b6a1a5591dc4f79312b19b70cca8296"
+    },
+    {
+      "bytes": 131344,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F04_E_Cpsi_v1/static_modules/sparse_router.safetensors",
+      "sha256": "b4b3a7021e08c0be06cf0393315b6d36aa865c8b436d07d704e6a0c1b236f1e2"
+    },
+    {
+      "bytes": 212,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F04_E_Cpsi_v1/static_modules/cpsi.safetensors",
+      "sha256": "00a2330d2ecebb31126d0009fb96a8864deddaa68a3aacc7fed35ace4fb086ea"
+    }
+  ],
+  "model_id": "Qwen/Qwen3-0.6B",
+  "not_a_new_f04_qualification": true,
+  "originating_f04_implementation_commit": "71d39b4bb856ddaac35987d582adc7cd435f1b95",
+  "originating_f04_report_commit": "6643694f3c281b81e6445245afd38237b7a9153e",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "static_router_provenance": "inherited_F03_E_only_v1_rematerialized_router; exact original F03 router identity was not recoverable",
+  "work_package": "F04"
+}

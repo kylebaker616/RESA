@@ -96,6 +96,7 @@ class SpendEntry:
     failed_run: bool = False
     review_authorization: bool = False
     hard_stop_authorization: bool = False
+    stage_c_authorization: bool = False
     recorded_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
     entry_kind: str = ENTRY_KIND_SCIENTIFIC
     charged_usd_status: str = CHARGED_STATUS_FINAL
@@ -109,6 +110,7 @@ class LedgerState:
     failed_run_usd: float
     review_authorized: bool
     hard_stop_authorized: bool
+    stage_c_authorized: bool = False
 
 
 def stage_ceiling_usd(stage: str) -> float:
@@ -248,6 +250,8 @@ def accounting_spend_entry(
     gpu_name: str,
     quoted_usd_per_hour: float,
     charged_usd: float,
+    stage_c_authorization: bool = False,
+    review_authorization: bool = False,
 ) -> SpendEntry:
     """Pod/allocation billing that must not inflate accelerator-active hours."""
     if charged_usd < 0:
@@ -262,6 +266,8 @@ def accounting_spend_entry(
         charged_usd=charged_usd,
         entry_kind=ENTRY_KIND_ACCOUNTING,
         charged_usd_status=CHARGED_STATUS_FINAL,
+        stage_c_authorization=stage_c_authorization,
+        review_authorization=review_authorization,
     )
 
 
@@ -279,6 +285,7 @@ class ResourceLedger:
                 failed_run_usd=float(raw.get("failed_run_usd", 0.0)),
                 review_authorized=bool(raw.get("review_authorized", False)),
                 hard_stop_authorized=bool(raw.get("hard_stop_authorized", False)),
+                stage_c_authorized=bool(raw.get("stage_c_authorized", False)),
             )
         else:
             self.state = LedgerState(
@@ -288,6 +295,7 @@ class ResourceLedger:
                 failed_run_usd=0.0,
                 review_authorized=False,
                 hard_stop_authorized=False,
+                stage_c_authorized=False,
             )
 
     def projected_usd(self, charged_usd: float) -> float:
@@ -334,6 +342,8 @@ class ResourceLedger:
             self.state.review_authorized = True
         if entry.hard_stop_authorization:
             self.state.hard_stop_authorized = True
+        if entry.stage_c_authorization:
+            self.state.stage_c_authorized = True
         self.state.entries.append(asdict(entry))
         self.state.cumulative_rental_usd += entry.charged_usd
         if entry.entry_kind != ENTRY_KIND_ACCOUNTING:
@@ -353,11 +363,14 @@ class ResourceLedger:
             "failed_run_usd": self.state.failed_run_usd,
             "review_authorized": self.state.review_authorized,
             "hard_stop_authorized": self.state.hard_stop_authorized,
+            "stage_c_authorized": self.state.stage_c_authorized,
             "active_hard_ceiling_usd": HARD_STOP_USD,
             "review_ceiling_usd": REVIEW_USD,
             "stage_a_ceiling_usd": STAGE_A_USD,
             "stage_b_ceiling_usd": STAGE_B_USD,
+            "stage_c_ceiling_usd": REVIEW_USD,
             "remaining_stage_b_usd": STAGE_B_USD - rental,
+            "remaining_to_review_usd": REVIEW_USD - rental,
             "remaining_to_hard_stop_usd": HARD_STOP_USD - rental,
         }
 
