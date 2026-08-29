@@ -46,8 +46,8 @@ FEATURE_FLAG_NAMES: tuple[str, ...] = (
 
 # Implemented as live capability in a later work package. Enabling any of
 # these would silently no-op; refuse instead. F03 activates E + always-write.
+# F04 activates Cpsi (learned boundary consolidator).
 UNIMPLEMENTED_ENABLE_FLAGS: tuple[str, ...] = (
-    "enable_Cpsi",
     "enable_S",
     "enable_context_gate",
     "enable_trust_gate",
@@ -102,10 +102,13 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "curriculum",
         "comparator",
         "direct_eopt",
+        "consolidator",
+        "f03_checkpoint",
     }
 )
 
 PHASE_E_EXTRA_KEYS = frozenset({"writer", "training", "curriculum", "comparator", "direct_eopt"})
+PHASE_C_EXTRA_KEYS = PHASE_E_EXTRA_KEYS | frozenset({"consolidator", "f03_checkpoint"})
 
 CHASSIS_ONLY_TOP_LEVEL_KEYS = (
     ALLOWED_TOP_LEVEL_KEYS
@@ -115,10 +118,10 @@ CHASSIS_ONLY_TOP_LEVEL_KEYS = (
         "thresholds",
         "geometry",
     }
-    - PHASE_E_EXTRA_KEYS
+    - PHASE_C_EXTRA_KEYS
 )
 
-FROZEN_READER_TOP_LEVEL_KEYS = ALLOWED_TOP_LEVEL_KEYS - PHASE_E_EXTRA_KEYS
+FROZEN_READER_TOP_LEVEL_KEYS = ALLOWED_TOP_LEVEL_KEYS - PHASE_C_EXTRA_KEYS
 
 ALLOWED_BACKBONE_KEYS = frozenset(
     {
@@ -187,6 +190,12 @@ ALLOWED_THRESHOLD_KEYS = frozenset(
         "slot_swap_unrelated_max_logprob_abs_delta",
         "control_max_accuracy",
         "restore_logits_max_abs",
+        "revision_min_accuracy",
+        "revision_min_lift_vs_raw",
+        "lesion_min_drop",
+        "f03_regression_min_accuracy",
+        "unrelated_max_drop",
+        "revision_metric_variants",
     }
 )
 ALLOWED_GEOMETRY_KEYS = frozenset(
@@ -216,6 +225,9 @@ ALLOWED_TRAINING_KEYS = frozenset(
         "episodes_per_load",
         "aux_entropy_weight",
         "device_override",
+        "cpsi_lr",
+        "freeze_router",
+        "gate_aux_weight",
     }
 )
 ALLOWED_CURRICULUM_KEYS = frozenset(
@@ -231,9 +243,34 @@ ALLOWED_CURRICULUM_KEYS = frozenset(
         "answer_token_start",
         "holdout_cue_token_start",
         "holdout_answer_token_start",
+        "include_revision",
+        "include_conflict",
+        "include_exception",
+        "include_delayed_correction",
+        "include_partial_cue_update",
+        "revision_n_bindings",
+        "n_unrelated",
+        "correction_answer_offset",
     }
 )
 ALLOWED_COMPARATOR_KEYS = frozenset({"kind"})
+ALLOWED_CONSOLIDATOR_KEYS = frozenset(
+    {
+        "kind",
+        "init",
+        "match_scale",
+        "match_bias",
+        "residual_scale",
+        "gate_threshold",
+        "allow_global_rewrite",
+        "research_provenance",
+        "max_touched",
+        "match_min_cosine",
+    }
+)
+CONSOLIDATOR_KIND_LEARNED = "learned_boundary"
+CONSOLIDATOR_KIND_RAW = "fixed_raw_commit"
+CONSOLIDATOR_INIT_NEAR_RAW = "near_raw_commit"
 ALLOWED_DIRECT_EOPT_KEYS = frozenset({"enabled", "steps", "lr"})
 WRITER_KIND_SPARSE = "sparse_routed_kv"
 WRITER_KIND_GMEM = "gmem_matched"
@@ -270,6 +307,29 @@ def _require_str(value: Any, name: str) -> str:
     if not isinstance(value, str) or not value:
         raise InvalidConfigError(f"{name} must be a non-empty string")
     return value
+
+
+def _parse_str_tuple(raw: Any, *, where: str) -> tuple[str, ...]:
+    if not isinstance(raw, list) or not all(isinstance(x, str) and x for x in raw):
+        raise InvalidConfigError(f"{where} must be a list of non-empty strings")
+    values = tuple(str(x) for x in raw)
+    if not values:
+        raise InvalidConfigError(f"{where} must be non-empty")
+    return values
+
+
+def _parse_int_tuple(raw: Any, *, where: str) -> tuple[int, ...]:
+    if not isinstance(raw, list) or not all(
+        isinstance(x, int) and not isinstance(x, bool) for x in raw
+    ):
+        raise InvalidConfigError(f"{where} must be a list of ints")
+    values = tuple(int(x) for x in raw)
+    if not values:
+        raise InvalidConfigError(f"{where} must be non-empty")
+    for n in values:
+        if n < 1:
+            raise InvalidConfigError(f"{where} entries must be >= 1")
+    return values
 
 
 @dataclass(frozen=True)
@@ -390,6 +450,17 @@ class ThresholdSpec:
     slot_swap_unrelated_max_logprob_abs_delta: float = 2.0
     control_max_accuracy: float = 0.375
     restore_logits_max_abs: float = 1.0e-5
+    revision_min_accuracy: float = 0.75
+    revision_min_lift_vs_raw: float = 0.25
+    lesion_min_drop: float = 0.25
+    f03_regression_min_accuracy: float = 0.95
+    unrelated_max_drop: float = 0.05
+    revision_metric_variants: tuple[str, ...] = (
+        "revision",
+        "conflict",
+        "delayed_correction",
+        "partial_cue_update",
+    )
 
 
 @dataclass(frozen=True)
@@ -454,6 +525,9 @@ class TrainingSpec:
     episodes_per_load: int = 4
     aux_entropy_weight: float = 0.05
     device_override: str | None = None
+    cpsi_lr: float = 1.0e-3
+    freeze_router: bool = True
+    gate_aux_weight: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -469,6 +543,14 @@ class CurriculumSpec:
     answer_token_start: int = 3000
     holdout_cue_token_start: int = 5000
     holdout_answer_token_start: int = 7000
+    include_revision: bool = False
+    include_conflict: bool = False
+    include_exception: bool = False
+    include_delayed_correction: bool = False
+    include_partial_cue_update: bool = False
+    revision_n_bindings: tuple[int, ...] = (1, 2, 4, 8)
+    n_unrelated: int = 1
+    correction_answer_offset: int = 16
 
 
 @dataclass(frozen=True)
@@ -481,6 +563,20 @@ class DirectEOptSpec:
     enabled: bool = False
     steps: int = 50
     lr: float = 0.05
+
+
+@dataclass(frozen=True)
+class ConsolidatorSpec:
+    kind: str = CONSOLIDATOR_KIND_LEARNED
+    init: str = CONSOLIDATOR_INIT_NEAR_RAW
+    match_scale: float = 400.0
+    match_bias: float = -398.0
+    residual_scale: float = 0.0
+    gate_threshold: float = 0.5
+    allow_global_rewrite: bool = False
+    research_provenance: bool = True
+    max_touched: int = 1
+    match_min_cosine: float = 0.9995
 
 
 @dataclass(frozen=True)
@@ -502,6 +598,21 @@ class PhaseEConfig:
     curriculum: CurriculumSpec
     comparator: ComparatorSpec
     direct_eopt: DirectEOptSpec
+
+
+@dataclass(frozen=True)
+class PhaseCConfig:
+    chassis: ChassisConfig
+    oracle: OracleSpec
+    thresholds: ThresholdSpec
+    geometry: GeometrySpec
+    writer: WriterSpec
+    training: TrainingSpec
+    curriculum: CurriculumSpec
+    comparator: ComparatorSpec
+    direct_eopt: DirectEOptSpec
+    consolidator: ConsolidatorSpec
+    f03_checkpoint: str
 
 
 def validate_flag_consistency(flags: FeatureFlags) -> None:
@@ -755,6 +866,26 @@ def parse_threshold_spec(raw: dict[str, Any]) -> ThresholdSpec:
         restore_logits_max_abs=_require_float(
             raw.get("restore_logits_max_abs", 1.0e-5), "restore_logits_max_abs"
         ),
+        revision_min_accuracy=_require_float(
+            raw.get("revision_min_accuracy", 0.75), "revision_min_accuracy"
+        ),
+        revision_min_lift_vs_raw=_require_float(
+            raw.get("revision_min_lift_vs_raw", 0.25), "revision_min_lift_vs_raw"
+        ),
+        lesion_min_drop=_require_float(raw.get("lesion_min_drop", 0.25), "lesion_min_drop"),
+        f03_regression_min_accuracy=_require_float(
+            raw.get("f03_regression_min_accuracy", 0.95), "f03_regression_min_accuracy"
+        ),
+        unrelated_max_drop=_require_float(
+            raw.get("unrelated_max_drop", 0.05), "unrelated_max_drop"
+        ),
+        revision_metric_variants=_parse_str_tuple(
+            raw.get(
+                "revision_metric_variants",
+                ["revision", "conflict", "delayed_correction", "partial_cue_update"],
+            ),
+            where="thresholds.revision_metric_variants",
+        ),
     )
 
 
@@ -827,22 +958,17 @@ def parse_training_spec(raw: dict[str, Any]) -> TrainingSpec:
             raw.get("aux_entropy_weight", 0.05), "training.aux_entropy_weight"
         ),
         device_override=override,
+        cpsi_lr=_require_float(raw.get("cpsi_lr", 1.0e-3), "training.cpsi_lr"),
+        freeze_router=_require_bool(raw.get("freeze_router", True), "training.freeze_router"),
+        gate_aux_weight=_require_float(raw.get("gate_aux_weight", 1.0), "training.gate_aux_weight"),
     )
 
 
 def parse_curriculum_spec(raw: dict[str, Any]) -> CurriculumSpec:
     _reject_unknown(raw, ALLOWED_CURRICULUM_KEYS, where="curriculum")
-    loads_raw = raw.get("n_bindings", [1, 2, 4, 8, 16, 32])
-    if not isinstance(loads_raw, list) or not all(
-        isinstance(x, int) and not isinstance(x, bool) for x in loads_raw
-    ):
-        raise InvalidConfigError("curriculum.n_bindings must be a list of ints")
-    loads = tuple(int(x) for x in loads_raw)
-    if not loads:
-        raise InvalidConfigError("curriculum.n_bindings must be non-empty")
-    for n in loads:
-        if n < 1:
-            raise InvalidConfigError("curriculum.n_bindings entries must be >= 1")
+    loads = _parse_int_tuple(
+        raw.get("n_bindings", [1, 2, 4, 8, 16, 32]), where="curriculum.n_bindings"
+    )
     return CurriculumSpec(
         n_bindings=loads,
         include_distractors=_require_bool(
@@ -877,6 +1003,31 @@ def parse_curriculum_spec(raw: dict[str, Any]) -> CurriculumSpec:
             "curriculum.holdout_answer_token_start",
             min_value=0,
         ),
+        include_revision=_require_bool(
+            raw.get("include_revision", False), "curriculum.include_revision"
+        ),
+        include_conflict=_require_bool(
+            raw.get("include_conflict", False), "curriculum.include_conflict"
+        ),
+        include_exception=_require_bool(
+            raw.get("include_exception", False), "curriculum.include_exception"
+        ),
+        include_delayed_correction=_require_bool(
+            raw.get("include_delayed_correction", False), "curriculum.include_delayed_correction"
+        ),
+        include_partial_cue_update=_require_bool(
+            raw.get("include_partial_cue_update", False), "curriculum.include_partial_cue_update"
+        ),
+        revision_n_bindings=_parse_int_tuple(
+            raw.get("revision_n_bindings", [1, 2, 4, 8]),
+            where="curriculum.revision_n_bindings",
+        ),
+        n_unrelated=_require_int(raw.get("n_unrelated", 1), "curriculum.n_unrelated", min_value=0),
+        correction_answer_offset=_require_int(
+            raw.get("correction_answer_offset", 16),
+            "curriculum.correction_answer_offset",
+            min_value=1,
+        ),
     )
 
 
@@ -894,6 +1045,36 @@ def parse_direct_eopt_spec(raw: dict[str, Any]) -> DirectEOptSpec:
         enabled=_require_bool(raw.get("enabled", False), "direct_eopt.enabled"),
         steps=_require_int(raw.get("steps", 50), "direct_eopt.steps"),
         lr=_require_float(raw.get("lr", 0.05), "direct_eopt.lr"),
+    )
+
+
+def parse_consolidator_spec(raw: dict[str, Any]) -> ConsolidatorSpec:
+    _reject_unknown(raw, ALLOWED_CONSOLIDATOR_KEYS, where="consolidator")
+    kind = _require_str(raw.get("kind", CONSOLIDATOR_KIND_LEARNED), "consolidator.kind")
+    if kind not in {CONSOLIDATOR_KIND_LEARNED, CONSOLIDATOR_KIND_RAW}:
+        raise InvalidConfigError(f"unknown consolidator.kind {kind!r}")
+    init = _require_str(raw.get("init", CONSOLIDATOR_INIT_NEAR_RAW), "consolidator.init")
+    if init != CONSOLIDATOR_INIT_NEAR_RAW:
+        raise InvalidConfigError("consolidator.init is sealed as near_raw_commit")
+    return ConsolidatorSpec(
+        kind=kind,
+        init=init,
+        match_scale=_require_float(raw.get("match_scale", 400.0), "consolidator.match_scale"),
+        match_bias=float(raw.get("match_bias", -398.0)),
+        residual_scale=float(raw.get("residual_scale", 0.0)),
+        gate_threshold=_require_float(
+            raw.get("gate_threshold", 0.5), "consolidator.gate_threshold"
+        ),
+        allow_global_rewrite=_require_bool(
+            raw.get("allow_global_rewrite", False), "consolidator.allow_global_rewrite"
+        ),
+        research_provenance=_require_bool(
+            raw.get("research_provenance", True), "consolidator.research_provenance"
+        ),
+        max_touched=_require_int(raw.get("max_touched", 1), "consolidator.max_touched"),
+        match_min_cosine=_require_float(
+            raw.get("match_min_cosine", 0.9995), "consolidator.match_min_cosine"
+        ),
     )
 
 
@@ -1031,6 +1212,12 @@ def default_phase_e_config_path() -> Path:
     return repo_root() / "configs" / "resa_full" / "phase_e.yaml"
 
 
+def default_phase_c_config_path() -> Path:
+    from pom_resa_full.paths import repo_root
+
+    return repo_root() / "configs" / "resa_full" / "phase_c.yaml"
+
+
 def load_phase_e_config(path: Path) -> PhaseEConfig:
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
@@ -1091,11 +1278,95 @@ def load_phase_e_config(path: Path) -> PhaseEConfig:
     )
 
 
-def load_work_config(path: Path) -> ChassisConfig:
-    """Load chassis, frozen-reader, or phase_e YAML, returning the chassis portion."""
+def _load_shared_phase_mapping(path: Path) -> tuple[dict[str, Any], ChassisConfig]:
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
         raise InvalidConfigError(f"expected mapping in {path}")
+    chassis = _parse_chassis_mapping(loaded, allowed=ALLOWED_TOP_LEVEL_KEYS)
+    return loaded, chassis
+
+
+def load_phase_c_config(path: Path) -> PhaseCConfig:
+    loaded, chassis = _load_shared_phase_mapping(path)
+    if chassis.work_package != "F04":
+        raise InvalidConfigError("phase_c work_package must be F04")
+    if not chassis.flags.enable_E:
+        raise InvalidConfigError("phase_c requires enable_E")
+    if not chassis.flags.enable_Cpsi:
+        raise InvalidConfigError("phase_c requires enable_Cpsi")
+    if chassis.flags.enable_S or chassis.flags.enable_F:
+        raise InvalidConfigError("phase_c forces S/F OFF")
+    if chassis.flags.enable_retention:
+        raise InvalidConfigError("phase_c retention is no-op; enable_retention must be false")
+    if chassis.reader.interface != "gated_residual":
+        raise InvalidConfigError("phase_c reader is frozen as gated_residual")
+    if chassis.reader.address_mode != "cosine_top1_v1":
+        raise InvalidConfigError("phase_c address_mode is frozen as cosine_top1_v1")
+    if chassis.reader.p_sep_enabled:
+        raise InvalidConfigError("phase_c does not authorize P_sep")
+    oracle_raw = loaded.get("oracle", {})
+    thresh_raw = loaded.get("thresholds", {})
+    geom_raw = loaded.get("geometry", {})
+    writer_raw = loaded.get("writer", {})
+    training_raw = loaded.get("training", {})
+    curriculum_raw = loaded.get("curriculum", {})
+    comparator_raw = loaded.get("comparator", {})
+    direct_raw = loaded.get("direct_eopt", {})
+    consolidator_raw = loaded.get("consolidator", {})
+    ckpt = loaded.get("f03_checkpoint", "artifacts/resa_full/checkpoints/F03_E_only_v1")
+    for name, raw in (
+        ("oracle", oracle_raw),
+        ("thresholds", thresh_raw),
+        ("geometry", geom_raw),
+        ("writer", writer_raw),
+        ("training", training_raw),
+        ("curriculum", curriculum_raw),
+        ("comparator", comparator_raw),
+        ("direct_eopt", direct_raw),
+        ("consolidator", consolidator_raw),
+    ):
+        if not isinstance(raw, dict):
+            raise InvalidConfigError(f"{name} must be a mapping")
+    if not isinstance(ckpt, str) or not ckpt:
+        raise InvalidConfigError("f03_checkpoint must be a non-empty string")
+    writer = parse_writer_spec(writer_raw)
+    oracle = parse_oracle_spec(oracle_raw)
+    if abs(writer.value_scale - oracle.value_scale) > 0.0:
+        raise InvalidConfigError("writer.value_scale must match sealed oracle.value_scale")
+    consolidator = parse_consolidator_spec(consolidator_raw)
+    if consolidator.kind != CONSOLIDATOR_KIND_LEARNED:
+        raise InvalidConfigError("phase_c consolidator.kind must be learned_boundary")
+    if consolidator.allow_global_rewrite:
+        raise InvalidConfigError("phase_c does not authorize Cpsi global rewrite")
+    curriculum = parse_curriculum_spec(curriculum_raw)
+    max_rev = max(curriculum.revision_n_bindings)
+    extra = max_rev
+    if chassis.episodic.n_slots < max_rev + curriculum.n_unrelated + extra:
+        raise InvalidConfigError(
+            "episodic.n_slots must cover revision load plus unrelated and exception slots"
+        )
+    return PhaseCConfig(
+        chassis=chassis,
+        oracle=oracle,
+        thresholds=parse_threshold_spec(thresh_raw),
+        geometry=parse_geometry_spec(geom_raw),
+        writer=writer,
+        training=parse_training_spec(training_raw),
+        curriculum=curriculum,
+        comparator=parse_comparator_spec(comparator_raw),
+        direct_eopt=parse_direct_eopt_spec(direct_raw),
+        consolidator=consolidator,
+        f03_checkpoint=ckpt,
+    )
+
+
+def load_work_config(path: Path) -> ChassisConfig:
+    """Load chassis, frozen-reader, phase_e, or phase_c YAML, returning the chassis portion."""
+    loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(loaded, dict):
+        raise InvalidConfigError(f"expected mapping in {path}")
+    if loaded.get("work_package") == "F04" or "consolidator" in loaded:
+        return load_phase_c_config(path).chassis
     if "writer" in loaded or "curriculum" in loaded:
         return load_phase_e_config(path).chassis
     if any(key in loaded for key in ("oracle", "thresholds", "geometry")):

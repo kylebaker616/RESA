@@ -1,13 +1,18 @@
 """Memory subsystem package: explicit no-op variants until later work packages."""
 
 from pom_resa_full.memory.admission import AlwaysWriteAdmission, NoOpAdmission
-from pom_resa_full.memory.consolidator import FixedRawCommit, NoOpConsolidator
+from pom_resa_full.memory.consolidator import (
+    FixedRawCommit,
+    LearnedBoundaryConsolidator,
+    NoOpConsolidator,
+)
 from pom_resa_full.memory.context_state import NoOpContextState
 from pom_resa_full.memory.episodic_bank import NoOpEpisodicBank, SparseEpisodicBank
 from pom_resa_full.memory.fast_plastic import NoOpFastPlastic
 from pom_resa_full.memory.governance import AlwaysUseEGovernance, NoOpMemoryGovernance
 from pom_resa_full.memory.kv_writer import MatchedKVWriter, NoOpKVWriter
 from pom_resa_full.memory.metadata import NoOpMetadataStore
+from pom_resa_full.memory.provenance import ResearchProvenanceStore
 from pom_resa_full.memory.retention import NoOpRetention
 from pom_resa_full.memory.sparse_router import IndependentScoreTopKRouter, NoOpSparseRouter
 
@@ -16,6 +21,7 @@ __all__ = [
     "AlwaysWriteAdmission",
     "FixedRawCommit",
     "IndependentScoreTopKRouter",
+    "LearnedBoundaryConsolidator",
     "MatchedKVWriter",
     "NoOpAdmission",
     "NoOpConsolidator",
@@ -27,5 +33,6 @@ __all__ = [
     "NoOpMetadataStore",
     "NoOpRetention",
     "NoOpSparseRouter",
+    "ResearchProvenanceStore",
     "SparseEpisodicBank",
 ]

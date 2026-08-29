@@ -1,0 +1,37 @@
+[
+  {
+    "command": "uv run ruff check .",
+    "exit_code": 0,
+    "result": "All checks passed"
+  },
+  {
+    "command": "uv run ruff format --check .",
+    "exit_code": 0,
+    "result": "145 files already formatted"
+  },
+  {
+    "command": "uv run mypy src",
+    "exit_code": 0,
+    "result": "Success: no issues found in 80 source files"
+  },
+  {
+    "command": "uv run pytest -q",
+    "exit_code": 0,
+    "result": "133 passed"
+  },
+  {
+    "command": "uv run python -m pom_resa_full train-cpsi --config configs/resa_full/phase_c.yaml --out artifacts/resa_full/F04",
+    "exit_code": 1,
+    "result": "candidate 01 loose match gate; status=FAIL; F03 regression 0.923; copied to candidate_01_loose_gate/"
+  },
+  {
+    "command": "uv run python -m pom_resa_full train-cpsi --config configs/resa_full/phase_c.yaml --out artifacts/resa_full/F04",
+    "exit_code": 0,
+    "result": "candidate 02 strict match_min_cosine=0.9995; CSVs written; GPU-time summary had cpsi_earned=false pending locality vs raw; copied to candidate_02_strict_match/"
+  },
+  {
+    "command": "uv run python (recompute F04 earn decision from existing CSVs; no GPU retrain)",
+    "exit_code": 0,
+    "result": "status=PASS; cpsi_earned=true; cpsi_active=true; revision 1.0 vs raw 0.75; lift 0.25; lesion drop 0.25"
+  }
+]

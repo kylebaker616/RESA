@@ -126,6 +126,22 @@ def _cmd_train_e(args: argparse.Namespace) -> int:
     return 0 if summary["status"] == "PASS" else 1
 
 
+def _cmd_train_cpsi(args: argparse.Namespace) -> int:
+    from pom_resa_full.f04_runner import run_f04
+
+    summary = run_f04(config_path=Path(args.config), out_dir=Path(args.out), persist_ledger=True)
+    json.dump(
+        {
+            "ok": summary["status"] == "PASS",
+            "status": summary["status"],
+            "cpsi_active": summary["cpsi_active"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if summary["status"] == "PASS" else 1
+
+
 def _cmd_correct_f03_handoff(args: argparse.Namespace) -> int:
     from pom_resa_full.f03_correction import run_f03_external_review_correction
 
@@ -273,6 +289,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     train_e.add_argument("--out", default=str(artifacts_dir() / "F03"))
     train_e.set_defaults(func=_cmd_train_e)
+
+    train_c = sub.add_parser(
+        "train-cpsi",
+        help="F04 train learned boundary consolidator and run revision evaluation",
+    )
+    train_c.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_c.yaml"),
+    )
+    train_c.add_argument("--out", default=str(artifacts_dir() / "F04"))
+    train_c.set_defaults(func=_cmd_train_cpsi)
 
     correct_p = sub.add_parser(
         "correct-f03-handoff",

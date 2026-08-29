@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 0.10562255402634693,
+  "cumulative_accelerator_hours": 0.19115683284635704,
   "cumulative_rental_usd": 1.27,
   "entries": [
     {
@@ -145,6 +145,40 @@
       "review_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "F03"
+    },
+    {
+      "accelerator_hours": 0.04268985785336958,
+      "charged_usd": 0.0,
+      "charged_usd_status": "not_apportioned",
+      "description": "Cpsi candidate 01 loose match gate (FAIL: false revisions of similar keys; F03 regression 0.923). charged_usd not invented from accelerator-active seconds; see F03 accounting_reconciliation.",
+      "entry_kind": "scientific",
+      "failed_run": true,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 2394704896,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-29T21:36:15.768528+00:00",
+      "review_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F04"
+    },
+    {
+      "accelerator_hours": 0.042844420966640526,
+      "charged_usd": 0.0,
+      "charged_usd_status": "not_apportioned",
+      "description": "Cpsi candidate 02 strict match_min_cosine=0.9995 train + lesion + raw-commit baseline (CSVs used for PASS earn after locality vs matched-raw recompute). charged_usd not invented; pending user-observed billing beyond the $1.27 F03-review reconciliation.",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 2394704896,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-29T21:46:48.822870+00:00",
+      "review_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F04"
     }
   ],
   "failed_run_usd": 0.0,

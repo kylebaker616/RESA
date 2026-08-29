@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 1724,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04/revision_results.csv",
+      "sha256": "b33f93499e29fafb5509603b79b34be2028e7e28d364e0b5c8272a93d648e6cb"
+    },
+    {
+      "bytes": 1689,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04/cpsi_lesion.csv",
+      "sha256": "b9a051247a84f6c3d3949b8c905a1b3e9c9c3cd4dc9f50af8f0fe1fddecacf1f"
+    },
+    {
+      "bytes": 1689,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04/raw_commit_baseline.csv",
+      "sha256": "b9a051247a84f6c3d3949b8c905a1b3e9c9c3cd4dc9f50af8f0fe1fddecacf1f"
+    },
+    {
+      "bytes": 2077,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04/training_curves.json",
+      "sha256": "8cb6f2fbb8ca8f7c9116b7c4aca7a9ef288373fd2a02dac62ab8952548a08926"
+    },
+    {
+      "bytes": 93,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04/cpsi_weights.json",
+      "sha256": "a80ef0ab0b597500d58ee84abf61140c2b34f53bd4b4f3163523e2b25f6559a4"
+    },
+    {
+      "bytes": 58038,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04/provenance.json",
+      "sha256": "04d0b2217cc8ce33f9663569534a7b96706e7d45e64067fd1ecef3c4ab0421bb"
+    },
+    {
+      "bytes": 1606,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04/summary.json",
+      "sha256": "630f275802d041c292b069d6e26ac315f89350bf8664176392e7a67d51c3af89"
+    },
+    {
+      "bytes": 101,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04/quality_gates.txt",
+      "sha256": "9ae77b34d8089c7ac222c5526e81ea66d45c864f4d9c8199bfaa2da0c7136a57"
+    },
+    {
+      "bytes": 1294,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F04/command_log.json",
+      "sha256": "ae5935cac41fc460c7d99f08bd64883cd487f6ee4f420518964281d38804f2f5"
+    }
+  ],
+  "status": "PASS",
+  "work_package": "F04"
+}

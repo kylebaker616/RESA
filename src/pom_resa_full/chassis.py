@@ -16,11 +16,16 @@ from pom_resa_full.backbone.memory_interface import (
     NoOpMemoryInterface,
 )
 from pom_resa_full.backbone.read_interfaces import build_memory_interface
-from pom_resa_full.config import ChassisConfig, FeatureFlags, WriterSpec
+from pom_resa_full.config import ChassisConfig, ConsolidatorSpec, FeatureFlags, WriterSpec
 from pom_resa_full.errors import InvalidConfigError
 from pom_resa_full.interventions.runtime import RuntimeOverrides, apply_runtime_kind
 from pom_resa_full.memory.admission import AlwaysWriteAdmission, NoOpAdmission
-from pom_resa_full.memory.consolidator import FixedRawCommit, NoOpConsolidator
+from pom_resa_full.memory.consolidator import (
+    Consolidator,
+    FixedRawCommit,
+    LearnedBoundaryConsolidator,
+    NoOpConsolidator,
+)
 from pom_resa_full.memory.context_state import NoOpContextState
 from pom_resa_full.memory.episodic_bank import NoOpEpisodicBank, SparseEpisodicBank
 from pom_resa_full.memory.fast_plastic import NoOpFastPlastic
@@ -89,10 +94,12 @@ class IntegratedChassis:
         writer: MatchedKVWriter | NoOpKVWriter | None = None,
         router: SparseRouter | None = None,
         writer_spec: WriterSpec | None = None,
+        consolidator_spec: ConsolidatorSpec | None = None,
     ) -> None:
         self.config = config
         self.decoder = decoder
         self.writer_spec = writer_spec or WriterSpec()
+        self.consolidator_spec = consolidator_spec or ConsolidatorSpec()
         if memory_interface is None:
             self.memory_interface: MemoryInterface = NoOpMemoryInterface()
         else:
@@ -107,7 +114,20 @@ class IntegratedChassis:
                 )
             else:
                 self.router = router
-            self.consolidator: FixedRawCommit | NoOpConsolidator = FixedRawCommit()
+            self.consolidator: Consolidator
+            if config.flags.enable_Cpsi:
+                self.consolidator = LearnedBoundaryConsolidator(
+                    match_scale=self.consolidator_spec.match_scale,
+                    match_bias=self.consolidator_spec.match_bias,
+                    residual_scale=self.consolidator_spec.residual_scale,
+                    gate_threshold=self.consolidator_spec.gate_threshold,
+                    match_min_cosine=self.consolidator_spec.match_min_cosine,
+                    allow_global_rewrite=self.consolidator_spec.allow_global_rewrite,
+                    research_provenance=self.consolidator_spec.research_provenance,
+                    max_touched=self.consolidator_spec.max_touched,
+                )
+            else:
+                self.consolidator = FixedRawCommit()
             self.admission: AlwaysWriteAdmission | NoOpAdmission = AlwaysWriteAdmission()
             self.writer: MatchedKVWriter | NoOpKVWriter = writer or MatchedKVWriter(
                 value_scale=self.writer_spec.value_scale
@@ -163,6 +183,7 @@ class IntegratedChassis:
             "runtime",
             "writer",
             "writer_spec",
+            "consolidator_spec",
             "slots_written",
         }
 
@@ -226,31 +247,52 @@ class IntegratedChassis:
             best = max(best, float((key * other).sum().item()))
         return {"max_cosine_occupied": best, "n_occupied": float(len(occ))}
 
-    def _write_trace(self, proposal: WriteProposal, before_e_checksum: str | None) -> WriteTrace:
+    def freeze_router(self) -> None:
+        """Preserve F03 router weights: no router gradient/update."""
+        for param in self.router.parameters():
+            param.requires_grad_(False)
+        if isinstance(self.router, IndependentScoreTopKRouter):
+            self.router.eval()
+
+    def lesion_cpsi_to_raw_commit(self) -> FixedRawCommit:
+        """Same-checkpoint Cpsi -> Fixed Raw Commit lesion. Does not copy weights."""
+        raw = FixedRawCommit()
+        self.consolidator = raw
+        return raw
+
+    def _write_trace(
+        self,
+        proposal: WriteProposal,
+        before_e_checksum: str | None,
+        *,
+        touched: tuple[int, ...] | None = None,
+        cpsi_delta: float = 0.0,
+    ) -> WriteTrace:
         scores = proposal.slot_scores
         entropy = 0.0
         if scores is not None and self.state.E is not None:
             entropy = routing_entropy(scores, self.state.E.occupancy)
+        slots = list(touched) if touched is not None else list(proposal.selected_slots)
         return WriteTrace(
             admission_score=1.0 if proposal.selected_slots else 0.0,
-            selected_slots=list(proposal.selected_slots),
+            selected_slots=slots,
             candidate_k_present=proposal.candidate_keys is not None,
             candidate_v_present=proposal.candidate_values is not None,
             gate_values=[entropy],
             retention_score=None,
-            cpsi_delta=0.0,
+            cpsi_delta=float(cpsi_delta),
             untouched_slot_checksum=before_e_checksum,
         )
 
     def commit_write(
         self, cue_ids: torch.Tensor, answer_token: int
-    ) -> tuple[WriteProposal, dict[str, float], str]:
-        """Encode K/V from the write event, route Top-K, always-write, raw-commit."""
+    ) -> tuple[WriteProposal, dict[str, float], str, tuple[int, ...], float]:
+        """Encode K/V from the write event, route Top-K, admit, then Cpsi/raw-commit."""
         if self.state.E is None:
             raise InvalidConfigError("commit_write requires E")
         flags = self.effective_flags()
         if flags.freeze_E_writes:
-            return WriteProposal(), {"max_cosine_occupied": 0.0, "n_occupied": 0.0}, ""
+            return WriteProposal(), {"max_cosine_occupied": 0.0, "n_occupied": 0.0}, "", (), 0.0
         before = self.state.E.clone()
         checksums = self.episodic.untouched_checksum(before)
         h_cue = self.decoder.forward(cue_ids).hidden
@@ -264,12 +306,11 @@ class IntegratedChassis:
         committed = self.consolidator.commit(self.state, admitted)
         self.state = committed
         self.write_proposal = admitted
-        for slot in admitted.selected_slots:
+        touched = self.consolidator.last_touched or tuple(int(s) for s in admitted.selected_slots)
+        for slot in touched:
             self.slots_written.append(int(slot))
-        untouched = ",".join(
-            checksums[i] for i in sorted(checksums) if i not in set(admitted.selected_slots)
-        )
-        return admitted, inter, untouched
+        untouched = ",".join(checksums[i] for i in sorted(checksums) if i not in set(touched))
+        return admitted, inter, untouched, touched, float(self.consolidator.last_delta)
 
     def write_binding(self, cue_ids: torch.Tensor, answer_token: int) -> ChassisOutput:
         """One-shot write then hard boundary. Does not probe."""
@@ -286,8 +327,8 @@ class IntegratedChassis:
         )
         decision, read = self._governed_read(decoded.hidden, input_ids=cue_ids)
         logits = self._logits_from_read(decoded.logits, read)
-        proposal, _inter, untouched = self.commit_write(cue_ids, answer_token)
-        write_trace = self._write_trace(proposal, untouched)
+        proposal, _inter, untouched, touched, cpsi_delta = self.commit_write(cue_ids, answer_token)
+        write_trace = self._write_trace(proposal, untouched, touched=touched, cpsi_delta=cpsi_delta)
         child = self.state.with_parent(parent_hash, increment=True)
         sanitation = self._boundary_sanitize(child)
         self.state = child
@@ -313,9 +354,9 @@ class IntegratedChassis:
             write=write_trace,
             state=after_trace,
         )
-        trace.training.trainable_parameter_count = counts["trainable"] + len(
-            list(self.router.parameters())
-        )
+        n_router = sum(p.numel() for p in self.router.parameters() if p.requires_grad)
+        n_cpsi = sum(p.numel() for p in self.consolidator.parameters() if p.requires_grad)
+        trace.training.trainable_parameter_count = counts["trainable"] + n_router + n_cpsi
         trace.training.frozen_parameter_count = counts["frozen"]
         trace.training.detach_sites = ["hard_boundary", "workspace", "write_proposal"]
         trace.training.tbptt_horizon = 1
@@ -437,9 +478,11 @@ class IntegratedChassis:
         if flags.enable_E and not flags.freeze_E_writes and int(input_ids.shape[-1]) >= 1:
             cue = input_ids[:, :-1] if int(input_ids.shape[-1]) > 1 else input_ids
             answer = int(input_ids.reshape(-1)[-1].item())
-            proposal, _, untouched = self.commit_write(cue, answer)
+            proposal, _, untouched, touched, cpsi_delta = self.commit_write(cue, answer)
             committed = self.state.clone()
-            write_trace = self._write_trace(proposal, untouched)
+            write_trace = self._write_trace(
+                proposal, untouched, touched=touched, cpsi_delta=cpsi_delta
+            )
         else:
             proposal = self.router.route(decoded.hidden, self.state.E)
             bank_proposal = self.episodic.propose_write(decoded.hidden, self.state.E)
@@ -555,6 +598,7 @@ def build_chassis(
     memory_interface: MemoryInterface | None = None,
     writer_spec: WriterSpec | None = None,
     router: SparseRouter | None = None,
+    consolidator_spec: ConsolidatorSpec | None = None,
 ) -> IntegratedChassis:
     frozen = decoder if decoder is not None else build_decoder(config.backbone)
     interface = (
@@ -577,6 +621,7 @@ def build_chassis(
         pattern_sep=pattern_sep,
         writer_spec=writer_spec,
         router=router,
+        consolidator_spec=consolidator_spec,
     )
 
 

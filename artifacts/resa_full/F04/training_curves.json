@@ -1,0 +1,92 @@
+{
+  "episodes": [
+    {
+      "accuracy": 1.0,
+      "episode": 0,
+      "n_bindings": 1,
+      "n_revisions": 1,
+      "nll": 5.006777428206988e-06,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "revision"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 1,
+      "n_bindings": 1,
+      "n_revisions": 2,
+      "nll": 0.0026032389141619205,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 0.5,
+      "variant": "conflict"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 2,
+      "n_bindings": 2,
+      "n_revisions": 2,
+      "nll": 0.04189445077736309,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "revision"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 3,
+      "n_bindings": 2,
+      "n_revisions": 3,
+      "nll": 0.0013016194570809603,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 0.6666666666666666,
+      "variant": "conflict"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 4,
+      "n_bindings": 4,
+      "n_revisions": 4,
+      "nll": 0.02361998357491757,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "revision"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 5,
+      "n_bindings": 4,
+      "n_revisions": 5,
+      "nll": 0.0007609109725308372,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 0.6666666666666666,
+      "variant": "conflict"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 6,
+      "n_bindings": 8,
+      "n_revisions": 8,
+      "nll": 0.011810811348819783,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "revision"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 7,
+      "n_bindings": 8,
+      "n_revisions": 9,
+      "nll": 0.00129720077904949,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 0.6666666666666666,
+      "variant": "conflict"
+    }
+  ]
+}
