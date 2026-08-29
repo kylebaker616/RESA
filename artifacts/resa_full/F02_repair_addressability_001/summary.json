@@ -1,0 +1,605 @@
+{
+  "accelerator_time_s": 40.605065542000375,
+  "census": {
+    "extras": {},
+    "hidden_carrier_scan": "PASS",
+    "lineage_parent_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "logical_bytes_by_class": {
+      "E": 65600,
+      "F": 0,
+      "R_state": 0,
+      "S": 0
+    },
+    "notes": "",
+    "present": {
+      "E": true,
+      "F": false,
+      "R_state": false,
+      "S": false
+    },
+    "schema_version": "0.1",
+    "serialized_bytes_by_class": {
+      "E": 65896,
+      "F": 0,
+      "R_state": 0,
+      "S": 0,
+      "json": 1114,
+      "safetensors": 65896
+    },
+    "state_hash": "97b68393b30b335d7bb6c7b5c320c5fcc8c534fbdeac06fc1ac1573bd289a8e4",
+    "tensors": [
+      {
+        "declared": true,
+        "device": "cpu",
+        "dtype": "float32",
+        "logical_bytes": 32768,
+        "name": "E.keys",
+        "shape": [
+          8,
+          1024
+        ]
+      },
+      {
+        "declared": true,
+        "device": "cpu",
+        "dtype": "float32",
+        "logical_bytes": 32,
+        "name": "E.occupancy",
+        "shape": [
+          8
+        ]
+      },
+      {
+        "declared": true,
+        "device": "cpu",
+        "dtype": "float32",
+        "logical_bytes": 32,
+        "name": "E.strength",
+        "shape": [
+          8
+        ]
+      },
+      {
+        "declared": true,
+        "device": "cpu",
+        "dtype": "float32",
+        "logical_bytes": 32768,
+        "name": "E.values",
+        "shape": [
+          8,
+          1024
+        ]
+      }
+    ],
+    "total_logical_bytes": 65600,
+    "total_serialized_bytes": 67010,
+    "transition_index": 0,
+    "undeclared": []
+  },
+  "charged_cost_usd": 0.0,
+  "classifications": {
+    "cosine_softmax_v1": "NONSELECTIVE_USE",
+    "cosine_top1_v1": "SELECTIVE_PASS"
+  },
+  "d01_status": "DIAGNOSTIC",
+  "d02_classification": "ADDRESSABILITY_FAILURE",
+  "device": "mps",
+  "dtype": "float16",
+  "f03_executed": false,
+  "freeze_preference": [
+    "cosine_top1_v1",
+    "cosine_softmax_v1"
+  ],
+  "frozen_parameter_count": 596049920,
+  "gating": "fixed_one",
+  "hidden_dim": 1024,
+  "historical_f02_qwen_status": "FAIL",
+  "injection_layer": -1,
+  "invariants": {
+    "address_mode": "cosine_top1_v1",
+    "backbone_frozen": true,
+    "canonical_e_logical_bytes": 65600,
+    "canonical_e_serialized_bytes": 65896,
+    "confirmatory_not_opened": true,
+    "enable_Cpsi": false,
+    "enable_E": false,
+    "enable_F": false,
+    "enable_S": false,
+    "engineering_holdout_not_opened": true,
+    "frozen": 596049920,
+    "gate": 1.0,
+    "gating": "fixed_one",
+    "hidden_carriers": [],
+    "injection_layer": -1,
+    "l2_eps": 1e-12,
+    "p_sep_enabled": false,
+    "past_key_values": null,
+    "persistent_reader_state": null,
+    "prior_evidence_unchanged": true,
+    "prior_hashes": {
+      "artifacts/resa_full/F02/summary.json": "a87b79acad8914aaabd8ff50e360513f1e933e611743314a03bba68d3478ac75",
+      "artifacts/resa_full/F02_diag_qwen_addressability_002/summary.json": "9142a1ece9e1a76a97572de6e58042f7027edbf01efdf627e46a97f1fa751df7",
+      "artifacts/resa_full/F02_diag_qwen_injection_001/summary.json": "e1380c48693dd96fe8112872b0c050b93b2cefaa0600561225664f1fbd05b3cc",
+      "artifacts/resa_full/F02_qwen06b/key_geometry.json": "25033fa502285291db70995f5d1668c5c899c5d6ca6bbdb82bb6240e6dde1c36",
+      "artifacts/resa_full/F02_qwen06b/summary.json": "da2621c261ee3847ee2329fe5c2369decf5675462f65ab99ec46326c00fccd1a",
+      "configs/resa_full/frozen_reader_qwen06b.yaml": "9f104c69ba0738f10292e9c439e16ae1e81f663123aba904967964056c0a1146"
+    },
+    "reader_trainable_parameter_count": 0,
+    "sealed_qwen_config_unchanged": true,
+    "softmax_temperature": 0.1,
+    "trainable": 0,
+    "use_cache": false,
+    "value_scale": 50.0
+  },
+  "key_norm_dominance": {
+    "cosine_softmax_v1": {
+      "candidate_always_selects_correct": true,
+      "candidate_systematically_selects_max_norm": false,
+      "candidate_top1_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "key_norm_dominance_disappears": true,
+      "max_key_norm_slot": 6,
+      "n": 8,
+      "raw_dot_selects_max_norm": true,
+      "raw_dot_top1_slots": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "cosine_top1_v1": {
+      "candidate_always_selects_correct": true,
+      "candidate_systematically_selects_max_norm": false,
+      "candidate_top1_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "key_norm_dominance_disappears": true,
+      "max_key_norm_slot": 6,
+      "n": 8,
+      "raw_dot_selects_max_norm": true,
+      "raw_dot_top1_slots": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  },
+  "l2_eps": 1e-12,
+  "model": "Qwen/Qwen3-0.6B",
+  "normalized_address_geometry": {
+    "does_not_erase_historical_raw_keygeometry_fail": true,
+    "mean_cosine_distinct": 0.9593975799424308,
+    "mean_cosine_paraphrase": 0.9999996945261955,
+    "mean_self_nearest_margin": 0.02136092633008957,
+    "min_self_nearest_margin": 0.011576235294342041,
+    "p_sep_enabled": false,
+    "paraphrase_minus_distinct": 0.040602114583764726
+  },
+  "p_sep_enabled": false,
+  "peak_alloc_bytes": 1225408512,
+  "reports": [
+    {
+      "address_mode": "cosine_softmax_v1",
+      "candidate": "cosine_softmax_v1",
+      "classification": "NONSELECTIVE_USE",
+      "erased_accuracy": 0.0,
+      "gating": "fixed_one",
+      "injection_layer": -1,
+      "intact_accuracy": 0.375,
+      "intact_predictions": [
+        25,
+        25,
+        25,
+        27,
+        25,
+        29,
+        9,
+        25
+      ],
+      "intact_target_ids": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "interface": "gated_residual",
+      "key_norm_dominance": {
+        "candidate_always_selects_correct": true,
+        "candidate_systematically_selects_max_norm": false,
+        "candidate_top1_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "key_norm_dominance_disappears": true,
+        "max_key_norm_slot": 6,
+        "n": 8,
+        "raw_dot_selects_max_norm": true,
+        "raw_dot_top1_slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "l2_eps": 1e-12,
+      "o1": {
+        "force_no_memory_id": "force-no-memory:185e458146c801e6",
+        "logprob_lift": 8.320178270340193,
+        "mix_identity_all_ok": true,
+        "n_bindings": 8,
+        "n_pass": 8,
+        "passed": true,
+        "with_memory_correct": true,
+        "with_memory_logprob": -3.099393507000059e-05,
+        "with_memory_predicted": 24,
+        "without_memory_logprob": -11.01352310180664,
+        "without_memory_predicted": 9
+      },
+      "permuted_accuracy": 0.25,
+      "random_accuracy": 0.0,
+      "restore": null,
+      "softmax_temperature": 0.1,
+      "swap_ok": false,
+      "trainable_parameter_count": 0,
+      "value_scale": 50.0,
+      "wrong_donor_accuracy": 0.25
+    },
+    {
+      "address_mode": "cosine_top1_v1",
+      "candidate": "cosine_top1_v1",
+      "classification": "SELECTIVE_PASS",
+      "erased_accuracy": 0.0,
+      "gating": "fixed_one",
+      "injection_layer": -1,
+      "intact_accuracy": 1.0,
+      "intact_predictions": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "intact_target_ids": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "interface": "gated_residual",
+      "key_norm_dominance": {
+        "candidate_always_selects_correct": true,
+        "candidate_systematically_selects_max_norm": false,
+        "candidate_top1_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "key_norm_dominance_disappears": true,
+        "max_key_norm_slot": 6,
+        "n": 8,
+        "raw_dot_selects_max_norm": true,
+        "raw_dot_top1_slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "l2_eps": 1e-12,
+      "o1": {
+        "force_no_memory_id": "force-no-memory:185e458146c801e6",
+        "logprob_lift": 8.320178270340193,
+        "mix_identity_all_ok": true,
+        "n_bindings": 8,
+        "n_pass": 8,
+        "passed": true,
+        "with_memory_correct": true,
+        "with_memory_logprob": -3.099393507000059e-05,
+        "with_memory_predicted": 24,
+        "without_memory_logprob": -11.01352310180664,
+        "without_memory_predicted": 9
+      },
+      "permuted_accuracy": 0.0,
+      "random_accuracy": 0.0,
+      "restore": {
+        "address_mode": "cosine_top1_v1",
+        "census": {
+          "extras": {},
+          "hidden_carrier_scan": "PASS_declared_only",
+          "lineage_parent_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "logical_bytes_by_class": {
+            "E": 65600,
+            "F": 0,
+            "R_state": 0,
+            "S": 0
+          },
+          "notes": "",
+          "present": {
+            "E": true,
+            "F": false,
+            "R_state": false,
+            "S": false
+          },
+          "schema_version": "0.1",
+          "serialized_bytes_by_class": {
+            "E": 65896,
+            "F": 0,
+            "R_state": 0,
+            "S": 0,
+            "json": 1114,
+            "safetensors": 65896
+          },
+          "state_hash": "97b68393b30b335d7bb6c7b5c320c5fcc8c534fbdeac06fc1ac1573bd289a8e4",
+          "tensors": [
+            {
+              "declared": true,
+              "device": "cpu",
+              "dtype": "float32",
+              "logical_bytes": 32768,
+              "name": "E.keys",
+              "shape": [
+                8,
+                1024
+              ]
+            },
+            {
+              "declared": true,
+              "device": "cpu",
+              "dtype": "float32",
+              "logical_bytes": 32,
+              "name": "E.occupancy",
+              "shape": [
+                8
+              ]
+            },
+            {
+              "declared": true,
+              "device": "cpu",
+              "dtype": "float32",
+              "logical_bytes": 32,
+              "name": "E.strength",
+              "shape": [
+                8
+              ]
+            },
+            {
+              "declared": true,
+              "device": "cpu",
+              "dtype": "float32",
+              "logical_bytes": 32768,
+              "name": "E.values",
+              "shape": [
+                8,
+                1024
+              ]
+            }
+          ],
+          "total_logical_bytes": 65600,
+          "total_serialized_bytes": 67010,
+          "transition_index": 0,
+          "undeclared": []
+        },
+        "hidden_carriers_parent": [],
+        "hidden_carriers_worker": [],
+        "logits_max_abs": 0.0,
+        "o2_predictions_match": true,
+        "ok": true,
+        "parent_o2_predictions": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "parent_pid": 14619,
+        "pretrained_static_model": true,
+        "restored_state_hash": "97b68393b30b335d7bb6c7b5c320c5fcc8c534fbdeac06fc1ac1573bd289a8e4",
+        "state_hash": "97b68393b30b335d7bb6c7b5c320c5fcc8c534fbdeac06fc1ac1573bd289a8e4",
+        "worker_o2_predictions": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "worker_pid": 14632
+      },
+      "softmax_temperature": 0.1,
+      "swap_ok": true,
+      "trainable_parameter_count": 0,
+      "value_scale": 50.0,
+      "wrong_donor_accuracy": 0.0
+    }
+  ],
+  "restore": {
+    "cosine_top1_v1": {
+      "address_mode": "cosine_top1_v1",
+      "census": {
+        "extras": {},
+        "hidden_carrier_scan": "PASS_declared_only",
+        "lineage_parent_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "logical_bytes_by_class": {
+          "E": 65600,
+          "F": 0,
+          "R_state": 0,
+          "S": 0
+        },
+        "notes": "",
+        "present": {
+          "E": true,
+          "F": false,
+          "R_state": false,
+          "S": false
+        },
+        "schema_version": "0.1",
+        "serialized_bytes_by_class": {
+          "E": 65896,
+          "F": 0,
+          "R_state": 0,
+          "S": 0,
+          "json": 1114,
+          "safetensors": 65896
+        },
+        "state_hash": "97b68393b30b335d7bb6c7b5c320c5fcc8c534fbdeac06fc1ac1573bd289a8e4",
+        "tensors": [
+          {
+            "declared": true,
+            "device": "cpu",
+            "dtype": "float32",
+            "logical_bytes": 32768,
+            "name": "E.keys",
+            "shape": [
+              8,
+              1024
+            ]
+          },
+          {
+            "declared": true,
+            "device": "cpu",
+            "dtype": "float32",
+            "logical_bytes": 32,
+            "name": "E.occupancy",
+            "shape": [
+              8
+            ]
+          },
+          {
+            "declared": true,
+            "device": "cpu",
+            "dtype": "float32",
+            "logical_bytes": 32,
+            "name": "E.strength",
+            "shape": [
+              8
+            ]
+          },
+          {
+            "declared": true,
+            "device": "cpu",
+            "dtype": "float32",
+            "logical_bytes": 32768,
+            "name": "E.values",
+            "shape": [
+              8,
+              1024
+            ]
+          }
+        ],
+        "total_logical_bytes": 65600,
+        "total_serialized_bytes": 67010,
+        "transition_index": 0,
+        "undeclared": []
+      },
+      "hidden_carriers_parent": [],
+      "hidden_carriers_worker": [],
+      "logits_max_abs": 0.0,
+      "o2_predictions_match": true,
+      "ok": true,
+      "parent_o2_predictions": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "parent_pid": 14619,
+      "pretrained_static_model": true,
+      "restored_state_hash": "97b68393b30b335d7bb6c7b5c320c5fcc8c534fbdeac06fc1ac1573bd289a8e4",
+      "state_hash": "97b68393b30b335d7bb6c7b5c320c5fcc8c534fbdeac06fc1ac1573bd289a8e4",
+      "worker_o2_predictions": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "worker_pid": 14632
+    }
+  },
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "seed": 0,
+  "selected_address_mode": "cosine_top1_v1",
+  "selected_interface": "gated_residual",
+  "selective_pass_claimed": true,
+  "softmax_temperature": 0.1,
+  "status": "PASS",
+  "throughput": {
+    "examples_per_s": 22.36312800550062,
+    "n": 8.0,
+    "tokens_per_s": 22.36312800550062,
+    "wall_s": 0.3577317090002907
+  },
+  "tie_rule": "lowest_occupied_slot_index",
+  "trainable_parameter_count": 0,
+  "value_scale": 50.0,
+  "wall_time_s": 40.605065542000375,
+  "work_package": "F02-R01",
+  "writer_trained": false
+}

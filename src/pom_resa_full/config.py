@@ -65,6 +65,23 @@ READER_INTERFACE_NAMES: tuple[str, ...] = (
     "kv_prefix",
 )
 
+ADDRESS_MODE_NAMES: tuple[str, ...] = (
+    "raw_dot_softmax",
+    "cosine_softmax_v1",
+    "cosine_top1_v1",
+)
+
+REPAIR_ADDRESS_CANDIDATES: tuple[str, ...] = (
+    "cosine_softmax_v1",
+    "cosine_top1_v1",
+)
+
+INJECTION_CANDIDATES: tuple[str, ...] = (
+    "gated_residual",
+    "cross_attention",
+    "kv_prefix",
+)
+
 ALLOWED_TOP_LEVEL_KEYS = frozenset(
     {
         "schema_version",
@@ -132,6 +149,9 @@ ALLOWED_READER_KEYS = frozenset(
         "p_sep_enabled",
         "geometry_failure_authorized",
         "interface",
+        "address_mode",
+        "selected_address_mode",
+        "l2_eps",
     }
 )
 ALLOWED_ORACLE_KEYS = frozenset(
@@ -290,6 +310,9 @@ class ReaderSpec:
     trainable_parameter_count: int = 0
     p_sep_enabled: bool = False
     geometry_failure_authorized: bool = False
+    address_mode: str = "raw_dot_softmax"
+    selected_address_mode: str | None = None
+    l2_eps: float = 1.0e-12
 
 
 @dataclass(frozen=True)
@@ -411,6 +434,15 @@ def validate_reader_spec(reader: ReaderSpec) -> None:
         "kv_prefix",
     }:
         raise InvalidConfigError(f"unknown selected_interface {reader.selected_interface!r}")
+    if reader.address_mode not in ADDRESS_MODE_NAMES:
+        raise InvalidConfigError(f"unknown reader.address_mode {reader.address_mode!r}")
+    if reader.selected_address_mode is not None:
+        if reader.selected_address_mode not in ADDRESS_MODE_NAMES:
+            raise InvalidConfigError(
+                f"unknown selected_address_mode {reader.selected_address_mode!r}"
+            )
+        if reader.address_mode != reader.selected_address_mode:
+            raise InvalidConfigError("selected_address_mode must match address_mode when set")
     if reader.p_sep_enabled and not reader.geometry_failure_authorized:
         raise InvalidConfigError(
             "P_sep may be enabled only after the preregistered KeyGeometry-v1 failure criterion"
@@ -419,13 +451,26 @@ def validate_reader_spec(reader: ReaderSpec) -> None:
         raise InvalidConfigError("reader.gate must be >= 0")
     if reader.softmax_temperature <= 0.0:
         raise InvalidConfigError("reader.softmax_temperature must be > 0")
+    if reader.l2_eps <= 0.0:
+        raise InvalidConfigError("reader.l2_eps must be > 0")
     if reader.gating != "fixed_one":
         raise InvalidConfigError("F02 gating form is sealed as 'fixed_one'")
     if reader.trainable_parameter_count != 0:
         raise InvalidConfigError("F02 candidate interfaces are sealed at 0 trainable parameters")
+    authorized = set(INJECTION_CANDIDATES) | set(REPAIR_ADDRESS_CANDIDATES)
     for name in reader.candidates:
-        if name not in {"gated_residual", "cross_attention", "kv_prefix"}:
+        if name not in authorized:
             raise InvalidConfigError(f"unauthorized reader candidate {name!r}")
+    repair = [n for n in reader.candidates if n in REPAIR_ADDRESS_CANDIDATES]
+    injection = [n for n in reader.candidates if n in INJECTION_CANDIDATES]
+    if repair and injection:
+        raise InvalidConfigError(
+            "reader.candidates cannot mix injection interfaces and repair modes"
+        )
+    if repair and iface != "gated_residual":
+        raise InvalidConfigError(
+            "repair address candidates require reader.interface gated_residual"
+        )
 
 
 def validate_implemented_capabilities(flags: FeatureFlags) -> None:
@@ -497,6 +542,16 @@ def parse_reader_spec(raw: dict[str, Any]) -> ReaderSpec:
         interface = selected
     else:
         interface = "noop"
+    selected_addr_raw = raw.get("selected_address_mode", None)
+    selected_addr: str | None
+    if selected_addr_raw is None or selected_addr_raw == "":
+        selected_addr = None
+    else:
+        selected_addr = _require_str(selected_addr_raw, "reader.selected_address_mode")
+    address_mode_raw = _require_str(
+        raw.get("address_mode", "raw_dot_softmax"), "reader.address_mode"
+    )
+    address_mode = selected_addr if selected_addr is not None else address_mode_raw
     candidates_raw = raw.get("candidates", ["gated_residual", "cross_attention", "kv_prefix"])
     if not isinstance(candidates_raw, list) or not all(isinstance(x, str) for x in candidates_raw):
         raise InvalidConfigError("reader.candidates must be a list of strings")
@@ -517,6 +572,9 @@ def parse_reader_spec(raw: dict[str, Any]) -> ReaderSpec:
         geometry_failure_authorized=_require_bool(
             raw.get("geometry_failure_authorized", False), "reader.geometry_failure_authorized"
         ),
+        address_mode=address_mode,
+        selected_address_mode=selected_addr,
+        l2_eps=_require_float(raw.get("l2_eps", 1.0e-12), "reader.l2_eps", min_value=0.0),
     )
     if reader.interface not in READER_INTERFACE_NAMES:
         raise InvalidConfigError(f"unknown reader.interface {reader.interface!r}")

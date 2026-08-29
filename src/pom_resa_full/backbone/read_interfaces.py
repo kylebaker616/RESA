@@ -25,6 +25,12 @@ from pom_resa_full.memory.governance import GovernanceDecision
 from pom_resa_full.state.schema import EpisodicState, IntegratedMemoryState
 from pom_resa_full.telemetry.traces import ReadTrace
 
+ADDRESS_MODE_RAW_DOT_SOFTMAX = "raw_dot_softmax"
+ADDRESS_MODE_COSINE_SOFTMAX_V1 = "cosine_softmax_v1"
+ADDRESS_MODE_COSINE_TOP1_V1 = "cosine_top1_v1"
+L2_EPS_DEFAULT = 1.0e-12
+TIE_RULE_LOWEST_INDEX = "lowest_occupied_slot_index"
+
 
 class DecoderReadView(Protocol):
     def decode_logits(self, hidden: torch.Tensor) -> torch.Tensor: ...
@@ -64,6 +70,103 @@ def content_addressed_mix(
     alpha = torch.softmax(scores, dim=-1)
     retrieved = alpha @ values
     return retrieved, alpha, occupied
+
+
+def _l2_normalize_rows(tensor: torch.Tensor, *, eps: float) -> torch.Tensor:
+    """L2-normalize last dim in a float32 workspace. Transient; not persistent state."""
+    x = tensor.float()
+    norms = torch.linalg.vector_norm(x, dim=-1, keepdim=True)
+    normalized: torch.Tensor = x / norms.clamp_min(eps)
+    return normalized
+
+
+def cosine_matrix(
+    query: torch.Tensor,
+    keys: torch.Tensor,
+    *,
+    eps: float,
+) -> torch.Tensor:
+    """Pairwise cosine in float32: (B, D) x (N, D) -> (B, N)."""
+    q_hat = _l2_normalize_rows(query, eps=eps)
+    k_hat = _l2_normalize_rows(keys, eps=eps)
+    return q_hat @ k_hat.transpose(0, 1)
+
+
+def cosine_softmax_mix(
+    query: torch.Tensor,
+    episodic: EpisodicState,
+    *,
+    temperature: float,
+    eps: float = L2_EPS_DEFAULT,
+) -> tuple[torch.Tensor, torch.Tensor, list[int]]:
+    """Candidate A: L2-normalized cosine / T softmax mix. No sqrt(hidden_dim)."""
+    keys = episodic.keys.to(device=query.device)
+    values = episodic.values.to(device=query.device)
+    occ = episodic.occupancy.to(device=query.device)
+    occupied = occupied_indices(episodic)
+    n = int(keys.shape[0])
+    if not occupied:
+        zeros = torch.zeros_like(query)
+        empty = torch.zeros(query.shape[0], n, device=query.device, dtype=torch.float32)
+        return zeros, empty, []
+    dim = query.shape[-1]
+    if keys.shape[-1] != dim or values.shape[-1] != dim:
+        raise InvalidConfigError("oracle reader requires key_dim == value_dim == hidden_dim")
+    if temperature <= 0.0:
+        raise InvalidConfigError("cosine_softmax_v1 temperature must be > 0")
+    scores = cosine_matrix(query, keys, eps=eps) / temperature
+    mask = occ <= 0
+    scores = scores.masked_fill(mask.unsqueeze(0), torch.finfo(scores.dtype).min)
+    alpha = torch.softmax(scores, dim=-1)
+    retrieved = (alpha @ values.float()).to(dtype=query.dtype)
+    return retrieved, alpha, occupied
+
+
+def cosine_top1_select(
+    query: torch.Tensor,
+    episodic: EpisodicState,
+    *,
+    eps: float = L2_EPS_DEFAULT,
+) -> tuple[torch.Tensor, torch.Tensor, list[int]]:
+    """Candidate B: L2-normalized cosine argmax. Ties: lowest occupied slot index."""
+    keys = episodic.keys.to(device=query.device)
+    values = episodic.values.to(device=query.device)
+    occ = episodic.occupancy.to(device=query.device)
+    occupied = occupied_indices(episodic)
+    n = int(keys.shape[0])
+    batch = int(query.shape[0])
+    if not occupied:
+        zeros = torch.zeros_like(query)
+        empty = torch.zeros(batch, n, device=query.device, dtype=torch.float32)
+        return zeros, empty, []
+    dim = query.shape[-1]
+    if keys.shape[-1] != dim or values.shape[-1] != dim:
+        raise InvalidConfigError("oracle reader requires key_dim == value_dim == hidden_dim")
+    scores = cosine_matrix(query, keys, eps=eps)
+    mask = occ <= 0
+    scores = scores.masked_fill(mask.unsqueeze(0), torch.finfo(scores.dtype).min)
+    selected = scores.argmax(dim=-1)
+    alpha = F.one_hot(selected, num_classes=n).to(dtype=torch.float32)
+    retrieved = values.float()[selected].to(dtype=query.dtype)
+    return retrieved, alpha, occupied
+
+
+def retrieve_memory(
+    query: torch.Tensor,
+    episodic: EpisodicState,
+    *,
+    temperature: float,
+    address_mode: str,
+    eps: float = L2_EPS_DEFAULT,
+) -> tuple[torch.Tensor, torch.Tensor, list[int]]:
+    """Dispatch historical and F02-R01 addressers. Default preserves raw-dot softmax."""
+    if address_mode == ADDRESS_MODE_RAW_DOT_SOFTMAX:
+        return content_addressed_mix(query, episodic, temperature=temperature)
+    if address_mode == ADDRESS_MODE_COSINE_SOFTMAX_V1:
+        return cosine_softmax_mix(query, episodic, temperature=temperature, eps=eps)
+    if address_mode == ADDRESS_MODE_COSINE_TOP1_V1:
+        return cosine_top1_select(query, episodic, eps=eps)
+    raise InvalidConfigError(f"unknown address_mode {address_mode!r}")
 
 
 def _trace(
@@ -135,8 +238,12 @@ class GatedResidualInterface(MemoryInterface):
                 ),
             )
         query = hidden[:, -1, :]
-        retrieved, alpha, occupied = content_addressed_mix(
-            query, state.E, temperature=self.spec.softmax_temperature
+        retrieved, alpha, occupied = retrieve_memory(
+            query,
+            state.E,
+            temperature=self.spec.softmax_temperature,
+            address_mode=self.spec.address_mode,
+            eps=self.spec.l2_eps,
         )
         if not occupied:
             return MemoryReadResult(

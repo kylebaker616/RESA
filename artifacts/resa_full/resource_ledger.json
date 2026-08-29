@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 0.013075249363288194,
+  "cumulative_accelerator_hours": 0.024354434236066078,
   "cumulative_rental_usd": 0.0,
   "entries": [
     {
@@ -53,6 +53,30 @@
       "charged_usd": 0.0,
       "description": "oracle reader qualification on Qwen3-0.6B (external-review correction)",
       "failed_run": true,
+      "gpu_name": "Apple M1",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 9043968,
+      "provider": "local",
+      "quoted_usd_per_hour": 0.0,
+      "recorded_at": "2026-08-29T15:54:00.000000+00:00",
+      "review_authorization": false,
+      "throughput_tokens_per_s": 23.607402986606978,
+      "work_package": "F02"
+    },
+    {
+      "accelerator_hours": 0.011279184872777882,
+      "charged_usd": 0.0,
+      "description": "deterministic Qwen addressability repair qualification",
+      "failed_run": false,
+      "gpu_name": "Apple M1",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1225408512,
+      "provider": "local",
+      "quoted_usd_per_hour": 0.0,
+      "recorded_at": "2026-08-29T17:20:08.896119+00:00",
+      "review_authorization": false,
+      "throughput_tokens_per_s": 22.36312800550062,
+      "work_package": "F02-R01"
     }
   ],
   "failed_run_usd": 0.0,

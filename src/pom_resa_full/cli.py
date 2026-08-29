@@ -79,6 +79,25 @@ def _cmd_diagnose_injection(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_qualify_address_repair(args: argparse.Namespace) -> int:
+    from pom_resa_full.f02_repair_r01 import run_r01
+
+    summary = run_r01(config_path=Path(args.config), out_dir=Path(args.out), persist_ledger=True)
+    json.dump(
+        {
+            "ok": summary["status"] == "PASS",
+            "status": summary["status"],
+            "selected_address_mode": summary["selected_address_mode"],
+            "classifications": summary["classifications"],
+            "p_sep_enabled": False,
+            "f03_executed": False,
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if summary["status"] == "PASS" else 1
+
+
 def _cmd_diagnose_addressability(args: argparse.Namespace) -> int:
     from pom_resa_full.f02_diag_d02 import run_d02
 
@@ -202,6 +221,20 @@ def build_parser() -> argparse.ArgumentParser:
         default=str(artifacts_dir() / "F02_diag_qwen_addressability_002"),
     )
     addr_p.set_defaults(func=_cmd_diagnose_addressability)
+
+    repair_p = sub.add_parser(
+        "qualify-address-repair",
+        help="F02-R01 deterministic Qwen addressability repair (does not overwrite F02/D01/D02)",
+    )
+    repair_p.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "frozen_reader_qwen06b_repair01.yaml"),
+    )
+    repair_p.add_argument(
+        "--out",
+        default=str(artifacts_dir() / "F02_repair_addressability_001"),
+    )
+    repair_p.set_defaults(func=_cmd_qualify_address_repair)
 
     intervene_p = sub.add_parser(
         "intervene", help="Whole-state neutralize / wrong-donor / sham plumbing"

@@ -115,6 +115,17 @@ def restore_worker_main(snapshot_dir: Path, out_dir: Path, config: ChassisConfig
     logits = chassis.probe(input_ids)
     hidden = chassis.hidden_carrier_scan()
     torch.save(logits.detach().cpu(), out_dir / "logits.pt")
+    o2_cues_path = snapshot_dir / "o2_cues.pt"
+    o2_predictions: list[int] | None = None
+    if o2_cues_path.is_file():
+        from pom_resa_full.eval.oracle_reader import last_token_logprobs
+
+        cues = torch.load(o2_cues_path, map_location="cpu", weights_only=True)
+        o2_predictions = []
+        for i in range(int(cues.shape[0])):
+            logp = last_token_logprobs(chassis.probe(cues[i : i + 1]))
+            o2_predictions.append(int(logp.argmax().item()))
+        write_json(out_dir / "o2_restore.json", {"predictions": o2_predictions, "pid": os.getpid()})
     result = {
         "pid": os.getpid(),
         "restored_state_hash": restored_hash,
@@ -125,6 +136,7 @@ def restore_worker_main(snapshot_dir: Path, out_dir: Path, config: ChassisConfig
         "module_variants": chassis.module_variants(),
         "backbone_checksum": chassis.decoder.checksum,
         "parameter_counts": chassis.decoder.parameter_counts(),
+        "o2_predictions": o2_predictions,
     }
     write_json(out_dir / "worker_result.json", result)
     return result

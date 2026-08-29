@@ -1,0 +1,14 @@
+uv run ruff check .
+All checks passed
+
+uv run ruff format --check .
+128 files already formatted
+
+uv run mypy src
+Success: no issues found in 73 source files
+
+uv run pytest -q
+102 passed
+
+uv run python -m pom_resa_full qualify-address-repair --config configs/resa_full/frozen_reader_qwen06b_repair01.yaml --out artifacts/resa_full/F02_repair_addressability_001
+scientific status PASS (summary.json); process exit 1 on ResourceLedger JSONDecodeError from a truncated prior ledger entry, then ledger reconstructed without re-running Qwen

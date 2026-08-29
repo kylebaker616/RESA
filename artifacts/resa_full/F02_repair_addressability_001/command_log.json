@@ -1,0 +1,30 @@
+{
+  "commands": [
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run ruff format --check .",
+      "exit_code": 0,
+      "result": "128 files already formatted"
+    },
+    {
+      "command": "uv run mypy src",
+      "exit_code": 0,
+      "result": "73 source files, no issues"
+    },
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "result": "102 passed"
+    },
+    {
+      "command": "uv run python -m pom_resa_full qualify-address-repair --config configs/resa_full/frozen_reader_qwen06b_repair01.yaml --out artifacts/resa_full/F02_repair_addressability_001",
+      "exit_code": 1,
+      "result": "summary status PASS; selected_address_mode cosine_top1_v1; CLI exit 1 from truncated prior resource_ledger.json; ledger reconstructed afterward"
+    }
+  ],
+  "status": "PASS",
+  "work_package": "F02-R01"
+}

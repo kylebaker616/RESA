@@ -1,0 +1,7 @@
+{
+  "does_not_erase_historical_raw_fail": true,
+  "geometry_failure": true,
+  "p_sep_enabled": false,
+  "path": "artifacts/resa_full/F02_qwen06b/key_geometry.json",
+  "sha256": "25033fa502285291db70995f5d1668c5c899c5d6ca6bbdb82bb6240e6dde1c36"
+}
