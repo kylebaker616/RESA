@@ -1,0 +1,12 @@
+{
+  "always_use_e_ordinary": 1.0,
+  "always_use_e_trap": 0.0,
+  "capability": "selective_memory_use_governance",
+  "do_not_mutate_historical_f06_c01": true,
+  "f10_status": "unresolved",
+  "force_no_memory_trap": 1.0,
+  "historical_blocker": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06_external_review_correction_001/unresolved_governance_requirement.json",
+  "historical_status_unchanged": "unresolved",
+  "not_resolved_by_lifecycle_stability": true,
+  "release_candidate_blocker": true
+}

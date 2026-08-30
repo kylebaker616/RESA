@@ -1,0 +1,33 @@
+{
+  "backbone_checksum": "9033ed4cb355c20d8af2c3eb5f1b6d84e9bfe60538260de427f2bc3892872a0c",
+  "device": "cuda:0",
+  "hidden_carriers": [],
+  "logits_dtype": "float16",
+  "logits_shape": [
+    1,
+    1,
+    151936
+  ],
+  "module_variants": {
+    "admission": "always_write",
+    "consolidator": "learned_boundary",
+    "context": "gdn2",
+    "episodic": "sparse_kv",
+    "fast_plastic": "noop",
+    "governance": "always_use_e",
+    "memory_interface": "gated_residual",
+    "metadata": "noop",
+    "pattern_sep": "noop",
+    "retention": "noop",
+    "router": "independent_topk",
+    "writer": "matched_cue_unembed"
+  },
+  "o2_predictions": null,
+  "parameter_counts": {
+    "frozen": 596049920,
+    "total": 596049920,
+    "trainable": 0
+  },
+  "pid": 156825,
+  "restored_state_hash": "b5508799a466f3544a93916a2cb75221bca4a3797239f1875d51343781cac1f5"
+}

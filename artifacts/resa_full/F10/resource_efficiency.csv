@@ -1,0 +1,2 @@
+config,persistent_logical_bytes,E_logical_bytes,S_logical_bytes,F_logical_bytes,R_state_logical_bytes,writes_in_binding_sweep,wall_time_s,accelerator_hours,peak_alloc_bytes,charged_usd,charged_usd_status,normalized_retention_vs_ceiling,useful_per_write_recency,recency_utility,device,dtype
+F08_fallback_E_Cpsi_S_v1,262528,262400,128,0,0,408,389.70688198227435,0.10825191166174288,1213511168,0.0,pending_user_observed_billing,4.0,0.2727272727272727,0.5,cuda,float16

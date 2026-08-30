@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import torch
 
@@ -1313,3 +1313,107 @@ def assert_f_dev_holdout_disjoint(spec: FCurriculumSpec, *, vocab_size: int) -> 
                 raise InvalidConfigError(
                     f"F curriculum token overlap {left_name}/{right_name}: {sorted(overlap)[:8]}"
                 )
+
+
+def binding_stress_variants(spec: CurriculumSpec) -> tuple[str, ...]:
+    variants: list[str] = ["plain"]
+    if spec.include_distractors:
+        variants.append("distractor")
+    if spec.include_partial_cues:
+        variants.append("partial_cue")
+    if spec.include_delayed_probes:
+        variants.append("delayed_probe")
+    if spec.include_similar_key:
+        variants.append("similar_key")
+    return tuple(variants)
+
+
+def iter_lifecycle_binding_holdout(
+    spec: CurriculumSpec,
+    *,
+    vocab_size: int,
+    n_per_combo: int = 1,
+) -> list[PersistenceEpisode]:
+    """Engineering-holdout load x variant sweep. Uses holdout token namespace."""
+    variants = binding_stress_variants(spec)
+    episodes: list[PersistenceEpisode] = []
+    ep_i = 0
+    max_n = max(spec.n_bindings)
+    for n in spec.n_bindings:
+        for variant in variants:
+            for _k in range(n_per_combo):
+                digest = derive_holdout_seed(50_000 + ep_i)
+                cue_room = max(1, vocab_size - spec.holdout_cue_token_start - max_n)
+                ans_room = max(1, vocab_size - spec.holdout_answer_token_start - max_n)
+                offset = int(digest[:8], 16) % max(1, min(cue_room, ans_room))
+                episodes.append(
+                    build_episode(
+                        n,
+                        spec,
+                        vocab_size=vocab_size,
+                        seed=int(digest[8:16], 16),
+                        variant=variant,
+                        partition="engineering_holdout",
+                        offset=offset,
+                    )
+                )
+                ep_i += 1
+    return episodes
+
+
+def iter_lifecycle_distractor_sweep(
+    spec: CurriculumSpec,
+    *,
+    vocab_size: int,
+    n_bindings: int = 8,
+    densities: tuple[int, ...] = (0, 2, 4, 8),
+) -> list[PersistenceEpisode]:
+    episodes: list[PersistenceEpisode] = []
+    for i, density in enumerate(densities):
+        variant = "plain" if density <= 0 else "distractor"
+        local = replace(spec, n_distractors=max(0, density))
+        digest = derive_holdout_seed(51_000 + i)
+        cue_room = max(1, vocab_size - spec.holdout_cue_token_start - n_bindings)
+        ans_room = max(1, vocab_size - spec.holdout_answer_token_start - n_bindings)
+        offset = int(digest[:8], 16) % max(1, min(cue_room, ans_room))
+        episodes.append(
+            build_episode(
+                n_bindings,
+                local,
+                vocab_size=vocab_size,
+                seed=int(digest[8:16], 16),
+                variant=variant,
+                partition="engineering_holdout",
+                offset=offset,
+            )
+        )
+    return episodes
+
+
+def iter_lifecycle_delay_sweep(
+    spec: CurriculumSpec,
+    *,
+    vocab_size: int,
+    n_bindings: int = 8,
+    delays: tuple[int, ...] = (0, 2, 4),
+) -> list[PersistenceEpisode]:
+    episodes: list[PersistenceEpisode] = []
+    for i, delay in enumerate(delays):
+        variant = "plain" if delay <= 0 else "delayed_probe"
+        local = replace(spec, delay_steps=max(0, delay))
+        digest = derive_holdout_seed(52_000 + i)
+        cue_room = max(1, vocab_size - spec.holdout_cue_token_start - n_bindings)
+        ans_room = max(1, vocab_size - spec.holdout_answer_token_start - n_bindings)
+        offset = int(digest[:8], 16) % max(1, min(cue_room, ans_room))
+        episodes.append(
+            build_episode(
+                n_bindings,
+                local,
+                vocab_size=vocab_size,
+                seed=int(digest[8:16], 16),
+                variant=variant,
+                partition="engineering_holdout",
+                offset=offset,
+            )
+        )
+    return episodes

@@ -143,6 +143,27 @@ def _cmd_train_s(args: argparse.Namespace) -> int:
     return 0 if summary["status"] == "PASS" else 1
 
 
+def _cmd_run_lifecycle(args: argparse.Namespace) -> int:
+    from pom_resa_full.f10_runner import run_f10
+
+    summary = run_f10(config_path=Path(args.config), out_dir=Path(args.out), persist_ledger=True)
+    json.dump(
+        {
+            "ok": summary["status"] == "PASS",
+            "status": summary["status"],
+            "f10_implementation_evaluation": summary["f10_implementation_evaluation"],
+            "selective_governance_qualification": summary["selective_governance_qualification"],
+            "complete_functional_memory_release_candidate": summary[
+                "complete_functional_memory_release_candidate"
+            ],
+            "do_not_implement": summary["do_not_implement"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if summary["status"] == "PASS" else 1
+
+
 def _cmd_train_joint(args: argparse.Namespace) -> int:
     from pom_resa_full.f09_runner import run_f09
 
@@ -510,6 +531,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     train_j.add_argument("--out", default=str(artifacts_dir() / "F09"))
     train_j.set_defaults(func=_cmd_train_joint)
+
+    run_lc = sub.add_parser(
+        "run-lifecycle",
+        help="F10 Memory Lifecycle Benchmark stress and failure localization",
+    )
+    run_lc.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_lifecycle.yaml"),
+    )
+    run_lc.add_argument("--out", default=str(artifacts_dir() / "F10"))
+    run_lc.set_defaults(func=_cmd_run_lifecycle)
 
     qualify_f = sub.add_parser(
         "qualify-f",

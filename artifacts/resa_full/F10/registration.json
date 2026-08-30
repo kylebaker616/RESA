@@ -1,0 +1,133 @@
+{
+  "P_sep": false,
+  "best_config": {
+    "Cpsi": "learned_boundary",
+    "E": true,
+    "P_sep": false,
+    "S": "gdn2_frozen_no_context_gate",
+    "admission": "AlwaysWriteAdmission",
+    "checkpoint": "artifacts/resa_full/checkpoints/F08_fallback_E_Cpsi_S_v1",
+    "enable_F": false,
+    "enable_context_gate": false,
+    "enable_joint_arbitration": false,
+    "inactive_not_counted_as_complexity": [
+      "R",
+      "F",
+      "learned_admission",
+      "learned_retention"
+    ],
+    "learned_admission_retention": false,
+    "name": "F08_fallback_E_Cpsi_S_v1",
+    "r_active": false,
+    "r_earned": false,
+    "retention": "recency",
+    "retention_slots_deployed": 32,
+    "selected_reader_policy": "always_use_e"
+  },
+  "best_simple_config": {
+    "Cpsi": "FixedRawCommit",
+    "E": true,
+    "S": "gdn2_frozen_no_context_gate",
+    "admission": "AlwaysWriteAdmission",
+    "components_that_differ": [
+      "Cpsi: learned_boundary vs FixedRawCommit"
+    ],
+    "enable_F": false,
+    "name": "E_raw_commit_always_use_e_recency",
+    "not_intentionally_crippled": true,
+    "note": "Same frozen reader, E writer/router, always_use_e, and recency. S remains loaded but is not used for E addressing (context gate off). Learned Cpsi is the only earned module disabled in the simple comparator.",
+    "r_earned": false,
+    "retention": "recency",
+    "same_checkpoint_ablation": true,
+    "selected_reader_policy": "always_use_e"
+  },
+  "do_not_implement": "P-F11",
+  "enable_F": false,
+  "enable_context_gate": false,
+  "enable_joint_arbitration": false,
+  "f06_weights_loaded": false,
+  "f09_controller_weights_loaded": false,
+  "f09_prior_evidence": {
+    "force_content_ok_ablation": {
+      "conflict": 1.0,
+      "irrelevant": 0.0,
+      "mixed_use": 0.6,
+      "ordinary": 1.0,
+      "stale": 0.0,
+      "trap": 1.0
+    },
+    "selective_use_v1": "collapsed always-NONE",
+    "use": "prior evidence only; F10 does not redesign the decomposition"
+  },
+  "f_active": false,
+  "f_earned": false,
+  "historical_f06_c01": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06_external_review_correction_001/unresolved_governance_requirement.json",
+  "holdout_inspected": false,
+  "inherited_thresholds": {
+    "f03_regression_min_accuracy": 0.95,
+    "o2_min_diagonal_accuracy": 1.0,
+    "ordinary_min_accuracy": 0.75,
+    "pressure_min_utility": 0.25,
+    "revision_min_accuracy": 0.75,
+    "revision_min_lift_vs_raw": 0.25,
+    "source": "F03-F08 registered pins; no novel F10 success thresholds",
+    "squal_donor_min_accuracy": 0.875,
+    "squal_readout_min_accuracy": 0.875,
+    "squal_sham_max_accuracy": 0.625,
+    "trap_min_suppress": 0.75,
+    "unrelated_max_drop": 0.05
+  },
+  "learned_f07_loaded": false,
+  "no_novel_success_thresholds": true,
+  "no_training": true,
+  "not_a_governance_repair": true,
+  "purpose": "lifecycle_stress_and_failure_localization",
+  "r_active": false,
+  "r_earned": false,
+  "selected_capacity_policy": "recency",
+  "selected_reader_policy": "always_use_e",
+  "suites": [
+    "L0_interface_oracle",
+    "L1_one_shot",
+    "L2_multi_binding_interference",
+    "L3_pattern_separation_key_geometry",
+    "L4_context_squal",
+    "L5_selective_revision",
+    "L6_admission_retention_recency",
+    "L7_memorytrap_null",
+    "L8_controlled_forgetting_recency",
+    "L9_consolidation_provenance",
+    "L10_acquisition_not_in_scope"
+  ],
+  "sweeps": {
+    "binding_load": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "capacity_pressure": "F07 holdout recency vs fifo/weakest/random/always_write",
+    "conflict_revision": [
+      "revision",
+      "conflict",
+      "delayed_correction",
+      "partial_cue_update"
+    ],
+    "delay_steps": [
+      0,
+      2,
+      4
+    ],
+    "distractor_density": [
+      0,
+      2,
+      4,
+      8
+    ],
+    "memorytrap": "governance trap",
+    "stale_memory": "governance stale"
+  },
+  "work_package": "F10"
+}

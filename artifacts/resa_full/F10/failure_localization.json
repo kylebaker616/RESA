@@ -1,0 +1,83 @@
+{
+  "critical_unlocalized": false,
+  "dependency_tree": [
+    {
+      "diagnostic": "F02 single-memory canary",
+      "interpretation": "reader/interface/backbone",
+      "observed": "Oracle memory cannot affect output"
+    },
+    {
+      "diagnostic": "selectivity + load ladder",
+      "interpretation": "addressability",
+      "observed": "Oracle works but multi-binding fails"
+    },
+    {
+      "diagnostic": "read scores / always_use_e vs force controls",
+      "interpretation": "read policy / context / governance",
+      "observed": "Correct E slot exists but wrong/no memory is used"
+    },
+    {
+      "diagnostic": "force_memory / force_no_memory",
+      "interpretation": "governance calibration",
+      "observed": "Correct candidate exists but use is suppressed incorrectly"
+    },
+    {
+      "diagnostic": "router / key geometry / interference per write",
+      "interpretation": "routing/key/interference/capacity",
+      "observed": "Memory degrades as similar items accumulate"
+    },
+    {
+      "diagnostic": "admission/retention baselines",
+      "interpretation": "admission/retention",
+      "observed": "Performance collapses under memory pressure"
+    },
+    {
+      "diagnostic": "Cpsi lesion vs raw commit / edit locality",
+      "interpretation": "Cpsi/locality",
+      "observed": "Revision changes unrelated memories"
+    },
+    {
+      "diagnostic": "MemoryTrap / force_no_memory vs always_use_e",
+      "interpretation": "selective memory-use governance unresolved",
+      "observed": "Harmful-memory conditions fail while ordinary E retrieval succeeds"
+    }
+  ],
+  "f09_prior_evidence": {
+    "force_content_ok_ablation": {
+      "conflict": 1.0,
+      "irrelevant": 0.0,
+      "mixed_use": 0.6,
+      "ordinary": 1.0,
+      "stale": 0.0,
+      "trap": 1.0
+    },
+    "selective_use_v1": "collapsed always-NONE",
+    "use": "prior evidence only; F10 does not redesign the decomposition"
+  },
+  "governance_axis": "selective_memory_use_governance",
+  "governance_status": "unresolved",
+  "historical_f06_c01_unchanged": true,
+  "localizations": [
+    {
+      "blocks": {
+        "current_functional_scope": false,
+        "full_release_candidate": true,
+        "stronger_pom_claim": false
+      },
+      "first_failing_dependency": "selective memory-use governance unresolved",
+      "observed_failure": "always_use_e retains ordinary utility but fails trap/irrelevant/stale/conflict harmful-memory conditions",
+      "supporting_intervention_or_control": "ordinary=1.0; trap=0.0; force_no_memory trap=1.0; force_memory ordinary=1.0; E retrieval of expected memory is not the first failure when ordinary utility remains high"
+    },
+    {
+      "blocks": {
+        "current_functional_scope": false,
+        "full_release_candidate": false,
+        "stronger_pom_claim": false
+      },
+      "first_failing_dependency": "key geometry (P_sep remains disabled)",
+      "observed_failure": "KeyGeometry-v1 still fails at last-hidden tap",
+      "supporting_intervention_or_control": "run_key_geometry; cosine_top1_v1 still supports binding"
+    }
+  ],
+  "release_candidate_blocker": true
+}
