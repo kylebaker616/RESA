@@ -1,0 +1,18 @@
+{
+  "accelerator_hours_delta": 0.0,
+  "already_applied": false,
+  "cumulative_accelerator_hours": 0.37071434990990226,
+  "cumulative_rental_usd_after": 6.85,
+  "cumulative_rental_usd_before": 5.79,
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "hard_stop_usd": 200.0,
+  "provider": "RunPod",
+  "quoted_usd_per_hour": 0.74,
+  "reconciliation_delta_usd": 1.06,
+  "remaining_to_hard_stop_usd": 193.15,
+  "remaining_to_review_usd": 93.15,
+  "review_authorized": false,
+  "review_ceiling_usd": 100.0,
+  "stage_c_authorized": true,
+  "stage_c_ceiling_usd": 100.0
+}

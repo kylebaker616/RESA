@@ -1,0 +1,189 @@
+{
+  "billing": {
+    "accelerator_hours_delta": 0.0,
+    "already_applied": false,
+    "cumulative_accelerator_hours": 0.37071434990990226,
+    "cumulative_rental_usd_after": 6.85,
+    "cumulative_rental_usd_before": 5.79,
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "hard_stop_usd": 200.0,
+    "provider": "RunPod",
+    "quoted_usd_per_hour": 0.74,
+    "reconciliation_delta_usd": 1.06,
+    "remaining_to_hard_stop_usd": 193.15,
+    "remaining_to_review_usd": 93.15,
+    "review_authorized": false,
+    "review_ceiling_usd": 100.0,
+    "stage_c_authorized": true,
+    "stage_c_ceiling_usd": 100.0
+  },
+  "checkpoint": {
+    "canonical_s_hash": "a81ac3dceea874ac2413ddab9a1ae05d241949f11924af7aae51b1fa342e3adc",
+    "canonical_state_hash": "3cd9df4fe558998871468283b486303bf5d26e2f2f5ae72b694e4b720ff80224",
+    "census": {
+      "logical_bytes": 262528,
+      "logical_bytes_by_class": {
+        "E": 262400,
+        "F": 0,
+        "R_state": 0,
+        "S": 128
+      },
+      "serialized_bytes": 264402
+    },
+    "dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F06_fallback_E_Cpsi_S_v1",
+    "static_module_hashes": {
+      "cpsi.safetensors": "00a2330d2ecebb31126d0009fb96a8864deddaa68a3aacc7fed35ace4fb086ea",
+      "s_gdn2.safetensors": "a73b1409dedcef42abb32ba457edd6290f63109ccf30b5b2a8fe5e7235812d07",
+      "s_query_bias.safetensors": "a8f1031f611de484b8c8fc1f82d7a773e3fa58ca116cd2ee2802aa867f731614",
+      "s_readout.safetensors": "38fe3f705cf2cb197bcb0d3cca087964a78b72cd4524844b835377aba9913456",
+      "sparse_router.safetensors": "b4b3a7021e08c0be06cf0393315b6d36aa865c8b436d07d704e6a0c1b236f1e2"
+    }
+  },
+  "claim_scope": {
+    "not_supported": [
+      "learned trust policy",
+      "successful conditional NONE/E arbitration",
+      "successful mixed NULL use",
+      "successful general memory governance",
+      "context-conditioned E retrieval",
+      "final production-ready memory safety"
+    ],
+    "supported": [
+      "explicit NULL/no-memory path exists",
+      "memory-use intervention works",
+      "ordinary E is useful",
+      "harmful/stale/irrelevant/conflicting E can be damaging",
+      "static score comparator showed some partial conditional signal",
+      "specific learned stateless R failed qualification",
+      "no persistent R_state is required for the attempted mechanism"
+    ]
+  },
+  "do_not_implement": "P-F07",
+  "downstream_policy": "ALWAYS_USE_E FALLBACK",
+  "engineering_continuation_to_f07": "ALLOWED",
+  "f06_implementation_complete": true,
+  "failed_r_weights_sha256": "a0f5bcfaf5e46509b9f0b695e6cbe2d163f053194be97a35bac582fa04ee9f39",
+  "full_release_governance_requirement": "UNRESOLVED",
+  "handoff_peak_alloc_bytes": 1202695680,
+  "handoff_wall_time_s": 15.047133257612586,
+  "historical_f06_hashes": {
+    "artifacts/resa_full/F06/command_log.json": "6fc302bc0614a1e307d48b772b07942c0f0443e5a0e7021959c4afece44ff879",
+    "artifacts/resa_full/F06/gating_ablations.csv": "34129768ad1687be2cd589d966c7a173eb9bf802f068b85bc916b673ccf8015c",
+    "artifacts/resa_full/F06/manifest.json": "6764925be976019fdddecff33ec408f16ff5b2318e11850653a2b00b80b09111",
+    "artifacts/resa_full/F06/memory_trap.csv": "f572e55bffdbd45577cff9b3609004e60d5adb135972c33387b267e6b7549fbb",
+    "artifacts/resa_full/F06/null_calibration.json": "bdc367166dbf73ae2e1f0d83954976c73debbfe19b452685a2115321a2bc690e",
+    "artifacts/resa_full/F06/quality_gates.txt": "272c345c2d3f595ec2e2770a4454b1de59d6e9e8b06c42e4f53933a8e2491bc1",
+    "artifacts/resa_full/F06/summary.json": "d7dea5406bcf91d503bdc439d9c34c1038f64cee203959bbc7965641413aa74b",
+    "artifacts/resa_full/F06/training_curves.json": "7f33c36160ecda92ce4f66e9636c27d4b505646a2cf697ef23d740678d86dc77",
+    "artifacts/resa_full/checkpoints/F06_R_v1/metadata.json": "984d43e9eee1bdb4a5f5c863679d08d6489da0b562036c5a1878a3b2e4d3d8c0",
+    "configs/resa_full/phase_governance.yaml": "a1e27ef0e40a0c8d62046218a05db9e2a88b6fa3adedc44da9695b1a41045a78"
+  },
+  "historical_f06_report_sha256": "b33246d91167361af933e83285a8d5e2c90aa51e23e14931daf87b030a8816a1",
+  "learned_r_qualification": "FAIL / NOT EARNED",
+  "null_plumbing": "PASS",
+  "originating_f06_implementation_commit": "7262d75b1fd236f5a21bb92946c62563e62d2b77",
+  "originating_f06_report_commit": "6348ee88167650656bb2976bb9fa083c0a857aab",
+  "restore_ok": true,
+  "runtime": {
+    "canonical_e_tensor_hashes": {
+      "E.keys": "a42c7154712f6cd0cffcec594c64b98b3443a23741ea6fe3673ff6f46b884a24",
+      "E.occupancy": "68e30a33781e1e1b40b4303bd53cfbda2d441d632f613262b9817c1738844d25",
+      "E.strength": "0698c8d67826faaa8a145130552f7512c5e0431421b8d9be8bf1d77fa3d8c2ce",
+      "E.values": "ebe82595a760e18b2c87bfa4a04e990cb841262f7c3323afc7bb18cc59e0b166"
+    },
+    "canonical_s_hash": "a81ac3dceea874ac2413ddab9a1ae05d241949f11924af7aae51b1fa342e3adc",
+    "canonical_state_hash": "3cd9df4fe558998871468283b486303bf5d26e2f2f5ae72b694e4b720ff80224",
+    "enable_Cpsi": true,
+    "enable_E": true,
+    "enable_F": false,
+    "enable_S": true,
+    "enable_context_gate": false,
+    "enable_trust_gate": false,
+    "f03_regression": {
+      "min_accuracy": 0.95,
+      "passed": true,
+      "rows": [
+        {
+          "accuracy": 1.0,
+          "n": 1,
+          "n_bindings": 1,
+          "variant": "plain"
+        },
+        {
+          "accuracy": 1.0,
+          "n": 4,
+          "n_bindings": 4,
+          "variant": "plain"
+        },
+        {
+          "accuracy": 1.0,
+          "n": 8,
+          "n_bindings": 8,
+          "variant": "plain"
+        }
+      ],
+      "weighted_accuracy": 1.0
+    },
+    "governance_class": "AlwaysUseEGovernance",
+    "hidden_carriers": [],
+    "oracle_canary": {
+      "accuracy": 1.0,
+      "n": 8,
+      "passed": true
+    },
+    "p_sep_enabled": false,
+    "r_active": false,
+    "r_earned": false,
+    "r_state_present": false,
+    "r_weights_loaded": false,
+    "s_readout_canary": {
+      "logit_0": 3.870485305786133,
+      "logit_1": -4.378185272216797,
+      "passed": true,
+      "predicted": 0
+    },
+    "scientific_use_cache": false,
+    "selected_policy": "always_use_e"
+  },
+  "status": "APPLIED",
+  "unresolved_governance_requirement": {
+    "cannot_be_waived_by": [
+      "success of E",
+      "success of S",
+      "success of Cpsi",
+      "success of admission",
+      "success of retention",
+      "success of F"
+    ],
+    "capability": "selective_memory_use_governance",
+    "capability_based_not_module_name": true,
+    "current_failed_mechanism": "F06 stateless_trust_v1",
+    "deferred_not_waived": true,
+    "do_not_predetermine_f09_architecture": true,
+    "engineering_continuation": "allowed",
+    "f09_source_set_may_become": [
+      "NONE",
+      "E",
+      "F",
+      "BOTH"
+    ],
+    "fallback": "always_use_e",
+    "hard_release_condition": "A full RESA-Full release candidate must not claim complete functional memory if selective memory-use governance remains unresolved.",
+    "if_f09_fails": "remains open into F10 diagnosis",
+    "if_unresolved_at_release_candidate": "report as a PARTIAL memory architecture rather than a complete one",
+    "originating_f06_implementation_commit": "7262d75b1fd236f5a21bb92946c62563e62d2b77",
+    "originating_f06_report_commit": "6348ee88167650656bb2976bb9fa083c0a857aab",
+    "release_candidate_blocker": true,
+    "required_registered_test": [
+      "ordinary useful memories remain useful",
+      "irrelevant/stale/trap/conflicting memory harm is materially reduced",
+      "NULL/no-memory is selected when appropriate",
+      "policy does not collapse always-on",
+      "policy does not collapse always-off",
+      "causal force-memory / force-no-memory controls remain valid"
+    ],
+    "revisit_required_by": "P-F09",
+    "status": "unresolved"
+  },
+  "work_package": "F06-C01"
+}

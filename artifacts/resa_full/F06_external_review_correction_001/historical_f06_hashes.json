@@ -1,0 +1,12 @@
+{
+  "artifacts/resa_full/F06/command_log.json": "6fc302bc0614a1e307d48b772b07942c0f0443e5a0e7021959c4afece44ff879",
+  "artifacts/resa_full/F06/gating_ablations.csv": "34129768ad1687be2cd589d966c7a173eb9bf802f068b85bc916b673ccf8015c",
+  "artifacts/resa_full/F06/manifest.json": "6764925be976019fdddecff33ec408f16ff5b2318e11850653a2b00b80b09111",
+  "artifacts/resa_full/F06/memory_trap.csv": "f572e55bffdbd45577cff9b3609004e60d5adb135972c33387b267e6b7549fbb",
+  "artifacts/resa_full/F06/null_calibration.json": "bdc367166dbf73ae2e1f0d83954976c73debbfe19b452685a2115321a2bc690e",
+  "artifacts/resa_full/F06/quality_gates.txt": "272c345c2d3f595ec2e2770a4454b1de59d6e9e8b06c42e4f53933a8e2491bc1",
+  "artifacts/resa_full/F06/summary.json": "d7dea5406bcf91d503bdc439d9c34c1038f64cee203959bbc7965641413aa74b",
+  "artifacts/resa_full/F06/training_curves.json": "7f33c36160ecda92ce4f66e9636c27d4b505646a2cf697ef23d740678d86dc77",
+  "artifacts/resa_full/checkpoints/F06_R_v1/metadata.json": "984d43e9eee1bdb4a5f5c863679d08d6489da0b562036c5a1878a3b2e4d3d8c0",
+  "configs/resa_full/phase_governance.yaml": "a1e27ef0e40a0c8d62046218a05db9e2a88b6fa3adedc44da9695b1a41045a78"
+}

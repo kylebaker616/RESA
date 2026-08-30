@@ -108,6 +108,8 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "f05_checkpoint",
         "governance_operator",
         "governance_curriculum",
+        "handoff",
+        "f06_fallback_checkpoint",
     }
 )
 
@@ -117,7 +119,13 @@ PHASE_S_EXTRA_KEYS = PHASE_C_EXTRA_KEYS | frozenset(
     {"f04_checkpoint", "s_operator", "context_curriculum"}
 )
 PHASE_G_EXTRA_KEYS = PHASE_S_EXTRA_KEYS | frozenset(
-    {"f05_checkpoint", "governance_operator", "governance_curriculum"}
+    {
+        "f05_checkpoint",
+        "governance_operator",
+        "governance_curriculum",
+        "handoff",
+        "f06_fallback_checkpoint",
+    }
 )
 
 CHASSIS_ONLY_TOP_LEVEL_KEYS = (
@@ -314,6 +322,14 @@ ALLOWED_GOVERNANCE_CURRICULUM_KEYS = frozenset(
         "schema_b_token_start",
         "holdout_schema_a_token_start",
         "holdout_schema_b_token_start",
+    }
+)
+ALLOWED_HANDOFF_KEYS = frozenset(
+    {
+        "kind",
+        "selected_policy",
+        "r_earned",
+        "r_active",
     }
 )
 ALLOWED_CONTEXT_CURRICULUM_KEYS = frozenset(
@@ -793,6 +809,16 @@ class GovernanceCurriculumSpec:
 
 
 @dataclass(frozen=True)
+class FallbackHandoffSpec:
+    """Registered downstream policy for F06-C01. Not a learned-R earn record."""
+
+    kind: str
+    selected_policy: str
+    r_earned: bool
+    r_active: bool
+
+
+@dataclass(frozen=True)
 class PhaseGConfig:
     chassis: ChassisConfig
     oracle: OracleSpec
@@ -810,6 +836,15 @@ class PhaseGConfig:
     context_curriculum: ContextCurriculumSpec
     governance_operator: GovernanceOperatorSpec
     governance_curriculum: GovernanceCurriculumSpec
+
+
+@dataclass(frozen=True)
+class F06FallbackConfig:
+    """Downstream always-use-E handoff. Distinct from phase_governance training pin."""
+
+    phase: PhaseGConfig
+    handoff: FallbackHandoffSpec
+    fallback_checkpoint: str
 
 
 def validate_flag_consistency(flags: FeatureFlags) -> None:
@@ -1868,41 +1903,27 @@ def load_phase_s_config(path: Path) -> PhaseSConfig:
     )
 
 
-def load_phase_g_config(path: Path) -> PhaseGConfig:
-    loaded, chassis = _load_shared_phase_mapping(path)
-    if chassis.work_package != "F06":
-        raise InvalidConfigError("phase_governance work_package must be F06")
-    if not chassis.flags.enable_E:
-        raise InvalidConfigError("phase_governance requires enable_E")
-    if not chassis.flags.enable_Cpsi:
-        raise InvalidConfigError("phase_governance preserves earned Cpsi; enable_Cpsi must be true")
-    if not chassis.flags.enable_S:
-        raise InvalidConfigError("phase_governance requires qualified S; enable_S must be true")
-    if not chassis.flags.enable_trust_gate:
-        raise InvalidConfigError("phase_governance requires enable_trust_gate")
-    if chassis.flags.enable_F:
-        raise InvalidConfigError("phase_governance forces F OFF")
-    if chassis.flags.enable_retention:
-        raise InvalidConfigError(
-            "phase_governance retention is no-op; enable_retention must be false"
-        )
-    if chassis.flags.enable_context_gate:
-        raise InvalidConfigError("phase_governance keeps enable_context_gate false")
-    if chassis.flags.enable_joint_arbitration:
-        raise InvalidConfigError("phase_governance does not activate joint arbitration")
-    if chassis.flags.freeze_E_writes:
-        raise InvalidConfigError(
-            "phase_governance writes episode E with frozen writer weights; "
-            "freeze_E_writes must be false"
-        )
-    if not chassis.flags.freeze_S:
-        raise InvalidConfigError("phase_governance freezes qualified S; freeze_S must be true")
-    if chassis.reader.interface != "gated_residual":
-        raise InvalidConfigError("phase_governance reader is frozen as gated_residual")
-    if chassis.reader.address_mode != "cosine_top1_v1":
-        raise InvalidConfigError("phase_governance address_mode is frozen as cosine_top1_v1")
-    if chassis.reader.p_sep_enabled:
-        raise InvalidConfigError("phase_governance does not authorize P_sep")
+def parse_fallback_handoff_spec(raw: dict[str, Any]) -> FallbackHandoffSpec:
+    _reject_unknown(raw, ALLOWED_HANDOFF_KEYS, where="handoff")
+    kind = _require_str(raw.get("kind", ""), "handoff.kind")
+    selected = _require_str(raw.get("selected_policy", ""), "handoff.selected_policy")
+    if kind != "f06_fallback":
+        raise InvalidConfigError("F06 fallback handoff.kind must be f06_fallback")
+    if selected != "always_use_e":
+        raise InvalidConfigError("F06 fallback selected_policy must be always_use_e")
+    r_earned = _require_bool(raw.get("r_earned", True), "handoff.r_earned")
+    r_active = _require_bool(raw.get("r_active", True), "handoff.r_active")
+    if r_earned or r_active:
+        raise InvalidConfigError("F06 fallback forbids r_earned/r_active true")
+    return FallbackHandoffSpec(
+        kind=kind,
+        selected_policy=selected,
+        r_earned=r_earned,
+        r_active=r_active,
+    )
+
+
+def _assemble_phase_g_config(loaded: dict[str, Any], chassis: ChassisConfig) -> PhaseGConfig:
     oracle_raw = loaded.get("oracle", {})
     thresh_raw = loaded.get("thresholds", {})
     geom_raw = loaded.get("geometry", {})
@@ -1969,11 +1990,78 @@ def load_phase_g_config(path: Path) -> PhaseGConfig:
     )
 
 
+def _assert_f06_shared_flags(chassis: ChassisConfig, *, where: str) -> None:
+    if chassis.work_package != "F06":
+        raise InvalidConfigError(f"{where} work_package must be F06")
+    if not chassis.flags.enable_E:
+        raise InvalidConfigError(f"{where} requires enable_E")
+    if not chassis.flags.enable_Cpsi:
+        raise InvalidConfigError(f"{where} preserves earned Cpsi; enable_Cpsi must be true")
+    if not chassis.flags.enable_S:
+        raise InvalidConfigError(f"{where} requires qualified S; enable_S must be true")
+    if chassis.flags.enable_F:
+        raise InvalidConfigError(f"{where} forces F OFF")
+    if chassis.flags.enable_retention:
+        raise InvalidConfigError(f"{where} retention is no-op; enable_retention must be false")
+    if chassis.flags.enable_context_gate:
+        raise InvalidConfigError(f"{where} keeps enable_context_gate false")
+    if chassis.flags.enable_joint_arbitration:
+        raise InvalidConfigError(f"{where} does not activate joint arbitration")
+    if not chassis.flags.freeze_S:
+        raise InvalidConfigError(f"{where} freezes qualified S; freeze_S must be true")
+    if chassis.reader.interface != "gated_residual":
+        raise InvalidConfigError(f"{where} reader is frozen as gated_residual")
+    if chassis.reader.address_mode != "cosine_top1_v1":
+        raise InvalidConfigError(f"{where} address_mode is frozen as cosine_top1_v1")
+    if chassis.reader.p_sep_enabled:
+        raise InvalidConfigError(f"{where} does not authorize P_sep")
+
+
+def load_phase_g_config(path: Path) -> PhaseGConfig:
+    loaded, chassis = _load_shared_phase_mapping(path)
+    _assert_f06_shared_flags(chassis, where="phase_governance")
+    if not chassis.flags.enable_trust_gate:
+        raise InvalidConfigError("phase_governance requires enable_trust_gate")
+    if chassis.flags.freeze_E_writes:
+        raise InvalidConfigError(
+            "phase_governance writes episode E with frozen writer weights; "
+            "freeze_E_writes must be false"
+        )
+    if loaded.get("handoff"):
+        raise InvalidConfigError("phase_governance must not declare a fallback handoff mapping")
+    return _assemble_phase_g_config(loaded, chassis)
+
+
+def load_f06_fallback_config(path: Path) -> F06FallbackConfig:
+    loaded, chassis = _load_shared_phase_mapping(path)
+    _assert_f06_shared_flags(chassis, where="f06_fallback_handoff")
+    if chassis.flags.enable_trust_gate:
+        raise InvalidConfigError("f06_fallback_handoff forbids enable_trust_gate")
+    handoff_raw = loaded.get("handoff", {})
+    if not isinstance(handoff_raw, dict):
+        raise InvalidConfigError("handoff must be a mapping")
+    handoff = parse_fallback_handoff_spec(handoff_raw)
+    ckpt = loaded.get(
+        "f06_fallback_checkpoint",
+        "artifacts/resa_full/checkpoints/F06_fallback_E_Cpsi_S_v1",
+    )
+    if not isinstance(ckpt, str) or not ckpt:
+        raise InvalidConfigError("f06_fallback_checkpoint must be a non-empty string")
+    return F06FallbackConfig(
+        phase=_assemble_phase_g_config(loaded, chassis),
+        handoff=handoff,
+        fallback_checkpoint=ckpt,
+    )
+
+
 def load_work_config(path: Path) -> ChassisConfig:
     """Load chassis, frozen-reader, phase_e, phase_c, phase_s, or phase_governance YAML."""
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
         raise InvalidConfigError(f"expected mapping in {path}")
+    handoff_raw = loaded.get("handoff")
+    if isinstance(handoff_raw, dict) and handoff_raw.get("kind") == "f06_fallback":
+        return load_f06_fallback_config(path).phase.chassis
     if loaded.get("work_package") == "F06" or "governance_operator" in loaded:
         return load_phase_g_config(path).chassis
     if loaded.get("work_package") == "F05" or "s_operator" in loaded:
