@@ -1,0 +1,8 @@
+ruff check: 0
+All checks passed
+ruff format: 0
+164 files already formatted
+mypy: 0
+Success: no issues found in 86 source files
+pytest: 0
+172 passed

@@ -1,0 +1,9 @@
+{
+  "checkpoint_name": "F06_R_v1",
+  "r_earned": false,
+  "s_dim": 32,
+  "selected_policy": "always_use_e",
+  "stateless": true,
+  "variant": "stateless_trust_v1",
+  "work_package": "F06"
+}

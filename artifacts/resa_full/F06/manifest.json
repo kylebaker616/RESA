@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "bytes": 3469,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06/memory_trap.csv",
+      "sha256": "f572e55bffdbd45577cff9b3609004e60d5adb135972c33387b267e6b7549fbb"
+    },
+    {
+      "bytes": 529,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06/gating_ablations.csv",
+      "sha256": "34129768ad1687be2cd589d966c7a173eb9bf802f068b85bc916b673ccf8015c"
+    },
+    {
+      "bytes": 2204,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06/null_calibration.json",
+      "sha256": "bdc367166dbf73ae2e1f0d83954976c73debbfe19b452685a2115321a2bc690e"
+    },
+    {
+      "bytes": 1258,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06/training_curves.json",
+      "sha256": "7f33c36160ecda92ce4f66e9636c27d4b505646a2cf697ef23d740678d86dc77"
+    },
+    {
+      "bytes": 7581,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06/summary.json",
+      "sha256": "d7dea5406bcf91d503bdc439d9c34c1038f64cee203959bbc7965641413aa74b"
+    },
+    {
+      "bytes": 148,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06/quality_gates.txt",
+      "sha256": "272c345c2d3f595ec2e2770a4454b1de59d6e9e8b06c42e4f53933a8e2491bc1"
+    },
+    {
+      "bytes": 1632,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06/command_log.json",
+      "sha256": "6fc302bc0614a1e307d48b772b07942c0f0443e5a0e7021959c4afece44ff879"
+    },
+    {
+      "bytes": 5800,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06/r_stateless.safetensors",
+      "sha256": "a0f5bcfaf5e46509b9f0b695e6cbe2d163f053194be97a35bac582fa04ee9f39"
+    }
+  ],
+  "r_earned": false,
+  "selected_policy": "always_use_e",
+  "status": "PASS",
+  "work_package": "F06"
+}

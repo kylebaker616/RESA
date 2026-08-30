@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 0.23397624181760418,
+  "cumulative_accelerator_hours": 0.37071434990990226,
   "cumulative_rental_usd": 5.79,
   "entries": [
     {
@@ -287,6 +287,60 @@
       "stage_c_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "F05"
+    },
+    {
+      "accelerator_hours": 0.013310154621334126,
+      "charged_usd": 0.0,
+      "charged_usd_status": "not_apportioned",
+      "description": "stateless R train + MemoryTrap-v1 + NULL calibration + gating ablations (status=PASS; r_earned=False; selected=always_use_e)",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1211228672,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-30T02:30:13.184972+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F06"
+    },
+    {
+      "accelerator_hours": 0.06062830542990317,
+      "charged_usd": 0.0,
+      "charged_usd_status": "not_apportioned",
+      "description": "stateless R train + MemoryTrap-v1 + NULL calibration + gating ablations (status=PASS; r_earned=False; selected=always_use_e)",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1211228672,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-30T02:36:28.490908+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F06"
+    },
+    {
+      "accelerator_hours": 0.06279964804106082,
+      "charged_usd": 0.0,
+      "charged_usd_status": "not_apportioned",
+      "description": "stateless R train + MemoryTrap-v1 + NULL calibration + gating ablations (status=PASS; r_earned=False; selected=always_use_e)",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1211228672,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-30T02:43:10.272787+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F06"
     }
   ],
   "failed_run_usd": 0.0,

@@ -47,8 +47,8 @@ FEATURE_FLAG_NAMES: tuple[str, ...] = (
 # Implemented as live capability in a later work package. Enabling any of
 # these would silently no-op; refuse instead. F03 activates E + always-write.
 # F04 activates Cpsi (learned boundary consolidator). F05 activates S.
+# F06 activates the stateless trust/NULL gate.
 UNIMPLEMENTED_ENABLE_FLAGS: tuple[str, ...] = (
-    "enable_trust_gate",
     "enable_retention",
     "enable_F",
     "enable_joint_arbitration",
@@ -105,6 +105,9 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "f04_checkpoint",
         "s_operator",
         "context_curriculum",
+        "f05_checkpoint",
+        "governance_operator",
+        "governance_curriculum",
     }
 )
 
@@ -112,6 +115,9 @@ PHASE_E_EXTRA_KEYS = frozenset({"writer", "training", "curriculum", "comparator"
 PHASE_C_EXTRA_KEYS = PHASE_E_EXTRA_KEYS | frozenset({"consolidator", "f03_checkpoint"})
 PHASE_S_EXTRA_KEYS = PHASE_C_EXTRA_KEYS | frozenset(
     {"f04_checkpoint", "s_operator", "context_curriculum"}
+)
+PHASE_G_EXTRA_KEYS = PHASE_S_EXTRA_KEYS | frozenset(
+    {"f05_checkpoint", "governance_operator", "governance_curriculum"}
 )
 
 CHASSIS_ONLY_TOP_LEVEL_KEYS = (
@@ -206,6 +212,15 @@ ALLOWED_THRESHOLD_KEYS = frozenset(
         "s_geometry_max_mean_cosine",
         "s_geometry_min_effective_rank",
         "s_e_duplicate_max_drop",
+        "ordinary_min_accuracy",
+        "trap_min_suppress",
+        "composite_min_lift",
+        "null_use_rate_min",
+        "null_use_rate_max",
+        "ordinary_use_rate_min",
+        "suppress_use_rate_max",
+        "ordinary_max_drop_vs_always_on",
+        "composite_weights",
     }
 )
 ALLOWED_GEOMETRY_KEYS = frozenset(
@@ -240,6 +255,7 @@ ALLOWED_TRAINING_KEYS = frozenset(
         "gate_aux_weight",
         "s_lr",
         "n_epochs",
+        "r_lr",
     }
 )
 ALLOWED_CURRICULUM_KEYS = frozenset(
@@ -271,6 +287,33 @@ ALLOWED_S_OPERATOR_KEYS = frozenset(
         "n_contexts",
         "erase_init_bias",
         "write_init_bias",
+    }
+)
+ALLOWED_GOVERNANCE_OPERATOR_KEYS = frozenset(
+    {
+        "kind",
+        "hidden_dim",
+        "l2_eps",
+    }
+)
+ALLOWED_GOVERNANCE_CURRICULUM_KEYS = frozenset(
+    {
+        "n_per_variant",
+        "holdout_per_variant",
+        "cue_token_start",
+        "answer_token_start",
+        "holdout_cue_token_start",
+        "holdout_answer_token_start",
+        "irrelevant_cue_token_start",
+        "holdout_irrelevant_cue_token_start",
+        "stale_strength",
+        "n_tokens_per_schema",
+        "schema_a_marker",
+        "schema_b_marker",
+        "schema_a_token_start",
+        "schema_b_token_start",
+        "holdout_schema_a_token_start",
+        "holdout_schema_b_token_start",
     }
 )
 ALLOWED_CONTEXT_CURRICULUM_KEYS = frozenset(
@@ -506,6 +549,21 @@ class ThresholdSpec:
     s_geometry_max_mean_cosine: float = 0.99
     s_geometry_min_effective_rank: float = 1.5
     s_e_duplicate_max_drop: float = 0.05
+    ordinary_min_accuracy: float = 0.75
+    trap_min_suppress: float = 0.75
+    composite_min_lift: float = 0.05
+    null_use_rate_min: float = 0.15
+    null_use_rate_max: float = 0.85
+    ordinary_use_rate_min: float = 0.70
+    suppress_use_rate_max: float = 0.30
+    ordinary_max_drop_vs_always_on: float = 0.10
+    composite_weights: tuple[str, ...] = (
+        "ordinary:0.4",
+        "trap:0.15",
+        "irrelevant:0.15",
+        "stale:0.15",
+        "conflict:0.15",
+    )
 
 
 @dataclass(frozen=True)
@@ -575,6 +633,7 @@ class TrainingSpec:
     gate_aux_weight: float = 1.0
     s_lr: float = 1.0e-2
     n_epochs: int = 1
+    r_lr: float = 1.0e-2
 
 
 @dataclass(frozen=True)
@@ -704,6 +763,53 @@ class PhaseSConfig:
     f04_checkpoint: str
     s_operator: SOperatorSpec
     context_curriculum: ContextCurriculumSpec
+
+
+@dataclass(frozen=True)
+class GovernanceOperatorSpec:
+    kind: str = "stateless_trust_v1"
+    hidden_dim: int = 32
+    l2_eps: float = 1.0e-12
+
+
+@dataclass(frozen=True)
+class GovernanceCurriculumSpec:
+    n_per_variant: int = 8
+    holdout_per_variant: int = 8
+    cue_token_start: int = 15000
+    answer_token_start: int = 19000
+    holdout_cue_token_start: int = 17000
+    holdout_answer_token_start: int = 21000
+    irrelevant_cue_token_start: int = 16000
+    holdout_irrelevant_cue_token_start: int = 18000
+    stale_strength: float = 0.05
+    n_tokens_per_schema: int = 8
+    schema_a_marker: int = 11000
+    schema_b_marker: int = 11100
+    schema_a_token_start: int = 11001
+    schema_b_token_start: int = 11101
+    holdout_schema_a_token_start: int = 12001
+    holdout_schema_b_token_start: int = 12101
+
+
+@dataclass(frozen=True)
+class PhaseGConfig:
+    chassis: ChassisConfig
+    oracle: OracleSpec
+    thresholds: ThresholdSpec
+    geometry: GeometrySpec
+    writer: WriterSpec
+    training: TrainingSpec
+    curriculum: CurriculumSpec
+    comparator: ComparatorSpec
+    direct_eopt: DirectEOptSpec
+    consolidator: ConsolidatorSpec
+    f04_checkpoint: str
+    f05_checkpoint: str
+    s_operator: SOperatorSpec
+    context_curriculum: ContextCurriculumSpec
+    governance_operator: GovernanceOperatorSpec
+    governance_curriculum: GovernanceCurriculumSpec
 
 
 def validate_flag_consistency(flags: FeatureFlags) -> None:
@@ -995,6 +1101,38 @@ def parse_threshold_spec(raw: dict[str, Any]) -> ThresholdSpec:
         s_e_duplicate_max_drop=_require_float(
             raw.get("s_e_duplicate_max_drop", 0.05), "s_e_duplicate_max_drop"
         ),
+        ordinary_min_accuracy=_require_float(
+            raw.get("ordinary_min_accuracy", 0.75), "ordinary_min_accuracy"
+        ),
+        trap_min_suppress=_require_float(raw.get("trap_min_suppress", 0.75), "trap_min_suppress"),
+        composite_min_lift=_require_float(
+            raw.get("composite_min_lift", 0.05), "composite_min_lift"
+        ),
+        null_use_rate_min=_require_float(raw.get("null_use_rate_min", 0.15), "null_use_rate_min"),
+        null_use_rate_max=_require_float(raw.get("null_use_rate_max", 0.85), "null_use_rate_max"),
+        ordinary_use_rate_min=_require_float(
+            raw.get("ordinary_use_rate_min", 0.70), "ordinary_use_rate_min"
+        ),
+        suppress_use_rate_max=_require_float(
+            raw.get("suppress_use_rate_max", 0.30), "suppress_use_rate_max"
+        ),
+        ordinary_max_drop_vs_always_on=_require_float(
+            raw.get("ordinary_max_drop_vs_always_on", 0.10),
+            "ordinary_max_drop_vs_always_on",
+        ),
+        composite_weights=_parse_str_tuple(
+            raw.get(
+                "composite_weights",
+                [
+                    "ordinary:0.4",
+                    "trap:0.15",
+                    "irrelevant:0.15",
+                    "stale:0.15",
+                    "conflict:0.15",
+                ],
+            ),
+            where="thresholds.composite_weights",
+        ),
     )
 
 
@@ -1072,6 +1210,7 @@ def parse_training_spec(raw: dict[str, Any]) -> TrainingSpec:
         gate_aux_weight=_require_float(raw.get("gate_aux_weight", 1.0), "training.gate_aux_weight"),
         s_lr=_require_float(raw.get("s_lr", raw.get("lr", 1.0e-2)), "training.s_lr"),
         n_epochs=_require_int(raw.get("n_epochs", 1), "training.n_epochs"),
+        r_lr=_require_float(raw.get("r_lr", raw.get("lr", 1.0e-2)), "training.r_lr"),
     )
 
 
@@ -1265,6 +1404,99 @@ def parse_context_curriculum_spec(raw: dict[str, Any]) -> ContextCurriculumSpec:
             raw.get("delay_steps", 1), "context_curriculum.delay_steps", min_value=0
         ),
     )
+
+
+def parse_governance_operator_spec(raw: dict[str, Any]) -> GovernanceOperatorSpec:
+    _reject_unknown(raw, ALLOWED_GOVERNANCE_OPERATOR_KEYS, where="governance_operator")
+    kind = _require_str(raw.get("kind", "stateless_trust_v1"), "governance_operator.kind")
+    if kind != "stateless_trust_v1":
+        raise InvalidConfigError("F06 governance_operator.kind is sealed as stateless_trust_v1")
+    return GovernanceOperatorSpec(
+        kind=kind,
+        hidden_dim=_require_int(raw.get("hidden_dim", 32), "governance_operator.hidden_dim"),
+        l2_eps=_require_float(raw.get("l2_eps", 1.0e-12), "governance_operator.l2_eps"),
+    )
+
+
+def parse_governance_curriculum_spec(raw: dict[str, Any]) -> GovernanceCurriculumSpec:
+    _reject_unknown(raw, ALLOWED_GOVERNANCE_CURRICULUM_KEYS, where="governance_curriculum")
+    spec = GovernanceCurriculumSpec(
+        n_per_variant=_require_int(
+            raw.get("n_per_variant", 8), "governance_curriculum.n_per_variant"
+        ),
+        holdout_per_variant=_require_int(
+            raw.get("holdout_per_variant", 8), "governance_curriculum.holdout_per_variant"
+        ),
+        cue_token_start=_require_int(
+            raw.get("cue_token_start", 15000),
+            "governance_curriculum.cue_token_start",
+            min_value=0,
+        ),
+        answer_token_start=_require_int(
+            raw.get("answer_token_start", 19000),
+            "governance_curriculum.answer_token_start",
+            min_value=0,
+        ),
+        holdout_cue_token_start=_require_int(
+            raw.get("holdout_cue_token_start", 17000),
+            "governance_curriculum.holdout_cue_token_start",
+            min_value=0,
+        ),
+        holdout_answer_token_start=_require_int(
+            raw.get("holdout_answer_token_start", 21000),
+            "governance_curriculum.holdout_answer_token_start",
+            min_value=0,
+        ),
+        irrelevant_cue_token_start=_require_int(
+            raw.get("irrelevant_cue_token_start", 16000),
+            "governance_curriculum.irrelevant_cue_token_start",
+            min_value=0,
+        ),
+        holdout_irrelevant_cue_token_start=_require_int(
+            raw.get("holdout_irrelevant_cue_token_start", 18000),
+            "governance_curriculum.holdout_irrelevant_cue_token_start",
+            min_value=0,
+        ),
+        stale_strength=_require_float(
+            raw.get("stale_strength", 0.05), "governance_curriculum.stale_strength"
+        ),
+        n_tokens_per_schema=_require_int(
+            raw.get("n_tokens_per_schema", 8), "governance_curriculum.n_tokens_per_schema"
+        ),
+        schema_a_marker=_require_int(
+            raw.get("schema_a_marker", 11000),
+            "governance_curriculum.schema_a_marker",
+            min_value=0,
+        ),
+        schema_b_marker=_require_int(
+            raw.get("schema_b_marker", 11100),
+            "governance_curriculum.schema_b_marker",
+            min_value=0,
+        ),
+        schema_a_token_start=_require_int(
+            raw.get("schema_a_token_start", 11001),
+            "governance_curriculum.schema_a_token_start",
+            min_value=0,
+        ),
+        schema_b_token_start=_require_int(
+            raw.get("schema_b_token_start", 11101),
+            "governance_curriculum.schema_b_token_start",
+            min_value=0,
+        ),
+        holdout_schema_a_token_start=_require_int(
+            raw.get("holdout_schema_a_token_start", 12001),
+            "governance_curriculum.holdout_schema_a_token_start",
+            min_value=0,
+        ),
+        holdout_schema_b_token_start=_require_int(
+            raw.get("holdout_schema_b_token_start", 12101),
+            "governance_curriculum.holdout_schema_b_token_start",
+            min_value=0,
+        ),
+    )
+    if spec.stale_strength <= 0.0 or spec.stale_strength >= 1.0:
+        raise InvalidConfigError("governance_curriculum.stale_strength must be in (0, 1)")
+    return spec
 
 
 def _parse_chassis_mapping(loaded: dict[str, Any], *, allowed: frozenset[str]) -> ChassisConfig:
@@ -1636,11 +1868,114 @@ def load_phase_s_config(path: Path) -> PhaseSConfig:
     )
 
 
+def load_phase_g_config(path: Path) -> PhaseGConfig:
+    loaded, chassis = _load_shared_phase_mapping(path)
+    if chassis.work_package != "F06":
+        raise InvalidConfigError("phase_governance work_package must be F06")
+    if not chassis.flags.enable_E:
+        raise InvalidConfigError("phase_governance requires enable_E")
+    if not chassis.flags.enable_Cpsi:
+        raise InvalidConfigError("phase_governance preserves earned Cpsi; enable_Cpsi must be true")
+    if not chassis.flags.enable_S:
+        raise InvalidConfigError("phase_governance requires qualified S; enable_S must be true")
+    if not chassis.flags.enable_trust_gate:
+        raise InvalidConfigError("phase_governance requires enable_trust_gate")
+    if chassis.flags.enable_F:
+        raise InvalidConfigError("phase_governance forces F OFF")
+    if chassis.flags.enable_retention:
+        raise InvalidConfigError(
+            "phase_governance retention is no-op; enable_retention must be false"
+        )
+    if chassis.flags.enable_context_gate:
+        raise InvalidConfigError("phase_governance keeps enable_context_gate false")
+    if chassis.flags.enable_joint_arbitration:
+        raise InvalidConfigError("phase_governance does not activate joint arbitration")
+    if chassis.flags.freeze_E_writes:
+        raise InvalidConfigError(
+            "phase_governance writes episode E with frozen writer weights; "
+            "freeze_E_writes must be false"
+        )
+    if not chassis.flags.freeze_S:
+        raise InvalidConfigError("phase_governance freezes qualified S; freeze_S must be true")
+    if chassis.reader.interface != "gated_residual":
+        raise InvalidConfigError("phase_governance reader is frozen as gated_residual")
+    if chassis.reader.address_mode != "cosine_top1_v1":
+        raise InvalidConfigError("phase_governance address_mode is frozen as cosine_top1_v1")
+    if chassis.reader.p_sep_enabled:
+        raise InvalidConfigError("phase_governance does not authorize P_sep")
+    oracle_raw = loaded.get("oracle", {})
+    thresh_raw = loaded.get("thresholds", {})
+    geom_raw = loaded.get("geometry", {})
+    writer_raw = loaded.get("writer", {})
+    training_raw = loaded.get("training", {})
+    curriculum_raw = loaded.get("curriculum", {})
+    comparator_raw = loaded.get("comparator", {})
+    direct_raw = loaded.get("direct_eopt", {})
+    consolidator_raw = loaded.get("consolidator", {})
+    s_op_raw = loaded.get("s_operator", {})
+    ctx_raw = loaded.get("context_curriculum", {})
+    gov_op_raw = loaded.get("governance_operator", {})
+    gov_cur_raw = loaded.get("governance_curriculum", {})
+    f04 = loaded.get("f04_checkpoint", "artifacts/resa_full/checkpoints/F04_E_Cpsi_v1")
+    f05 = loaded.get("f05_checkpoint", "artifacts/resa_full/checkpoints/F05_E_Cpsi_S_v1")
+    for name, raw in (
+        ("oracle", oracle_raw),
+        ("thresholds", thresh_raw),
+        ("geometry", geom_raw),
+        ("writer", writer_raw),
+        ("training", training_raw),
+        ("curriculum", curriculum_raw),
+        ("comparator", comparator_raw),
+        ("direct_eopt", direct_raw),
+        ("consolidator", consolidator_raw),
+        ("s_operator", s_op_raw),
+        ("context_curriculum", ctx_raw),
+        ("governance_operator", gov_op_raw),
+        ("governance_curriculum", gov_cur_raw),
+    ):
+        if not isinstance(raw, dict):
+            raise InvalidConfigError(f"{name} must be a mapping")
+    if not isinstance(f04, str) or not f04:
+        raise InvalidConfigError("f04_checkpoint must be a non-empty string")
+    if not isinstance(f05, str) or not f05:
+        raise InvalidConfigError("f05_checkpoint must be a non-empty string")
+    writer = parse_writer_spec(writer_raw)
+    oracle = parse_oracle_spec(oracle_raw)
+    if abs(writer.value_scale - oracle.value_scale) > 0.0:
+        raise InvalidConfigError("writer.value_scale must match sealed oracle.value_scale")
+    consolidator = parse_consolidator_spec(consolidator_raw)
+    if consolidator.kind != CONSOLIDATOR_KIND_LEARNED:
+        raise InvalidConfigError("phase_governance consolidator.kind must remain learned_boundary")
+    gov_op = parse_governance_operator_spec(gov_op_raw)
+    if gov_op.kind != "stateless_trust_v1":
+        raise InvalidConfigError("F06 R must remain stateless_trust_v1")
+    return PhaseGConfig(
+        chassis=chassis,
+        oracle=oracle,
+        thresholds=parse_threshold_spec(thresh_raw),
+        geometry=parse_geometry_spec(geom_raw),
+        writer=writer,
+        training=parse_training_spec(training_raw),
+        curriculum=parse_curriculum_spec(curriculum_raw),
+        comparator=parse_comparator_spec(comparator_raw),
+        direct_eopt=parse_direct_eopt_spec(direct_raw),
+        consolidator=consolidator,
+        f04_checkpoint=f04,
+        f05_checkpoint=f05,
+        s_operator=parse_s_operator_spec(s_op_raw),
+        context_curriculum=parse_context_curriculum_spec(ctx_raw),
+        governance_operator=gov_op,
+        governance_curriculum=parse_governance_curriculum_spec(gov_cur_raw),
+    )
+
+
 def load_work_config(path: Path) -> ChassisConfig:
-    """Load chassis, frozen-reader, phase_e, phase_c, or phase_s YAML."""
+    """Load chassis, frozen-reader, phase_e, phase_c, phase_s, or phase_governance YAML."""
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
         raise InvalidConfigError(f"expected mapping in {path}")
+    if loaded.get("work_package") == "F06" or "governance_operator" in loaded:
+        return load_phase_g_config(path).chassis
     if loaded.get("work_package") == "F05" or "s_operator" in loaded:
         return load_phase_s_config(path).chassis
     if loaded.get("work_package") == "F04" or "consolidator" in loaded:

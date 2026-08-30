@@ -14,6 +14,7 @@ from pom_resa_full.state.schema import IntegratedMemoryState
 
 InterventionKind = Literal[
     "force-no-memory",
+    "force-memory",
     "freeze-E",
     "freeze-S",
     "freeze-F",
@@ -29,6 +30,7 @@ InterventionKind = Literal[
 
 KIND_VALUES: tuple[str, ...] = (
     "force-no-memory",
+    "force-memory",
     "freeze-E",
     "freeze-S",
     "freeze-F",
@@ -55,6 +57,7 @@ def make_intervention_id(kind: str, payload: dict[str, str] | None = None) -> st
 @dataclass
 class RuntimeOverrides:
     force_no_memory: bool | None = None
+    force_memory: bool | None = None
     freeze_E_writes: bool | None = None
     freeze_S: bool | None = None
     freeze_F: bool | None = None
@@ -86,6 +89,8 @@ def apply_runtime_kind(overrides: RuntimeOverrides, kind: str, **payload: str) -
     overrides.intervention_id = iid
     if kind == "force-no-memory":
         overrides.force_no_memory = True
+    elif kind == "force-memory":
+        overrides.force_memory = True
     elif kind == "freeze-E":
         overrides.freeze_E_writes = True
     elif kind == "freeze-S":
@@ -112,6 +117,7 @@ def donor_payload(donor: IntegratedMemoryState) -> dict[str, str]:
 def overrides_as_dict(overrides: RuntimeOverrides) -> dict[str, Any]:
     return {
         "force_no_memory": overrides.force_no_memory,
+        "force_memory": overrides.force_memory,
         "freeze_E_writes": overrides.freeze_E_writes,
         "freeze_S": overrides.freeze_S,
         "freeze_F": overrides.freeze_F,

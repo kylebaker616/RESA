@@ -38,7 +38,9 @@ from pom_resa_full.memory.fast_plastic import NoOpFastPlastic
 from pom_resa_full.memory.governance import (
     AlwaysUseEGovernance,
     GovernanceDecision,
+    MemoryGovernance,
     NoOpMemoryGovernance,
+    StatelessTrustGovernance,
     assert_force_no_memory_honored,
 )
 from pom_resa_full.memory.kv_writer import MatchedKVWriter, NoOpKVWriter
@@ -101,7 +103,7 @@ class IntegratedChassis:
         *,
         state: IntegratedMemoryState | None = None,
         memory_interface: MemoryInterface | None = None,
-        governance: NoOpMemoryGovernance | AlwaysUseEGovernance | None = None,
+        governance: MemoryGovernance | None = None,
         pattern_sep: PatternSeparator | None = None,
         writer: MatchedKVWriter | NoOpKVWriter | None = None,
         router: SparseRouter | None = None,
@@ -165,9 +167,11 @@ class IntegratedChassis:
         else:
             self.context = NoOpContextState()
         if governance is None:
-            self.governance: NoOpMemoryGovernance | AlwaysUseEGovernance = NoOpMemoryGovernance()
+            self.governance: MemoryGovernance = NoOpMemoryGovernance()
         else:
             self.governance = governance
+        if isinstance(self.governance, StatelessTrustGovernance):
+            self.governance.to(decoder.device)
         self.metadata = NoOpMetadataStore()
         self.retention = NoOpRetention()
         self.fast_plastic = NoOpFastPlastic()
@@ -506,7 +510,10 @@ class IntegratedChassis:
         must not be supplied as a decoder input.
         """
         force = self.effective_flags().force_no_memory
-        decision = self.governance.decide(hidden, self.state, force_no_memory=force)
+        force_mem = bool(self.runtime.force_memory)
+        decision = self.governance.decide(
+            hidden, self.state, force_no_memory=force, force_memory=force_mem
+        )
         assert_force_no_memory_honored(decision, force_no_memory=force)
         query_hidden = hidden
         flags = self.effective_flags()
@@ -703,7 +710,10 @@ def build_chassis(
         memory_interface if memory_interface is not None else build_memory_interface(config.reader)
     )
     if config.reader.interface == "noop" and not config.flags.enable_E:
-        governance: NoOpMemoryGovernance | AlwaysUseEGovernance = NoOpMemoryGovernance()
+        governance: MemoryGovernance = NoOpMemoryGovernance()
+    elif config.flags.enable_trust_gate:
+        s_dim = config.context.hidden_dim if config.flags.enable_S else 0
+        governance = StatelessTrustGovernance(s_dim=s_dim, l2_eps=config.reader.l2_eps)
     else:
         governance = AlwaysUseEGovernance()
     pattern_sep = PatternSeparator(

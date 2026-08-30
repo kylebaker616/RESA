@@ -1,0 +1,37 @@
+[
+  {
+    "command": "uv run ruff check .",
+    "exit_code": 0,
+    "result": "All checks passed"
+  },
+  {
+    "command": "uv run ruff format --check .",
+    "exit_code": 0,
+    "result": "164 files already formatted"
+  },
+  {
+    "command": "uv run mypy src",
+    "exit_code": 0,
+    "result": "Success: no issues found in 86 source files"
+  },
+  {
+    "command": "uv run pytest -q",
+    "exit_code": 0,
+    "result": "172 passed"
+  },
+  {
+    "command": "uv run python -m pom_resa_full train-governance --config configs/resa_full/phase_governance.yaml --out artifacts/resa_full/F06",
+    "exit_code": 0,
+    "result": "run 1 (pre-seal): freeze_E_writes initially true so E never occupied; ordinary utility 0; status=PASS; r_earned=false; selected=always_use_e; wall ~47.9 s (ledger 0.013310 h)"
+  },
+  {
+    "command": "uv run python -m pom_resa_full train-governance --config configs/resa_full/phase_governance.yaml --out artifacts/resa_full/F06",
+    "exit_code": 0,
+    "result": "run 2: E writes enabled; always-on ordinary utility 1.0 / suppress 0.0; learned R train loss NaN then eval collapsed always-on; status=PASS; r_earned=false; selected=always_use_e; wall ~218.3 s (ledger 0.060628 h)"
+  },
+  {
+    "command": "uv run python -m pom_resa_full train-governance --config configs/resa_full/phase_governance.yaml --out artifacts/resa_full/F06",
+    "exit_code": 0,
+    "result": "run 3 (sealed): NaN fail-closed + finite features; finite train loss; learned R collapsed always-NULL (composite 0.6, ordinary 0.0); always-on composite 0.4; r_earned=false; selected=always_use_e; wall 226.079 s; peak alloc 1211228672"
+  }
+]

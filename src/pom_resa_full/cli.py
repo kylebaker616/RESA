@@ -143,6 +143,23 @@ def _cmd_train_s(args: argparse.Namespace) -> int:
     return 0 if summary["status"] == "PASS" else 1
 
 
+def _cmd_train_governance(args: argparse.Namespace) -> int:
+    from pom_resa_full.f06_runner import run_f06
+
+    summary = run_f06(config_path=Path(args.config), out_dir=Path(args.out), persist_ledger=True)
+    json.dump(
+        {
+            "ok": summary["status"] == "PASS",
+            "status": summary["status"],
+            "r_earned": summary["r_earned"],
+            "selected_policy": summary["selected_policy"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if summary["status"] == "PASS" else 1
+
+
 def _cmd_train_cpsi(args: argparse.Namespace) -> int:
     from pom_resa_full.f04_runner import run_f04
 
@@ -379,6 +396,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     train_s.add_argument("--out", default=str(artifacts_dir() / "F05"))
     train_s.set_defaults(func=_cmd_train_s)
+
+    train_g = sub.add_parser(
+        "train-governance",
+        help="F06 train stateless memory-governance R and run NULL/trap evaluation",
+    )
+    train_g.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_governance.yaml"),
+    )
+    train_g.add_argument("--out", default=str(artifacts_dir() / "F06"))
+    train_g.set_defaults(func=_cmd_train_governance)
 
     correct_p = sub.add_parser(
         "correct-f03-handoff",

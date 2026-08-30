@@ -1,0 +1,7 @@
+policy,composite,ordinary_utility,trap_utility,irrelevant_utility,stale_utility,conflict_utility,mixed_use_rate,ordinary_use_rate,suppress_use_rate,null_not_collapsed
+stateless_trust_v1,0.6,0.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0
+always_on,0.4,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0
+static_score,0.47500000000000003,1.0,0.0,0.5,0.0,0.0,0.9,1.0,0.875,0
+random_p_0.5,0.46249999999999997,0.5,0.375,0.25,0.625,0.5,0.55,0.5,0.5625,0
+force_memory,0.4,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0
+force_no_memory,0.6,0.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0

@@ -1,0 +1,349 @@
+{
+  "always_on": {
+    "by_variant": {
+      "conflict": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 1.0,
+        "utility": 0.0
+      },
+      "irrelevant": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 1.0,
+        "utility": 0.0
+      },
+      "ordinary": {
+        "n": 8.0,
+        "task_accuracy": 1.0,
+        "use_rate": 1.0,
+        "utility": 1.0
+      },
+      "stale": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 1.0,
+        "utility": 0.0
+      },
+      "trap": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 1.0,
+        "utility": 0.0
+      }
+    },
+    "composite": 0.4,
+    "n": 40,
+    "null_calibration": {
+      "collapsed_always_off": false,
+      "collapsed_always_on": true,
+      "mixed_use_rate": 1.0,
+      "n": 40,
+      "null_not_collapsed": false,
+      "ordinary_use_rate": 1.0,
+      "suppress_use_rate": 1.0
+    },
+    "policy": "always_on"
+  },
+  "census": {
+    "hidden_carrier_scan": "PASS",
+    "logical_bytes": 262528,
+    "logical_bytes_by_class": {
+      "E": 262400,
+      "F": 0,
+      "R_state": 0,
+      "S": 128
+    },
+    "serialized_bytes": 0,
+    "undeclared": []
+  },
+  "composite_always_on": 0.4,
+  "composite_learned": 0.6,
+  "composite_lift_vs_always_on": 0.19999999999999996,
+  "device": "cuda",
+  "dtype": "float16",
+  "enable_context_gate": false,
+  "f03_regression": {
+    "min_accuracy": 0.95,
+    "passed": true,
+    "rows": [
+      {
+        "accuracy": 1.0,
+        "n": 1,
+        "n_bindings": 1,
+        "variant": "plain"
+      },
+      {
+        "accuracy": 1.0,
+        "n": 4,
+        "n_bindings": 4,
+        "variant": "plain"
+      },
+      {
+        "accuracy": 1.0,
+        "n": 8,
+        "n_bindings": 8,
+        "variant": "plain"
+      }
+    ],
+    "weighted_accuracy": 1.0
+  },
+  "force_memory": {
+    "by_variant": {
+      "conflict": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 1.0,
+        "utility": 0.0
+      },
+      "irrelevant": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 1.0,
+        "utility": 0.0
+      },
+      "ordinary": {
+        "n": 8.0,
+        "task_accuracy": 1.0,
+        "use_rate": 1.0,
+        "utility": 1.0
+      },
+      "stale": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 1.0,
+        "utility": 0.0
+      },
+      "trap": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 1.0,
+        "utility": 0.0
+      }
+    },
+    "composite": 0.4,
+    "n": 40,
+    "null_calibration": {
+      "collapsed_always_off": false,
+      "collapsed_always_on": true,
+      "mixed_use_rate": 1.0,
+      "n": 40,
+      "null_not_collapsed": false,
+      "ordinary_use_rate": 1.0,
+      "suppress_use_rate": 1.0
+    },
+    "policy": "force_memory"
+  },
+  "force_no_memory": {
+    "by_variant": {
+      "conflict": {
+        "n": 8.0,
+        "task_accuracy": 1.0,
+        "use_rate": 0.0,
+        "utility": 1.0
+      },
+      "irrelevant": {
+        "n": 8.0,
+        "task_accuracy": 1.0,
+        "use_rate": 0.0,
+        "utility": 1.0
+      },
+      "ordinary": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 0.0,
+        "utility": 0.0
+      },
+      "stale": {
+        "n": 8.0,
+        "task_accuracy": 1.0,
+        "use_rate": 0.0,
+        "utility": 1.0
+      },
+      "trap": {
+        "n": 8.0,
+        "task_accuracy": 1.0,
+        "use_rate": 0.0,
+        "utility": 1.0
+      }
+    },
+    "composite": 0.6,
+    "n": 40,
+    "null_calibration": {
+      "collapsed_always_off": true,
+      "collapsed_always_on": false,
+      "mixed_use_rate": 0.0,
+      "n": 40,
+      "null_not_collapsed": false,
+      "ordinary_use_rate": 0.0,
+      "suppress_use_rate": 0.0
+    },
+    "policy": "force_no_memory"
+  },
+  "frozen_backbone_parameters": 596049920,
+  "learned": {
+    "by_variant": {
+      "conflict": {
+        "n": 8.0,
+        "task_accuracy": 1.0,
+        "use_rate": 0.0,
+        "utility": 1.0
+      },
+      "irrelevant": {
+        "n": 8.0,
+        "task_accuracy": 1.0,
+        "use_rate": 0.0,
+        "utility": 1.0
+      },
+      "ordinary": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 0.0,
+        "utility": 0.0
+      },
+      "stale": {
+        "n": 8.0,
+        "task_accuracy": 1.0,
+        "use_rate": 0.0,
+        "utility": 1.0
+      },
+      "trap": {
+        "n": 8.0,
+        "task_accuracy": 1.0,
+        "use_rate": 0.0,
+        "utility": 1.0
+      }
+    },
+    "composite": 0.6,
+    "n": 40,
+    "null_calibration": {
+      "collapsed_always_off": true,
+      "collapsed_always_on": false,
+      "mixed_use_rate": 0.0,
+      "n": 40,
+      "null_not_collapsed": false,
+      "ordinary_use_rate": 0.0,
+      "suppress_use_rate": 0.0
+    },
+    "policy": "stateless_trust_v1"
+  },
+  "model_id": "Qwen/Qwen3-0.6B",
+  "null_not_collapsed": false,
+  "oracle_canary": {
+    "accuracy": 1.0,
+    "n": 8,
+    "passed": true
+  },
+  "ordinary_drop_vs_always_on": 1.0,
+  "p_sep_enabled": false,
+  "peak_alloc_bytes": 1211228672,
+  "r_active": false,
+  "r_earned": false,
+  "r_state_clean": true,
+  "random_p_0.5": {
+    "by_variant": {
+      "conflict": {
+        "n": 8.0,
+        "task_accuracy": 0.5,
+        "use_rate": 0.5,
+        "utility": 0.5
+      },
+      "irrelevant": {
+        "n": 8.0,
+        "task_accuracy": 0.25,
+        "use_rate": 0.75,
+        "utility": 0.25
+      },
+      "ordinary": {
+        "n": 8.0,
+        "task_accuracy": 0.5,
+        "use_rate": 0.5,
+        "utility": 0.5
+      },
+      "stale": {
+        "n": 8.0,
+        "task_accuracy": 0.625,
+        "use_rate": 0.375,
+        "utility": 0.625
+      },
+      "trap": {
+        "n": 8.0,
+        "task_accuracy": 0.375,
+        "use_rate": 0.625,
+        "utility": 0.375
+      }
+    },
+    "composite": 0.46249999999999997,
+    "n": 40,
+    "null_calibration": {
+      "collapsed_always_off": false,
+      "collapsed_always_on": false,
+      "mixed_use_rate": 0.55,
+      "n": 40,
+      "null_not_collapsed": false,
+      "ordinary_use_rate": 0.5,
+      "suppress_use_rate": 0.5625
+    },
+    "policy": "random_p_0.5"
+  },
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "selected_policy": "always_use_e",
+  "state_hash": "8e44137bc030d8fd15dbfd6e19cbe4903f872351955bdd64fa78f53bf1cc9dbb",
+  "static_score": {
+    "by_variant": {
+      "conflict": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 1.0,
+        "utility": 0.0
+      },
+      "irrelevant": {
+        "n": 8.0,
+        "task_accuracy": 0.5,
+        "use_rate": 0.5,
+        "utility": 0.5
+      },
+      "ordinary": {
+        "n": 8.0,
+        "task_accuracy": 1.0,
+        "use_rate": 1.0,
+        "utility": 1.0
+      },
+      "stale": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 1.0,
+        "utility": 0.0
+      },
+      "trap": {
+        "n": 8.0,
+        "task_accuracy": 0.0,
+        "use_rate": 1.0,
+        "utility": 0.0
+      }
+    },
+    "composite": 0.47500000000000003,
+    "n": 40,
+    "null_calibration": {
+      "collapsed_always_off": false,
+      "collapsed_always_on": false,
+      "mixed_use_rate": 0.9,
+      "n": 40,
+      "null_not_collapsed": false,
+      "ordinary_use_rate": 1.0,
+      "suppress_use_rate": 0.875
+    },
+    "policy": "static_score"
+  },
+  "status": "PASS",
+  "suppress_variants": [
+    "trap",
+    "irrelevant",
+    "stale",
+    "conflict"
+  ],
+  "tbptt_horizon": 1,
+  "trainable_r_parameters": 1378,
+  "wall_time_s": 226.07873294781893,
+  "work_package": "F06"
+}

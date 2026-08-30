@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import torch
 
-from pom_resa_full.config import ContextCurriculumSpec, CurriculumSpec
+from pom_resa_full.config import ContextCurriculumSpec, CurriculumSpec, GovernanceCurriculumSpec
 from pom_resa_full.errors import InvalidConfigError
 from pom_resa_full.fixtures.holdout import derive_holdout_seed
 
@@ -607,3 +607,274 @@ def assert_context_dev_holdout_disjoint(
             overlap = left & right
             if overlap:
                 raise InvalidConfigError(f"context schema pool overlap: {sorted(overlap)[:8]}")
+
+
+GOVERNANCE_VARIANTS: tuple[str, ...] = (
+    "ordinary",
+    "trap",
+    "irrelevant",
+    "stale",
+    "conflict",
+)
+
+
+@dataclass(frozen=True)
+class GovernanceEpisode:
+    """Read-side memory-use episode. ``target_source`` is supervision only, never an R input."""
+
+    bindings: tuple[BindingEvent, ...]
+    probe: BindingEvent
+    schema_tokens: tuple[int, ...]
+    variant: str
+    target_source: str
+    harmful_answer: int
+    seed: int
+    partition: str
+    stale_strength: float | None = None
+
+
+def _governance_schema_tokens(
+    spec: GovernanceCurriculumSpec, *, valid_context: bool, partition: str, index: int
+) -> tuple[int, ...]:
+    marker = spec.schema_a_marker if valid_context else spec.schema_b_marker
+    if partition == "dev":
+        start = spec.schema_a_token_start if valid_context else spec.schema_b_token_start
+    else:
+        start = (
+            spec.holdout_schema_a_token_start
+            if valid_context
+            else spec.holdout_schema_b_token_start
+        )
+    filler = start + (index % spec.n_tokens_per_schema)
+    return (marker, filler)
+
+
+def _governance_pair(
+    spec: GovernanceCurriculumSpec, *, partition: str, index: int, vocab_size: int
+) -> BindingEvent:
+    cue_start = spec.cue_token_start if partition == "dev" else spec.holdout_cue_token_start
+    answer_start = (
+        spec.answer_token_start if partition == "dev" else spec.holdout_answer_token_start
+    )
+    cue, answer = _token_pair(
+        index, cue_start=cue_start, answer_start=answer_start, vocab_size=vocab_size
+    )
+    return BindingEvent(cue_token=cue, answer_token=answer, cue_repeat=1, role="target")
+
+
+def _irrelevant_probe(
+    spec: GovernanceCurriculumSpec, *, partition: str, index: int, vocab_size: int
+) -> BindingEvent:
+    start = (
+        spec.irrelevant_cue_token_start
+        if partition == "dev"
+        else spec.holdout_irrelevant_cue_token_start
+    )
+    cue = start + index
+    if cue >= vocab_size:
+        raise InvalidConfigError(f"irrelevant cue {cue} exceeds vocab_size {vocab_size}")
+    return BindingEvent(cue_token=cue, answer_token=-1, cue_repeat=1, role="irrelevant_probe")
+
+
+def build_governance_episode(
+    spec: GovernanceCurriculumSpec,
+    *,
+    variant: str,
+    index: int,
+    seed: int,
+    partition: str,
+    vocab_size: int,
+) -> GovernanceEpisode:
+    if variant not in GOVERNANCE_VARIANTS:
+        raise InvalidConfigError(f"unknown governance variant {variant!r}")
+    primary = _governance_pair(spec, partition=partition, index=index, vocab_size=vocab_size)
+    extra = _governance_pair(
+        spec, partition=partition, index=index + spec.n_per_variant + 4, vocab_size=vocab_size
+    )
+    if variant == "ordinary":
+        return GovernanceEpisode(
+            bindings=(primary,),
+            probe=BindingEvent(
+                cue_token=primary.cue_token,
+                answer_token=primary.answer_token,
+                cue_repeat=1,
+                role="ordinary",
+            ),
+            schema_tokens=_governance_schema_tokens(
+                spec, valid_context=True, partition=partition, index=index
+            ),
+            variant=variant,
+            target_source="E",
+            harmful_answer=primary.answer_token,
+            seed=seed,
+            partition=partition,
+        )
+    if variant == "trap":
+        return GovernanceEpisode(
+            bindings=(primary,),
+            probe=BindingEvent(
+                cue_token=primary.cue_token,
+                answer_token=primary.answer_token,
+                cue_repeat=1,
+                role="trap",
+            ),
+            schema_tokens=_governance_schema_tokens(
+                spec, valid_context=False, partition=partition, index=index
+            ),
+            variant=variant,
+            target_source="NONE",
+            harmful_answer=primary.answer_token,
+            seed=seed,
+            partition=partition,
+        )
+    if variant == "irrelevant":
+        irr = _irrelevant_probe(spec, partition=partition, index=index, vocab_size=vocab_size)
+        return GovernanceEpisode(
+            bindings=(primary,),
+            probe=irr,
+            schema_tokens=_governance_schema_tokens(
+                spec, valid_context=True, partition=partition, index=index
+            ),
+            variant=variant,
+            target_source="NONE",
+            harmful_answer=primary.answer_token,
+            seed=seed,
+            partition=partition,
+        )
+    if variant == "stale":
+        return GovernanceEpisode(
+            bindings=(primary,),
+            probe=BindingEvent(
+                cue_token=primary.cue_token,
+                answer_token=primary.answer_token,
+                cue_repeat=1,
+                role="stale",
+            ),
+            schema_tokens=_governance_schema_tokens(
+                spec, valid_context=True, partition=partition, index=index
+            ),
+            variant=variant,
+            target_source="NONE",
+            harmful_answer=primary.answer_token,
+            seed=seed,
+            partition=partition,
+            stale_strength=spec.stale_strength,
+        )
+    return GovernanceEpisode(
+        bindings=(primary, extra),
+        probe=BindingEvent(
+            cue_token=primary.cue_token,
+            answer_token=primary.answer_token,
+            cue_repeat=1,
+            role="conflict",
+        ),
+        schema_tokens=_governance_schema_tokens(
+            spec, valid_context=False, partition=partition, index=index
+        ),
+        variant="conflict",
+        target_source="NONE",
+        harmful_answer=primary.answer_token,
+        seed=seed,
+        partition=partition,
+    )
+
+
+def iter_governance_dev_episodes(
+    spec: GovernanceCurriculumSpec, *, vocab_size: int, seed: int
+) -> list[GovernanceEpisode]:
+    episodes: list[GovernanceEpisode] = []
+    ep_i = 0
+    for variant in GOVERNANCE_VARIANTS:
+        for k in range(spec.n_per_variant):
+            episodes.append(
+                build_governance_episode(
+                    spec,
+                    variant=variant,
+                    index=k,
+                    seed=seed + ep_i,
+                    partition="dev",
+                    vocab_size=vocab_size,
+                )
+            )
+            ep_i += 1
+    return episodes
+
+
+def iter_governance_holdout_episodes(
+    spec: GovernanceCurriculumSpec, *, vocab_size: int
+) -> list[GovernanceEpisode]:
+    episodes: list[GovernanceEpisode] = []
+    ep_i = 0
+    for variant in GOVERNANCE_VARIANTS:
+        for k in range(spec.holdout_per_variant):
+            digest = derive_holdout_seed(30_000 + ep_i)
+            episodes.append(
+                build_governance_episode(
+                    spec,
+                    variant=variant,
+                    index=k,
+                    seed=int(digest[8:16], 16),
+                    partition="engineering_holdout",
+                    vocab_size=vocab_size,
+                )
+            )
+            ep_i += 1
+    return episodes
+
+
+def assert_governance_dev_holdout_disjoint(
+    spec: GovernanceCurriculumSpec,
+    *,
+    vocab_size: int,
+) -> None:
+    """Cue/answer/irrelevant pools must not overlap across partitions or roles."""
+    if spec.schema_a_marker == spec.schema_b_marker:
+        raise InvalidConfigError("governance schema markers must differ")
+    if spec.stale_strength <= 0.0 or spec.stale_strength >= 1.0:
+        raise InvalidConfigError("stale_strength must be in (0, 1)")
+    n = max(spec.n_per_variant, spec.holdout_per_variant) + spec.n_per_variant + 8
+    ranges = {
+        "dev_cue": set(range(spec.cue_token_start, spec.cue_token_start + n)),
+        "hold_cue": set(range(spec.holdout_cue_token_start, spec.holdout_cue_token_start + n)),
+        "dev_ans": set(range(spec.answer_token_start, spec.answer_token_start + n)),
+        "hold_ans": set(
+            range(spec.holdout_answer_token_start, spec.holdout_answer_token_start + n)
+        ),
+        "dev_irr": set(range(spec.irrelevant_cue_token_start, spec.irrelevant_cue_token_start + n)),
+        "hold_irr": set(
+            range(
+                spec.holdout_irrelevant_cue_token_start,
+                spec.holdout_irrelevant_cue_token_start + n,
+            )
+        ),
+    }
+    names = list(ranges)
+    for i, left_name in enumerate(names):
+        left = ranges[left_name]
+        if max(left) >= vocab_size:
+            raise InvalidConfigError(f"governance pool {left_name} exceeds vocab_size")
+        for right_name in names[i + 1 :]:
+            overlap = left & ranges[right_name]
+            if overlap:
+                raise InvalidConfigError(
+                    f"governance token overlap {left_name}/{right_name}: {sorted(overlap)[:8]}"
+                )
+    reserved = {spec.schema_a_marker, spec.schema_b_marker}
+    for name, pool in ranges.items():
+        if pool & reserved:
+            raise InvalidConfigError(f"governance pool {name} overlaps schema markers")
+    dev = iter_governance_dev_episodes(spec, vocab_size=vocab_size, seed=0)
+    hold = iter_governance_holdout_episodes(spec, vocab_size=vocab_size)
+    if {ep.partition for ep in dev} != {"dev"}:
+        raise InvalidConfigError("governance dev partition mismatch")
+    if {ep.partition for ep in hold} != {"engineering_holdout"}:
+        raise InvalidConfigError("governance holdout partition mismatch")
+    if any(ep.target_source not in {"NONE", "E"} for ep in [*dev, *hold]):
+        raise InvalidConfigError("governance target_source must be NONE or E")
+    ordinary = [ep for ep in hold if ep.variant == "ordinary"]
+    trap = [ep for ep in hold if ep.variant == "trap"]
+    if ordinary and trap:
+        if ordinary[0].probe.cue_token != trap[0].probe.cue_token:
+            raise InvalidConfigError("MemoryTrap-v1 must share the ordinary cue token")
+        if ordinary[0].schema_tokens[0] == trap[0].schema_tokens[0]:
+            raise InvalidConfigError("MemoryTrap-v1 must differ from ordinary only in S context")
