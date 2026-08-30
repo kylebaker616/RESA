@@ -1,0 +1,56 @@
+{
+  "lineage_parent_hash": "0417d414a69ca1a0c36b6e6722ab5eaebe742b01797ee5190225404ab8e16e67",
+  "metadata": {
+    "created_by": "F05-C01",
+    "notes": "E is exact_copy_of_F04_E_Cpsi_v1/F03_E_only_v1 canonical E; not a claim that an F05 evaluation episode ended in this E. S.hidden is registered qualified S_A formed by frozen F05 GDN2 without gradient updates.",
+    "work_package": "F05"
+  },
+  "present": {
+    "E": true,
+    "F": false,
+    "R_state": false,
+    "S": true
+  },
+  "schema_version": "0.1",
+  "tensors": {
+    "E.keys": {
+      "content_hash": "a42c7154712f6cd0cffcec594c64b98b3443a23741ea6fe3673ff6f46b884a24",
+      "dtype": "float32",
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    "E.occupancy": {
+      "content_hash": "68e30a33781e1e1b40b4303bd53cfbda2d441d632f613262b9817c1738844d25",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    },
+    "E.strength": {
+      "content_hash": "0698c8d67826faaa8a145130552f7512c5e0431421b8d9be8bf1d77fa3d8c2ce",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    },
+    "E.values": {
+      "content_hash": "ebe82595a760e18b2c87bfa4a04e990cb841262f7c3323afc7bb18cc59e0b166",
+      "dtype": "float32",
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    "S.hidden": {
+      "content_hash": "a81ac3dceea874ac2413ddab9a1ae05d241949f11924af7aae51b1fa342e3adc",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    }
+  },
+  "transition_index": 466,
+  "work_package": "F05"
+}

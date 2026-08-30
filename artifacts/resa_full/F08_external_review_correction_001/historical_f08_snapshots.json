@@ -1,0 +1,6 @@
+{
+  "artifacts/resa_full/F08/census_snapshot/state.json": "ba8cba53c1eb6c8d35c4456f9ead837c505eabddf2c1550ef49b4435a5180e5c",
+  "artifacts/resa_full/F08/census_snapshot/tensors.safetensors": "f776d3614039a1d2ee3fc34110a6770d872ca6aeefc85c1ba522d9af4a84deca",
+  "artifacts/resa_full/F08/restore_snapshot/state.json": "cfd9419f86746a401a45ffb2356123c93b7895f3a992296e0f8f8ea4966afe41",
+  "artifacts/resa_full/F08/restore_snapshot/tensors.safetensors": "16ead6087bcf07a13ef6b4fa3cb5dfaaa646de226735d355a42c4aa529230705"
+}

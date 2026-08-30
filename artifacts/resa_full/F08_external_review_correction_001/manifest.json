@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 20565,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08_external_review_correction_001/resource_ledger_pre_correction.json",
+      "sha256": "88da7565cd1f0ec6a7bdc984524fc4ca0c6aa4a057bf705a4631c125d1789279"
+    },
+    {
+      "bytes": 1011,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08_external_review_correction_001/historical_f08_hashes.json",
+      "sha256": "cdd9bd495fb0f6fb2d12deb3d915e12fa12d4cc87f553c336399db31bfe28e94"
+    },
+    {
+      "bytes": 519,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08_external_review_correction_001/historical_f08_snapshots.json",
+      "sha256": "70b647853230fc9a2f95db9116c2d6a88e88e2c0a5cd2eaa3a4bc3d02917ebb2"
+    },
+    {
+      "bytes": 564,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08_external_review_correction_001/billing.json",
+      "sha256": "53aeea1966ca71e3e0941f4a34ef61e5f15590717d0acf2df7b35254e9a985d7"
+    },
+    {
+      "bytes": 669,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08_external_review_correction_001/fast_plastic_complementary_lane.json",
+      "sha256": "9b7465ef6ac5c8060dd93923f78cd336c93160f398112cbd681b86708430ec52"
+    },
+    {
+      "bytes": 1502,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08_external_review_correction_001/unresolved_governance_requirement.json",
+      "sha256": "e7606cdb85cc78a791ce62820a5bbaa3ac7968f07ac4bcfc178cbb257f4463cb"
+    },
+    {
+      "bytes": 2731,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08_external_review_correction_001/checkpoint_manifest.json",
+      "sha256": "8679bb5516443997472cba9759251e38051f1f12f9fd64b5fce108a79bc08d22"
+    },
+    {
+      "bytes": 3553,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08_external_review_correction_001/checkpoint_metadata.json",
+      "sha256": "f3594b0ac23d5dbeffa5698efb8638d101d96dc46fe24a41e925fc49ca57f82f"
+    },
+    {
+      "bytes": 9673,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08_external_review_correction_001/summary.json",
+      "sha256": "e7c97afea37848791d305a0a0f2dbe4ac4c1e0c46bf5b9e45cb79c49da4f20d2"
+    }
+  ],
+  "status": "APPLIED",
+  "work_package": "F08-C01"
+}

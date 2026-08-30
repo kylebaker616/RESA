@@ -1,0 +1,16 @@
+{
+  "capability": "fast_plastic_complementary_lane",
+  "current_mechanism": "F08 mone_delta_v1",
+  "do_not_require_rescue_before_release": true,
+  "do_not_schedule_architecture_search": true,
+  "downstream_active": false,
+  "enable_F": false,
+  "f_active": false,
+  "f_earned": false,
+  "originating_f08_implementation_commit": "268ccdc91e58aafa9010b5339f65e07e000caedf",
+  "originating_f08_report_commit": "eecd2df6c866a7f25d48ce320fc06ac7b7155b14",
+  "preserve_f08_as_negative_result": true,
+  "reason": "F is an optional complementary carrier and is excluded if it provides no nonredundant utility.",
+  "release_candidate_blocker": false,
+  "status": "not_earned"
+}

@@ -1,0 +1,64 @@
+{
+  "checkpoint": "F08_fallback_E_Cpsi_S_v1",
+  "enable_F": false,
+  "f_active": false,
+  "f_earned": false,
+  "files": [
+    {
+      "bytes": 3553,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F08_fallback_E_Cpsi_S_v1/metadata.json",
+      "sha256": "f3594b0ac23d5dbeffa5698efb8638d101d96dc46fe24a41e925fc49ca57f82f"
+    },
+    {
+      "bytes": 1498,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F08_fallback_E_Cpsi_S_v1/canonical_state/state.json",
+      "sha256": "ff88817d7f8c50a063cd16afe7ef37e7139d3b24bf6fca203e59b93349df6c98"
+    },
+    {
+      "bytes": 262904,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F08_fallback_E_Cpsi_S_v1/canonical_state/tensors.safetensors",
+      "sha256": "890375c7b127640aeebdbca5fa31489763bf4f64222c8e5b6b5a67c810851d4c"
+    },
+    {
+      "bytes": 131344,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F08_fallback_E_Cpsi_S_v1/static_modules/sparse_router.safetensors",
+      "sha256": "b4b3a7021e08c0be06cf0393315b6d36aa865c8b436d07d704e6a0c1b236f1e2"
+    },
+    {
+      "bytes": 212,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F08_fallback_E_Cpsi_S_v1/static_modules/cpsi.safetensors",
+      "sha256": "00a2330d2ecebb31126d0009fb96a8864deddaa68a3aacc7fed35ace4fb086ea"
+    },
+    {
+      "bytes": 397908,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F08_fallback_E_Cpsi_S_v1/static_modules/s_gdn2.safetensors",
+      "sha256": "a73b1409dedcef42abb32ba457edd6290f63109ccf30b5b2a8fe5e7235812d07"
+    },
+    {
+      "bytes": 4760,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F08_fallback_E_Cpsi_S_v1/static_modules/s_readout.safetensors",
+      "sha256": "38fe3f705cf2cb197bcb0d3cca087964a78b72cd4524844b835377aba9913456"
+    },
+    {
+      "bytes": 135404,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/checkpoints/F08_fallback_E_Cpsi_S_v1/static_modules/s_query_bias.safetensors",
+      "sha256": "a8f1031f611de484b8c8fc1f82d7a773e3fa58ca116cd2ee2802aa867f731614"
+    }
+  ],
+  "not_a_new_f08_qualification": true,
+  "originating_f08_implementation_commit": "268ccdc91e58aafa9010b5339f65e07e000caedf",
+  "originating_f08_report_commit": "eecd2df6c866a7f25d48ce320fc06ac7b7155b14",
+  "r_active": false,
+  "r_earned": false,
+  "selected_capacity_policy": "recency",
+  "selected_policy": "always_use_e",
+  "work_package": "F08-C01"
+}

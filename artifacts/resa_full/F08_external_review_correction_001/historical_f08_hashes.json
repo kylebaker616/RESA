@@ -1,0 +1,11 @@
+{
+  "artifacts/resa_full/F08/e_vs_f.csv": "0e9a04f9aba1902df8afb3ca42ba179da77cc9a9ee377f550ac6d66826332422",
+  "artifacts/resa_full/F08/f_donor_swap.csv": "28cb696724561a3c57fef4066d5a3bac7a5dbf1955f8521a4cc313af4abf8075",
+  "artifacts/resa_full/F08/f_restore.json": "e817ceb963d596bce539e076b38c570d016deda91b3bd80c3d2ccb0085ce4a43",
+  "artifacts/resa_full/F08/f_restore_report.md": "a969c23457e43e1074fadadc76987a11344eb8f9abb2b0488d722b8c9712eb60",
+  "artifacts/resa_full/F08/f_state_census.json": "5f360a63ca038073b45d184bdcce3079904b5e7ac173bc7a0565467280e3f236",
+  "artifacts/resa_full/F08/manifest.json": "c75c86353109ca395b4526b201b5b700b0501c8d8abf1b2e23a94b29f66df484",
+  "artifacts/resa_full/F08/quality_gates.txt": "80d6e66c82191675096913b9b96abe136ede7c4ea80f8cf18d154cb2ff36a34b",
+  "artifacts/resa_full/F08/summary.json": "414f2d94724435934c02d37c315d5ebd59947d3d7cadebf9b11430883c9341d3",
+  "configs/resa_full/phase_f.yaml": "d189ec052703e15222841ad4ca8dbd9a580abb47ea31f2e78440d8c2d4659230"
+}

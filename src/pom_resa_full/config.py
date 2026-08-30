@@ -107,6 +107,7 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "governance_curriculum",
         "handoff",
         "f06_fallback_checkpoint",
+        "f08_fallback_checkpoint",
         "retention_operator",
         "retention_curriculum",
         "f_operator",
@@ -375,6 +376,14 @@ ALLOWED_HANDOFF_KEYS = frozenset(
         "selected_policy",
         "r_earned",
         "r_active",
+    }
+)
+ALLOWED_F08_HANDOFF_KEYS = ALLOWED_HANDOFF_KEYS | frozenset(
+    {
+        "selected_capacity_policy",
+        "f_earned",
+        "f_active",
+        "learned_admission_earned",
     }
 )
 ALLOWED_RETENTION_OPERATOR_KEYS = frozenset(
@@ -901,6 +910,20 @@ class FallbackHandoffSpec:
 
 
 @dataclass(frozen=True)
+class F08FallbackHandoffSpec:
+    """Registered F-off release path after F08 qualification failure."""
+
+    kind: str
+    selected_policy: str
+    selected_capacity_policy: str
+    r_earned: bool
+    r_active: bool
+    f_earned: bool
+    f_active: bool
+    learned_admission_earned: bool
+
+
+@dataclass(frozen=True)
 class PhaseGConfig:
     chassis: ChassisConfig
     oracle: OracleSpec
@@ -975,6 +998,33 @@ class PhaseRetentionConfig:
     governance_curriculum: GovernanceCurriculumSpec
     handoff: FallbackHandoffSpec
     f06_fallback_checkpoint: str
+    retention_operator: RetentionOperatorSpec
+    retention_curriculum: RetentionCurriculumSpec
+
+
+@dataclass(frozen=True)
+class F08FallbackConfig:
+    """Downstream F-off handoff. Distinct from phase_f qualification pin."""
+
+    chassis: ChassisConfig
+    oracle: OracleSpec
+    thresholds: ThresholdSpec
+    geometry: GeometrySpec
+    writer: WriterSpec
+    training: TrainingSpec
+    curriculum: CurriculumSpec
+    comparator: ComparatorSpec
+    direct_eopt: DirectEOptSpec
+    consolidator: ConsolidatorSpec
+    f04_checkpoint: str
+    f05_checkpoint: str
+    s_operator: SOperatorSpec
+    context_curriculum: ContextCurriculumSpec
+    governance_operator: GovernanceOperatorSpec
+    governance_curriculum: GovernanceCurriculumSpec
+    handoff: F08FallbackHandoffSpec
+    f06_fallback_checkpoint: str
+    f08_fallback_checkpoint: str
     retention_operator: RetentionOperatorSpec
     retention_curriculum: RetentionCurriculumSpec
 
@@ -2218,6 +2268,44 @@ def parse_fallback_handoff_spec(raw: dict[str, Any]) -> FallbackHandoffSpec:
     )
 
 
+def parse_f08_fallback_handoff_spec(raw: dict[str, Any]) -> F08FallbackHandoffSpec:
+    _reject_unknown(raw, ALLOWED_F08_HANDOFF_KEYS, where="handoff")
+    kind = _require_str(raw.get("kind", ""), "handoff.kind")
+    selected = _require_str(raw.get("selected_policy", ""), "handoff.selected_policy")
+    capacity = _require_str(
+        raw.get("selected_capacity_policy", ""), "handoff.selected_capacity_policy"
+    )
+    if kind != "f08_fallback":
+        raise InvalidConfigError("F08 fallback handoff.kind must be f08_fallback")
+    if selected != "always_use_e":
+        raise InvalidConfigError("F08 fallback selected_policy must be always_use_e")
+    if capacity != "recency":
+        raise InvalidConfigError("F08 fallback selected_capacity_policy must be recency")
+    r_earned = _require_bool(raw.get("r_earned", True), "handoff.r_earned")
+    r_active = _require_bool(raw.get("r_active", True), "handoff.r_active")
+    f_earned = _require_bool(raw.get("f_earned", True), "handoff.f_earned")
+    f_active = _require_bool(raw.get("f_active", True), "handoff.f_active")
+    learned_adm = _require_bool(
+        raw.get("learned_admission_earned", True), "handoff.learned_admission_earned"
+    )
+    if r_earned or r_active:
+        raise InvalidConfigError("F08 fallback forbids r_earned/r_active true")
+    if f_earned or f_active:
+        raise InvalidConfigError("F08 fallback forbids f_earned/f_active true")
+    if learned_adm:
+        raise InvalidConfigError("F08 fallback forbids learned_admission_earned true")
+    return F08FallbackHandoffSpec(
+        kind=kind,
+        selected_policy=selected,
+        selected_capacity_policy=capacity,
+        r_earned=r_earned,
+        r_active=r_active,
+        f_earned=f_earned,
+        f_active=f_active,
+        learned_admission_earned=learned_adm,
+    )
+
+
 def _assemble_phase_g_config(loaded: dict[str, Any], chassis: ChassisConfig) -> PhaseGConfig:
     oracle_raw = loaded.get("oracle", {})
     thresh_raw = loaded.get("thresholds", {})
@@ -2490,6 +2578,91 @@ def load_phase_retention_config(path: Path) -> PhaseRetentionConfig:
     )
 
 
+def load_f08_fallback_config(path: Path) -> F08FallbackConfig:
+    loaded, chassis = _load_shared_phase_mapping(path)
+    if chassis.work_package != "F08":
+        raise InvalidConfigError("f08_fallback_handoff work_package must be F08")
+    if not chassis.flags.enable_E:
+        raise InvalidConfigError("f08_fallback_handoff requires enable_E")
+    if not chassis.flags.enable_Cpsi:
+        raise InvalidConfigError("f08_fallback_handoff preserves earned Cpsi")
+    if not chassis.flags.enable_S:
+        raise InvalidConfigError("f08_fallback_handoff requires qualified S")
+    if chassis.flags.enable_F:
+        raise InvalidConfigError("f08_fallback_handoff forces F OFF")
+    if not chassis.flags.enable_admission:
+        raise InvalidConfigError("f08_fallback_handoff requires enable_admission")
+    if not chassis.flags.enable_retention:
+        raise InvalidConfigError("f08_fallback_handoff requires recency retention")
+    if chassis.flags.enable_trust_gate:
+        raise InvalidConfigError("f08_fallback_handoff enable_trust_gate must be false")
+    if chassis.flags.enable_context_gate:
+        raise InvalidConfigError("f08_fallback_handoff keeps enable_context_gate false")
+    if chassis.flags.enable_joint_arbitration:
+        raise InvalidConfigError("f08_fallback_handoff does not activate joint arbitration")
+    if not chassis.flags.freeze_S:
+        raise InvalidConfigError("f08_fallback_handoff freezes qualified S")
+    if chassis.flags.freeze_E_writes:
+        raise InvalidConfigError("f08_fallback_handoff requires episode writes")
+    if chassis.reader.interface != "gated_residual":
+        raise InvalidConfigError("f08_fallback_handoff reader is frozen as gated_residual")
+    if chassis.reader.address_mode != "cosine_top1_v1":
+        raise InvalidConfigError("f08_fallback_handoff address_mode is frozen as cosine_top1_v1")
+    if chassis.reader.p_sep_enabled:
+        raise InvalidConfigError("f08_fallback_handoff does not authorize P_sep")
+    if "f_operator" in loaded:
+        raise InvalidConfigError("f08_fallback_handoff must not declare f_operator")
+    handoff_raw = loaded.get("handoff", {})
+    if not isinstance(handoff_raw, dict):
+        raise InvalidConfigError("handoff must be a mapping")
+    handoff = parse_f08_fallback_handoff_spec(handoff_raw)
+    ckpt_f06 = loaded.get(
+        "f06_fallback_checkpoint",
+        "artifacts/resa_full/checkpoints/F06_fallback_E_Cpsi_S_v1",
+    )
+    ckpt_f08 = loaded.get(
+        "f08_fallback_checkpoint",
+        "artifacts/resa_full/checkpoints/F08_fallback_E_Cpsi_S_v1",
+    )
+    if not isinstance(ckpt_f06, str) or not ckpt_f06:
+        raise InvalidConfigError("f06_fallback_checkpoint must be a non-empty string")
+    if not isinstance(ckpt_f08, str) or not ckpt_f08:
+        raise InvalidConfigError("f08_fallback_checkpoint must be a non-empty string")
+    ret_op_raw = loaded.get("retention_operator", {})
+    ret_cur_raw = loaded.get("retention_curriculum", {})
+    if not isinstance(ret_op_raw, dict):
+        raise InvalidConfigError("retention_operator must be a mapping")
+    if not isinstance(ret_cur_raw, dict):
+        raise InvalidConfigError("retention_curriculum must be a mapping")
+    phase = _assemble_phase_g_config(loaded, chassis)
+    ret_op = parse_retention_operator_spec(ret_op_raw)
+    if ret_op.capacity_slots > chassis.episodic.n_slots:
+        raise InvalidConfigError("capacity_slots must be <= episodic.n_slots")
+    return F08FallbackConfig(
+        chassis=phase.chassis,
+        oracle=phase.oracle,
+        thresholds=phase.thresholds,
+        geometry=phase.geometry,
+        writer=phase.writer,
+        training=phase.training,
+        curriculum=phase.curriculum,
+        comparator=phase.comparator,
+        direct_eopt=phase.direct_eopt,
+        consolidator=phase.consolidator,
+        f04_checkpoint=phase.f04_checkpoint,
+        f05_checkpoint=phase.f05_checkpoint,
+        s_operator=phase.s_operator,
+        context_curriculum=phase.context_curriculum,
+        governance_operator=phase.governance_operator,
+        governance_curriculum=phase.governance_curriculum,
+        handoff=handoff,
+        f06_fallback_checkpoint=ckpt_f06,
+        f08_fallback_checkpoint=ckpt_f08,
+        retention_operator=ret_op,
+        retention_curriculum=parse_retention_curriculum_spec(ret_cur_raw),
+    )
+
+
 def load_phase_f_config(path: Path) -> PhaseFConfig:
     loaded, chassis = _load_shared_phase_mapping(path)
     if chassis.work_package != "F08":
@@ -2568,11 +2741,13 @@ def load_work_config(path: Path) -> ChassisConfig:
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
         raise InvalidConfigError(f"expected mapping in {path}")
+    handoff_raw = loaded.get("handoff")
+    if isinstance(handoff_raw, dict) and handoff_raw.get("kind") == "f08_fallback":
+        return load_f08_fallback_config(path).chassis
     if loaded.get("work_package") == "F08" or "f_operator" in loaded:
         return load_phase_f_config(path).chassis
     if loaded.get("work_package") == "F07" or "retention_operator" in loaded:
         return load_phase_retention_config(path).chassis
-    handoff_raw = loaded.get("handoff")
     if isinstance(handoff_raw, dict) and handoff_raw.get("kind") == "f06_fallback":
         return load_f06_fallback_config(path).phase.chassis
     if loaded.get("work_package") == "F06" or "governance_operator" in loaded:
