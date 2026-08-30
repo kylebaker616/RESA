@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 0.519449946723526,
+  "cumulative_accelerator_hours": 0.6151933171092631,
   "cumulative_rental_usd": 13.85,
   "entries": [
     {
@@ -471,6 +471,25 @@
       "stage_d_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "F08"
+    },
+    {
+      "accelerator_hours": 0.09574337038573706,
+      "charged_usd": 0.0,
+      "charged_usd_status": "pending_user_observed_billing",
+      "description": "F09 selective NONE/E controller staged train + holdout governance (impl=PASS; governance=FAIL / NOT EARNED; selected=always_use_e)",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1211235840,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-30T13:24:49.971819+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "stage_d_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F09"
     }
   ],
   "failed_run_usd": 0.0,

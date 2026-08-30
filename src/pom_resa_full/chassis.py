@@ -47,6 +47,7 @@ from pom_resa_full.memory.governance import (
     GovernanceDecision,
     MemoryGovernance,
     NoOpMemoryGovernance,
+    SelectiveUseGovernance,
     StatelessTrustGovernance,
     assert_force_no_memory_honored,
 )
@@ -188,7 +189,7 @@ class IntegratedChassis:
             self.governance: MemoryGovernance = NoOpMemoryGovernance()
         else:
             self.governance = governance
-        if isinstance(self.governance, StatelessTrustGovernance):
+        if isinstance(self.governance, (StatelessTrustGovernance, SelectiveUseGovernance)):
             self.governance.to(decoder.device)
         self.metadata = NoOpMetadataStore()
         self.retention: RetentionPolicy = NoOpRetention()
@@ -930,7 +931,14 @@ def build_chassis(
         governance: MemoryGovernance = NoOpMemoryGovernance()
     elif config.flags.enable_trust_gate:
         s_dim = config.context.hidden_dim if config.flags.enable_S else 0
-        governance = StatelessTrustGovernance(s_dim=s_dim, l2_eps=config.reader.l2_eps)
+        if config.work_package == "F09":
+            governance = SelectiveUseGovernance(
+                s_dim=s_dim,
+                l2_eps=config.reader.l2_eps,
+                allowed_sources=("NONE", "E"),
+            )
+        else:
+            governance = StatelessTrustGovernance(s_dim=s_dim, l2_eps=config.reader.l2_eps)
     else:
         governance = AlwaysUseEGovernance()
     pattern_sep = PatternSeparator(

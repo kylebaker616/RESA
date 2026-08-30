@@ -1,0 +1,32 @@
+{
+  "capability": "selective_memory_use_governance",
+  "do_not_mutate_historical_f06_c01": true,
+  "evidence": {
+    "composite_lift_vs_always_use_e": 0.19999999999999996,
+    "earned": false,
+    "holdout_composite_always_use_e": 0.4,
+    "holdout_composite_learned": 0.6,
+    "null_not_collapsed": false,
+    "ordinary_drop_vs_always_use_e": 1.0,
+    "ordinary_ok": false,
+    "r_state_clean": true,
+    "s_causal_ok": false,
+    "s_causal_trap_drop": 0.0,
+    "subset_lifts": {
+      "conflict": 1.0,
+      "irrelevant": 1.0,
+      "stale": 1.0,
+      "trap": 1.0
+    },
+    "subset_ok": true,
+    "trap_ok": true
+  },
+  "f09_release_candidate_blocker": true,
+  "f09_status": "unresolved",
+  "historical_blocker": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06_external_review_correction_001/unresolved_governance_requirement.json",
+  "historical_release_candidate_blocker": true,
+  "historical_status_unchanged": "unresolved",
+  "mechanism": "selective_use_v1",
+  "promoted_stage": "controller_only",
+  "selected_stable_configuration": "always_use_e / F08_fallback"
+}

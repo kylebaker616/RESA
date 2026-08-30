@@ -1,0 +1,115 @@
+{
+  "allowed_sources": [
+    "NONE",
+    "E"
+  ],
+  "backbone_frozen": true,
+  "collapse_criteria": {
+    "f_overwrite": "N/A; F off",
+    "router_collapse": "frozen F03 router; unique-slot frac vs collapse_min_unique_frac",
+    "s_causal_loss": "zero_S vs live S on trap vs ordinary",
+    "trust_always_off": "mixed_use_rate <= 0.01",
+    "trust_always_on": "mixed_use_rate >= 0.99"
+  },
+  "comparators": [
+    "always_use_e",
+    "force_no_memory",
+    "force_memory",
+    "static_score",
+    "random_p_0.5",
+    "selective_use_v1"
+  ],
+  "composite_weights": [
+    "ordinary:0.4",
+    "trap:0.15",
+    "irrelevant:0.15",
+    "stale:0.15",
+    "conflict:0.15"
+  ],
+  "content_head_inputs": [
+    "max_cosine",
+    "mean_cosine",
+    "top1_top2_margin",
+    "occupancy_frac",
+    "max_strength",
+    "top1_strength",
+    "n_occupied_norm",
+    "score_entropy"
+  ],
+  "context_head_inputs": "qualified S.hidden plus identity-init s_gov_read",
+  "controller": "selective_use_v1",
+  "decision_rule": "use E iff p_content>=threshold AND p_context>=threshold",
+  "decision_threshold": 0.5,
+  "earn_criteria": {
+    "backbone_frozen": true,
+    "causal_controls": [
+      "normal",
+      "force_memory",
+      "force_no_memory"
+    ],
+    "composite_min_lift_vs_always_use_e": 0.05,
+    "harmful_subsets_must_improve_vs_always_use_e": [
+      "trap",
+      "irrelevant",
+      "stale",
+      "conflict"
+    ],
+    "no_always_e_or_always_none": true,
+    "no_uncensused_r_state": true,
+    "null_selected_on_suppress": true,
+    "null_use_rate_max": 0.85,
+    "null_use_rate_min": 0.15,
+    "ordinary_max_drop_vs_always_on": 0.1,
+    "ordinary_min_accuracy": 0.75,
+    "ordinary_use_rate_min": 0.7,
+    "s_governance_causal_if_claimed": "zero_S trap discrimination must drop",
+    "suppress_use_rate_max": 0.3,
+    "trap_min_suppress": 0.75
+  },
+  "enable_F": false,
+  "enable_context_gate": false,
+  "enable_joint_arbitration": false,
+  "entropy_weight": 0.01,
+  "excluded_sources": [
+    "F",
+    "BOTH"
+  ],
+  "f06_weights_loaded": false,
+  "f_active": false,
+  "f_earned": false,
+  "forbidden_controller_inputs": [
+    "answer_token",
+    "target_source",
+    "variant",
+    "schema_id_label",
+    "condition_label",
+    "fixture_id",
+    "harmful_answer"
+  ],
+  "historical_blocker": "/workspace/pom/pom-resa-full/artifacts/resa_full/F06_external_review_correction_001/unresolved_governance_requirement.json",
+  "holdout_inspected": false,
+  "holdout_role": "apply predeclared earn criteria to the DEV-selected F09 candidate versus always_use_e and registered comparators; no threshold tuning",
+  "learned_admission_retention": false,
+  "not_f06_stateless_trust_v1": true,
+  "promoted_dev_composite": 0.6,
+  "promoted_stage_by_dev": "controller_only",
+  "r_state": "absent",
+  "s_as": "governance_context_feature",
+  "s_to_e_addressing": false,
+  "s_to_e_addressing_bypassable": true,
+  "selected_capacity_policy": "recency",
+  "stage2_kept": false,
+  "stage3_kept": false,
+  "stage_selection": "DEV composite; skip later stage unless DEV lift meets min",
+  "stages": [
+    "controller_only",
+    "sidecar_projections",
+    "limited_joint"
+  ],
+  "stages_run": [
+    "controller_only",
+    "sidecar_projections"
+  ],
+  "stateless": true,
+  "work_package": "F09"
+}

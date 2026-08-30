@@ -1,0 +1,57 @@
+{
+  "files": [
+    {
+      "bytes": 3263,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F09/registration.json",
+      "sha256": "90e8fc6159e343ae1460340597419bd04c4be2d3626d1fab0c536bcff9fd793b"
+    },
+    {
+      "bytes": 1191,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F09/checkpoint_comparison.csv",
+      "sha256": "ca3ec942bd1db7f9b9cc31ef8804aad62ea5e6fb16555c8027603c3ab2314fb0"
+    },
+    {
+      "bytes": 1216,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F09/feature_ablations.csv",
+      "sha256": "c9e2a7184f7e803edfc202a16a432b55ff399ed1af389ac89f999ac9356ec01e"
+    },
+    {
+      "bytes": 2667,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F09/joint_training_curves.json",
+      "sha256": "3686eb242b47a8aff9a89293b8bb1ece60b888762c44e469924ce1beba9c0755"
+    },
+    {
+      "bytes": 1770,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F09/null_calibration.json",
+      "sha256": "d9a341860595552f9b97f1d149c0c9a16594a86e971ab008b7a79bfeba6db178"
+    },
+    {
+      "bytes": 1079,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F09/selective_governance_status.json",
+      "sha256": "8495dff6d8d39951a5e916c381773950b83140eae67ee096db530816ad5cae8a"
+    },
+    {
+      "bytes": 10469,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F09/summary.json",
+      "sha256": "205a4932e2379b4ef3a1223e42eb8d46e5a90c954fbcf4b61edffc180db7c108"
+    },
+    {
+      "bytes": 7968,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F09/r_selective_use.safetensors",
+      "sha256": "5132f321bedbcd7409b667d42307c8e4725255b10dc0009ec4d1bccc54306121"
+    }
+  ],
+  "governance_blocker_status": "UNRESOLVED",
+  "r_earned": false,
+  "selected_policy": "always_use_e",
+  "status": "PASS",
+  "work_package": "F09"
+}

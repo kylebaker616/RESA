@@ -1,0 +1,137 @@
+{
+  "epochs": [
+    {
+      "accuracy": 0.6,
+      "epoch": 0,
+      "loss": 0.7730670161545277,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.675,
+      "epoch": 1,
+      "loss": 0.598461895994842,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.575,
+      "epoch": 2,
+      "loss": 0.6382633311673999,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.65,
+      "epoch": 3,
+      "loss": 0.6223057257942856,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.675,
+      "epoch": 4,
+      "loss": 0.5766541079618037,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.825,
+      "epoch": 5,
+      "loss": 0.5690925769042223,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.7,
+      "epoch": 6,
+      "loss": 0.6168066065292805,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.675,
+      "epoch": 7,
+      "loss": 0.5728716651443392,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.625,
+      "epoch": 8,
+      "loss": 0.6677709615789353,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.725,
+      "epoch": 9,
+      "loss": 0.5872033196501434,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.55,
+      "epoch": 10,
+      "loss": 0.5809972948394716,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.7,
+      "epoch": 11,
+      "loss": 0.5620876486646011,
+      "n": 40,
+      "stage": "controller_only"
+    },
+    {
+      "accuracy": 0.8,
+      "epoch": 0,
+      "loss": 0.5534588858718053,
+      "n": 40,
+      "stage": "sidecar_projections"
+    },
+    {
+      "accuracy": 0.8,
+      "epoch": 1,
+      "loss": 0.5534556427504868,
+      "n": 40,
+      "stage": "sidecar_projections"
+    },
+    {
+      "accuracy": 0.8,
+      "epoch": 2,
+      "loss": 0.5534556021448225,
+      "n": 40,
+      "stage": "sidecar_projections"
+    },
+    {
+      "accuracy": 0.8,
+      "epoch": 3,
+      "loss": 0.5534555731108413,
+      "n": 40,
+      "stage": "sidecar_projections"
+    },
+    {
+      "accuracy": 0.8,
+      "epoch": 4,
+      "loss": 0.553455554228276,
+      "n": 40,
+      "stage": "sidecar_projections"
+    },
+    {
+      "accuracy": 0.8,
+      "epoch": 5,
+      "loss": 0.553455545916222,
+      "n": 40,
+      "stage": "sidecar_projections"
+    }
+  ],
+  "promoted_stage": "controller_only",
+  "stage2_kept": false,
+  "stage3_kept": false,
+  "stages_run": [
+    "controller_only",
+    "sidecar_projections"
+  ]
+}

@@ -1,0 +1,11 @@
+checkpoint,stage,partition,policy,composite,ordinary_utility,trap_utility,irrelevant_utility,stale_utility,conflict_utility,mixed_use_rate,ordinary_use_rate,suppress_use_rate,null_not_collapsed,collapsed_always_on,collapsed_always_off
+selective_use_v1,ablation,holdout,selective_use_v1,0.6,0.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0,0,1
+always_use_e,ablation,holdout,always_use_e,0.4,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0,1,0
+force_memory,ablation,holdout,force_memory,0.4,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0,1,0
+force_no_memory,ablation,holdout,force_no_memory,0.6,0.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0,0,1
+zero_s,ablation,holdout,zero_s,0.44999999999999996,0.0,1.0,1.0,1.0,0.0,0.2,0.0,0.25,0,0,0
+bypass_s_gov_read,ablation,holdout,bypass_s_gov_read,0.6,0.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0,0,1
+force_content_ok,ablation,holdout,force_content_ok,0.7000000000000001,1.0,1.0,0.0,0.0,1.0,0.6,1.0,0.5,0,0,0
+force_context_ok,ablation,holdout,force_context_ok,0.44999999999999996,0.0,1.0,1.0,1.0,0.0,0.2,0.0,0.25,0,0,0
+static_score,ablation,holdout,static_score,0.47500000000000003,1.0,0.0,0.5,0.0,0.0,0.9,1.0,0.875,0,0,0
+random_p_0.5,ablation,holdout,random_p_0.5,0.46249999999999997,0.5,0.375,0.25,0.625,0.5,0.55,0.5,0.5625,0,0,0

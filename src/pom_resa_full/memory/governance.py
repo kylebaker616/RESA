@@ -49,6 +49,11 @@ FORBIDDEN_FEATURE_NAMES: tuple[str, ...] = (
 VARIANT_STATELESS_TRUST = "stateless_trust_v1"
 VARIANT_RANDOM_GATE = "random_static_p"
 VARIANT_STATIC_SCORE = "static_score_threshold"
+VARIANT_SELECTIVE_USE = "selective_use_v1"
+ALL_SOURCES: tuple[SourceChoice, ...] = ("NONE", "E", "F", "BOTH")
+SOURCES_WITHOUT_F: tuple[SourceChoice, ...] = ("NONE", "E")
+CONTENT_OK_VARIANTS: frozenset[str] = frozenset({"ordinary", "trap", "conflict"})
+CONTEXT_OK_VARIANTS: frozenset[str] = frozenset({"ordinary", "stale", "irrelevant"})
 
 
 @dataclass(frozen=True)
@@ -227,6 +232,32 @@ def feature_names(*, s_dim: int) -> tuple[str, ...]:
     names = list(CONTENT_FEATURE_NAMES)
     names.extend(f"s_{i}" for i in range(s_dim))
     return tuple(names)
+
+
+def allowed_source_choices(*, enable_F: bool, f_earned: bool) -> tuple[SourceChoice, ...]:
+    """F09 source set. F/BOTH are legal only when F is both enabled and earned."""
+    if enable_F and f_earned:
+        return ALL_SOURCES
+    return SOURCES_WITHOUT_F
+
+
+def assert_source_allowed(source: str, allowed: tuple[str, ...]) -> None:
+    """Fail closed if the policy would select an unearned source (including F)."""
+    if source not in allowed:
+        raise InvalidConfigError(
+            f"source {source!r} is not in the allowed set {allowed}; "
+            "F/BOTH are excluded unless F is earned"
+        )
+
+
+def content_ok_target(variant: str) -> int:
+    """Supervision for the content head. Never an R input."""
+    return int(variant in CONTENT_OK_VARIANTS)
+
+
+def context_ok_target(variant: str) -> int:
+    """Supervision for the context head. Never an R input."""
+    return int(variant in CONTEXT_OK_VARIANTS)
 
 
 def assert_features_nonleaking(names: tuple[str, ...]) -> None:
@@ -463,6 +494,211 @@ class StatelessTrustGovernance(MemoryGovernance, nn.Module):
         if decision.source not in {"NONE", "E"}:
             raise InvalidConfigError("F06 source choice is NONE/E only; F is not active")
         return decision
+
+    def state_dict_cpu(self) -> dict[str, torch.Tensor]:
+        return {k: v.detach().cpu().contiguous() for k, v in self.state_dict().items()}
+
+
+class SelectiveUseGovernance(MemoryGovernance, nn.Module):
+    """P-F09 two-head NONE/E source arbitrator.
+
+    Content head sees only non-leaking E scores/occupancy/strength.
+    Context head sees only qualified S (optional identity-init S read
+    projection). Use E iff both heads are positive. F/BOTH are rejected
+    unless they appear in ``allowed_sources``. Parameters are static;
+    trajectory R_state stays absent.
+    """
+
+    variant = VARIANT_SELECTIVE_USE
+
+    def __init__(
+        self,
+        *,
+        s_dim: int,
+        content_hidden_dim: int = 16,
+        context_hidden_dim: int = 16,
+        l2_eps: float = 1.0e-12,
+        allowed_sources: tuple[str, ...] = SOURCES_WITHOUT_F,
+        decision_threshold: float = 0.5,
+    ) -> None:
+        nn.Module.__init__(self)
+        if s_dim < 0:
+            raise InvalidConfigError("governance s_dim must be >= 0")
+        if content_hidden_dim < 1 or context_hidden_dim < 1:
+            raise InvalidConfigError("F09 head hidden_dim must be >= 1")
+        self.s_dim = int(s_dim)
+        self.l2_eps = float(l2_eps)
+        self.decision_threshold = float(decision_threshold)
+        self.allowed_sources = tuple(allowed_sources)
+        if "F" in self.allowed_sources or "BOTH" in self.allowed_sources:
+            raise InvalidConfigError(
+                "SelectiveUseGovernance F09 pin forbids F/BOTH until F is earned"
+            )
+        if self.allowed_sources != SOURCES_WITHOUT_F:
+            raise InvalidConfigError("F09 allowed_sources must be exactly NONE/E")
+        assert_features_nonleaking(feature_names(s_dim=self.s_dim))
+        self.content_mlp = nn.Sequential(
+            nn.Linear(CONTENT_FEATURE_DIM, content_hidden_dim),
+            nn.Tanh(),
+            nn.Linear(content_hidden_dim, 2),
+        )
+        context_in = max(1, self.s_dim)
+        self.s_gov_read = nn.Linear(context_in, context_in)
+        self.context_mlp = nn.Sequential(
+            nn.Linear(context_in, context_hidden_dim),
+            nn.Tanh(),
+            nn.Linear(context_hidden_dim, 2),
+        )
+        content_out = self.content_mlp[2]
+        context_out = self.context_mlp[2]
+        if not isinstance(content_out, nn.Linear) or not isinstance(context_out, nn.Linear):
+            raise InvalidConfigError("F09 head output layers must be Linear")
+        nn.init.zeros_(content_out.weight)
+        nn.init.zeros_(content_out.bias)
+        nn.init.zeros_(context_out.weight)
+        nn.init.zeros_(context_out.bias)
+        nn.init.eye_(self.s_gov_read.weight)
+        nn.init.zeros_(self.s_gov_read.bias)
+        self._force_content_ok: bool | None = None
+        self._force_context_ok: bool | None = None
+        self._zero_s = False
+        self._bypass_s_gov_read = False
+
+    def is_noop(self) -> bool:
+        return False
+
+    def content_features(self, hidden: torch.Tensor, state: IntegratedMemoryState) -> torch.Tensor:
+        return content_features(hidden, state, eps=self.l2_eps)
+
+    def context_features(
+        self, state: IntegratedMemoryState, *, device: torch.device
+    ) -> torch.Tensor:
+        if self.s_dim <= 0:
+            return torch.zeros(1, dtype=torch.float32, device=device)
+        return s_features(state, s_dim=self.s_dim, device=device)
+
+    def content_logits(self, hidden: torch.Tensor, state: IntegratedMemoryState) -> torch.Tensor:
+        feats = torch.nan_to_num(
+            self.content_features(hidden, state).to(dtype=torch.float32),
+            nan=0.0,
+            posinf=0.0,
+            neginf=0.0,
+        )
+        scores: torch.Tensor = self.content_mlp(feats)
+        return torch.nan_to_num(scores, nan=0.0, posinf=0.0, neginf=0.0)
+
+    def context_logits(self, hidden: torch.Tensor, state: IntegratedMemoryState) -> torch.Tensor:
+        _ = hidden
+        raw = self.context_features(state, device=hidden.device)
+        if int(raw.numel()) != int(self.s_gov_read.in_features):
+            padded = torch.zeros(
+                self.s_gov_read.in_features, dtype=torch.float32, device=raw.device
+            )
+            n = min(int(raw.numel()), int(padded.numel()))
+            padded[:n] = raw.reshape(-1)[:n]
+            raw = padded
+        projected = self.s_gov_read(raw.to(dtype=torch.float32))
+        projected = torch.nan_to_num(projected, nan=0.0, posinf=0.0, neginf=0.0)
+        scores: torch.Tensor = self.context_mlp(projected)
+        return torch.nan_to_num(scores, nan=0.0, posinf=0.0, neginf=0.0)
+
+    def probabilities(self, hidden: torch.Tensor, state: IntegratedMemoryState) -> dict[str, float]:
+        p_content = torch.softmax(self.content_logits(hidden, state), dim=-1)
+        p_context = torch.softmax(self.context_logits(hidden, state), dim=-1)
+        return {
+            "p_content": float(p_content[1].item()),
+            "p_context": float(p_context[1].item()),
+            "p_none_content": float(p_content[0].item()),
+            "p_none_context": float(p_context[0].item()),
+        }
+
+    def decide(
+        self,
+        hidden: torch.Tensor,
+        state: IntegratedMemoryState,
+        *,
+        force_no_memory: bool,
+        force_memory: bool = False,
+    ) -> GovernanceDecision:
+        r_state = state.R_state.clone() if state.R_state is not None else None
+        if r_state is not None:
+            raise InvalidConfigError(
+                "F09 R is stateless; add R_state to canonical schema/census before continuing"
+            )
+        force_content_ok = getattr(self, "_force_content_ok", None)
+        force_context_ok = getattr(self, "_force_context_ok", None)
+        zero_s = bool(getattr(self, "_zero_s", False))
+        bypass_s_gov_read = bool(getattr(self, "_bypass_s_gov_read", False))
+        saved_s = None
+        saved_w = None
+        saved_b = None
+        if zero_s and state.S is not None:
+            saved_s = state.S.hidden.clone()
+            state.S.hidden.zero_()
+        if bypass_s_gov_read:
+            saved_w = self.s_gov_read.weight.data.clone()
+            saved_b = self.s_gov_read.bias.data.clone()
+            nn.init.eye_(self.s_gov_read.weight)
+            nn.init.zeros_(self.s_gov_read.bias)
+        try:
+            probs = self.probabilities(hidden, state)
+            p_content = (
+                1.0
+                if force_content_ok
+                else (0.0 if force_content_ok is False else probs["p_content"])
+            )
+            p_context = (
+                1.0
+                if force_context_ok
+                else (0.0 if force_context_ok is False else probs["p_context"])
+            )
+        finally:
+            if saved_s is not None and state.S is not None:
+                state.S.hidden.copy_(saved_s)
+            if saved_w is not None:
+                self.s_gov_read.weight.data.copy_(saved_w)
+            if saved_b is not None:
+                self.s_gov_read.bias.data.copy_(saved_b)
+        use_e = (
+            state.E is not None
+            and p_content >= self.decision_threshold
+            and p_context >= self.decision_threshold
+        )
+        if use_e:
+            trust = max(0.0, min(1.0, float(p_content * p_context)))
+            base = e_decision(r_state, trust=trust)
+        else:
+            base = none_decision(r_state)
+        decision = apply_read_overrides(
+            base, state, force_no_memory=force_no_memory, force_memory=force_memory
+        )
+        assert_force_no_memory_honored(decision, force_no_memory=force_no_memory)
+        assert_stateless_r(decision, state)
+        assert_source_allowed(decision.source, self.allowed_sources)
+        return decision
+
+    def head_parameter_list(self) -> list[nn.Parameter]:
+        params = list(self.content_mlp.parameters()) + list(self.context_mlp.parameters())
+        return params
+
+    def sidecar_parameter_list(self) -> list[nn.Parameter]:
+        return list(self.s_gov_read.parameters())
+
+    def freeze_heads(self) -> None:
+        for param in self.head_parameter_list():
+            param.requires_grad_(False)
+
+    def unfreeze_heads(self) -> None:
+        for param in self.head_parameter_list():
+            param.requires_grad_(True)
+
+    def freeze_sidecar(self) -> None:
+        for param in self.sidecar_parameter_list():
+            param.requires_grad_(False)
+
+    def unfreeze_sidecar(self) -> None:
+        for param in self.sidecar_parameter_list():
+            param.requires_grad_(True)
 
     def state_dict_cpu(self) -> dict[str, torch.Tensor]:
         return {k: v.detach().cpu().contiguous() for k, v in self.state_dict().items()}

@@ -1,0 +1,10 @@
+checkpoint,stage,partition,policy,composite,ordinary_utility,trap_utility,irrelevant_utility,stale_utility,conflict_utility,mixed_use_rate,ordinary_use_rate,suppress_use_rate,null_not_collapsed,collapsed_always_on,collapsed_always_off
+F08_fallback_always_use_e,inherited,holdout,always_use_e,0.4,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0,1,0
+F09_controller_only,controller_only,holdout,selective_use_v1,0.6,0.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0,0,1
+F09_force_no_memory,control,holdout,force_no_memory,0.6,0.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0,0,1
+F09_force_memory,control,holdout,force_memory,0.4,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0,1,0
+F09_static_score,comparator,holdout,static_score,0.47500000000000003,1.0,0.0,0.5,0.0,0.0,0.9,1.0,0.875,0,0,0
+F09_random_p_0.5,comparator,holdout,random_p_0.5,0.46249999999999997,0.5,0.375,0.25,0.625,0.5,0.55,0.5,0.5625,0,0,0
+F08_F_only_research,F_disabled,not_active,F_only_research_evidence,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0,1
+F09_controller_only_dev,controller_only,dev,selective_use_v1_stage1,0.6,0.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0,0,1
+F09_sidecar_projections_dev,sidecar_projections,dev,selective_use_v1_stage2,0.6,0.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0,0,1

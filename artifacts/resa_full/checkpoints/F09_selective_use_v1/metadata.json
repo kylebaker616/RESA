@@ -1,0 +1,12 @@
+{
+  "checkpoint_name": "F09_selective_use_v1",
+  "f_active": false,
+  "f_earned": false,
+  "promoted_stage": "controller_only",
+  "r_active": false,
+  "r_earned": false,
+  "selected_policy": "always_use_e",
+  "stateless": true,
+  "variant": "selective_use_v1",
+  "work_package": "F09"
+}

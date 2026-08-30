@@ -12,6 +12,7 @@ from pom_resa_full.memory.fast_plastic import MoNeDeltaFastPlastic, NoOpFastPlas
 from pom_resa_full.memory.governance import (
     AlwaysUseEGovernance,
     NoOpMemoryGovernance,
+    SelectiveUseGovernance,
     StatelessTrustGovernance,
 )
 from pom_resa_full.memory.kv_writer import MatchedKVWriter, NoOpKVWriter
@@ -43,6 +44,7 @@ __all__ = [
     "NoOpRetention",
     "NoOpSparseRouter",
     "ResearchProvenanceStore",
+    "SelectiveUseGovernance",
     "SparseEpisodicBank",
     "StatelessTrustGovernance",
 ]

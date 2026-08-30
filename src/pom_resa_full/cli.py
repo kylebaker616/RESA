@@ -143,6 +143,27 @@ def _cmd_train_s(args: argparse.Namespace) -> int:
     return 0 if summary["status"] == "PASS" else 1
 
 
+def _cmd_train_joint(args: argparse.Namespace) -> int:
+    from pom_resa_full.f09_runner import run_f09
+
+    summary = run_f09(config_path=Path(args.config), out_dir=Path(args.out), persist_ledger=True)
+    json.dump(
+        {
+            "ok": summary["status"] == "PASS",
+            "status": summary["status"],
+            "f09_implementation_evaluation": summary["f09_implementation_evaluation"],
+            "selected_stable_configuration": summary["selected_stable_configuration"],
+            "selective_governance_qualification": summary["selective_governance_qualification"],
+            "governance_blocker_status": summary["governance_blocker_status"],
+            "r_earned": summary["r_earned"],
+            "selected_policy": summary["selected_policy"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if summary["status"] == "PASS" else 1
+
+
 def _cmd_qualify_f(args: argparse.Namespace) -> int:
     from pom_resa_full.f08_runner import run_f08
 
@@ -478,6 +499,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     train_r.add_argument("--out", default=str(artifacts_dir() / "F07"))
     train_r.set_defaults(func=_cmd_train_retention)
+
+    train_j = sub.add_parser(
+        "train-joint",
+        help="F09 NONE/E source arbitration, staged co-adaptation, governance revisit",
+    )
+    train_j.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_joint.yaml"),
+    )
+    train_j.add_argument("--out", default=str(artifacts_dir() / "F09"))
+    train_j.set_defaults(func=_cmd_train_joint)
 
     qualify_f = sub.add_parser(
         "qualify-f",

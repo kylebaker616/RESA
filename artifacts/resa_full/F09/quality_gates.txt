@@ -1,0 +1,15 @@
+uv run ruff check .
+All checks passed
+exit 0
+
+uv run ruff format --check .
+190 files already formatted
+exit 0
+
+uv run mypy src
+Success: no issues found in 93 source files
+exit 0
+
+uv run pytest -q
+208 passed
+exit 0

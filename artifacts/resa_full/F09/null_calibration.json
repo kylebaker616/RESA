@@ -1,0 +1,74 @@
+{
+  "always_use_e": {
+    "collapsed_always_off": false,
+    "collapsed_always_on": true,
+    "mixed_use_rate": 1.0,
+    "n": 40,
+    "null_not_collapsed": false,
+    "ordinary_use_rate": 1.0,
+    "suppress_use_rate": 1.0
+  },
+  "f_active": false,
+  "force_memory": {
+    "collapsed_always_off": false,
+    "collapsed_always_on": true,
+    "mixed_use_rate": 1.0,
+    "n": 40,
+    "null_not_collapsed": false,
+    "ordinary_use_rate": 1.0,
+    "suppress_use_rate": 1.0
+  },
+  "force_no_memory": {
+    "collapsed_always_off": true,
+    "collapsed_always_on": false,
+    "mixed_use_rate": 0.0,
+    "n": 40,
+    "null_not_collapsed": false,
+    "ordinary_use_rate": 0.0,
+    "suppress_use_rate": 0.0
+  },
+  "learned": {
+    "collapsed_always_off": true,
+    "collapsed_always_on": false,
+    "mixed_use_rate": 0.0,
+    "n": 40,
+    "null_not_collapsed": false,
+    "ordinary_use_rate": 0.0,
+    "suppress_use_rate": 0.0
+  },
+  "r_earned": false,
+  "r_state_bytes": 0,
+  "random_p_0.5": {
+    "collapsed_always_off": false,
+    "collapsed_always_on": false,
+    "mixed_use_rate": 0.55,
+    "n": 40,
+    "null_not_collapsed": false,
+    "ordinary_use_rate": 0.5,
+    "suppress_use_rate": 0.5625
+  },
+  "selected_policy": "always_use_e",
+  "source_choices": [
+    "NONE",
+    "E"
+  ],
+  "static_score": {
+    "collapsed_always_off": false,
+    "collapsed_always_on": false,
+    "mixed_use_rate": 0.9,
+    "n": 40,
+    "null_not_collapsed": false,
+    "ordinary_use_rate": 1.0,
+    "suppress_use_rate": 0.875
+  },
+  "static_threshold": 0.9730413481593132,
+  "zero_s": {
+    "collapsed_always_off": false,
+    "collapsed_always_on": false,
+    "mixed_use_rate": 0.2,
+    "n": 40,
+    "null_not_collapsed": false,
+    "ordinary_use_rate": 0.0,
+    "suppress_use_rate": 0.25
+  }
+}

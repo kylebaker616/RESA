@@ -48,7 +48,8 @@ FEATURE_FLAG_NAMES: tuple[str, ...] = (
 # these would silently no-op; refuse instead. F03 activates E + always-write.
 # F04 activates Cpsi (learned boundary consolidator). F05 activates S.
 # F06 activates the stateless trust/NULL gate. F07 activates retention.
-# F08 activates F. Joint NONE/E/F/BOTH arbitration remains F09.
+# F08 activates F. Four-way E+F joint arbitration remains unimplemented because
+# F is not earned; F09 implements NONE/E source arbitration without this flag.
 UNIMPLEMENTED_ENABLE_FLAGS: tuple[str, ...] = ("enable_joint_arbitration",)
 
 READER_INTERFACE_NAMES: tuple[str, ...] = (
@@ -112,6 +113,7 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "retention_curriculum",
         "f_operator",
         "f_curriculum",
+        "joint_training",
     }
 )
 
@@ -348,6 +350,27 @@ ALLOWED_GOVERNANCE_OPERATOR_KEYS = frozenset(
         "kind",
         "hidden_dim",
         "l2_eps",
+        "content_hidden_dim",
+        "context_hidden_dim",
+    }
+)
+ALLOWED_JOINT_TRAINING_KEYS = frozenset(
+    {
+        "stages",
+        "stage1_epochs",
+        "stage2_epochs",
+        "stage3_epochs",
+        "stage1_lr",
+        "stage2_lr",
+        "stage3_lr",
+        "stage2_min_dev_lift",
+        "stage3_min_dev_lift",
+        "allowed_sources",
+        "excluded_sources",
+        "s_as",
+        "s_to_e_addressing",
+        "entropy_weight",
+        "decision_threshold",
     }
 )
 ALLOWED_GOVERNANCE_CURRICULUM_KEYS = frozenset(
@@ -877,6 +900,29 @@ class GovernanceOperatorSpec:
     kind: str = "stateless_trust_v1"
     hidden_dim: int = 32
     l2_eps: float = 1.0e-12
+    content_hidden_dim: int = 16
+    context_hidden_dim: int = 16
+
+
+@dataclass(frozen=True)
+class JointTrainingSpec:
+    """Registered F09 staged-unfreezing recipe. Written before holdout inspection."""
+
+    stages: tuple[str, ...] = ("controller_only", "sidecar_projections", "limited_joint")
+    stage1_epochs: int = 12
+    stage2_epochs: int = 6
+    stage3_epochs: int = 4
+    stage1_lr: float = 0.01
+    stage2_lr: float = 0.003
+    stage3_lr: float = 0.001
+    stage2_min_dev_lift: float = 0.02
+    stage3_min_dev_lift: float = 0.02
+    allowed_sources: tuple[str, ...] = ("NONE", "E")
+    excluded_sources: tuple[str, ...] = ("F", "BOTH")
+    s_as: str = "governance_context_feature"
+    s_to_e_addressing: bool = False
+    entropy_weight: float = 0.01
+    decision_threshold: float = 0.5
 
 
 @dataclass(frozen=True)
@@ -1027,6 +1073,33 @@ class F08FallbackConfig:
     f08_fallback_checkpoint: str
     retention_operator: RetentionOperatorSpec
     retention_curriculum: RetentionCurriculumSpec
+
+
+@dataclass(frozen=True)
+class PhaseJointConfig:
+    """F09 NONE/E source arbitration pin. F remains OFF. Starts from F08 fallback."""
+
+    chassis: ChassisConfig
+    oracle: OracleSpec
+    thresholds: ThresholdSpec
+    geometry: GeometrySpec
+    writer: WriterSpec
+    training: TrainingSpec
+    curriculum: CurriculumSpec
+    comparator: ComparatorSpec
+    direct_eopt: DirectEOptSpec
+    consolidator: ConsolidatorSpec
+    f04_checkpoint: str
+    f05_checkpoint: str
+    s_operator: SOperatorSpec
+    context_curriculum: ContextCurriculumSpec
+    governance_operator: GovernanceOperatorSpec
+    governance_curriculum: GovernanceCurriculumSpec
+    f06_fallback_checkpoint: str
+    f08_fallback_checkpoint: str
+    retention_operator: RetentionOperatorSpec
+    retention_curriculum: RetentionCurriculumSpec
+    joint_training: JointTrainingSpec
 
 
 @dataclass(frozen=True)
@@ -1789,12 +1862,74 @@ def parse_context_curriculum_spec(raw: dict[str, Any]) -> ContextCurriculumSpec:
 def parse_governance_operator_spec(raw: dict[str, Any]) -> GovernanceOperatorSpec:
     _reject_unknown(raw, ALLOWED_GOVERNANCE_OPERATOR_KEYS, where="governance_operator")
     kind = _require_str(raw.get("kind", "stateless_trust_v1"), "governance_operator.kind")
-    if kind != "stateless_trust_v1":
-        raise InvalidConfigError("F06 governance_operator.kind is sealed as stateless_trust_v1")
+    if kind not in {"stateless_trust_v1", "selective_use_v1"}:
+        raise InvalidConfigError(f"unknown governance_operator.kind {kind!r}")
     return GovernanceOperatorSpec(
         kind=kind,
         hidden_dim=_require_int(raw.get("hidden_dim", 32), "governance_operator.hidden_dim"),
         l2_eps=_require_float(raw.get("l2_eps", 1.0e-12), "governance_operator.l2_eps"),
+        content_hidden_dim=_require_int(
+            raw.get("content_hidden_dim", 16), "governance_operator.content_hidden_dim"
+        ),
+        context_hidden_dim=_require_int(
+            raw.get("context_hidden_dim", 16), "governance_operator.context_hidden_dim"
+        ),
+    )
+
+
+def parse_joint_training_spec(raw: dict[str, Any]) -> JointTrainingSpec:
+    _reject_unknown(raw, ALLOWED_JOINT_TRAINING_KEYS, where="joint_training")
+    stages = _parse_str_tuple(
+        raw.get("stages", ["controller_only", "sidecar_projections", "limited_joint"]),
+        where="joint_training.stages",
+    )
+    expected = ("controller_only", "sidecar_projections", "limited_joint")
+    if stages != expected:
+        raise InvalidConfigError(f"joint_training.stages must be {expected}, got {stages}")
+    allowed = _parse_str_tuple(
+        raw.get("allowed_sources", ["NONE", "E"]), where="joint_training.allowed_sources"
+    )
+    excluded = _parse_str_tuple(
+        raw.get("excluded_sources", ["F", "BOTH"]), where="joint_training.excluded_sources"
+    )
+    if allowed != ("NONE", "E"):
+        raise InvalidConfigError("F09 allowed_sources must be NONE/E because F is not earned")
+    if "F" in allowed or "BOTH" in allowed:
+        raise InvalidConfigError("F09 must not include F or BOTH in allowed_sources")
+    if excluded != ("F", "BOTH"):
+        raise InvalidConfigError("F09 excluded_sources must be F/BOTH")
+    s_as = _require_str(raw.get("s_as", "governance_context_feature"), "joint_training.s_as")
+    if s_as != "governance_context_feature":
+        raise InvalidConfigError("F09 s_as is sealed as governance_context_feature")
+    addressing = _require_bool(
+        raw.get("s_to_e_addressing", False), "joint_training.s_to_e_addressing"
+    )
+    if addressing:
+        raise InvalidConfigError("F09 must not enable S->E addressing")
+    return JointTrainingSpec(
+        stages=stages,
+        stage1_epochs=_require_int(raw.get("stage1_epochs", 12), "joint_training.stage1_epochs"),
+        stage2_epochs=_require_int(raw.get("stage2_epochs", 6), "joint_training.stage2_epochs"),
+        stage3_epochs=_require_int(raw.get("stage3_epochs", 4), "joint_training.stage3_epochs"),
+        stage1_lr=_require_float(raw.get("stage1_lr", 0.01), "joint_training.stage1_lr"),
+        stage2_lr=_require_float(raw.get("stage2_lr", 0.003), "joint_training.stage2_lr"),
+        stage3_lr=_require_float(raw.get("stage3_lr", 0.001), "joint_training.stage3_lr"),
+        stage2_min_dev_lift=_require_float(
+            raw.get("stage2_min_dev_lift", 0.02), "joint_training.stage2_min_dev_lift"
+        ),
+        stage3_min_dev_lift=_require_float(
+            raw.get("stage3_min_dev_lift", 0.02), "joint_training.stage3_min_dev_lift"
+        ),
+        allowed_sources=allowed,
+        excluded_sources=excluded,
+        s_as=s_as,
+        s_to_e_addressing=addressing,
+        entropy_weight=_require_float(
+            raw.get("entropy_weight", 0.01), "joint_training.entropy_weight"
+        ),
+        decision_threshold=_require_float(
+            raw.get("decision_threshold", 0.5), "joint_training.decision_threshold"
+        ),
     )
 
 
@@ -2306,7 +2441,9 @@ def parse_f08_fallback_handoff_spec(raw: dict[str, Any]) -> F08FallbackHandoffSp
     )
 
 
-def _assemble_phase_g_config(loaded: dict[str, Any], chassis: ChassisConfig) -> PhaseGConfig:
+def _assemble_phase_g_config(
+    loaded: dict[str, Any], chassis: ChassisConfig, *, require_stateless_trust: bool = True
+) -> PhaseGConfig:
     oracle_raw = loaded.get("oracle", {})
     thresh_raw = loaded.get("thresholds", {})
     geom_raw = loaded.get("geometry", {})
@@ -2351,8 +2488,10 @@ def _assemble_phase_g_config(loaded: dict[str, Any], chassis: ChassisConfig) -> 
     if consolidator.kind != CONSOLIDATOR_KIND_LEARNED:
         raise InvalidConfigError("phase_governance consolidator.kind must remain learned_boundary")
     gov_op = parse_governance_operator_spec(gov_op_raw)
-    if gov_op.kind != "stateless_trust_v1":
+    if require_stateless_trust and gov_op.kind != "stateless_trust_v1":
         raise InvalidConfigError("F06 R must remain stateless_trust_v1")
+    if not require_stateless_trust and gov_op.kind != "selective_use_v1":
+        raise InvalidConfigError("F09 governance_operator.kind must be selective_use_v1")
     return PhaseGConfig(
         chassis=chassis,
         oracle=oracle,
@@ -2663,6 +2802,93 @@ def load_f08_fallback_config(path: Path) -> F08FallbackConfig:
     )
 
 
+def load_phase_joint_config(path: Path) -> PhaseJointConfig:
+    loaded, chassis = _load_shared_phase_mapping(path)
+    if chassis.work_package != "F09":
+        raise InvalidConfigError("phase_joint work_package must be F09")
+    if not chassis.flags.enable_E:
+        raise InvalidConfigError("phase_joint requires enable_E")
+    if not chassis.flags.enable_Cpsi:
+        raise InvalidConfigError("phase_joint preserves earned Cpsi")
+    if not chassis.flags.enable_S:
+        raise InvalidConfigError("phase_joint requires qualified S")
+    if chassis.flags.enable_F:
+        raise InvalidConfigError("phase_joint must keep failed F OFF")
+    if not chassis.flags.enable_admission:
+        raise InvalidConfigError("phase_joint requires enable_admission")
+    if not chassis.flags.enable_retention:
+        raise InvalidConfigError("phase_joint inherits recency; enable_retention must be true")
+    if not chassis.flags.enable_trust_gate:
+        raise InvalidConfigError("phase_joint trains a new controller; enable_trust_gate true")
+    if chassis.flags.enable_context_gate:
+        raise InvalidConfigError("phase_joint must not silently enable_context_gate")
+    if chassis.flags.enable_joint_arbitration:
+        raise InvalidConfigError("phase_joint does not activate E+F joint; F is not earned")
+    if not chassis.flags.freeze_S:
+        raise InvalidConfigError("phase_joint freezes qualified S operator; freeze_S must be true")
+    if chassis.flags.freeze_E_writes:
+        raise InvalidConfigError("phase_joint requires episode writes; freeze_E_writes false")
+    if chassis.reader.interface != "gated_residual":
+        raise InvalidConfigError("phase_joint reader is frozen as gated_residual")
+    if chassis.reader.address_mode != "cosine_top1_v1":
+        raise InvalidConfigError("phase_joint address_mode is frozen as cosine_top1_v1")
+    if chassis.reader.p_sep_enabled:
+        raise InvalidConfigError("phase_joint does not authorize P_sep")
+    if "f_operator" in loaded:
+        raise InvalidConfigError("phase_joint must not declare f_operator")
+    if loaded.get("handoff"):
+        raise InvalidConfigError("phase_joint must not declare a fallback handoff mapping")
+    joint_raw = loaded.get("joint_training", {})
+    if not isinstance(joint_raw, dict):
+        raise InvalidConfigError("joint_training must be a mapping")
+    joint = parse_joint_training_spec(joint_raw)
+    ckpt_f06 = loaded.get(
+        "f06_fallback_checkpoint",
+        "artifacts/resa_full/checkpoints/F06_fallback_E_Cpsi_S_v1",
+    )
+    ckpt_f08 = loaded.get(
+        "f08_fallback_checkpoint",
+        "artifacts/resa_full/checkpoints/F08_fallback_E_Cpsi_S_v1",
+    )
+    if not isinstance(ckpt_f06, str) or not ckpt_f06:
+        raise InvalidConfigError("f06_fallback_checkpoint must be a non-empty string")
+    if not isinstance(ckpt_f08, str) or not ckpt_f08:
+        raise InvalidConfigError("f08_fallback_checkpoint must be a non-empty string")
+    ret_op_raw = loaded.get("retention_operator", {})
+    ret_cur_raw = loaded.get("retention_curriculum", {})
+    if not isinstance(ret_op_raw, dict):
+        raise InvalidConfigError("retention_operator must be a mapping")
+    if not isinstance(ret_cur_raw, dict):
+        raise InvalidConfigError("retention_curriculum must be a mapping")
+    phase = _assemble_phase_g_config(loaded, chassis, require_stateless_trust=False)
+    ret_op = parse_retention_operator_spec(ret_op_raw)
+    if ret_op.capacity_slots > chassis.episodic.n_slots:
+        raise InvalidConfigError("capacity_slots must be <= episodic.n_slots")
+    return PhaseJointConfig(
+        chassis=phase.chassis,
+        oracle=phase.oracle,
+        thresholds=phase.thresholds,
+        geometry=phase.geometry,
+        writer=phase.writer,
+        training=phase.training,
+        curriculum=phase.curriculum,
+        comparator=phase.comparator,
+        direct_eopt=phase.direct_eopt,
+        consolidator=phase.consolidator,
+        f04_checkpoint=phase.f04_checkpoint,
+        f05_checkpoint=phase.f05_checkpoint,
+        s_operator=phase.s_operator,
+        context_curriculum=phase.context_curriculum,
+        governance_operator=phase.governance_operator,
+        governance_curriculum=phase.governance_curriculum,
+        f06_fallback_checkpoint=ckpt_f06,
+        f08_fallback_checkpoint=ckpt_f08,
+        retention_operator=ret_op,
+        retention_curriculum=parse_retention_curriculum_spec(ret_cur_raw),
+        joint_training=joint,
+    )
+
+
 def load_phase_f_config(path: Path) -> PhaseFConfig:
     loaded, chassis = _load_shared_phase_mapping(path)
     if chassis.work_package != "F08":
@@ -2744,6 +2970,8 @@ def load_work_config(path: Path) -> ChassisConfig:
     handoff_raw = loaded.get("handoff")
     if isinstance(handoff_raw, dict) and handoff_raw.get("kind") == "f08_fallback":
         return load_f08_fallback_config(path).chassis
+    if loaded.get("work_package") == "F09" or "joint_training" in loaded:
+        return load_phase_joint_config(path).chassis
     if loaded.get("work_package") == "F08" or "f_operator" in loaded:
         return load_phase_f_config(path).chassis
     if loaded.get("work_package") == "F07" or "retention_operator" in loaded:
