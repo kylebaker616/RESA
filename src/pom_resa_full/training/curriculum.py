@@ -1417,3 +1417,111 @@ def iter_lifecycle_delay_sweep(
             )
         )
     return episodes
+
+
+@dataclass(frozen=True)
+class AcquisitionCase:
+    """Strengthened history × common-event fixture (Lifecycle L10 / Acquisition-v1)."""
+
+    history_a: tuple[BindingEvent, ...]
+    history_b: tuple[BindingEvent, ...]
+    common_c: BindingEvent
+    control_c0: BindingEvent
+    c_probe: BindingEvent
+    h_probe_a: BindingEvent
+    h_probe_b: BindingEvent
+    schema_probe_expected_a: BindingEvent
+    schema_probe_expected_b: BindingEvent
+    seed: int
+    partition: str
+    family: str
+
+
+def _events_have_later_probe(*groups: tuple[BindingEvent, ...]) -> bool:
+    return any(event.later_probe for group in groups for event in group)
+
+
+def iter_acquisition_holdout(
+    spec: CurriculumSpec,
+    *,
+    vocab_size: int,
+    n_cases: int = 8,
+) -> list[AcquisitionCase]:
+    """Engineering-holdout Acquisition-v1 cases. Future-probe fields stay false."""
+    cases: list[AcquisitionCase] = []
+    for i in range(n_cases):
+        digest = derive_holdout_seed(53_000 + i)
+        cue_room = max(1, vocab_size - spec.holdout_cue_token_start - 32)
+        ans_room = max(1, vocab_size - spec.holdout_answer_token_start - 32)
+        offset = int(digest[:8], 16) % max(1, min(cue_room, ans_room))
+        seed = int(digest[8:16], 16)
+        hist_a = make_bindings(
+            2,
+            cue_start=spec.holdout_cue_token_start,
+            answer_start=spec.holdout_answer_token_start,
+            vocab_size=vocab_size,
+            offset=offset,
+        )
+        hist_b = make_bindings(
+            2,
+            cue_start=spec.holdout_cue_token_start,
+            answer_start=spec.holdout_answer_token_start,
+            vocab_size=vocab_size,
+            offset=offset + 4,
+        )
+        common = make_bindings(
+            1,
+            cue_start=spec.holdout_cue_token_start,
+            answer_start=spec.holdout_answer_token_start,
+            vocab_size=vocab_size,
+            offset=offset + 8,
+        )[0]
+        control = make_bindings(
+            1,
+            cue_start=spec.holdout_cue_token_start,
+            answer_start=spec.holdout_answer_token_start,
+            vocab_size=vocab_size,
+            offset=offset + 9,
+        )[0]
+        case = AcquisitionCase(
+            history_a=hist_a,
+            history_b=hist_b,
+            common_c=common,
+            control_c0=control,
+            c_probe=BindingEvent(
+                cue_token=common.cue_token,
+                answer_token=common.answer_token,
+                role="c_probe",
+            ),
+            h_probe_a=BindingEvent(
+                cue_token=hist_a[0].cue_token,
+                answer_token=hist_a[0].answer_token,
+                role="h_probe_a",
+            ),
+            h_probe_b=BindingEvent(
+                cue_token=hist_b[0].cue_token,
+                answer_token=hist_b[0].answer_token,
+                role="h_probe_b",
+            ),
+            schema_probe_expected_a=BindingEvent(
+                cue_token=common.cue_token,
+                answer_token=hist_a[0].answer_token,
+                role="schema_a",
+            ),
+            schema_probe_expected_b=BindingEvent(
+                cue_token=common.cue_token,
+                answer_token=hist_b[0].answer_token,
+                role="schema_b",
+            ),
+            seed=seed,
+            partition="engineering_holdout",
+            family="schema_completion",
+        )
+        if _events_have_later_probe(
+            case.history_a,
+            case.history_b,
+            (case.common_c, case.control_c0, case.c_probe, case.h_probe_a, case.h_probe_b),
+        ):
+            raise InvalidConfigError("Acquisition-v1 cases must not carry later_probe fields")
+        cases.append(case)
+    return cases

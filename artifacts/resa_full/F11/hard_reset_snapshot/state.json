@@ -1,0 +1,56 @@
+{
+  "lineage_parent_hash": "6dce7d082b22ee3d181500f331d3ba616d6b131df9ffff10f8a5ada1a3cd92aa",
+  "metadata": {
+    "donor_hash": "0488c6019491d1c2f24e41b8dfd583aefa57331b0a7d8fb5e772e3b3a7be611d",
+    "intervention_id": "slot-mediate:31",
+    "sham_pair_id": "e:3793357574"
+  },
+  "present": {
+    "E": true,
+    "F": false,
+    "R_state": false,
+    "S": true
+  },
+  "schema_version": "0.1",
+  "tensors": {
+    "E.keys": {
+      "content_hash": "c41701b0137f835ee7fb5ab84392e8963a1d05ae22db4089ec7ac1c095e43af3",
+      "dtype": "float32",
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    "E.occupancy": {
+      "content_hash": "3fcc134ecf895a4b7c81524676106f765b4c24f5d81080a3d8028471faefbaee",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    },
+    "E.strength": {
+      "content_hash": "eed3f843ec83bf7de7533a763461c6d28250f5c851da8e3b532f79349581bebe",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    },
+    "E.values": {
+      "content_hash": "ba4c077cb5534b85361f731fc8d4669bb186a5b28bd88d9687ec36a11f2a33b4",
+      "dtype": "float32",
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    "S.hidden": {
+      "content_hash": "8abbed595f11d5acdcb5f6495a64eb70b93ed30d335146d4c5eb5ee50aaa7ed6",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    }
+  },
+  "transition_index": 496,
+  "work_package": "F11"
+}

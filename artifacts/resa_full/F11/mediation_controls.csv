@@ -1,0 +1,9 @@
+seed,live_c_correct,freeze_c_correct,restore_c_correct,mediate_c_correct,freeze_removes_c,restore_removes_c,mediate_removes_c,live_changed_slots,freeze_e_changed,restore_e_hash_reverted
+4083874881,1,0,0,0,1,1,1,31,True,1
+125843926,1,0,0,0,1,1,1,31,True,1
+1466106763,1,0,0,0,1,1,1,31,True,1
+3793357574,1,0,0,0,1,1,1,31,True,1
+1573525033,1,0,0,0,1,1,1,31,True,1
+4025919702,0,0,0,0,0,0,0,24,True,1
+1592926258,1,0,0,0,1,1,1,31,True,1
+1242162112,1,0,0,0,1,1,1,31,True,1

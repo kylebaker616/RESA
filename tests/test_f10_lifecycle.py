@@ -6,7 +6,6 @@ import pytest
 
 from pom_resa_full.config import load_f08_fallback_config, load_phase_lifecycle_config
 from pom_resa_full.errors import InvalidConfigError
-from pom_resa_full.eval.acquisition import run_acquisition
 from pom_resa_full.eval.lifecycle import (
     PROSPECTIVE_BEST_CONFIG,
     PROSPECTIVE_BEST_SIMPLE_CONFIG,
@@ -104,9 +103,14 @@ def test_governance_failure_localizes_to_unresolved_blocker() -> None:
         )
 
 
-def test_acquisition_remains_f11() -> None:
-    with pytest.raises(InvalidConfigError, match="F11"):
-        run_acquisition()
+def test_f10_does_not_claim_acquisition() -> None:
+    cfg = load_phase_lifecycle_config(
+        repo_root() / "configs" / "resa_full" / "phase_lifecycle.yaml"
+    )
+    assert cfg.chassis.work_package == "F10"
+    from pom_resa_full.eval.acquisition import REGISTERED_ACQUISITION_CLAIMS
+
+    assert REGISTERED_ACQUISITION_CLAIMS["exploratory"] is True
 
 
 def test_f10_reconciliation_does_not_add_accelerator_hours(tmp_path: Path) -> None:

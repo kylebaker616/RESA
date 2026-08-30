@@ -1077,7 +1077,7 @@ class F08FallbackConfig:
 
 @dataclass(frozen=True)
 class PhaseLifecycleConfig:
-    """F10 lifecycle stress pin. No training. Inherits F08 fallback architecture."""
+    """F08-fallback evaluation pin. F10 lifecycle / F11 causal use the same architecture."""
 
     chassis: ChassisConfig
     oracle: OracleSpec
@@ -2829,43 +2829,44 @@ def load_f08_fallback_config(path: Path) -> F08FallbackConfig:
     )
 
 
-def load_phase_lifecycle_config(path: Path) -> PhaseLifecycleConfig:
-    """F10 evaluation pin. No training. Inherits F08 fallback; F/R/learned F07 stay off."""
+def _load_f08_fallback_eval_pin(path: Path, *, work_package: str) -> PhaseLifecycleConfig:
+    """Shared F10/F11 loader. No training. Inherits F08 fallback; F/R/learned F07 stay off."""
     loaded, chassis = _load_shared_phase_mapping(path)
-    if chassis.work_package != "F10":
-        raise InvalidConfigError("phase_lifecycle work_package must be F10")
+    label = "phase_lifecycle" if work_package == "F10" else "phase_causal"
+    if chassis.work_package != work_package:
+        raise InvalidConfigError(f"{label} work_package must be {work_package}")
     if not chassis.flags.enable_E:
-        raise InvalidConfigError("phase_lifecycle requires enable_E")
+        raise InvalidConfigError(f"{label} requires enable_E")
     if not chassis.flags.enable_Cpsi:
-        raise InvalidConfigError("phase_lifecycle preserves earned Cpsi")
+        raise InvalidConfigError(f"{label} preserves earned Cpsi")
     if not chassis.flags.enable_S:
-        raise InvalidConfigError("phase_lifecycle requires qualified S")
+        raise InvalidConfigError(f"{label} requires qualified S")
     if chassis.flags.enable_F:
-        raise InvalidConfigError("phase_lifecycle must keep failed F OFF")
+        raise InvalidConfigError(f"{label} must keep failed F OFF")
     if not chassis.flags.enable_admission:
-        raise InvalidConfigError("phase_lifecycle requires enable_admission")
+        raise InvalidConfigError(f"{label} requires enable_admission")
     if not chassis.flags.enable_retention:
-        raise InvalidConfigError("phase_lifecycle inherits recency; enable_retention must be true")
+        raise InvalidConfigError(f"{label} inherits recency; enable_retention must be true")
     if chassis.flags.enable_trust_gate:
-        raise InvalidConfigError("phase_lifecycle must not train or deploy a trust gate")
+        raise InvalidConfigError(f"{label} must not train or deploy a trust gate")
     if chassis.flags.enable_context_gate:
-        raise InvalidConfigError("phase_lifecycle keeps enable_context_gate false")
+        raise InvalidConfigError(f"{label} keeps enable_context_gate false")
     if chassis.flags.enable_joint_arbitration:
-        raise InvalidConfigError("phase_lifecycle does not activate joint arbitration")
+        raise InvalidConfigError(f"{label} does not activate joint arbitration")
     if not chassis.flags.freeze_S:
-        raise InvalidConfigError("phase_lifecycle freezes qualified S; freeze_S must be true")
+        raise InvalidConfigError(f"{label} freezes qualified S; freeze_S must be true")
     if chassis.flags.freeze_E_writes:
-        raise InvalidConfigError("phase_lifecycle requires episode writes")
+        raise InvalidConfigError(f"{label} requires episode writes (freeze only via runtime)")
     if chassis.reader.interface != "gated_residual":
-        raise InvalidConfigError("phase_lifecycle reader is frozen as gated_residual")
+        raise InvalidConfigError(f"{label} reader is frozen as gated_residual")
     if chassis.reader.address_mode != "cosine_top1_v1":
-        raise InvalidConfigError("phase_lifecycle address_mode is frozen as cosine_top1_v1")
+        raise InvalidConfigError(f"{label} address_mode is frozen as cosine_top1_v1")
     if chassis.reader.p_sep_enabled:
-        raise InvalidConfigError("phase_lifecycle does not authorize P_sep")
+        raise InvalidConfigError(f"{label} does not authorize P_sep")
     if "f_operator" in loaded:
-        raise InvalidConfigError("phase_lifecycle must not declare f_operator")
+        raise InvalidConfigError(f"{label} must not declare f_operator")
     if "joint_training" in loaded:
-        raise InvalidConfigError("phase_lifecycle must not declare joint_training")
+        raise InvalidConfigError(f"{label} must not declare joint_training")
     handoff_raw = loaded.get("handoff", {})
     if not isinstance(handoff_raw, dict):
         raise InvalidConfigError("handoff must be a mapping")
@@ -2893,7 +2894,7 @@ def load_phase_lifecycle_config(path: Path) -> PhaseLifecycleConfig:
     if ret_op.capacity_slots > chassis.episodic.n_slots:
         raise InvalidConfigError("capacity_slots must be <= episodic.n_slots")
     if ret_op.kind != "recency":
-        raise InvalidConfigError("phase_lifecycle selected capacity policy must be recency")
+        raise InvalidConfigError(f"{label} selected capacity policy must be recency")
     return PhaseLifecycleConfig(
         chassis=phase.chassis,
         oracle=phase.oracle,
@@ -2917,6 +2918,16 @@ def load_phase_lifecycle_config(path: Path) -> PhaseLifecycleConfig:
         retention_operator=ret_op,
         retention_curriculum=parse_retention_curriculum_spec(ret_cur_raw),
     )
+
+
+def load_phase_lifecycle_config(path: Path) -> PhaseLifecycleConfig:
+    """F10 evaluation pin. No training. Inherits F08 fallback; F/R/learned F07 stay off."""
+    return _load_f08_fallback_eval_pin(path, work_package="F10")
+
+
+def load_phase_causal_config(path: Path) -> PhaseLifecycleConfig:
+    """F11 causal autopsy / Acquisition-v1 pin. Same F08 fallback; no training."""
+    return _load_f08_fallback_eval_pin(path, work_package="F11")
 
 
 def load_phase_joint_config(path: Path) -> PhaseJointConfig:
@@ -3085,6 +3096,8 @@ def load_work_config(path: Path) -> ChassisConfig:
     if not isinstance(loaded, dict):
         raise InvalidConfigError(f"expected mapping in {path}")
     handoff_raw = loaded.get("handoff")
+    if loaded.get("work_package") == "F11":
+        return load_phase_causal_config(path).chassis
     if loaded.get("work_package") == "F10":
         return load_phase_lifecycle_config(path).chassis
     if isinstance(handoff_raw, dict) and handoff_raw.get("kind") == "f08_fallback":

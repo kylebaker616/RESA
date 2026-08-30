@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 0.9522338752633659,
+  "cumulative_accelerator_hours": 0.9797269014640478,
   "cumulative_rental_usd": 14.85,
   "entries": [
     {
@@ -566,6 +566,25 @@
       "stage_d_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "F10"
+    },
+    {
+      "accelerator_hours": 0.027493026200681926,
+      "charged_usd": 0.0,
+      "charged_usd_status": "pending_user_observed_billing",
+      "description": "F11 POM causal autopsy + Acquisition-v1 (status=PARTIAL; e_donor=PASS; acquisition=FAIL)",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1202695680,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-30T15:02:39.141688+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "stage_d_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F11"
     }
   ],
   "failed_run_usd": 0.0,

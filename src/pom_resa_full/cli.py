@@ -143,6 +143,24 @@ def _cmd_train_s(args: argparse.Namespace) -> int:
     return 0 if summary["status"] == "PASS" else 1
 
 
+def _cmd_run_causal(args: argparse.Namespace) -> int:
+    from pom_resa_full.f11_runner import run_f11
+
+    summary = run_f11(config_path=Path(args.config), out_dir=Path(args.out), persist_ledger=True)
+    json.dump(
+        {
+            "ok": summary["status"] in {"PASS", "PARTIAL"},
+            "status": summary["status"],
+            "f11_implementation_evaluation": summary["f11_implementation_evaluation"],
+            "history_conditioned_acquisition": summary["history_conditioned_acquisition"],
+            "do_not_implement": summary["do_not_implement"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if summary["status"] in {"PASS", "PARTIAL"} else 1
+
+
 def _cmd_run_lifecycle(args: argparse.Namespace) -> int:
     from pom_resa_full.f10_runner import run_f10
 
@@ -542,6 +560,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     run_lc.add_argument("--out", default=str(artifacts_dir() / "F10"))
     run_lc.set_defaults(func=_cmd_run_lifecycle)
+
+    run_causal = sub.add_parser(
+        "run-causal",
+        help="F11 POM causal autopsy + Acquisition-v1",
+    )
+    run_causal.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_causal.yaml"),
+    )
+    run_causal.add_argument("--out", default=str(artifacts_dir() / "F11"))
+    run_causal.set_defaults(func=_cmd_run_causal)
 
     qualify_f = sub.add_parser(
         "qualify-f",

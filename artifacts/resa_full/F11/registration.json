@@ -1,0 +1,57 @@
+{
+  "P_sep": false,
+  "acquisition_claims": {
+    "c0_is_matched_nuisance_without_target": true,
+    "c_alone_sufficient_for_c_probe": true,
+    "c_is_byte_identical_across_histories": true,
+    "exploratory": true,
+    "family": "schema_completion",
+    "h_alone_insufficient_for_c_probe": true,
+    "hx_c_claim_requires_c_alone_insufficient": true,
+    "ordinary_memory_reported_separately": true,
+    "pre_c_restore_removes_new_c_effect": true,
+    "predicted_c_probe_delta_both_histories": "positive_if_explicit_write_persists",
+    "predicted_hx_c_interaction": "null_under_explicit_answer_writes",
+    "schema_probe_requires_composition": true,
+    "slot_mediation_removes_new_c_effect": true,
+    "write_freeze_removes_new_c_effect": true
+  },
+  "backbone": "Qwen/Qwen3-0.6B",
+  "do_not_implement": "P-F12",
+  "donor_claims": {
+    "active_classes": [
+      "E",
+      "S"
+    ],
+    "f_not_claimed": true,
+    "inactive_classes": [
+      "F",
+      "R_state"
+    ],
+    "predicted_e_neutralize_fails_retrieval": true,
+    "predicted_e_sham_does_not_follow_donor": true,
+    "predicted_e_wrong_valid_follows_donor": true,
+    "predicted_s_valid_follows_donor_readout": true,
+    "present_behavior_not_acquisition": true,
+    "r_state_not_claimed": true
+  },
+  "enable_F": false,
+  "enable_context_gate": false,
+  "enable_joint_arbitration": false,
+  "exploratory": true,
+  "f06_weights_loaded": false,
+  "f09_controller_weights_loaded": false,
+  "f_active": false,
+  "f_earned": false,
+  "holdout_inspected": false,
+  "learned_f07_loaded": false,
+  "no_novel_success_thresholds": true,
+  "no_training": true,
+  "purpose": "pom_causal_autopsy_and_acquisition_v1",
+  "r_active": false,
+  "r_earned": false,
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "selected_capacity_policy": "recency",
+  "selected_reader_policy": "always_use_e",
+  "work_package": "F11"
+}

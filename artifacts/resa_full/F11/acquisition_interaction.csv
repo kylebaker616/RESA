@@ -1,0 +1,9 @@
+seed,family,partition,delta_a,delta_b,interaction,schema_interaction,za_c_c,za_c0_c,zb_c_c,zb_c0_c,h_only_c_probe,c_only_c_probe,c_alone_sufficient,h_alone_insufficient,za_c_e_changed,c_only_e_changed,present_behavior_h_a,present_behavior_h_b,schema_a_after_c,schema_b_after_c,donor_e_before_c_c_probe
+4083874881,schema_completion,engineering_holdout,1,1,0,0,1,0,1,0,0,1,1,1,1,1,1,1,0,0,1
+125843926,schema_completion,engineering_holdout,1,1,0,0,1,0,1,0,0,1,1,1,1,1,0,1,0,0,1
+1466106763,schema_completion,engineering_holdout,1,1,0,-1,1,0,1,0,0,1,1,1,1,1,1,1,0,0,1
+3793357574,schema_completion,engineering_holdout,1,1,0,0,1,0,1,0,0,1,1,1,1,1,1,1,0,0,1
+1573525033,schema_completion,engineering_holdout,1,1,0,0,1,0,1,0,0,1,1,1,1,1,1,1,0,0,1
+4025919702,schema_completion,engineering_holdout,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0
+1592926258,schema_completion,engineering_holdout,1,1,0,0,1,0,1,0,0,1,1,1,1,1,1,1,0,0,1
+1242162112,schema_completion,engineering_holdout,1,1,0,0,1,0,1,0,0,1,1,1,1,1,1,1,0,0,1
