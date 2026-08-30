@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 0.374894109148128,
+  "cumulative_accelerator_hours": 0.449509116050797,
   "cumulative_rental_usd": 6.85,
   "entries": [
     {
@@ -377,6 +377,24 @@
       "stage_c_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "F06"
+    },
+    {
+      "accelerator_hours": 0.07461500690266903,
+      "charged_usd": 0.0,
+      "charged_usd_status": "not_apportioned",
+      "description": "admission/retention under capacity pressure (status=PASS; learned_earned=False; selected=recency)",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1211223552,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-30T04:00:30.077436+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F07"
     }
   ],
   "failed_run_usd": 0.0,

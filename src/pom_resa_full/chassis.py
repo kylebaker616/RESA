@@ -25,7 +25,13 @@ from pom_resa_full.config import (
 )
 from pom_resa_full.errors import InvalidConfigError
 from pom_resa_full.interventions.runtime import RuntimeOverrides, apply_runtime_kind
-from pom_resa_full.memory.admission import AlwaysWriteAdmission, NoOpAdmission
+from pom_resa_full.memory.admission import (
+    AdmissionPolicy,
+    AlwaysWriteAdmission,
+    NoOpAdmission,
+    WriteIntent,
+    admission_features,
+)
 from pom_resa_full.memory.consolidator import (
     Consolidator,
     FixedRawCommit,
@@ -46,7 +52,15 @@ from pom_resa_full.memory.governance import (
 from pom_resa_full.memory.kv_writer import MatchedKVWriter, NoOpKVWriter
 from pom_resa_full.memory.metadata import NoOpMetadataStore
 from pom_resa_full.memory.pattern_sep import PatternSeparator
-from pom_resa_full.memory.retention import NoOpRetention
+from pom_resa_full.memory.retention import (
+    NoOpRetention,
+    RetentionPolicy,
+    assert_capacity_bound,
+    at_capacity,
+    evict_slot,
+    next_write_seq,
+    stamp_strength,
+)
 from pom_resa_full.memory.sparse_router import (
     IndependentScoreTopKRouter,
     NoOpSparseRouter,
@@ -144,7 +158,7 @@ class IntegratedChassis:
                 )
             else:
                 self.consolidator = FixedRawCommit()
-            self.admission: AlwaysWriteAdmission | NoOpAdmission = AlwaysWriteAdmission()
+            self.admission: AdmissionPolicy = AlwaysWriteAdmission()
             self.writer: MatchedKVWriter | NoOpKVWriter = writer or MatchedKVWriter(
                 value_scale=self.writer_spec.value_scale
             )
@@ -173,7 +187,8 @@ class IntegratedChassis:
         if isinstance(self.governance, StatelessTrustGovernance):
             self.governance.to(decoder.device)
         self.metadata = NoOpMetadataStore()
-        self.retention = NoOpRetention()
+        self.retention: RetentionPolicy = NoOpRetention()
+        self.capacity_slots = int(config.episodic.n_slots)
         self.fast_plastic = NoOpFastPlastic()
         self.pattern_sep = pattern_sep or PatternSeparator(
             enabled=config.reader.p_sep_enabled,
@@ -212,6 +227,7 @@ class IntegratedChassis:
             "metadata",
             "admission",
             "retention",
+            "capacity_slots",
             "fast_plastic",
             "pattern_sep",
             "runtime",
@@ -355,18 +371,24 @@ class IntegratedChassis:
             entropy = routing_entropy(scores, self.state.E.occupancy)
         slots = list(touched) if touched is not None else list(proposal.selected_slots)
         return WriteTrace(
-            admission_score=1.0 if proposal.selected_slots else 0.0,
+            admission_score=float(self.admission.last_score),
             selected_slots=slots,
             candidate_k_present=proposal.candidate_keys is not None,
             candidate_v_present=proposal.candidate_values is not None,
             gate_values=[entropy],
-            retention_score=None,
+            retention_score=float(self.retention.last_score),
             cpsi_delta=float(cpsi_delta),
             untouched_slot_checksum=before_e_checksum,
         )
 
     def commit_write(
-        self, cue_ids: torch.Tensor, answer_token: int
+        self,
+        cue_ids: torch.Tensor,
+        answer_token: int,
+        *,
+        memory_class: str | None = None,
+        write_index: int | None = None,
+        n_events: int | None = None,
     ) -> tuple[WriteProposal, dict[str, float], str, tuple[int, ...], float]:
         """Encode K/V from the write event, route Top-K, admit, then Cpsi/raw-commit."""
         if self.state.E is None:
@@ -380,6 +402,29 @@ class IntegratedChassis:
         key = self.writer.encode_key(self.decoder, cue_ids)
         value = self.writer.encode_value(self.decoder, int(answer_token))
         inter = self._interference(key)
+        intent = WriteIntent(
+            write_index=int(write_index or 0),
+            n_events=int(n_events or 1),
+            memory_class=str(memory_class or "episodic"),
+            capacity_slots=int(self.capacity_slots),
+        )
+        features = admission_features(key=key, state=self.state.E, intent=intent)
+        if not self.admission.should_admit(features):
+            empty = WriteProposal()
+            self.write_proposal = empty
+            untouched = ",".join(checksums[i] for i in sorted(checksums))
+            return empty, inter, untouched, (), 0.0
+        if at_capacity(self.state.E, capacity_slots=int(self.capacity_slots)):
+            if self.retention.is_noop():
+                empty = WriteProposal()
+                self.write_proposal = empty
+                untouched = ",".join(checksums[i] for i in sorted(checksums))
+                return empty, inter, untouched, (), 0.0
+            victim = self.retention.select_victim(self.state.E, candidate_key=key)
+            self.state = evict_slot(self.state, victim)
+        assert self.state.E is not None
+        occupancy_for_stamp = self.state.E.occupancy.clone()
+        seq_source = self.state.E.clone()
         proposal = self.router.route(
             h_cue, self.state.E, candidate_keys=key, candidate_values=value
         )
@@ -388,12 +433,27 @@ class IntegratedChassis:
         self.state = committed
         self.write_proposal = admitted
         touched = self.consolidator.last_touched or tuple(int(s) for s in admitted.selected_slots)
+        if flags.enable_retention and touched and self.state.E is not None:
+            slot = int(touched[0])
+            was_occupied = float(occupancy_for_stamp[slot].item()) > 0.0
+            if (not was_occupied) or self.retention.restamp_on_revision():
+                seq = next_write_seq(seq_source)
+                stamp_strength(self.state.E, slot, memory_class=intent.memory_class, seq=seq)
+            assert_capacity_bound(self.state.E, capacity_slots=int(self.capacity_slots))
         for slot in touched:
             self.slots_written.append(int(slot))
         untouched = ",".join(checksums[i] for i in sorted(checksums) if i not in set(touched))
         return admitted, inter, untouched, touched, float(self.consolidator.last_delta)
 
-    def write_binding(self, cue_ids: torch.Tensor, answer_token: int) -> ChassisOutput:
+    def write_binding(
+        self,
+        cue_ids: torch.Tensor,
+        answer_token: int,
+        *,
+        memory_class: str | None = None,
+        write_index: int | None = None,
+        n_events: int | None = None,
+    ) -> ChassisOutput:
         """One-shot write then hard boundary. Does not probe."""
         parent = self.state.clone()
         parent_hash = hash_state(parent)
@@ -408,7 +468,13 @@ class IntegratedChassis:
         )
         decision, read = self._governed_read(decoded.hidden, input_ids=cue_ids)
         logits = self._logits_from_read(decoded.logits, read)
-        proposal, _inter, untouched, touched, cpsi_delta = self.commit_write(cue_ids, answer_token)
+        proposal, _inter, untouched, touched, cpsi_delta = self.commit_write(
+            cue_ids,
+            answer_token,
+            memory_class=memory_class,
+            write_index=write_index,
+            n_events=n_events,
+        )
         write_trace = self._write_trace(proposal, untouched, touched=touched, cpsi_delta=cpsi_delta)
         child = self.state.with_parent(parent_hash, increment=True)
         sanitation = self._boundary_sanitize(child)

@@ -6,7 +6,12 @@ from dataclasses import dataclass
 
 import torch
 
-from pom_resa_full.config import ContextCurriculumSpec, CurriculumSpec, GovernanceCurriculumSpec
+from pom_resa_full.config import (
+    ContextCurriculumSpec,
+    CurriculumSpec,
+    GovernanceCurriculumSpec,
+    RetentionCurriculumSpec,
+)
 from pom_resa_full.errors import InvalidConfigError
 from pom_resa_full.fixtures.holdout import derive_holdout_seed
 
@@ -17,6 +22,9 @@ class BindingEvent:
     answer_token: int
     cue_repeat: int = 1
     role: str = "target"
+    memory_class: str = "episodic"
+    event_kind: str = "target"
+    later_probe: bool = False
 
 
 @dataclass(frozen=True)
@@ -878,3 +886,271 @@ def assert_governance_dev_holdout_disjoint(
             raise InvalidConfigError("MemoryTrap-v1 must share the ordinary cue token")
         if ordinary[0].schema_tokens[0] == trap[0].schema_tokens[0]:
             raise InvalidConfigError("MemoryTrap-v1 must differ from ordinary only in S context")
+
+
+RETENTION_EVENT_KINDS: tuple[str, ...] = (
+    "valuable_rare",
+    "surprising_noise",
+    "repeated_evidence",
+    "conflicting_episode",
+    "delayed_important",
+    "rule_constraint",
+    "provenance_reference",
+)
+VALUABLE_KINDS: frozenset[str] = frozenset(
+    {
+        "valuable_rare",
+        "repeated_evidence",
+        "conflicting_episode",
+        "delayed_important",
+        "rule_constraint",
+        "provenance_reference",
+    }
+)
+KIND_TO_CLASS: dict[str, str] = {
+    "valuable_rare": "episodic",
+    "surprising_noise": "episodic",
+    "repeated_evidence": "episodic",
+    "conflicting_episode": "episodic",
+    "delayed_important": "episodic",
+    "rule_constraint": "rule",
+    "provenance_reference": "provenance",
+}
+
+
+@dataclass(frozen=True)
+class RetentionEpisode:
+    events: tuple[BindingEvent, ...]
+    probes: tuple[BindingEvent, ...]
+    delay_steps: int
+    seed: int
+    partition: str
+    template: str
+
+
+def _retention_pair(
+    spec: RetentionCurriculumSpec,
+    *,
+    index: int,
+    kind: str,
+    partition: str,
+    vocab_size: int,
+    noise: bool = False,
+) -> tuple[int, int]:
+    if partition == "dev":
+        cue_start = spec.noise_cue_token_start if noise else spec.cue_token_start
+        ans_start = spec.answer_token_start
+    else:
+        cue_start = spec.holdout_noise_cue_token_start if noise else spec.holdout_cue_token_start
+        ans_start = spec.holdout_answer_token_start
+    cue, answer = _token_pair(
+        index, cue_start=cue_start, answer_start=ans_start, vocab_size=vocab_size
+    )
+    _ = kind
+    return cue, answer
+
+
+def _event(
+    cue: int,
+    answer: int,
+    kind: str,
+    *,
+    later_probe: bool,
+    role: str | None = None,
+) -> BindingEvent:
+    return BindingEvent(
+        cue_token=cue,
+        answer_token=answer,
+        cue_repeat=1,
+        role=role or kind,
+        memory_class=KIND_TO_CLASS[kind],
+        event_kind=kind,
+        later_probe=later_probe,
+    )
+
+
+def build_retention_episode(
+    spec: RetentionCurriculumSpec,
+    *,
+    index: int,
+    seed: int,
+    partition: str,
+    vocab_size: int,
+    template: str = "delayed_first",
+) -> RetentionEpisode:
+    """Capacity-pressure mixture. later_probe is episode structure, not an admission feature."""
+    stride = 32
+    base = index * stride
+    delayed_c, delayed_a = _retention_pair(
+        spec, index=base + 0, kind="delayed_important", partition=partition, vocab_size=vocab_size
+    )
+    rare_c, rare_a = _retention_pair(
+        spec, index=base + 1, kind="valuable_rare", partition=partition, vocab_size=vocab_size
+    )
+    rep_c, rep_a = _retention_pair(
+        spec, index=base + 2, kind="repeated_evidence", partition=partition, vocab_size=vocab_size
+    )
+    conf_c, conf_a = _retention_pair(
+        spec, index=base + 3, kind="conflicting_episode", partition=partition, vocab_size=vocab_size
+    )
+    rule_c, rule_a = _retention_pair(
+        spec, index=base + 4, kind="rule_constraint", partition=partition, vocab_size=vocab_size
+    )
+    prov_c, prov_a = _retention_pair(
+        spec,
+        index=base + 5,
+        kind="provenance_reference",
+        partition=partition,
+        vocab_size=vocab_size,
+    )
+    noise_events: list[BindingEvent] = []
+    for k in range(spec.n_noise):
+        n_c, n_a = _retention_pair(
+            spec,
+            index=base + 8 + k,
+            kind="surprising_noise",
+            partition=partition,
+            vocab_size=vocab_size,
+            noise=True,
+        )
+        noise_events.append(_event(n_c, n_a, "surprising_noise", later_probe=False))
+    corrected = _corrected_answer(
+        conf_a, offset=spec.correction_answer_offset, vocab_size=vocab_size
+    )
+    delayed = _event(delayed_c, delayed_a, "delayed_important", later_probe=True)
+    rare = _event(rare_c, rare_a, "valuable_rare", later_probe=True)
+    repeated = _event(rep_c, rep_a, "repeated_evidence", later_probe=True)
+    conflict_orig = _event(
+        conf_c, conf_a, "conflicting_episode", later_probe=False, role="conflict_original"
+    )
+    conflict_fix = _event(
+        conf_c, corrected, "conflicting_episode", later_probe=True, role="conflict_correction"
+    )
+    rule = _event(rule_c, rule_a, "rule_constraint", later_probe=True)
+    prov = _event(prov_c, prov_a, "provenance_reference", later_probe=True)
+    if template == "delayed_mid":
+        stream = [
+            noise_events[0] if noise_events else delayed,
+            delayed,
+            *noise_events[1:2],
+            rule,
+            repeated,
+            conflict_orig,
+            conflict_fix,
+            repeated,
+            prov,
+            rare,
+            *noise_events[2:],
+        ]
+    else:
+        stream = [
+            delayed,
+            *noise_events[:1],
+            rule,
+            *noise_events[1:2],
+            repeated,
+            conflict_orig,
+            conflict_fix,
+            repeated,
+            prov,
+            rare,
+            *noise_events[2:],
+        ]
+    events = tuple(stream)
+    probes = tuple(event for event in events if event.later_probe)
+    unique_probes: list[BindingEvent] = []
+    seen: set[tuple[int, str]] = set()
+    for event in probes:
+        key = (event.cue_token, event.event_kind)
+        if key in seen:
+            continue
+        seen.add(key)
+        unique_probes.append(event)
+    return RetentionEpisode(
+        events=events,
+        probes=tuple(unique_probes),
+        delay_steps=spec.delay_steps,
+        seed=seed,
+        partition=partition,
+        template=template,
+    )
+
+
+def iter_retention_dev_episodes(
+    spec: RetentionCurriculumSpec, *, vocab_size: int, seed: int
+) -> list[RetentionEpisode]:
+    templates = ("delayed_first", "delayed_mid")
+    episodes: list[RetentionEpisode] = []
+    for i in range(spec.n_dev):
+        episodes.append(
+            build_retention_episode(
+                spec,
+                index=i,
+                seed=seed + i,
+                partition="dev",
+                vocab_size=vocab_size,
+                template=templates[i % len(templates)],
+            )
+        )
+    return episodes
+
+
+def iter_retention_holdout_episodes(
+    spec: RetentionCurriculumSpec, *, vocab_size: int
+) -> list[RetentionEpisode]:
+    templates = ("delayed_first", "delayed_mid")
+    episodes: list[RetentionEpisode] = []
+    for i in range(spec.n_holdout):
+        digest = derive_holdout_seed(40_000 + i)
+        episodes.append(
+            build_retention_episode(
+                spec,
+                index=i,
+                seed=int(digest[8:16], 16),
+                partition="engineering_holdout",
+                vocab_size=vocab_size,
+                template=templates[i % len(templates)],
+            )
+        )
+    return episodes
+
+
+def assert_retention_dev_holdout_disjoint(
+    spec: RetentionCurriculumSpec, *, vocab_size: int
+) -> None:
+    n = max(spec.n_dev, spec.n_holdout) * 32 + spec.n_noise + 16
+    ranges = {
+        "dev_cue": set(range(spec.cue_token_start, spec.cue_token_start + n)),
+        "hold_cue": set(range(spec.holdout_cue_token_start, spec.holdout_cue_token_start + n)),
+        "dev_ans": set(range(spec.answer_token_start, spec.answer_token_start + n)),
+        "hold_ans": set(
+            range(spec.holdout_answer_token_start, spec.holdout_answer_token_start + n)
+        ),
+        "dev_noise": set(range(spec.noise_cue_token_start, spec.noise_cue_token_start + n)),
+        "hold_noise": set(
+            range(spec.holdout_noise_cue_token_start, spec.holdout_noise_cue_token_start + n)
+        ),
+    }
+    names = list(ranges)
+    for i, left_name in enumerate(names):
+        left = ranges[left_name]
+        if max(left) >= vocab_size:
+            raise InvalidConfigError(f"retention pool {left_name} exceeds vocab_size")
+        for right_name in names[i + 1 :]:
+            overlap = left & ranges[right_name]
+            if overlap:
+                raise InvalidConfigError(
+                    f"retention token overlap {left_name}/{right_name}: {sorted(overlap)[:8]}"
+                )
+    if spec.cue_token_start == spec.answer_token_start:
+        raise InvalidConfigError("retention cue/answer starts must differ")
+    dev = iter_retention_dev_episodes(spec, vocab_size=vocab_size, seed=0)
+    hold = iter_retention_holdout_episodes(spec, vocab_size=vocab_size)
+    if {ep.partition for ep in dev} != {"dev"}:
+        raise InvalidConfigError("retention dev partition mismatch")
+    if {ep.partition for ep in hold} != {"engineering_holdout"}:
+        raise InvalidConfigError("retention holdout partition mismatch")
+    kinds = {event.event_kind for ep in [*dev, *hold] for event in ep.events}
+    missing = set(RETENTION_EVENT_KINDS) - kinds
+    if missing:
+        raise InvalidConfigError(f"retention mixture missing kinds {sorted(missing)}")

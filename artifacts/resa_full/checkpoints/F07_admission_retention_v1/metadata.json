@@ -1,0 +1,9 @@
+{
+  "checkpoint_name": "F07_admission_retention_v1",
+  "inherited_from": "F06_fallback_E_Cpsi_S_v1",
+  "learned_earned": false,
+  "r_active": false,
+  "r_earned": false,
+  "selected_policy": "recency",
+  "work_package": "F07"
+}

@@ -143,6 +143,23 @@ def _cmd_train_s(args: argparse.Namespace) -> int:
     return 0 if summary["status"] == "PASS" else 1
 
 
+def _cmd_train_retention(args: argparse.Namespace) -> int:
+    from pom_resa_full.f07_runner import run_f07
+
+    summary = run_f07(config_path=Path(args.config), out_dir=Path(args.out), persist_ledger=True)
+    json.dump(
+        {
+            "ok": summary["status"] == "PASS",
+            "status": summary["status"],
+            "learned_earned": summary["learned_earned"],
+            "selected_policy": summary["selected_policy"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if summary["status"] == "PASS" else 1
+
+
 def _cmd_train_governance(args: argparse.Namespace) -> int:
     from pom_resa_full.f06_runner import run_f06
 
@@ -416,6 +433,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     train_g.add_argument("--out", default=str(artifacts_dir() / "F06"))
     train_g.set_defaults(func=_cmd_train_governance)
+
+    train_r = sub.add_parser(
+        "train-retention",
+        help="F07 train/eval admission and retention under capacity pressure",
+    )
+    train_r.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_retention.yaml"),
+    )
+    train_r.add_argument("--out", default=str(artifacts_dir() / "F07"))
+    train_r.set_defaults(func=_cmd_train_retention)
 
     correct_p = sub.add_parser(
         "correct-f03-handoff",

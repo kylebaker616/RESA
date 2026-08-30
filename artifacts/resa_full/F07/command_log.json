@@ -1,0 +1,27 @@
+{
+  "commands": [
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run ruff format --check .",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run mypy src",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run python -m pom_resa_full train-retention --config configs/resa_full/phase_retention.yaml --out artifacts/resa_full/F07",
+      "exit_code": 0,
+      "status": "PASS",
+      "learned_earned": false,
+      "selected_policy": "recency"
+    }
+  ]
+}

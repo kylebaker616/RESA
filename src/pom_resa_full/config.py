@@ -47,9 +47,8 @@ FEATURE_FLAG_NAMES: tuple[str, ...] = (
 # Implemented as live capability in a later work package. Enabling any of
 # these would silently no-op; refuse instead. F03 activates E + always-write.
 # F04 activates Cpsi (learned boundary consolidator). F05 activates S.
-# F06 activates the stateless trust/NULL gate.
+# F06 activates the stateless trust/NULL gate. F07 activates retention.
 UNIMPLEMENTED_ENABLE_FLAGS: tuple[str, ...] = (
-    "enable_retention",
     "enable_F",
     "enable_joint_arbitration",
 )
@@ -110,6 +109,8 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "governance_curriculum",
         "handoff",
         "f06_fallback_checkpoint",
+        "retention_operator",
+        "retention_curriculum",
     }
 )
 
@@ -229,6 +230,11 @@ ALLOWED_THRESHOLD_KEYS = frozenset(
         "suppress_use_rate_max",
         "ordinary_max_drop_vs_always_on",
         "composite_weights",
+        "pressure_min_utility",
+        "learned_min_lift_vs_best_simple",
+        "no_pressure_min_accuracy",
+        "max_identity_abs_corr",
+        "max_occupied_over_capacity",
     }
 )
 ALLOWED_GEOMETRY_KEYS = frozenset(
@@ -264,6 +270,7 @@ ALLOWED_TRAINING_KEYS = frozenset(
         "s_lr",
         "n_epochs",
         "r_lr",
+        "admission_lr",
     }
 )
 ALLOWED_CURRICULUM_KEYS = frozenset(
@@ -330,6 +337,30 @@ ALLOWED_HANDOFF_KEYS = frozenset(
         "selected_policy",
         "r_earned",
         "r_active",
+    }
+)
+ALLOWED_RETENTION_OPERATOR_KEYS = frozenset(
+    {
+        "kind",
+        "capacity_slots",
+        "hidden_dim",
+        "p_admit",
+        "l2_eps",
+    }
+)
+ALLOWED_RETENTION_CURRICULUM_KEYS = frozenset(
+    {
+        "n_dev",
+        "n_holdout",
+        "n_noise",
+        "delay_steps",
+        "cue_token_start",
+        "answer_token_start",
+        "holdout_cue_token_start",
+        "holdout_answer_token_start",
+        "noise_cue_token_start",
+        "holdout_noise_cue_token_start",
+        "correction_answer_offset",
     }
 )
 ALLOWED_CONTEXT_CURRICULUM_KEYS = frozenset(
@@ -580,6 +611,11 @@ class ThresholdSpec:
         "stale:0.15",
         "conflict:0.15",
     )
+    pressure_min_utility: float = 0.25
+    learned_min_lift_vs_best_simple: float = 0.05
+    no_pressure_min_accuracy: float = 0.95
+    max_identity_abs_corr: float = 0.95
+    max_occupied_over_capacity: int = 0
 
 
 @dataclass(frozen=True)
@@ -650,6 +686,7 @@ class TrainingSpec:
     s_lr: float = 1.0e-2
     n_epochs: int = 1
     r_lr: float = 1.0e-2
+    admission_lr: float = 1.0e-2
 
 
 @dataclass(frozen=True)
@@ -845,6 +882,56 @@ class F06FallbackConfig:
     phase: PhaseGConfig
     handoff: FallbackHandoffSpec
     fallback_checkpoint: str
+
+
+@dataclass(frozen=True)
+class RetentionOperatorSpec:
+    kind: str = "fifo"
+    capacity_slots: int = 4
+    hidden_dim: int = 32
+    p_admit: float = 0.5
+    l2_eps: float = 1.0e-12
+
+
+@dataclass(frozen=True)
+class RetentionCurriculumSpec:
+    n_dev: int = 8
+    n_holdout: int = 8
+    n_noise: int = 3
+    delay_steps: int = 2
+    cue_token_start: int = 22000
+    answer_token_start: int = 24000
+    holdout_cue_token_start: int = 26000
+    holdout_answer_token_start: int = 28000
+    noise_cue_token_start: int = 23000
+    holdout_noise_cue_token_start: int = 27000
+    correction_answer_offset: int = 16
+
+
+@dataclass(frozen=True)
+class PhaseRetentionConfig:
+    """F07 capacity-pressure pin. Inherits F06 fallback runtime, not learned R."""
+
+    chassis: ChassisConfig
+    oracle: OracleSpec
+    thresholds: ThresholdSpec
+    geometry: GeometrySpec
+    writer: WriterSpec
+    training: TrainingSpec
+    curriculum: CurriculumSpec
+    comparator: ComparatorSpec
+    direct_eopt: DirectEOptSpec
+    consolidator: ConsolidatorSpec
+    f04_checkpoint: str
+    f05_checkpoint: str
+    s_operator: SOperatorSpec
+    context_curriculum: ContextCurriculumSpec
+    governance_operator: GovernanceOperatorSpec
+    governance_curriculum: GovernanceCurriculumSpec
+    handoff: FallbackHandoffSpec
+    f06_fallback_checkpoint: str
+    retention_operator: RetentionOperatorSpec
+    retention_curriculum: RetentionCurriculumSpec
 
 
 def validate_flag_consistency(flags: FeatureFlags) -> None:
@@ -1168,6 +1255,24 @@ def parse_threshold_spec(raw: dict[str, Any]) -> ThresholdSpec:
             ),
             where="thresholds.composite_weights",
         ),
+        pressure_min_utility=_require_float(
+            raw.get("pressure_min_utility", 0.25), "pressure_min_utility"
+        ),
+        learned_min_lift_vs_best_simple=_require_float(
+            raw.get("learned_min_lift_vs_best_simple", 0.05),
+            "learned_min_lift_vs_best_simple",
+        ),
+        no_pressure_min_accuracy=_require_float(
+            raw.get("no_pressure_min_accuracy", 0.95), "no_pressure_min_accuracy"
+        ),
+        max_identity_abs_corr=_require_float(
+            raw.get("max_identity_abs_corr", 0.95), "max_identity_abs_corr"
+        ),
+        max_occupied_over_capacity=_require_int(
+            raw.get("max_occupied_over_capacity", 0),
+            "max_occupied_over_capacity",
+            min_value=0,
+        ),
     )
 
 
@@ -1246,6 +1351,10 @@ def parse_training_spec(raw: dict[str, Any]) -> TrainingSpec:
         s_lr=_require_float(raw.get("s_lr", raw.get("lr", 1.0e-2)), "training.s_lr"),
         n_epochs=_require_int(raw.get("n_epochs", 1), "training.n_epochs"),
         r_lr=_require_float(raw.get("r_lr", raw.get("lr", 1.0e-2)), "training.r_lr"),
+        admission_lr=_require_float(
+            raw.get("admission_lr", raw.get("r_lr", raw.get("lr", 1.0e-2))),
+            "training.admission_lr",
+        ),
     )
 
 
@@ -2054,11 +2163,154 @@ def load_f06_fallback_config(path: Path) -> F06FallbackConfig:
     )
 
 
+def parse_retention_operator_spec(raw: dict[str, Any]) -> RetentionOperatorSpec:
+    _reject_unknown(raw, ALLOWED_RETENTION_OPERATOR_KEYS, where="retention_operator")
+    kind = _require_str(raw.get("kind", "fifo"), "retention_operator.kind")
+    allowed = {"always_write", "fifo", "recency", "weakest", "random", "learned"}
+    if kind not in allowed:
+        raise InvalidConfigError(f"unknown retention_operator.kind {kind!r}")
+    return RetentionOperatorSpec(
+        kind=kind,
+        capacity_slots=_require_int(
+            raw.get("capacity_slots", 4), "retention_operator.capacity_slots"
+        ),
+        hidden_dim=_require_int(raw.get("hidden_dim", 32), "retention_operator.hidden_dim"),
+        p_admit=_require_float(raw.get("p_admit", 0.5), "retention_operator.p_admit"),
+        l2_eps=_require_float(raw.get("l2_eps", 1.0e-12), "retention_operator.l2_eps"),
+    )
+
+
+def parse_retention_curriculum_spec(raw: dict[str, Any]) -> RetentionCurriculumSpec:
+    _reject_unknown(raw, ALLOWED_RETENTION_CURRICULUM_KEYS, where="retention_curriculum")
+    return RetentionCurriculumSpec(
+        n_dev=_require_int(raw.get("n_dev", 8), "retention_curriculum.n_dev"),
+        n_holdout=_require_int(raw.get("n_holdout", 8), "retention_curriculum.n_holdout"),
+        n_noise=_require_int(raw.get("n_noise", 3), "retention_curriculum.n_noise"),
+        delay_steps=_require_int(
+            raw.get("delay_steps", 2), "retention_curriculum.delay_steps", min_value=0
+        ),
+        cue_token_start=_require_int(
+            raw.get("cue_token_start", 22000), "retention_curriculum.cue_token_start", min_value=0
+        ),
+        answer_token_start=_require_int(
+            raw.get("answer_token_start", 24000),
+            "retention_curriculum.answer_token_start",
+            min_value=0,
+        ),
+        holdout_cue_token_start=_require_int(
+            raw.get("holdout_cue_token_start", 26000),
+            "retention_curriculum.holdout_cue_token_start",
+            min_value=0,
+        ),
+        holdout_answer_token_start=_require_int(
+            raw.get("holdout_answer_token_start", 28000),
+            "retention_curriculum.holdout_answer_token_start",
+            min_value=0,
+        ),
+        noise_cue_token_start=_require_int(
+            raw.get("noise_cue_token_start", 23000),
+            "retention_curriculum.noise_cue_token_start",
+            min_value=0,
+        ),
+        holdout_noise_cue_token_start=_require_int(
+            raw.get("holdout_noise_cue_token_start", 27000),
+            "retention_curriculum.holdout_noise_cue_token_start",
+            min_value=0,
+        ),
+        correction_answer_offset=_require_int(
+            raw.get("correction_answer_offset", 16),
+            "retention_curriculum.correction_answer_offset",
+        ),
+    )
+
+
+def load_phase_retention_config(path: Path) -> PhaseRetentionConfig:
+    loaded, chassis = _load_shared_phase_mapping(path)
+    if chassis.work_package != "F07":
+        raise InvalidConfigError("phase_retention work_package must be F07")
+    if not chassis.flags.enable_E:
+        raise InvalidConfigError("phase_retention requires enable_E")
+    if not chassis.flags.enable_Cpsi:
+        raise InvalidConfigError("phase_retention preserves earned Cpsi; enable_Cpsi must be true")
+    if not chassis.flags.enable_S:
+        raise InvalidConfigError("phase_retention requires qualified S; enable_S must be true")
+    if chassis.flags.enable_F:
+        raise InvalidConfigError("phase_retention forces F OFF")
+    if not chassis.flags.enable_admission:
+        raise InvalidConfigError("phase_retention requires enable_admission")
+    if not chassis.flags.enable_retention:
+        raise InvalidConfigError("phase_retention requires enable_retention")
+    if chassis.flags.enable_trust_gate:
+        raise InvalidConfigError(
+            "phase_retention inherits F06 fallback; enable_trust_gate must be false"
+        )
+    if chassis.flags.enable_context_gate:
+        raise InvalidConfigError("phase_retention keeps enable_context_gate false")
+    if chassis.flags.enable_joint_arbitration:
+        raise InvalidConfigError("phase_retention does not activate joint arbitration")
+    if not chassis.flags.freeze_S:
+        raise InvalidConfigError("phase_retention freezes qualified S; freeze_S must be true")
+    if chassis.flags.freeze_E_writes:
+        raise InvalidConfigError("phase_retention requires episode writes; freeze_E_writes false")
+    if chassis.reader.interface != "gated_residual":
+        raise InvalidConfigError("phase_retention reader is frozen as gated_residual")
+    if chassis.reader.address_mode != "cosine_top1_v1":
+        raise InvalidConfigError("phase_retention address_mode is frozen as cosine_top1_v1")
+    if chassis.reader.p_sep_enabled:
+        raise InvalidConfigError("phase_retention does not authorize P_sep")
+    handoff_raw = loaded.get("handoff", {})
+    if not isinstance(handoff_raw, dict):
+        raise InvalidConfigError("handoff must be a mapping")
+    handoff = parse_fallback_handoff_spec(handoff_raw)
+    ckpt = loaded.get(
+        "f06_fallback_checkpoint",
+        "artifacts/resa_full/checkpoints/F06_fallback_E_Cpsi_S_v1",
+    )
+    if not isinstance(ckpt, str) or not ckpt:
+        raise InvalidConfigError("f06_fallback_checkpoint must be a non-empty string")
+    ret_op_raw = loaded.get("retention_operator", {})
+    ret_cur_raw = loaded.get("retention_curriculum", {})
+    if not isinstance(ret_op_raw, dict):
+        raise InvalidConfigError("retention_operator must be a mapping")
+    if not isinstance(ret_cur_raw, dict):
+        raise InvalidConfigError("retention_curriculum must be a mapping")
+    phase = _assemble_phase_g_config(loaded, chassis)
+    ret_op = parse_retention_operator_spec(ret_op_raw)
+    if ret_op.capacity_slots > chassis.episodic.n_slots:
+        raise InvalidConfigError("capacity_slots must be <= episodic.n_slots")
+    if ret_op.p_admit > 1.0:
+        raise InvalidConfigError("retention_operator.p_admit must be <= 1")
+    return PhaseRetentionConfig(
+        chassis=phase.chassis,
+        oracle=phase.oracle,
+        thresholds=phase.thresholds,
+        geometry=phase.geometry,
+        writer=phase.writer,
+        training=phase.training,
+        curriculum=phase.curriculum,
+        comparator=phase.comparator,
+        direct_eopt=phase.direct_eopt,
+        consolidator=phase.consolidator,
+        f04_checkpoint=phase.f04_checkpoint,
+        f05_checkpoint=phase.f05_checkpoint,
+        s_operator=phase.s_operator,
+        context_curriculum=phase.context_curriculum,
+        governance_operator=phase.governance_operator,
+        governance_curriculum=phase.governance_curriculum,
+        handoff=handoff,
+        f06_fallback_checkpoint=ckpt,
+        retention_operator=ret_op,
+        retention_curriculum=parse_retention_curriculum_spec(ret_cur_raw),
+    )
+
+
 def load_work_config(path: Path) -> ChassisConfig:
     """Load chassis, frozen-reader, phase_e, phase_c, phase_s, or phase_governance YAML."""
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
         raise InvalidConfigError(f"expected mapping in {path}")
+    if loaded.get("work_package") == "F07" or "retention_operator" in loaded:
+        return load_phase_retention_config(path).chassis
     handoff_raw = loaded.get("handoff")
     if isinstance(handoff_raw, dict) and handoff_raw.get("kind") == "f06_fallback":
         return load_f06_fallback_config(path).phase.chassis

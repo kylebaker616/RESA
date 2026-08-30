@@ -1,0 +1,62 @@
+{
+  "files": [
+    {
+      "bytes": 3861,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F07/retention_curves.csv",
+      "sha256": "e9a75535667efcebfbda145741bf3e06022687b2747784d061ca794efe3e422a"
+    },
+    {
+      "bytes": 57667,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F07/write_rate.csv",
+      "sha256": "f40f8153e54225b9bdac9e48e67c37e47ef34084a2597561379c7c29f155387a"
+    },
+    {
+      "bytes": 8086,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F07/baselines.csv",
+      "sha256": "90f0f925b110b1ca856560ff1e079e9c51d29bf68e00102966bb9d55d0a36063"
+    },
+    {
+      "bytes": 643,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F07/training_curves.json",
+      "sha256": "505dd336643ee8f3b37e9fd968818dcec77b435a44bd2dfe0655afb5c6eda797"
+    },
+    {
+      "bytes": 6393,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F07/summary.json",
+      "sha256": "bf8a191a423d31b82c68cb3500050318a2a2d35ca17d30a55deef1eb35c75b11"
+    },
+    {
+      "bytes": 184,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F07/quality_gates.txt",
+      "sha256": "c9b9ed50771f0a88b3ec935eb70ba915fee7e7fbe6d9db8e16c8cb919a8bab95"
+    },
+    {
+      "bytes": 591,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F07/command_log.json",
+      "sha256": "d1a52df3a99d1e2a922ef0f3a3c759ea9950e6dba72a79569ed9e3b56a294536"
+    },
+    {
+      "bytes": 2084,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F07/admission_learned.safetensors",
+      "sha256": "a4c56b646e10471dda36f7edd9aaab5229e50fe3f48880d7743216d9d01f4335"
+    },
+    {
+      "bytes": 668,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F07/retention_learned.safetensors",
+      "sha256": "9e875d203958883fe2cab74f5a27676f2c3c0a77f8015f144c9a66db05e30199"
+    }
+  ],
+  "learned_earned": false,
+  "selected_policy": "recency",
+  "status": "PASS",
+  "work_package": "F07"
+}

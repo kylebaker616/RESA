@@ -114,6 +114,11 @@ def test_enable_s_allowed_with_e() -> None:
     assert flags.enable_E is True
 
 
+def test_enable_retention_allowed_with_e() -> None:
+    flags = parse_flags(_flags(enable_E=True, enable_admission=True, enable_retention=True))
+    assert flags.enable_retention is True
+
+
 def test_enable_trust_gate_allowed_with_e() -> None:
     flags = parse_flags(_flags(enable_E=True, enable_admission=True, enable_trust_gate=True))
     assert flags.enable_trust_gate is True
