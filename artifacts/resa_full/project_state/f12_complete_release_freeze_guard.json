@@ -1,0 +1,12 @@
+{
+  "F12_complete_release_freeze_allowed": false,
+  "blocked_while_unresolved": [
+    "selective_memory_use_governance",
+    "history_conditioned_acquisition"
+  ],
+  "do_not_silently_substitute_partial_packaging_for_complete_v1": true,
+  "g01_does_not_authorize_f12": true,
+  "partial_architecture_packaging_requires_separate_authorization": true,
+  "status": "blocked",
+  "this_correction_does_not_implement_f12": true
+}

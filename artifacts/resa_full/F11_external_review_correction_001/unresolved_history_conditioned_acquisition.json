@@ -1,0 +1,22 @@
+{
+  "capability": "history_conditioned_acquisition",
+  "correct_interpretation": "inherited E state causally alters present retrieval after hard reset, but the current explicit-answer write path does not demonstrate that inherited organization changes how the same new event C is persistently encoded.",
+  "deferred_until_after_governance_requalification": true,
+  "do_not_fold_into_g01": true,
+  "evidence": {
+    "c_alone_sufficient": 0.875,
+    "c_persistence_mediation_is_not_hx_c": true,
+    "explicit_answer_e_write_history_independent": true,
+    "hx_c_interaction": 0.0,
+    "mean_delta_a": 0.875,
+    "mean_delta_b": 0.875,
+    "originating_f11_implementation_commit": "ba94aaddebdbd681b7dca2d628ee7b6157ed40b7",
+    "originating_f11_report_commit": "ff1034bef4acec677d66e8bd83ae9215bfd43362"
+  },
+  "not_a_failure_of_ordinary_e_memory": true,
+  "ordinary_memory": "SUCCESS",
+  "release_candidate_blocker": false,
+  "requires_separately_registered_architecture": true,
+  "status": "unresolved",
+  "stronger_path_dependent_memory_blocker": true
+}

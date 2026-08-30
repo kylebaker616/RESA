@@ -1,7 +1,7 @@
 {
   "active_hard_ceiling_usd": 200.0,
   "cumulative_accelerator_hours": 0.9797269014640478,
-  "cumulative_rental_usd": 14.85,
+  "cumulative_rental_usd": 15.6,
   "entries": [
     {
       "accelerator_hours": 6.84085646773585e-05,
@@ -585,14 +585,33 @@
       "stage_d_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "F11"
+    },
+    {
+      "accelerator_hours": 0.0,
+      "charged_usd": 0.75,
+      "charged_usd_status": "final",
+      "description": "RunPod Pod allocation spend already observed by the user before F11 execution = $15.60 cumulative (ledger/report still used $14.85; delta +$0.75). entry_kind=accounting_reconciliation; accelerator_hours=0. This $0.75 is the already-observed pre-F11 allocation interval. It is not assigned to F10 or F11 scientific execution and is not apportioned across individual experiments. F11 scientific 0.027493 h occurred after the $15.60 observation and remains pending_user_observed_billing. $200 hard stop unchanged.",
+      "entry_kind": "accounting_reconciliation",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 0,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-30T15:21:50.426408+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "stage_d_authorization": true,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "F11"
     }
   ],
   "failed_run_usd": 0.0,
   "hard_stop_authorized": false,
-  "remaining_stage_b_usd": 45.15,
-  "remaining_stage_d_usd": 135.15,
-  "remaining_to_hard_stop_usd": 185.15,
-  "remaining_to_review_usd": 85.15,
+  "remaining_stage_b_usd": 44.4,
+  "remaining_stage_d_usd": 134.4,
+  "remaining_to_hard_stop_usd": 184.4,
+  "remaining_to_review_usd": 84.4,
   "review_authorized": false,
   "review_ceiling_usd": 100.0,
   "stage_a_ceiling_usd": 25.0,

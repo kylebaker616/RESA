@@ -1,0 +1,39 @@
+{
+  "cannot_be_waived_by": [
+    "success of E",
+    "success of S",
+    "success of Cpsi",
+    "success of admission",
+    "success of retention",
+    "success of F"
+  ],
+  "capability": "selective_memory_use_governance",
+  "capability_based_not_module_name": true,
+  "current_failed_mechanism": "F06 stateless_trust_v1",
+  "deferred_not_waived": true,
+  "do_not_predetermine_f09_architecture": true,
+  "engineering_continuation": "allowed",
+  "f09_source_set_may_become": [
+    "NONE",
+    "E",
+    "F",
+    "BOTH"
+  ],
+  "fallback": "always_use_e",
+  "hard_release_condition": "A full RESA-Full release candidate must not claim complete functional memory if selective memory-use governance remains unresolved.",
+  "if_f09_fails": "remains open into F10 diagnosis",
+  "if_unresolved_at_release_candidate": "report as a PARTIAL memory architecture rather than a complete one",
+  "originating_f06_implementation_commit": "7262d75b1fd236f5a21bb92946c62563e62d2b77",
+  "originating_f06_report_commit": "6348ee88167650656bb2976bb9fa083c0a857aab",
+  "release_candidate_blocker": true,
+  "required_registered_test": [
+    "ordinary useful memories remain useful",
+    "irrelevant/stale/trap/conflicting memory harm is materially reduced",
+    "NULL/no-memory is selected when appropriate",
+    "policy does not collapse always-on",
+    "policy does not collapse always-off",
+    "causal force-memory / force-no-memory controls remain valid"
+  ],
+  "revisit_required_by": "P-F09",
+  "status": "unresolved"
+}

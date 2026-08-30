@@ -1,0 +1,14 @@
+{
+  "artifacts/resa_full/F11/acquisition_interaction.csv": "85b243a44c50029b5274af55c12679272b136324536c246680063b4bf2f35167",
+  "artifacts/resa_full/F11/donor_matrix.csv": "8fa5e36d7ef154ebe862a59783807821215ae9d95a0964759a3dcd9c83e5eb6e",
+  "artifacts/resa_full/F11/hard_reset_snapshot/state.json": "34a19234432f7a6587c28db06e236f48c4de4425f1ac9f99b0311c81681c5543",
+  "artifacts/resa_full/F11/hard_reset_worker/worker_result.json": "efbf2dca4af38292a6433b4b1638d1629cc22d02736cb6867e9efd53857a4863",
+  "artifacts/resa_full/F11/manifest.json": "13a82042362d06fe48d0aa5c7bc1f1177a58732394b40ce4ce867f67bc67738e",
+  "artifacts/resa_full/F11/mediation_controls.csv": "daf15153fdd92bbc81cb02d8b520f4dc2b9172743aa86ee5418d6c29df2ad7d1",
+  "artifacts/resa_full/F11/quality_gates.txt": "3dc47e5afce95af953dbfaad7011092f63f0560d31e27d61a326ce520839b124",
+  "artifacts/resa_full/F11/registration.json": "4be3ace0e321a67869c44b4b584ac2c89fd914ed88d87bfdccb6a8cd985176f5",
+  "artifacts/resa_full/F11/summary.json": "4f55a5065910af41bf720fce5ff72cb9404516f62246f35488adcb9b8d96a6ee",
+  "configs/resa_full/phase_causal.yaml": "7449052a8bd28cdc691f23dc717382f030a8a8ef84b435db727f74bbbe89b276",
+  "docs/evidence/resa_full/F11_causal_note.md": "4f3377f3305e6d48060fa21908e7aa37b09c341ce4cff18a5dcc926cb7415158",
+  "docs/progress/resa_full/p_f11_report.md": "5266971fe0ea7406cb98f3a35455f1e2785ed33cc446cec006df30540c35a186"
+}

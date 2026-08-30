@@ -1,0 +1,157 @@
+{
+  "billing": {
+    "accelerator_hours": 0.0,
+    "accelerator_hours_delta": 0.0,
+    "active_hard_ceiling_usd": 200.0,
+    "already_applied": false,
+    "charged_usd": 0.75,
+    "cumulative_accelerator_hours": 0.9797269014640478,
+    "cumulative_rental_usd_after": 15.6,
+    "cumulative_rental_usd_before": 14.85,
+    "entry_kind": "accounting_reconciliation",
+    "f11_scientific_charged_usd_status": "pending_user_observed_billing",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "not_assigned_to_f10_or_f11_scientific": true,
+    "provider": "RunPod",
+    "quoted_usd_per_hour": 0.74,
+    "reconciliation_delta_usd": 0.75,
+    "remaining_to_hard_stop_usd": 184.4,
+    "user_observed_cumulative_rental_usd": 15.6
+  },
+  "complete_functional_memory_release_candidate": false,
+  "do_not_implement": [
+    "G01",
+    "P-F12"
+  ],
+  "donor_causal_e": "PASS",
+  "donor_causal_s_f11_panel": "FAIL",
+  "evidence_class": "governance/provenance",
+  "f06_governance_blocker_sha256": "e7606cdb85cc78a791ce62820a5bbaa3ac7968f07ac4bcfc178cbb257f4463cb",
+  "f11_rerun": false,
+  "f11_status": "PARTIAL",
+  "f12_complete_release_freeze_guard": {
+    "F12_complete_release_freeze_allowed": false,
+    "blocked_while_unresolved": [
+      "selective_memory_use_governance",
+      "history_conditioned_acquisition"
+    ],
+    "do_not_silently_substitute_partial_packaging_for_complete_v1": true,
+    "g01_does_not_authorize_f12": true,
+    "partial_architecture_packaging_requires_separate_authorization": true,
+    "status": "blocked",
+    "this_correction_does_not_implement_f12": true
+  },
+  "f12_implemented": false,
+  "g01_authorization": {
+    "after": "F11",
+    "architecture_must_be_sealed_before_promoted_holdout": true,
+    "authorized": true,
+    "before": "F12",
+    "canonical_confirmatory_fixtures_forbidden": true,
+    "decision_id": "DR-2026-08-30-RESA-FULL-005",
+    "does_not_authorize_f12": true,
+    "does_not_fold_in_acquisition": true,
+    "does_not_resolve_governance_blocker": true,
+    "forbidden_promoted_holdout_seed_namespace_offsets": [
+      30000,
+      50000,
+      51000,
+      52000
+    ],
+    "forbidden_promoted_holdout_sources": [
+      "F06",
+      "F09",
+      "F10"
+    ],
+    "implemented": false,
+    "keep": {
+      "P_sep": false,
+      "backbone_frozen": true,
+      "enable_F": false,
+      "learned_f07_admission_retention": false,
+      "s_to_e_addressing": false
+    },
+    "numeric_thresholds_not_set_in_this_correction": true,
+    "reserved_dev_seed_namespace_offset": 60000,
+    "reserved_holdout_seed_namespace_offset": 61000,
+    "roadmap_f00_f13_unmodified": true,
+    "status": "unresolved",
+    "subtrack": "G01",
+    "title": "Selective Memory-Use Governance Repair"
+  },
+  "g01_decision_id": "DR-2026-08-30-RESA-FULL-005",
+  "g01_decision_sha256": "020187182c0e3f3e58a5de3e1efa21ddc09dbd6b1cabef87be35a841fe460853",
+  "g01_trained": false,
+  "historical_f11_hashes": {
+    "artifacts/resa_full/F11/acquisition_interaction.csv": "85b243a44c50029b5274af55c12679272b136324536c246680063b4bf2f35167",
+    "artifacts/resa_full/F11/donor_matrix.csv": "8fa5e36d7ef154ebe862a59783807821215ae9d95a0964759a3dcd9c83e5eb6e",
+    "artifacts/resa_full/F11/hard_reset_snapshot/state.json": "34a19234432f7a6587c28db06e236f48c4de4425f1ac9f99b0311c81681c5543",
+    "artifacts/resa_full/F11/hard_reset_worker/worker_result.json": "efbf2dca4af38292a6433b4b1638d1629cc22d02736cb6867e9efd53857a4863",
+    "artifacts/resa_full/F11/manifest.json": "13a82042362d06fe48d0aa5c7bc1f1177a58732394b40ce4ce867f67bc67738e",
+    "artifacts/resa_full/F11/mediation_controls.csv": "daf15153fdd92bbc81cb02d8b520f4dc2b9172743aa86ee5418d6c29df2ad7d1",
+    "artifacts/resa_full/F11/quality_gates.txt": "3dc47e5afce95af953dbfaad7011092f63f0560d31e27d61a326ce520839b124",
+    "artifacts/resa_full/F11/registration.json": "4be3ace0e321a67869c44b4b584ac2c89fd914ed88d87bfdccb6a8cd985176f5",
+    "artifacts/resa_full/F11/summary.json": "4f55a5065910af41bf720fce5ff72cb9404516f62246f35488adcb9b8d96a6ee",
+    "configs/resa_full/phase_causal.yaml": "7449052a8bd28cdc691f23dc717382f030a8a8ef84b435db727f74bbbe89b276",
+    "docs/evidence/resa_full/F11_causal_note.md": "4f3377f3305e6d48060fa21908e7aa37b09c341ce4cff18a5dcc926cb7415158",
+    "docs/progress/resa_full/p_f11_report.md": "5266971fe0ea7406cb98f3a35455f1e2785ed33cc446cec006df30540c35a186"
+  },
+  "historical_f11_implementation_commit": "ba94aaddebdbd681b7dca2d628ee7b6157ed40b7",
+  "historical_f11_report_commit": "ff1034bef4acec677d66e8bd83ae9215bfd43362",
+  "historical_f11_report_sha256": "5266971fe0ea7406cb98f3a35455f1e2785ed33cc446cec006df30540c35a186",
+  "history_conditioned_acquisition": "FAIL",
+  "ordinary_memory": "SUCCESS",
+  "scientific_metrics_unchanged": true,
+  "selective_memory_use_governance": {
+    "capability": "selective_memory_use_governance",
+    "do_not_activate_failed_f06_or_f09_weights": true,
+    "failed_mechanisms": [
+      "F06 stateless_trust_v1",
+      "F09 selective_use_v1"
+    ],
+    "fallback": "always_use_e",
+    "historical_f06_c01_sha256": "e7606cdb85cc78a791ce62820a5bbaa3ac7968f07ac4bcfc178cbb257f4463cb",
+    "historical_f06_c01_unchanged": true,
+    "prior_evidence": {
+      "f06_learned_policy": "collapsed always-NONE",
+      "f09_force_content_ok": {
+        "conflict": 1.0,
+        "irrelevant": 0.0,
+        "mixed_use": 0.6,
+        "ordinary": 1.0,
+        "stale": 0.0,
+        "trap": 1.0
+      },
+      "f09_selective_use_v1": "collapsed always-NONE",
+      "narrow_interpretation": "prior failures suggest generic memory trust/usefulness may combine separable decision factors; this does not prove a final architecture."
+    },
+    "release_candidate_blocker": true,
+    "repair_authorized_not_implemented": true,
+    "repair_subtrack": "G01",
+    "status": "unresolved"
+  },
+  "status": "APPLIED",
+  "unresolved_history_conditioned_acquisition": {
+    "capability": "history_conditioned_acquisition",
+    "correct_interpretation": "inherited E state causally alters present retrieval after hard reset, but the current explicit-answer write path does not demonstrate that inherited organization changes how the same new event C is persistently encoded.",
+    "deferred_until_after_governance_requalification": true,
+    "do_not_fold_into_g01": true,
+    "evidence": {
+      "c_alone_sufficient": 0.875,
+      "c_persistence_mediation_is_not_hx_c": true,
+      "explicit_answer_e_write_history_independent": true,
+      "hx_c_interaction": 0.0,
+      "mean_delta_a": 0.875,
+      "mean_delta_b": 0.875,
+      "originating_f11_implementation_commit": "ba94aaddebdbd681b7dca2d628ee7b6157ed40b7",
+      "originating_f11_report_commit": "ff1034bef4acec677d66e8bd83ae9215bfd43362"
+    },
+    "not_a_failure_of_ordinary_e_memory": true,
+    "ordinary_memory": "SUCCESS",
+    "release_candidate_blocker": false,
+    "requires_separately_registered_architecture": true,
+    "status": "unresolved",
+    "stronger_path_dependent_memory_blocker": true
+  },
+  "work_package": "F11-C01"
+}

@@ -1,0 +1,28 @@
+{
+  "capability": "selective_memory_use_governance",
+  "do_not_activate_failed_f06_or_f09_weights": true,
+  "failed_mechanisms": [
+    "F06 stateless_trust_v1",
+    "F09 selective_use_v1"
+  ],
+  "fallback": "always_use_e",
+  "historical_f06_c01_sha256": "e7606cdb85cc78a791ce62820a5bbaa3ac7968f07ac4bcfc178cbb257f4463cb",
+  "historical_f06_c01_unchanged": true,
+  "prior_evidence": {
+    "f06_learned_policy": "collapsed always-NONE",
+    "f09_force_content_ok": {
+      "conflict": 1.0,
+      "irrelevant": 0.0,
+      "mixed_use": 0.6,
+      "ordinary": 1.0,
+      "stale": 0.0,
+      "trap": 1.0
+    },
+    "f09_selective_use_v1": "collapsed always-NONE",
+    "narrow_interpretation": "prior failures suggest generic memory trust/usefulness may combine separable decision factors; this does not prove a final architecture."
+  },
+  "release_candidate_blocker": true,
+  "repair_authorized_not_implemented": true,
+  "repair_subtrack": "G01",
+  "status": "unresolved"
+}

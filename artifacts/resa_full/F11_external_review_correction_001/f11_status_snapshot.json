@@ -1,0 +1,19 @@
+{
+  "c_alone_sufficient": 0.875,
+  "complete_functional_memory_release_candidate": false,
+  "donor_causal_e": "PASS",
+  "donor_causal_s_f11_panel": "FAIL",
+  "f11_implementation_evaluation": "PASS",
+  "f11_status": "PARTIAL",
+  "historical_implementation_commit": "ba94aaddebdbd681b7dca2d628ee7b6157ed40b7",
+  "historical_report_commit": "ff1034bef4acec677d66e8bd83ae9215bfd43362",
+  "history_conditioned_acquisition": "FAIL",
+  "hx_c_interaction": 0.0,
+  "mean_delta_a": 0.875,
+  "mean_delta_b": 0.875,
+  "ordinary_memory": "SUCCESS",
+  "scientific_metrics_unchanged": true,
+  "selective_memory_use_governance": "UNRESOLVED",
+  "stale_report_billing_usd": 14.85,
+  "summary_cumulative_rental_usd_historical": 14.85
+}

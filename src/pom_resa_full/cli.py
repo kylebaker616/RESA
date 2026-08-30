@@ -323,6 +323,15 @@ def _cmd_correct_f08_handoff(args: argparse.Namespace) -> int:
     return 0 if summary["status"] == "APPLIED" else 1
 
 
+def _cmd_correct_f11_review(args: argparse.Namespace) -> int:
+    from pom_resa_full.f11_correction import run_f11_external_review_correction
+
+    summary = run_f11_external_review_correction(persist_ledger=not args.no_ledger)
+    json.dump({"ok": summary["status"] == "APPLIED", "status": summary["status"]}, sys.stdout)
+    sys.stdout.write("\n")
+    return 0 if summary["status"] == "APPLIED" else 1
+
+
 def _cmd_f04_handoff_worker(args: argparse.Namespace) -> int:
     from pom_resa_full.f04_correction import handoff_worker_main
 
@@ -629,6 +638,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     correct_f08.add_argument("--no-ledger", action="store_true")
     correct_f08.set_defaults(func=_cmd_correct_f08_handoff)
+
+    correct_f11 = sub.add_parser(
+        "correct-f11-review",
+        help="F11 external-review correction (accounting + G01 authorization; no F12)",
+    )
+    correct_f11.add_argument("--no-ledger", action="store_true")
+    correct_f11.set_defaults(func=_cmd_correct_f11_review)
 
     handoff_w = sub.add_parser(
         "f03-handoff-worker",

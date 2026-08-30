@@ -1,0 +1,37 @@
+{
+  "after": "F11",
+  "architecture_must_be_sealed_before_promoted_holdout": true,
+  "authorized": true,
+  "before": "F12",
+  "canonical_confirmatory_fixtures_forbidden": true,
+  "decision_id": "DR-2026-08-30-RESA-FULL-005",
+  "does_not_authorize_f12": true,
+  "does_not_fold_in_acquisition": true,
+  "does_not_resolve_governance_blocker": true,
+  "forbidden_promoted_holdout_seed_namespace_offsets": [
+    30000,
+    50000,
+    51000,
+    52000
+  ],
+  "forbidden_promoted_holdout_sources": [
+    "F06",
+    "F09",
+    "F10"
+  ],
+  "implemented": false,
+  "keep": {
+    "P_sep": false,
+    "backbone_frozen": true,
+    "enable_F": false,
+    "learned_f07_admission_retention": false,
+    "s_to_e_addressing": false
+  },
+  "numeric_thresholds_not_set_in_this_correction": true,
+  "reserved_dev_seed_namespace_offset": 60000,
+  "reserved_holdout_seed_namespace_offset": 61000,
+  "roadmap_f00_f13_unmodified": true,
+  "status": "unresolved",
+  "subtrack": "G01",
+  "title": "Selective Memory-Use Governance Repair"
+}
