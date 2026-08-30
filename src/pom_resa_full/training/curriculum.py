@@ -9,6 +9,7 @@ import torch
 from pom_resa_full.config import (
     ContextCurriculumSpec,
     CurriculumSpec,
+    FCurriculumSpec,
     GovernanceCurriculumSpec,
     RetentionCurriculumSpec,
 )
@@ -1154,3 +1155,161 @@ def assert_retention_dev_holdout_disjoint(
     missing = set(RETENTION_EVENT_KINDS) - kinds
     if missing:
         raise InvalidConfigError(f"retention mixture missing kinds {sorted(missing)}")
+
+
+@dataclass(frozen=True)
+class FastOneshotEpisode:
+    bindings: tuple[BindingEvent, ...]
+    partition: str
+    seed: int
+    load: int
+
+
+@dataclass(frozen=True)
+class FastDiffuseEpisode:
+    tokens: tuple[int, ...]
+    probes: tuple[int, ...]
+    partition: str
+    seed: int
+
+
+def iter_f_oneshot_episodes(
+    spec: FCurriculumSpec,
+    *,
+    vocab_size: int,
+    partition: str,
+    loads: tuple[int, ...] | None = None,
+) -> list[FastOneshotEpisode]:
+    cue_start = spec.cue_token_start if partition == "dev" else spec.holdout_cue_token_start
+    answer_start = (
+        spec.answer_token_start if partition == "dev" else spec.holdout_answer_token_start
+    )
+    chosen = loads if loads is not None else spec.oneshot_loads
+    episodes: list[FastOneshotEpisode] = []
+    offset = 0
+    for load in chosen:
+        for i in range(spec.n_oneshot):
+            bindings = make_bindings(
+                load,
+                cue_start=cue_start,
+                answer_start=answer_start,
+                vocab_size=vocab_size,
+                offset=offset,
+            )
+            offset += load
+            episodes.append(
+                FastOneshotEpisode(
+                    bindings=bindings,
+                    partition=partition,
+                    seed=i,
+                    load=load,
+                )
+            )
+    return episodes
+
+
+def iter_f_diffuse_episodes(
+    spec: FCurriculumSpec, *, vocab_size: int, partition: str
+) -> list[FastDiffuseEpisode]:
+    start = spec.filler_token_start if partition == "dev" else spec.holdout_filler_token_start
+    episodes: list[FastDiffuseEpisode] = []
+    n_probe = min(8, spec.diffuse_len)
+    for i in range(spec.n_diffuse):
+        tokens = []
+        for j in range(spec.diffuse_len):
+            tok = start + i * spec.diffuse_len + j
+            if tok >= vocab_size:
+                raise InvalidConfigError(f"F diffuse token {tok} exceeds vocab_size {vocab_size}")
+            tokens.append(tok)
+        probes = tuple(tokens[:n_probe])
+        episodes.append(
+            FastDiffuseEpisode(tokens=tuple(tokens), probes=probes, partition=partition, seed=i)
+        )
+    return episodes
+
+
+def iter_f_donor_pairs(
+    spec: FCurriculumSpec, *, vocab_size: int, partition: str
+) -> list[tuple[FastOneshotEpisode, FastOneshotEpisode]]:
+    cue_start = spec.cue_token_start if partition == "dev" else spec.holdout_cue_token_start
+    answer_start = (
+        spec.answer_token_start if partition == "dev" else spec.holdout_answer_token_start
+    )
+    pairs: list[tuple[FastOneshotEpisode, FastOneshotEpisode]] = []
+    base = spec.n_oneshot * sum(spec.oneshot_loads) + spec.diffuse_len * spec.n_diffuse
+    for i in range(spec.n_donor):
+        left = make_bindings(
+            1,
+            cue_start=cue_start,
+            answer_start=answer_start,
+            vocab_size=vocab_size,
+            offset=base + 2 * i,
+        )
+        right = make_bindings(
+            1,
+            cue_start=cue_start,
+            answer_start=answer_start,
+            vocab_size=vocab_size,
+            offset=base + 2 * i + 1,
+        )
+        pairs.append(
+            (
+                FastOneshotEpisode(bindings=left, partition=partition, seed=i, load=1),
+                FastOneshotEpisode(bindings=right, partition=partition, seed=i, load=1),
+            )
+        )
+    return pairs
+
+
+def _f_partition_tokens(
+    spec: FCurriculumSpec, *, vocab_size: int, partition: str
+) -> dict[str, set[int]]:
+    cues: set[int] = set()
+    answers: set[int] = set()
+    fillers: set[int] = set()
+    for oneshot in iter_f_oneshot_episodes(spec, vocab_size=vocab_size, partition=partition):
+        for binding in oneshot.bindings:
+            cues.add(binding.cue_token)
+            answers.add(binding.answer_token)
+    for diffuse in iter_f_diffuse_episodes(spec, vocab_size=vocab_size, partition=partition):
+        fillers.update(diffuse.tokens)
+    for left, right in iter_f_donor_pairs(spec, vocab_size=vocab_size, partition=partition):
+        for donor in (left, right):
+            for binding in donor.bindings:
+                cues.add(binding.cue_token)
+                answers.add(binding.answer_token)
+    reuse = iter_f_oneshot_episodes(
+        spec,
+        vocab_size=vocab_size,
+        partition=partition,
+        loads=(spec.n_reuse_bindings,),
+    )
+    for oneshot in reuse:
+        for binding in oneshot.bindings:
+            cues.add(binding.cue_token)
+            answers.add(binding.answer_token)
+    return {"cue": cues, "answer": answers, "filler": fillers}
+
+
+def assert_f_dev_holdout_disjoint(spec: FCurriculumSpec, *, vocab_size: int) -> None:
+    buckets: dict[str, set[int]] = {}
+    for partition, prefix in (("dev", "dev"), ("engineering_holdout", "hold")):
+        tokens = _f_partition_tokens(spec, vocab_size=vocab_size, partition=partition)
+        for kind, values in tokens.items():
+            buckets[f"{prefix}_{kind}"] = values
+            over = {tok for tok in values if tok < 0 or tok >= vocab_size}
+            if over:
+                raise InvalidConfigError(
+                    f"F curriculum {prefix}_{kind} tokens exceed vocab_size {vocab_size}: "
+                    f"{sorted(over)[:8]}"
+                )
+            if not values:
+                raise InvalidConfigError(f"F curriculum {prefix}_{kind} is empty")
+    names = list(buckets)
+    for i, left_name in enumerate(names):
+        for right_name in names[i + 1 :]:
+            overlap = buckets[left_name] & buckets[right_name]
+            if overlap:
+                raise InvalidConfigError(
+                    f"F curriculum token overlap {left_name}/{right_name}: {sorted(overlap)[:8]}"
+                )

@@ -1,0 +1,43 @@
+{
+  "f_earned": false,
+  "files": [
+    {
+      "bytes": 1926,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08/f_state_census.json",
+      "sha256": "5f360a63ca038073b45d184bdcce3079904b5e7ac173bc7a0565467280e3f236"
+    },
+    {
+      "bytes": 163,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08/f_restore_report.md",
+      "sha256": "a969c23457e43e1074fadadc76987a11344eb8f9abb2b0488d722b8c9712eb60"
+    },
+    {
+      "bytes": 470,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08/f_restore.json",
+      "sha256": "e817ceb963d596bce539e076b38c570d016deda91b3bd80c3d2ccb0085ce4a43"
+    },
+    {
+      "bytes": 352,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08/e_vs_f.csv",
+      "sha256": "0e9a04f9aba1902df8afb3ca42ba179da77cc9a9ee377f550ac6d66826332422"
+    },
+    {
+      "bytes": 597,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08/f_donor_swap.csv",
+      "sha256": "28cb696724561a3c57fef4066d5a3bac7a5dbf1955f8521a4cc313af4abf8075"
+    },
+    {
+      "bytes": 5284,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F08/summary.json",
+      "sha256": "414f2d94724435934c02d37c315d5ebd59947d3d7cadebf9b11430883c9341d3"
+    }
+  ],
+  "status": "PASS",
+  "work_package": "F08"
+}

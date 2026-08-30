@@ -1,0 +1,17 @@
+{
+  "f_logical_bytes": 1544,
+  "parent_pid": 120130,
+  "parent_update_hash": "412fe29ad7f285e0443864e03c4b58b7b3ae28cd32014a99820dbf547b1a94ed",
+  "pre_update_state_present": {
+    "E": false,
+    "F": true,
+    "R_state": false,
+    "S": false
+  },
+  "read_max_abs": 0.0,
+  "read_ok": true,
+  "update_hash_match": true,
+  "worker_hidden_carriers": [],
+  "worker_pid": 120461,
+  "worker_update_hash": "412fe29ad7f285e0443864e03c4b58b7b3ae28cd32014a99820dbf547b1a94ed"
+}

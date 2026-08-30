@@ -1,0 +1,4 @@
+snapshot/
+restore_snapshot/
+restore_worker/
+census_snapshot/

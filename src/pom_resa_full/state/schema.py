@@ -274,6 +274,23 @@ def empty_context(
     return ContextState(hidden=torch.zeros(hidden_dim, dtype=dtype))
 
 
+def empty_fast_plastic(
+    *,
+    n_layers: int,
+    rank: int,
+    hidden_dim: int,
+    dtype: torch.dtype = torch.float32,
+) -> FastPlasticState:
+    """Zeroed F: fast weights, momentum, last update, and step counter."""
+    shape = (n_layers, rank, hidden_dim)
+    return FastPlasticState(
+        fast_weights=torch.zeros(shape, dtype=dtype),
+        momentum=torch.zeros(shape, dtype=dtype),
+        update_acc=torch.zeros(shape, dtype=dtype),
+        step_counter=torch.tensor(0, dtype=torch.int64),
+    )
+
+
 def empty_state(
     *, work_package: str = "F01", metadata: Mapping[str, str] | None = None
 ) -> IntegratedMemoryState:

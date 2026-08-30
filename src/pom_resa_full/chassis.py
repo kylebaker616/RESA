@@ -20,6 +20,7 @@ from pom_resa_full.config import (
     ChassisConfig,
     ConsolidatorSpec,
     FeatureFlags,
+    FOperatorSpec,
     SOperatorSpec,
     WriterSpec,
 )
@@ -40,7 +41,7 @@ from pom_resa_full.memory.consolidator import (
 )
 from pom_resa_full.memory.context_state import GDN2ContextState, NoOpContextState
 from pom_resa_full.memory.episodic_bank import NoOpEpisodicBank, SparseEpisodicBank
-from pom_resa_full.memory.fast_plastic import NoOpFastPlastic
+from pom_resa_full.memory.fast_plastic import MoNeDeltaFastPlastic, NoOpFastPlastic
 from pom_resa_full.memory.governance import (
     AlwaysUseEGovernance,
     GovernanceDecision,
@@ -83,6 +84,7 @@ from pom_resa_full.state.schema import (
     IntegratedMemoryState,
     empty_context,
     empty_episodic,
+    empty_fast_plastic,
     empty_state,
 )
 from pom_resa_full.telemetry.traces import (
@@ -124,12 +126,14 @@ class IntegratedChassis:
         writer_spec: WriterSpec | None = None,
         consolidator_spec: ConsolidatorSpec | None = None,
         s_operator: SOperatorSpec | None = None,
+        f_operator: FOperatorSpec | None = None,
     ) -> None:
         self.config = config
         self.decoder = decoder
         self.writer_spec = writer_spec or WriterSpec()
         self.consolidator_spec = consolidator_spec or ConsolidatorSpec()
         self.s_operator = s_operator or SOperatorSpec()
+        self.f_operator = f_operator or FOperatorSpec()
         if memory_interface is None:
             self.memory_interface: MemoryInterface = NoOpMemoryInterface()
         else:
@@ -189,7 +193,25 @@ class IntegratedChassis:
         self.metadata = NoOpMetadataStore()
         self.retention: RetentionPolicy = NoOpRetention()
         self.capacity_slots = int(config.episodic.n_slots)
-        self.fast_plastic = NoOpFastPlastic()
+        if config.flags.enable_F:
+            spec = config.fast_plastic
+            self.fast_plastic: MoNeDeltaFastPlastic | NoOpFastPlastic = MoNeDeltaFastPlastic(
+                input_dim=decoder.hidden_dim(),
+                n_layers=spec.n_layers,
+                rank=spec.rank,
+                hidden_dim=spec.hidden_dim,
+                eta=self.f_operator.eta,
+                momentum_beta=self.f_operator.momentum_beta,
+                nesterov=self.f_operator.nesterov,
+                acc_mix=self.f_operator.acc_mix,
+                lr_decay=self.f_operator.lr_decay,
+                value_scale=self.f_operator.value_scale,
+                projection_seed=self.f_operator.projection_seed,
+                l2_eps=self.f_operator.l2_eps,
+            )
+            self.fast_plastic.to(decoder.device)
+        else:
+            self.fast_plastic = NoOpFastPlastic()
         self.pattern_sep = pattern_sep or PatternSeparator(
             enabled=config.reader.p_sep_enabled,
             geometry_failure_authorized=config.reader.geometry_failure_authorized,
@@ -207,6 +229,14 @@ class IntegratedChassis:
         if config.flags.enable_S and state.S is None:
             state.S = empty_context(
                 hidden_dim=config.context.hidden_dim,
+                dtype=torch.float32,
+            )
+        if config.flags.enable_F and state.F is None:
+            spec = config.fast_plastic
+            state.F = empty_fast_plastic(
+                n_layers=spec.n_layers,
+                rank=spec.rank,
+                hidden_dim=spec.hidden_dim,
                 dtype=torch.float32,
             )
         self.state = state
@@ -235,6 +265,7 @@ class IntegratedChassis:
             "writer_spec",
             "consolidator_spec",
             "s_operator",
+            "f_operator",
             "slots_written",
         }
 
@@ -278,6 +309,19 @@ class IntegratedChassis:
             return
         self.state.S = empty_context(
             hidden_dim=self.config.context.hidden_dim,
+            dtype=torch.float32,
+        )
+
+    def reset_fast_plastic(self) -> None:
+        """Fresh zero F. Used at episode start; not a hidden carrier."""
+        if not self.config.flags.enable_F:
+            self.state.F = None
+            return
+        spec = self.config.fast_plastic
+        self.state.F = empty_fast_plastic(
+            n_layers=spec.n_layers,
+            rank=spec.rank,
+            hidden_dim=spec.hidden_dim,
             dtype=torch.float32,
         )
 
@@ -518,6 +562,90 @@ class IntegratedChassis:
             trace=trace,
         )
 
+    def write_fast_binding(self, cue_ids: torch.Tensor, answer_token: int) -> ChassisOutput:
+        """One-shot F association then hard boundary. Does not write E."""
+        flags = self.effective_flags()
+        if not flags.enable_F:
+            raise InvalidConfigError("write_fast_binding requires enable_F")
+        if flags.freeze_F:
+            raise InvalidConfigError("write_fast_binding requires freeze_F false")
+        from pom_resa_full.eval.oracle_payload import encode_value
+
+        parent = self.state.clone()
+        parent_hash = hash_state(parent)
+        decoded = self.decoder.forward(cue_ids)
+        self.workspace = Workspace(
+            input_ids=cue_ids.detach(),
+            hidden=decoded.hidden,
+            logits=decoded.logits,
+            token_history=cue_ids.detach().cpu().reshape(-1).tolist(),
+        )
+        decision, read = self._governed_read(decoded.hidden, input_ids=cue_ids)
+        force = flags.force_no_memory
+        logits = self._logits_with_f(decoded.hidden, decoded.logits, read, force_no_memory=force)
+        value = encode_value(
+            self.decoder, answer_token, value_scale=self.f_operator.value_scale
+        ).to(device=decoded.hidden.device)
+        updated = self.fast_plastic.update(decoded.hidden, self.state.F, value=value)
+        self.state.F = updated
+        child = self.state.with_parent(parent_hash, increment=True)
+        sanitation = self._boundary_sanitize(child)
+        self.state = child
+        child_hash = hash_state(child)
+        self.decoder.assert_still_frozen()
+        assert_no_backbone_grads(
+            self.decoder.module, context="IntegratedChassis.write_fast_binding"
+        )
+        census = census_state(child, undeclared=self.hidden_carrier_scan())
+        after_trace = _state_trace(child)
+        counts = self.decoder.parameter_counts()
+        trace = BoundaryTrace(
+            parent_hash=parent_hash,
+            child_hash=child_hash,
+            serialized_bytes_by_class=census.serialized_bytes_by_class,
+            logical_bytes_by_class=census.logical_bytes_by_class,
+            process_id=_pid(),
+            sanitation_result="PASS" if sanitation.ok else "FAIL",
+            hidden_carrier_scan=census.hidden_carrier_scan,
+            feature_flags=flags.as_dict(),
+            intervention_id=child.metadata.get("intervention_id") or self.runtime.intervention_id,
+            read=self._read_trace(decision, read),
+            write=empty_write_trace(),
+            state=after_trace,
+        )
+        trace.training.trainable_parameter_count = counts["trainable"]
+        trace.training.frozen_parameter_count = counts["frozen"]
+        trace.training.detach_sites = ["hard_boundary", "workspace", "write_proposal"]
+        trace.training.tbptt_horizon = 1
+        return ChassisOutput(
+            logits=logits,
+            state=child,
+            parent_hash=parent_hash,
+            child_hash=child_hash,
+            sanitation=sanitation,
+            decision=decision,
+            read=read,
+            trace=trace,
+        )
+
+    def observe_fast(self, input_ids: torch.Tensor, *, value: torch.Tensor | None = None) -> None:
+        """Update F from the current prefix without probing. Hard-boundary sanitizes."""
+        flags = self.effective_flags()
+        if not flags.enable_F:
+            raise InvalidConfigError("observe_fast requires enable_F")
+        if flags.freeze_F:
+            return
+        decoded = self.decoder.forward(input_ids)
+        self.workspace = Workspace(
+            input_ids=input_ids.detach(),
+            hidden=decoded.hidden,
+            logits=decoded.logits,
+            token_history=input_ids.detach().cpu().reshape(-1).tolist(),
+        )
+        updated = self.fast_plastic.update(decoded.hidden, self.state.F, value=value)
+        self.state.F = updated
+        self.hard_boundary()
+
     def _logits_from_read(
         self, decoded_logits: torch.Tensor, read: MemoryReadResult
     ) -> torch.Tensor:
@@ -572,8 +700,8 @@ class IntegratedChassis:
         """Apply governance then the memory interface. Decoder is not re-entered except kv_prefix.
 
         ``force_no_memory`` forces NONE at governance. Write/update path is
-        unchanged by this override. Fast-plastic read output is discarded and
-        must not be supplied as a decoder input.
+        unchanged by this override. Fast-plastic residual is applied after
+        governance when ``enable_F`` is true and ``force_no_memory`` is false.
         """
         force = self.effective_flags().force_no_memory
         force_mem = bool(self.runtime.force_memory)
@@ -603,17 +731,39 @@ class IntegratedChassis:
             )
         return decision, read
 
+    def _logits_with_f(
+        self,
+        hidden: torch.Tensor,
+        decoded_logits: torch.Tensor,
+        read: MemoryReadResult,
+        *,
+        force_no_memory: bool,
+    ) -> torch.Tensor:
+        """Decode logits, then add the F residual when F is active and not forced off."""
+        logits = self._logits_from_read(decoded_logits, read)
+        flags = self.effective_flags()
+        if not flags.enable_F or force_no_memory:
+            return logits
+        residual = self.fast_plastic.read(hidden, self.state.F)
+        if residual is None:
+            return logits
+        patched = hidden.clone()
+        last = patched[:, -1, :]
+        patched[:, -1, :] = last + residual.to(device=last.device, dtype=last.dtype)
+        return self.decoder.decode_logits(patched)
+
     def probe(self, input_ids: torch.Tensor) -> torch.Tensor:
         """Read-only continuation from current canonical state. Does not commit."""
         decoded = self.decoder.forward(input_ids)
         decision, read = self._governed_read(decoded.hidden, input_ids=input_ids)
         _ = decision
-        _ = self.fast_plastic.read(decoded.hidden, self.state.F)
+        force = self.effective_flags().force_no_memory
+        logits = self._logits_with_f(decoded.hidden, decoded.logits, read, force_no_memory=force)
         if read.ephemeral_prefix is not None:
             self.workspace = Workspace(ephemeral_prefix=read.ephemeral_prefix)
             self.workspace = destroy_workspace(self.workspace)
         self.decoder.assert_still_frozen()
-        return self._logits_from_read(decoded.logits, read)
+        return logits
 
     def step(self, input_ids: torch.Tensor) -> ChassisOutput:
         """Chassis transition. Oracle/reader path does not train a writer."""
@@ -634,8 +784,8 @@ class IntegratedChassis:
         decision, read = self._governed_read(decoded.hidden, input_ids=input_ids)
         if read.ephemeral_prefix is not None:
             self.workspace.ephemeral_prefix = read.ephemeral_prefix
-        logits = self._logits_from_read(decoded.logits, read)
-        _ = self.fast_plastic.read(decoded.hidden, self.state.F)
+        force = flags.force_no_memory
+        logits = self._logits_with_f(decoded.hidden, decoded.logits, read, force_no_memory=force)
         write_trace = empty_write_trace()
         if flags.enable_E and not flags.freeze_E_writes and int(input_ids.shape[-1]) >= 1:
             cue = input_ids[:, :-1] if int(input_ids.shape[-1]) > 1 else input_ids
@@ -770,6 +920,7 @@ def build_chassis(
     router: SparseRouter | None = None,
     consolidator_spec: ConsolidatorSpec | None = None,
     s_operator: SOperatorSpec | None = None,
+    f_operator: FOperatorSpec | None = None,
 ) -> IntegratedChassis:
     frozen = decoder if decoder is not None else build_decoder(config.backbone)
     interface = (
@@ -797,6 +948,7 @@ def build_chassis(
         router=router,
         consolidator_spec=consolidator_spec,
         s_operator=s_operator,
+        f_operator=f_operator,
     )
 
 

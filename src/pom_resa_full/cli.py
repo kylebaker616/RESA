@@ -143,6 +143,31 @@ def _cmd_train_s(args: argparse.Namespace) -> int:
     return 0 if summary["status"] == "PASS" else 1
 
 
+def _cmd_qualify_f(args: argparse.Namespace) -> int:
+    from pom_resa_full.f08_runner import run_f08
+
+    summary = run_f08(config_path=Path(args.config), out_dir=Path(args.out), persist_ledger=True)
+    json.dump(
+        {
+            "ok": summary["status"] == "PASS",
+            "status": summary["status"],
+            "f_earned": summary["f_earned"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if summary["status"] == "PASS" else 1
+
+
+def _cmd_f08_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.f08_runner import restore_worker_main
+
+    result = restore_worker_main(Path(args.snapshot), Path(args.out), Path(args.config))
+    json.dump({"ok": True, "after_update_hash": result.get("after_update_hash")}, sys.stdout)
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_train_retention(args: argparse.Namespace) -> int:
     from pom_resa_full.f07_runner import run_f07
 
@@ -444,6 +469,29 @@ def build_parser() -> argparse.ArgumentParser:
     )
     train_r.add_argument("--out", default=str(artifacts_dir() / "F07"))
     train_r.set_defaults(func=_cmd_train_retention)
+
+    qualify_f = sub.add_parser(
+        "qualify-f",
+        help="F08 qualify MoNe-like fast-plastic F (census, restore, E vs F, donor)",
+    )
+    qualify_f.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_f.yaml"),
+    )
+    qualify_f.add_argument("--out", default=str(artifacts_dir() / "F08"))
+    qualify_f.set_defaults(func=_cmd_qualify_f)
+
+    f08_w = sub.add_parser(
+        "f08-restore-worker",
+        help="Internal fresh-process F restore/update worker",
+    )
+    f08_w.add_argument("--snapshot", required=True)
+    f08_w.add_argument("--out", required=True)
+    f08_w.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_f.yaml"),
+    )
+    f08_w.set_defaults(func=_cmd_f08_restore_worker)
 
     correct_p = sub.add_parser(
         "correct-f03-handoff",

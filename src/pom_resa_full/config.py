@@ -48,10 +48,8 @@ FEATURE_FLAG_NAMES: tuple[str, ...] = (
 # these would silently no-op; refuse instead. F03 activates E + always-write.
 # F04 activates Cpsi (learned boundary consolidator). F05 activates S.
 # F06 activates the stateless trust/NULL gate. F07 activates retention.
-UNIMPLEMENTED_ENABLE_FLAGS: tuple[str, ...] = (
-    "enable_F",
-    "enable_joint_arbitration",
-)
+# F08 activates F. Joint NONE/E/F/BOTH arbitration remains F09.
+UNIMPLEMENTED_ENABLE_FLAGS: tuple[str, ...] = ("enable_joint_arbitration",)
 
 READER_INTERFACE_NAMES: tuple[str, ...] = (
     "noop",
@@ -111,6 +109,8 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "f06_fallback_checkpoint",
         "retention_operator",
         "retention_curriculum",
+        "f_operator",
+        "f_curriculum",
     }
 )
 
@@ -235,6 +235,13 @@ ALLOWED_THRESHOLD_KEYS = frozenset(
         "no_pressure_min_accuracy",
         "max_identity_abs_corr",
         "max_occupied_over_capacity",
+        "f_restore_max_abs",
+        "f_update_restore_max_abs",
+        "f_min_state_only_lift",
+        "f_complementary_min_lift_vs_e",
+        "f_donor_min_accuracy",
+        "f_null_max_accuracy",
+        "f_sham_max_accuracy",
     }
 )
 ALLOWED_GEOMETRY_KEYS = frozenset(
@@ -304,6 +311,37 @@ ALLOWED_S_OPERATOR_KEYS = frozenset(
         "write_init_bias",
     }
 )
+ALLOWED_F_OPERATOR_KEYS = frozenset(
+    {
+        "kind",
+        "eta",
+        "momentum_beta",
+        "nesterov",
+        "acc_mix",
+        "lr_decay",
+        "value_scale",
+        "projection_seed",
+        "l2_eps",
+    }
+)
+ALLOWED_F_CURRICULUM_KEYS = frozenset(
+    {
+        "n_oneshot",
+        "oneshot_loads",
+        "n_diffuse",
+        "diffuse_len",
+        "n_reuse_bindings",
+        "n_reuse_queries",
+        "n_donor",
+        "cue_token_start",
+        "answer_token_start",
+        "holdout_cue_token_start",
+        "holdout_answer_token_start",
+        "filler_token_start",
+        "holdout_filler_token_start",
+    }
+)
+F_OPERATOR_KIND = "mone_delta_v1"
 ALLOWED_GOVERNANCE_OPERATOR_KEYS = frozenset(
     {
         "kind",
@@ -616,6 +654,13 @@ class ThresholdSpec:
     no_pressure_min_accuracy: float = 0.95
     max_identity_abs_corr: float = 0.95
     max_occupied_over_capacity: int = 0
+    f_restore_max_abs: float = 1.0e-4
+    f_update_restore_max_abs: float = 1.0e-5
+    f_min_state_only_lift: float = 0.25
+    f_complementary_min_lift_vs_e: float = 0.05
+    f_donor_min_accuracy: float = 0.75
+    f_null_max_accuracy: float = 0.375
+    f_sham_max_accuracy: float = 0.625
 
 
 @dataclass(frozen=True)
@@ -934,6 +979,52 @@ class PhaseRetentionConfig:
     retention_curriculum: RetentionCurriculumSpec
 
 
+@dataclass(frozen=True)
+class FOperatorSpec:
+    kind: str = F_OPERATOR_KIND
+    eta: float = 0.5
+    momentum_beta: float = 0.9
+    nesterov: float = 0.5
+    acc_mix: float = 0.1
+    lr_decay: float = 0.05
+    value_scale: float = 50.0
+    projection_seed: int = 0
+    l2_eps: float = 1.0e-12
+
+
+@dataclass(frozen=True)
+class FCurriculumSpec:
+    n_oneshot: int = 8
+    oneshot_loads: tuple[int, ...] = (1, 4)
+    n_diffuse: int = 8
+    diffuse_len: int = 48
+    n_reuse_bindings: int = 4
+    n_reuse_queries: int = 3
+    n_donor: int = 8
+    cue_token_start: int = 30000
+    answer_token_start: int = 32000
+    holdout_cue_token_start: int = 34000
+    holdout_answer_token_start: int = 36000
+    filler_token_start: int = 31000
+    holdout_filler_token_start: int = 35000
+
+
+@dataclass(frozen=True)
+class PhaseFConfig:
+    """F08 F-only qualification pin. E/S/R remain on the F07/F06 release path."""
+
+    chassis: ChassisConfig
+    oracle: OracleSpec
+    thresholds: ThresholdSpec
+    geometry: GeometrySpec
+    writer: WriterSpec
+    training: TrainingSpec
+    f_operator: FOperatorSpec
+    f_curriculum: FCurriculumSpec
+    f04_checkpoint: str
+    f06_fallback_checkpoint: str
+
+
 def validate_flag_consistency(flags: FeatureFlags) -> None:
     """Fail closed on illegal architectural combinations.
 
@@ -955,6 +1046,10 @@ def validate_flag_consistency(flags: FeatureFlags) -> None:
         raise InvalidConfigError("enable_retention requires enable_E")
     if flags.enable_joint_arbitration and not (flags.enable_E and flags.enable_F):
         raise InvalidConfigError("enable_joint_arbitration requires enable_E and enable_F")
+    if flags.enable_E and flags.enable_F and not flags.enable_joint_arbitration:
+        raise InvalidConfigError(
+            "enable_E and enable_F together require enable_joint_arbitration (F09)"
+        )
     if flags.freeze_E_writes and not flags.enable_E:
         raise InvalidConfigError("freeze_E_writes requires enable_E")
     if flags.freeze_S and not flags.enable_S:
@@ -1273,6 +1368,26 @@ def parse_threshold_spec(raw: dict[str, Any]) -> ThresholdSpec:
             "max_occupied_over_capacity",
             min_value=0,
         ),
+        f_restore_max_abs=_require_float(raw.get("f_restore_max_abs", 1.0e-4), "f_restore_max_abs"),
+        f_update_restore_max_abs=_require_float(
+            raw.get("f_update_restore_max_abs", 1.0e-5), "f_update_restore_max_abs"
+        ),
+        f_min_state_only_lift=_require_float(
+            raw.get("f_min_state_only_lift", 0.25), "f_min_state_only_lift"
+        ),
+        f_complementary_min_lift_vs_e=_require_float(
+            raw.get("f_complementary_min_lift_vs_e", 0.05),
+            "f_complementary_min_lift_vs_e",
+        ),
+        f_donor_min_accuracy=_require_float(
+            raw.get("f_donor_min_accuracy", 0.75), "f_donor_min_accuracy"
+        ),
+        f_null_max_accuracy=_require_float(
+            raw.get("f_null_max_accuracy", 0.375), "f_null_max_accuracy"
+        ),
+        f_sham_max_accuracy=_require_float(
+            raw.get("f_sham_max_accuracy", 0.625), "f_sham_max_accuracy"
+        ),
     )
 
 
@@ -1486,6 +1601,77 @@ def parse_s_operator_spec(raw: dict[str, Any]) -> SOperatorSpec:
         erase_init_bias=float(raw.get("erase_init_bias", 2.0)),
         write_init_bias=float(raw.get("write_init_bias", 0.0)),
     )
+
+
+def parse_f_operator_spec(raw: dict[str, Any]) -> FOperatorSpec:
+    _reject_unknown(raw, ALLOWED_F_OPERATOR_KEYS, where="f_operator")
+    kind = _require_str(raw.get("kind", F_OPERATOR_KIND), "f_operator.kind")
+    if kind != F_OPERATOR_KIND:
+        raise InvalidConfigError("F08 f_operator.kind is sealed as mone_delta_v1")
+    spec = FOperatorSpec(
+        kind=kind,
+        eta=_require_float(raw.get("eta", 0.5), "f_operator.eta"),
+        momentum_beta=_require_float(raw.get("momentum_beta", 0.9), "f_operator.momentum_beta"),
+        nesterov=_require_float(raw.get("nesterov", 0.5), "f_operator.nesterov"),
+        acc_mix=_require_float(raw.get("acc_mix", 0.1), "f_operator.acc_mix"),
+        lr_decay=_require_float(raw.get("lr_decay", 0.05), "f_operator.lr_decay"),
+        value_scale=_require_float(raw.get("value_scale", 50.0), "f_operator.value_scale"),
+        projection_seed=_require_int(
+            raw.get("projection_seed", 0), "f_operator.projection_seed", min_value=0
+        ),
+        l2_eps=_require_float(raw.get("l2_eps", 1.0e-12), "f_operator.l2_eps"),
+    )
+    if spec.eta <= 0.0 or spec.value_scale <= 0.0:
+        raise InvalidConfigError("f_operator eta and value_scale must be > 0")
+    if spec.l2_eps <= 0.0:
+        raise InvalidConfigError("f_operator.l2_eps must be > 0")
+    return spec
+
+
+def parse_f_curriculum_spec(raw: dict[str, Any]) -> FCurriculumSpec:
+    _reject_unknown(raw, ALLOWED_F_CURRICULUM_KEYS, where="f_curriculum")
+    loads_raw = raw.get("oneshot_loads", [1, 4])
+    if not isinstance(loads_raw, list) or not loads_raw:
+        raise InvalidConfigError("f_curriculum.oneshot_loads must be a non-empty list")
+    loads = tuple(int(x) for x in loads_raw)
+    spec = FCurriculumSpec(
+        n_oneshot=_require_int(raw.get("n_oneshot", 8), "f_curriculum.n_oneshot"),
+        oneshot_loads=loads,
+        n_diffuse=_require_int(raw.get("n_diffuse", 8), "f_curriculum.n_diffuse"),
+        diffuse_len=_require_int(raw.get("diffuse_len", 48), "f_curriculum.diffuse_len"),
+        n_reuse_bindings=_require_int(
+            raw.get("n_reuse_bindings", 4), "f_curriculum.n_reuse_bindings"
+        ),
+        n_reuse_queries=_require_int(raw.get("n_reuse_queries", 3), "f_curriculum.n_reuse_queries"),
+        n_donor=_require_int(raw.get("n_donor", 8), "f_curriculum.n_donor"),
+        cue_token_start=_require_int(
+            raw.get("cue_token_start", 30000), "f_curriculum.cue_token_start", min_value=0
+        ),
+        answer_token_start=_require_int(
+            raw.get("answer_token_start", 32000), "f_curriculum.answer_token_start", min_value=0
+        ),
+        holdout_cue_token_start=_require_int(
+            raw.get("holdout_cue_token_start", 34000),
+            "f_curriculum.holdout_cue_token_start",
+            min_value=0,
+        ),
+        holdout_answer_token_start=_require_int(
+            raw.get("holdout_answer_token_start", 36000),
+            "f_curriculum.holdout_answer_token_start",
+            min_value=0,
+        ),
+        filler_token_start=_require_int(
+            raw.get("filler_token_start", 31000), "f_curriculum.filler_token_start", min_value=0
+        ),
+        holdout_filler_token_start=_require_int(
+            raw.get("holdout_filler_token_start", 35000),
+            "f_curriculum.holdout_filler_token_start",
+            min_value=0,
+        ),
+    )
+    if spec.diffuse_len < 2:
+        raise InvalidConfigError("f_curriculum.diffuse_len must be >= 2")
+    return spec
 
 
 def parse_context_curriculum_spec(raw: dict[str, Any]) -> ContextCurriculumSpec:
@@ -2304,11 +2490,86 @@ def load_phase_retention_config(path: Path) -> PhaseRetentionConfig:
     )
 
 
+def load_phase_f_config(path: Path) -> PhaseFConfig:
+    loaded, chassis = _load_shared_phase_mapping(path)
+    if chassis.work_package != "F08":
+        raise InvalidConfigError("phase_f work_package must be F08")
+    if not chassis.flags.enable_F:
+        raise InvalidConfigError("phase_f requires enable_F")
+    if chassis.flags.enable_E:
+        raise InvalidConfigError("phase_f qualifies F alone; enable_E must be false")
+    if chassis.flags.enable_S:
+        raise InvalidConfigError("phase_f qualifies F alone; enable_S must be false")
+    if chassis.flags.enable_Cpsi:
+        raise InvalidConfigError("phase_f qualifies F alone; enable_Cpsi must be false")
+    if chassis.flags.enable_admission:
+        raise InvalidConfigError("phase_f qualifies F alone; enable_admission must be false")
+    if chassis.flags.enable_retention:
+        raise InvalidConfigError("phase_f qualifies F alone; enable_retention must be false")
+    if chassis.flags.enable_trust_gate:
+        raise InvalidConfigError("phase_f inherits F06 fallback; enable_trust_gate must be false")
+    if chassis.flags.enable_context_gate:
+        raise InvalidConfigError("phase_f keeps enable_context_gate false")
+    if chassis.flags.enable_joint_arbitration:
+        raise InvalidConfigError("phase_f does not activate joint arbitration")
+    if chassis.flags.freeze_F:
+        raise InvalidConfigError("phase_f requires live F updates; freeze_F must be false")
+    if chassis.reader.p_sep_enabled:
+        raise InvalidConfigError("phase_f does not authorize P_sep")
+    if chassis.reader.interface != "noop":
+        raise InvalidConfigError("phase_f F-only reader is sealed as noop (F injects its residual)")
+    f_op_raw = loaded.get("f_operator", {})
+    f_cur_raw = loaded.get("f_curriculum", {})
+    oracle_raw = loaded.get("oracle", {})
+    thresh_raw = loaded.get("thresholds", {})
+    geom_raw = loaded.get("geometry", {})
+    writer_raw = loaded.get("writer", {})
+    training_raw = loaded.get("training", {})
+    for name, raw in (
+        ("f_operator", f_op_raw),
+        ("f_curriculum", f_cur_raw),
+        ("oracle", oracle_raw),
+        ("thresholds", thresh_raw),
+        ("geometry", geom_raw),
+        ("writer", writer_raw),
+        ("training", training_raw),
+    ):
+        if not isinstance(raw, dict):
+            raise InvalidConfigError(f"{name} must be a mapping")
+    f_op = parse_f_operator_spec(f_op_raw)
+    writer = parse_writer_spec(writer_raw)
+    if abs(f_op.value_scale - writer.value_scale) > 0.0:
+        raise InvalidConfigError("f_operator.value_scale must match writer.value_scale")
+    ckpt_e = loaded.get("f04_checkpoint", "artifacts/resa_full/checkpoints/F04_E_Cpsi_v1")
+    ckpt_fb = loaded.get(
+        "f06_fallback_checkpoint",
+        "artifacts/resa_full/checkpoints/F06_fallback_E_Cpsi_S_v1",
+    )
+    if not isinstance(ckpt_e, str) or not ckpt_e:
+        raise InvalidConfigError("f04_checkpoint must be a non-empty string")
+    if not isinstance(ckpt_fb, str) or not ckpt_fb:
+        raise InvalidConfigError("f06_fallback_checkpoint must be a non-empty string")
+    return PhaseFConfig(
+        chassis=chassis,
+        oracle=parse_oracle_spec(oracle_raw),
+        thresholds=parse_threshold_spec(thresh_raw),
+        geometry=parse_geometry_spec(geom_raw),
+        writer=writer,
+        training=parse_training_spec(training_raw),
+        f_operator=f_op,
+        f_curriculum=parse_f_curriculum_spec(f_cur_raw),
+        f04_checkpoint=ckpt_e,
+        f06_fallback_checkpoint=ckpt_fb,
+    )
+
+
 def load_work_config(path: Path) -> ChassisConfig:
     """Load chassis, frozen-reader, phase_e, phase_c, phase_s, or phase_governance YAML."""
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
         raise InvalidConfigError(f"expected mapping in {path}")
+    if loaded.get("work_package") == "F08" or "f_operator" in loaded:
+        return load_phase_f_config(path).chassis
     if loaded.get("work_package") == "F07" or "retention_operator" in loaded:
         return load_phase_retention_config(path).chassis
     handoff_raw = loaded.get("handoff")

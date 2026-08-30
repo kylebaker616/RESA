@@ -12,7 +12,7 @@ from pom_resa_full.config import (
     validate_flag_consistency,
     validate_flags,
 )
-from pom_resa_full.errors import InvalidConfigError, ModuleNotActivatedError
+from pom_resa_full.errors import InvalidConfigError
 from pom_resa_full.paths import repo_root
 
 
@@ -131,8 +131,14 @@ def test_enable_context_gate_allowed_with_s() -> None:
     assert flags.enable_context_gate is True
 
 
-def test_enable_f_still_unimplemented() -> None:
-    with pytest.raises(ModuleNotActivatedError, match="enable_F"):
+def test_enable_f_allowed_without_e() -> None:
+    flags = parse_flags(_flags(enable_F=True))
+    assert flags.enable_F is True
+    assert flags.enable_E is False
+
+
+def test_enable_e_and_f_without_joint_rejected() -> None:
+    with pytest.raises(InvalidConfigError, match="enable_joint_arbitration"):
         parse_flags(_flags(enable_E=True, enable_admission=True, enable_F=True))
 
 

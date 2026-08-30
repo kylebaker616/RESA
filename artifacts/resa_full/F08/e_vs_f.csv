@@ -1,0 +1,8 @@
+task,lane,accuracy,n,state_bytes,read_latency_s,update_latency_s
+oneshot,E,1.0,40,262400,0.018935091653838755,0.2154997004661709
+oneshot,F,0.0,40,1544,0.015501075750216841,0.17393213661853224
+oneshot,F_null,0.0,40,0,0.0,0.0
+diffuse,E,1.0,64,262400,0.0,0.0
+diffuse,F,0.0,64,1544,0.0,0.0
+reuse,E,1.0,96,262400,0.0,0.0
+reuse,F,0.0,96,1544,0.0,0.0

@@ -1,0 +1,102 @@
+{
+  "all_fields_required": true,
+  "expected_f_logical_bytes": 1544,
+  "hidden_carrier_scan": "PASS_declared_only",
+  "logical_bytes_by_class": {
+    "E": 0,
+    "F": 1544,
+    "R_state": 0,
+    "S": 0
+  },
+  "omission_tests": [
+    {
+      "field": "fast_weights",
+      "hash_differs": true,
+      "read_differs": true,
+      "required": true
+    },
+    {
+      "field": "momentum",
+      "hash_differs": true,
+      "read_differs": true,
+      "required": true
+    },
+    {
+      "field": "update_acc",
+      "hash_differs": true,
+      "read_differs": true,
+      "required": true
+    },
+    {
+      "field": "step_counter",
+      "hash_differs": true,
+      "read_differs": true,
+      "required": true
+    }
+  ],
+  "present": {
+    "E": false,
+    "F": true,
+    "R_state": false,
+    "S": false
+  },
+  "schema_version": "0.1",
+  "serialized_bytes_by_class": {
+    "E": 0,
+    "F": 1840,
+    "R_state": 0,
+    "S": 0,
+    "json": 1070,
+    "safetensors": 1840
+  },
+  "state_hash": "b090dcda7f3b0fab49d544465084e4283fbf4a31f2555178102dc060e1ccc6b8",
+  "tensors": [
+    {
+      "declared": true,
+      "device": "cpu",
+      "dtype": "float32",
+      "logical_bytes": 512,
+      "name": "F.fast_weights",
+      "shape": [
+        1,
+        8,
+        16
+      ]
+    },
+    {
+      "declared": true,
+      "device": "cpu",
+      "dtype": "float32",
+      "logical_bytes": 512,
+      "name": "F.momentum",
+      "shape": [
+        1,
+        8,
+        16
+      ]
+    },
+    {
+      "declared": true,
+      "device": "cpu",
+      "dtype": "int64",
+      "logical_bytes": 8,
+      "name": "F.step_counter",
+      "shape": []
+    },
+    {
+      "declared": true,
+      "device": "cpu",
+      "dtype": "float32",
+      "logical_bytes": 512,
+      "name": "F.update_acc",
+      "shape": [
+        1,
+        8,
+        16
+      ]
+    }
+  ],
+  "total_logical_bytes": 1544,
+  "total_serialized_bytes": 2910,
+  "undeclared": []
+}
