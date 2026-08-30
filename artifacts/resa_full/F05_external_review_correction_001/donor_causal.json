@@ -1,0 +1,51 @@
+{
+  "child_pid": 82534,
+  "current_input_identity": "ambiguous_probe_token",
+  "current_input_token": 13000,
+  "donor_s_hash": "f48bacc45647b899d0bf08f120ebe08d7b7e017b419e0146d8b2cdf70428907c",
+  "e_hash_after": "bfe1ad52e868eef8c3adcabad3d74a847aedb076db465ebde863b45d813b9ffa",
+  "e_hash_before": "bfe1ad52e868eef8c3adcabad3d74a847aedb076db465ebde863b45d813b9ffa",
+  "hash_worker_pid": 82774,
+  "parent_pid": 82280,
+  "parent_readout_S_A": {
+    "logit_0": 3.870485305786133,
+    "logit_1": -4.378185272216797,
+    "predicted": 0
+  },
+  "parent_readout_S_B": {
+    "logit_0": -3.730954885482788,
+    "logit_1": 3.629833459854126,
+    "predicted": 1
+  },
+  "prediction_after_donor_swap": {
+    "logit_0": -3.730954885482788,
+    "logit_1": 3.629833459854126,
+    "predicted": 1
+  },
+  "prediction_before_swap": {
+    "logit_0": 3.870485305786133,
+    "logit_1": -4.378185272216797,
+    "predicted": 0
+  },
+  "sham_vs_A": {
+    "correct": 1,
+    "e_hash_unchanged": 1,
+    "expected_schema": 0,
+    "kind": "sham_vs_A",
+    "logit_0": 0.7214023470878601,
+    "logit_1": -1.0667638778686523,
+    "predicted": 0,
+    "seed": 7
+  },
+  "sham_vs_B": {
+    "correct": 1,
+    "e_hash_unchanged": 1,
+    "expected_schema": 1,
+    "kind": "sham_vs_B",
+    "logit_0": -1.8908402919769287,
+    "logit_1": 1.6637883186340332,
+    "predicted": 1,
+    "seed": 11
+  },
+  "source_s_hash": "a81ac3dceea874ac2413ddab9a1ae05d241949f11924af7aae51b1fa342e3adc"
+}

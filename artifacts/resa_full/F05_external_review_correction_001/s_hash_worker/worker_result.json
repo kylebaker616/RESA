@@ -1,0 +1,10 @@
+{
+  "canonical_s_tensors": [
+    "S.hidden"
+  ],
+  "e_present": false,
+  "pid": 82774,
+  "s_hash": "a81ac3dceea874ac2413ddab9a1ae05d241949f11924af7aae51b1fa342e3adc",
+  "s_present": true,
+  "state_hash": "e43ce38185079a23b97fc267566b78be6683c442941360beb24beee8828d20ec"
+}

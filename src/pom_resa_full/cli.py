@@ -177,6 +177,15 @@ def _cmd_correct_f04_handoff(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_correct_f05_handoff(args: argparse.Namespace) -> int:
+    from pom_resa_full.f05_correction import run_f05_external_review_correction
+
+    summary = run_f05_external_review_correction(persist_ledger=not args.no_ledger)
+    json.dump({"ok": summary["status"] == "APPLIED", "status": summary["status"]}, sys.stdout)
+    sys.stdout.write("\n")
+    return 0 if summary["status"] == "APPLIED" else 1
+
+
 def _cmd_f04_handoff_worker(args: argparse.Namespace) -> int:
     from pom_resa_full.f04_correction import handoff_worker_main
 
@@ -184,6 +193,30 @@ def _cmd_f04_handoff_worker(args: argparse.Namespace) -> int:
     json.dump({"ok": True, "hash_match": result.get("hash_match")}, sys.stdout)
     sys.stdout.write("\n")
     return 0 if result.get("hash_match") else 1
+
+
+def _cmd_f05_handoff_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.f05_correction import handoff_worker_main
+
+    result = handoff_worker_main(
+        Path(args.checkpoint),
+        Path(args.out),
+        Path(args.config),
+        donor_s=Path(args.donor_s),
+        probe_token=int(args.probe_token),
+    )
+    json.dump({"ok": True, "hash_match": result.get("hash_match")}, sys.stdout)
+    sys.stdout.write("\n")
+    return 0 if result.get("hash_match") and result.get("s_hash_match") else 1
+
+
+def _cmd_f05_s_hash_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.f05_correction import s_hash_worker_main
+
+    result = s_hash_worker_main(Path(args.snapshot), Path(args.out))
+    json.dump({"ok": True, "s_hash": result.get("s_hash")}, sys.stdout)
+    sys.stdout.write("\n")
+    return 0
 
 
 def _cmd_f03_handoff_worker(args: argparse.Namespace) -> int:
@@ -361,6 +394,13 @@ def build_parser() -> argparse.ArgumentParser:
     correct_f04.add_argument("--no-ledger", action="store_true")
     correct_f04.set_defaults(func=_cmd_correct_f04_handoff)
 
+    correct_f05 = sub.add_parser(
+        "correct-f05-handoff",
+        help="F05 external-review carrier correction (S serialize/restore + billing)",
+    )
+    correct_f05.add_argument("--no-ledger", action="store_true")
+    correct_f05.set_defaults(func=_cmd_correct_f05_handoff)
+
     handoff_w = sub.add_parser(
         "f03-handoff-worker",
         help="Internal fresh-process F03_E_only_v1 checkpoint worker",
@@ -384,6 +424,28 @@ def build_parser() -> argparse.ArgumentParser:
         default=str(repo_root() / "configs" / "resa_full" / "phase_c.yaml"),
     )
     handoff_f04.set_defaults(func=_cmd_f04_handoff_worker)
+
+    handoff_f05 = sub.add_parser(
+        "f05-handoff-worker",
+        help="Internal fresh-process F05_E_Cpsi_S_v1 checkpoint worker",
+    )
+    handoff_f05.add_argument("--checkpoint", required=True)
+    handoff_f05.add_argument("--out", required=True)
+    handoff_f05.add_argument(
+        "--config",
+        default=str(repo_root() / "configs" / "resa_full" / "phase_s.yaml"),
+    )
+    handoff_f05.add_argument("--donor-s", required=True)
+    handoff_f05.add_argument("--probe-token", type=int, default=13000)
+    handoff_f05.set_defaults(func=_cmd_f05_handoff_worker)
+
+    s_hash_w = sub.add_parser(
+        "f05-s-hash-worker",
+        help="Internal fresh-process canonical S hash worker (no Qwen)",
+    )
+    s_hash_w.add_argument("--snapshot", required=True)
+    s_hash_w.add_argument("--out", required=True)
+    s_hash_w.set_defaults(func=_cmd_f05_s_hash_worker)
 
     intervene_p = sub.add_parser(
         "intervene", help="Whole-state neutralize / wrong-donor / sham plumbing"

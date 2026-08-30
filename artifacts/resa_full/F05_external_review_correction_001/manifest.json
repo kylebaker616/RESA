@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "bytes": 11627,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05_external_review_correction_001/resource_ledger_pre_correction.json",
+      "sha256": "7dae0535f616e7ad7cb985f00f16ed4122b2f60f5d349619cd694fd2e7e576e2"
+    },
+    {
+      "bytes": 1495,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05_external_review_correction_001/historical_f05_hashes.json",
+      "sha256": "5256cb6dffa360138e2fb3b13ff711f01bea64e4afd205b0adb462df261046f3"
+    },
+    {
+      "bytes": 3071,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05_external_review_correction_001/persistence_audit.json",
+      "sha256": "1135634bdf4a87ca92199ef57c3702d97a6f70fe9ea2496dd2c456a18dc3ec57"
+    },
+    {
+      "bytes": 556,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05_external_review_correction_001/billing.json",
+      "sha256": "5fde1c66fa4986dc7d98d20a7294a96b74a0f0e33c65a920547be07cc93b89f6"
+    },
+    {
+      "bytes": 2755,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05_external_review_correction_001/checkpoint_manifest.json",
+      "sha256": "126018b133ed32a86a2f46edb5acc760c197140e297796809a57612582b5d4ef"
+    },
+    {
+      "bytes": 4630,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05_external_review_correction_001/checkpoint_metadata.json",
+      "sha256": "132c8c9d0cde6a9534037a66a2044e982745f0dd260980ae205f269f82456dfd"
+    },
+    {
+      "bytes": 1443,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05_external_review_correction_001/donor_causal.json",
+      "sha256": "22b4b549afc35b51849f8d58f2c0f29a002ea6e42db25b7a4a6f28914bfc5e85"
+    },
+    {
+      "bytes": 10535,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/F05_external_review_correction_001/summary.json",
+      "sha256": "bc64c2dc7498b07c4985e18a3677ca625faab244dad8016f0d8a17295c880bbc"
+    }
+  ],
+  "status": "APPLIED",
+  "work_package": "F05-C01"
+}

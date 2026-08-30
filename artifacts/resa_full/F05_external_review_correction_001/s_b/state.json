@@ -1,0 +1,24 @@
+{
+  "lineage_parent_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "metadata": {
+    "notes": "S_B"
+  },
+  "present": {
+    "E": false,
+    "F": false,
+    "R_state": false,
+    "S": true
+  },
+  "schema_version": "0.1",
+  "tensors": {
+    "S.hidden": {
+      "content_hash": "f48bacc45647b899d0bf08f120ebe08d7b7e017b419e0146d8b2cdf70428907c",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    }
+  },
+  "transition_index": 0,
+  "work_package": "F05"
+}

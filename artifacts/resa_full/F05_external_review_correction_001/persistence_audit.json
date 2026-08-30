@@ -1,0 +1,103 @@
+{
+  "allowed_s_tensors": [
+    "hidden"
+  ],
+  "canonical_s_is_hidden_only": true,
+  "combined_s_weight_keys": [
+    "W_q.bias",
+    "W_q.weight",
+    "context_gate_scale",
+    "delta.W_alpha.bias",
+    "delta.W_alpha.weight",
+    "delta.W_beta.bias",
+    "delta.W_beta.weight",
+    "delta.W_k.weight",
+    "delta.W_v.weight",
+    "readout.cls.bias",
+    "readout.cls.weight",
+    "readout.rho.bias",
+    "readout.rho.weight"
+  ],
+  "context_state_fields": [
+    "hidden"
+  ],
+  "conv_state_present": false,
+  "f04_checkpoint_present": true,
+  "gdn2_named_buffers": [],
+  "historical_census_note": "Historical F05 census of S.hidden dim 32 float32 = 128 logical bytes is complete. GatedDeltaNet2 has no convolution/SSM buffer. No additional trajectory S tensor.",
+  "incomplete_historical_census": false,
+  "items": [
+    {
+      "class": "A",
+      "item": "S.hidden",
+      "label": "canonical trajectory state",
+      "notes": "dim 32 float32; 128 logical bytes; only ContextState field"
+    },
+    {
+      "class": "A",
+      "item": "E.keys/values/occupancy/strength",
+      "label": "canonical trajectory state",
+      "notes": "inherited F04_E_Cpsi_v1 / F03_E_only_v1 reference E"
+    },
+    {
+      "class": "B",
+      "item": "GDN2 delta.* (s_gdn2.safetensors)",
+      "label": "static trained parameter",
+      "notes": "promoted F05 candidate 02 operator; not trajectory S"
+    },
+    {
+      "class": "B",
+      "item": "S readout rho/cls",
+      "label": "static trained parameter",
+      "notes": "deployed 2-way schema classifier; not vocab / not E target"
+    },
+    {
+      "class": "B",
+      "item": "W_q + context_gate_scale",
+      "label": "static trained parameter (frozen zeros)",
+      "notes": "required by runtime identity; F05 did not train them; gate OFF"
+    },
+    {
+      "class": "B",
+      "item": "F03 rematerialized sparse_router",
+      "label": "static trained parameter",
+      "notes": "inherited; exact original F03 router identity not recoverable"
+    },
+    {
+      "class": "B",
+      "item": "F04 Cpsi match_scale/match_bias/residual_scale",
+      "label": "static trained parameter",
+      "notes": "promoted F04 candidate 02"
+    },
+    {
+      "class": "C",
+      "item": "Qwen/Qwen3-0.6B",
+      "label": "frozen model parameter",
+      "notes": "revision c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    {
+      "class": "D",
+      "item": "phase_s.yaml / phase_c.yaml / phase_e.yaml / F02-R01 reader yaml",
+      "label": "static configuration",
+      "notes": "enable_context_gate remains false"
+    },
+    {
+      "class": "E",
+      "item": "S optimizer / Adam state",
+      "label": "optimizer/training-only state",
+      "notes": "not persisted in F05 checkpoints"
+    },
+    {
+      "class": "F",
+      "item": "F05 CSVs/summary/candidate_01",
+      "label": "research metadata",
+      "notes": "sealed historical F05 scientific evidence"
+    }
+  ],
+  "logical_s_bytes": 128,
+  "query_bias_is_zero": true,
+  "s_dim": 32,
+  "s_dtype": "float32",
+  "s_off_present": true,
+  "s_qualified_weights_present": true
+}

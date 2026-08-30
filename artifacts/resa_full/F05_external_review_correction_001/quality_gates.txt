@@ -1,0 +1,10 @@
+ruff check: 0
+All checks passed
+ruff format: 0
+158 files already formatted
+mypy: 0
+Success: no issues found in 84 source files
+pytest: 0
+163 passed
+python -m json.tool artifacts/resa_full/resource_ledger.json: 0
+valid JSON

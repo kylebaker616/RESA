@@ -1,0 +1,14 @@
+{
+  "artifacts/resa_full/F05/candidate_01_last_hidden_phi/s_donor_swap.csv": "4c39fc224c1811ee7fa51f2314d94b3daf5966005ef728d6de8509395de6f95f",
+  "artifacts/resa_full/F05/candidate_01_last_hidden_phi/s_geometry.json": "f402f161f4de7e352486eb1ec194c56e891c8cff0c1732514cec8c7152fbfa7a",
+  "artifacts/resa_full/F05/candidate_01_last_hidden_phi/s_readout.csv": "1ae214e695759e25cfd126e8c8bd75770b774530dc3923725a7b770235d3ce2c",
+  "artifacts/resa_full/F05/candidate_01_last_hidden_phi/summary.json": "801253d83856a318ae9e624d5e8da788043522e4f5f304a7247d4de4d53952fb",
+  "artifacts/resa_full/F05/candidate_01_last_hidden_phi/training_curves.json": "caea09e84a3b10b34fdb28ec65a23975e36f7e0dfd2ab7c039610105cea97897",
+  "artifacts/resa_full/F05/manifest.json": "65180fc93030ce52e8f8a78781d5f654f3f2327335846bc6237399ea65f717db",
+  "artifacts/resa_full/F05/s_donor_swap.csv": "1cf756d8c11e6c27327b8edc41502ad63e7143a9daff46809e0b05a2904bb10d",
+  "artifacts/resa_full/F05/s_geometry.json": "223171bfa02c482ef3ffe0f13cd5a77c1549528c6b9c2995a2841c69ea7e4c69",
+  "artifacts/resa_full/F05/s_readout.csv": "636bda9064dda42be29931c1c29c683c462bd27328ac7b3956f08b4fc1322dd0",
+  "artifacts/resa_full/F05/summary.json": "43ef8b5d80fabc2583209631264b052760841bb37515451718606324d03b6743",
+  "artifacts/resa_full/F05/training_curves.json": "0b4bd918c854ee0d153bfb0e155bde3ed2926c8c75861ea228fbb1a039ee19ac",
+  "configs/resa_full/phase_s.yaml": "2eb2ce286ba58f7eff9014c5db017e0d589b3a9f77a9effb4e45e99ffe38485d"
+}
