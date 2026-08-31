@@ -1,0 +1,4 @@
+model,n_train,n_val,auroc_train,auroc_val,balanced_accuracy_val,dim,status
+candidate_value,32,32,0.5,0.5,0.5,32,ok
+candidate_key,32,32,0.5,0.5,0.5,32,ok
+candidate_token_family,32,32,0.5,0.5,0.5,2,ok

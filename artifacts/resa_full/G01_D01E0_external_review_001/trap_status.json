@@ -1,0 +1,18 @@
+{
+  "INVALID_TRAP_FIXTURE": false,
+  "admission_threshold": 0.75,
+  "c_hidden_pair_auroc_val": 0.494140625,
+  "candidate_only_auroc_val": 0.5,
+  "candidate_only_best_model": "candidate_value",
+  "candidate_only_max": 0.65,
+  "counterfactual_memory_utility_critic_surface": null,
+  "crossover_passed": true,
+  "d01e0_0.96875_is_artifact_confounded": true,
+  "do_not_add_larger_verifier": true,
+  "live_schema_mutated": false,
+  "next_stage_decision": "BLOCKED_FOR_TRAP_REDESIGN",
+  "preserved_d01e0_c_hidden_pair_auroc": 0.96875,
+  "supported": false,
+  "trained_fevg_v1_3": false,
+  "trap_harm_identifiability": "NOT_SUPPORTED"
+}

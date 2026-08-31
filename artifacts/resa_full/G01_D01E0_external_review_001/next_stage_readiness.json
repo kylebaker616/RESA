@@ -1,0 +1,18 @@
+{
+  "c01_frozen": false,
+  "compact_RESA_256KiB_compliance_current": false,
+  "compact_bf16_accepted_prospectively": true,
+  "current_total_logical_bytes": 262656,
+  "decision": "BLOCKED_FOR_TRAP_REDESIGN",
+  "do_not_implement_live_schema": true,
+  "do_not_train_fevg_v1_3": true,
+  "f12_implemented": false,
+  "formation_context_accepted_prospectively": true,
+  "live_schema_mutated": false,
+  "promoted_61000_untouched": true,
+  "prospective_total_logical_bytes": 133632,
+  "r_state": 0,
+  "selected_k": 8,
+  "trained_fevg_v1_3": false,
+  "trap_harm_identifiability": "NOT_SUPPORTED"
+}

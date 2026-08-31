@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 1.3198004745998706,
+  "cumulative_accelerator_hours": 1.3256291861036769,
   "cumulative_rental_usd": 34.22,
   "entries": [
     {
@@ -789,6 +789,25 @@
       "provider": "RunPod",
       "quoted_usd_per_hour": 0.74,
       "recorded_at": "2026-08-31T22:36:18.243407+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "stage_d_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "G01"
+    },
+    {
+      "accelerator_hours": 0.005828711503806213,
+      "charged_usd": 0.0,
+      "charged_usd_status": "not_apportioned",
+      "description": "G01-D01E0 external-review 001 crossed MemoryTrap deconfound (no v1.3 training; no 61000; no live schema)",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1212079104,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-31T23:16:41.937959+00:00",
       "review_authorization": false,
       "stage_c_authorization": false,
       "stage_d_authorization": false,

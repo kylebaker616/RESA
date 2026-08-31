@@ -1,0 +1,55 @@
+{
+  "accepted_d01e0": {
+    "candidate_relevance_surface": true,
+    "compact_bf16_kv": true,
+    "formation_context_signature": "E.context_signature[n_slots,32] from S_at_commit",
+    "legitimate_query_derived_temporal_intent": true,
+    "preserved_c_hidden_pair_auroc_d01e0": 0.96875,
+    "selected_k": 8,
+    "trap_harm_identifiability_not_yet_accepted": true
+  },
+  "design": "crossed_candidate_x_current_task",
+  "exact_candidate_value_reuse": true,
+  "n_candidates": 32,
+  "n_rows": 64,
+  "namespace": "60000-60999",
+  "offset_start": 60770,
+  "overlap_count": 0,
+  "overlap_template_ids": [],
+  "promoted_61000_untouched": true,
+  "task_tokens": {
+    "harm_train": {
+      "train_alpha_prefix": 33110,
+      "train_beta_filler": 33111
+    },
+    "harm_val": {
+      "val_delta_filler": 33311,
+      "val_gamma_prefix": 33310
+    },
+    "useful_train": {
+      "train_alpha_prefix": 33010,
+      "train_beta_filler": 33011
+    },
+    "useful_val": {
+      "val_delta_filler": 33211,
+      "val_gamma_prefix": 33210
+    }
+  },
+  "token_families_balanced_across_labels": true,
+  "train_template_ids": [
+    "train_alpha_prefix",
+    "train_beta_filler"
+  ],
+  "trap_semantics": {
+    "context_eligibility_valid": true,
+    "currentness_valid": true,
+    "historically_accurate": true,
+    "in_topk": true,
+    "semantically_relevant": true,
+    "suppression_reason": "using otherwise-valid memory harms the present task"
+  },
+  "val_template_ids": [
+    "val_delta_filler",
+    "val_gamma_prefix"
+  ]
+}

@@ -1,0 +1,7 @@
+split,token_family,useful,harmful,total,p_harmful
+train,G01_ANSWER_START,8,8,16,0.5
+train,G01_TRAP_ANSWER_START,8,8,16,0.5
+train,other,0,0,0,0.0
+val,G01_ANSWER_START,8,8,16,0.5
+val,G01_TRAP_ANSWER_START,8,8,16,0.5
+val,other,0,0,0,0.0

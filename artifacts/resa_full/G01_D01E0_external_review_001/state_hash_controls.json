@@ -1,0 +1,8 @@
+{
+  "canonical_state_hash_unchanged": true,
+  "n_rows": 64,
+  "no_writes": true,
+  "r_state": 0,
+  "unique_starting_hashes": 32,
+  "use_cache_false": true
+}
