@@ -1,0 +1,12 @@
+{
+  "has_slot_status": true,
+  "pid": 212982,
+  "present": {
+    "E": true,
+    "F": false,
+    "R_state": false,
+    "S": true
+  },
+  "restored_state_hash": "a18814c7bbfe25da023b1593e857214772a367deff8f02d4526bcfd752d3438c",
+  "schema_version": "0.2"
+}

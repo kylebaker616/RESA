@@ -1,0 +1,100 @@
+{
+  "anti_shortcut_canaries": {
+    "A_high_strength_superseded_remains_superseded": true,
+    "B_low_strength_current_remains_current": true,
+    "C_unrelated_write_does_not_change_target": true,
+    "D_historical_item_available_in_separate_slot": true,
+    "E_eviction_does_not_leave_invalid_metadata": true,
+    "ok": true
+  },
+  "evidence_packet": {
+    "allowed_only": true,
+    "evaluator_labels_absent": true,
+    "field_names": [
+      "top1_score",
+      "top2_score",
+      "score_margin",
+      "n_occupied",
+      "selected_slot",
+      "selected_occupancy",
+      "selected_strength",
+      "selected_key",
+      "slot_status",
+      "s_hidden",
+      "hidden_last",
+      "logit_entropy",
+      "logit_margin"
+    ],
+    "ok": true,
+    "slot_status": null,
+    "slot_status_present": true,
+    "values_absent": true
+  },
+  "f12_complete_release_freeze_allowed": false,
+  "files": [
+    {
+      "bytes": 1167,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01A/registration.json",
+      "sha256": "f528784c6a3ceb21fffb4ca5af567b82b05973d1d87362572bdb2c085adb8d1b"
+    },
+    {
+      "bytes": 1354,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01A/state_census.json",
+      "sha256": "4d3905af0396d6dfb151271e4874c95c92332e5c0fa39f970df2b595d6864087"
+    },
+    {
+      "bytes": 3729,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01A/transition_semantics.json",
+      "sha256": "f375fae3fbb6e24fa8d50d3587135b170b090e98ab2e0bd04f6d1769b62b3b79"
+    },
+    {
+      "bytes": 461,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01A/restore_report.json",
+      "sha256": "d071cd73c44a36fd8f7b1ba6eccabffcb015c07c7b889e1337fcba2fb5fb6535"
+    },
+    {
+      "bytes": 417,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01A/intervention_report.json",
+      "sha256": "f1c546da9d21b3e37ffd694c22b25bbbfc01de2cfae260924e03f37b1e5b6b1f"
+    },
+    {
+      "bytes": 1224,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01A/summary.json",
+      "sha256": "635c7d661fd48a45c1692bbb9f963e633c67773445373fe1b84c39bd9055b002"
+    },
+    {
+      "bytes": 290,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01A/quality_gates.txt",
+      "sha256": "187f423aa890955f169d87e41c4327187c2283ec08b6c6ed7ca2017eb449a35b"
+    },
+    {
+      "bytes": 1393,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01A/restore_snapshot/state.json",
+      "sha256": "4c8cdc3d6fcb2aa02ac4fb8a8ce1bdb48274dc7509ddd8dde7efc056be9ff64c"
+    },
+    {
+      "bytes": 1393,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01A/empty_pin_snapshot/state.json",
+      "sha256": "5507b1602f004da68bec4fca39b654fc32eea79621202d5510095ac6a4d6192e"
+    },
+    {
+      "bytes": 254,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01A/restore_worker/worker_result.json",
+      "sha256": "3c3ff140acff00fb7b92308012547455b8bc7c2937ffc42f4c8bec56854bf5ef"
+    }
+  ],
+  "stage": "D01A",
+  "status": "PASS",
+  "trained": false,
+  "work_package": "G01"
+}

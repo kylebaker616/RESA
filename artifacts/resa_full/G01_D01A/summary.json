@@ -1,0 +1,37 @@
+{
+  "branch": "resa-full/g01-fevg-v1",
+  "canaries_ok": true,
+  "charged_usd_status": "pending_user_observed_billing",
+  "cumulative_accelerator_hours": 0.9797269014640478,
+  "cumulative_rental_usd": 15.6,
+  "d01a_accelerator_hours": 0.0,
+  "decision_id": "DR-2026-08-31-RESA-FULL-006",
+  "enable_F": false,
+  "f12_guard": {
+    "F12_complete_release_freeze_allowed": false,
+    "blocked_while_unresolved": [
+      "selective_memory_use_governance",
+      "history_conditioned_acquisition"
+    ],
+    "do_not_silently_substitute_partial_packaging_for_complete_v1": true,
+    "g01_does_not_authorize_f12": true,
+    "partial_architecture_packaging_requires_separate_authorization": true,
+    "status": "blocked",
+    "this_correction_does_not_implement_f12": true
+  },
+  "f12_implemented": false,
+  "f_logical_bytes": 0,
+  "fevg_activated": false,
+  "head": "ac8c44c71aa8f9ed74bf49667e8e2c421384f290",
+  "last_reconciled_user_observed_usd": 15.6,
+  "p_sep_enabled": false,
+  "promoted_holdout_run": false,
+  "r_state_logical_bytes": 0,
+  "restore_ok": true,
+  "schema_version": "0.2",
+  "slot_status_logical_bytes": 128,
+  "status": "PASS",
+  "total_logical_bytes": 262656,
+  "trained": false,
+  "work_package": "G01-D01A"
+}

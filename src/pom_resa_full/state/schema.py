@@ -15,10 +15,25 @@ import torch
 
 from pom_resa_full.errors import CanonicalStateError, UnknownStateFieldError
 
-SCHEMA_VERSION = "0.1"
+LEGACY_SCHEMA_VERSION = "0.1"
+SCHEMA_VERSION = "0.2"
+SUPPORTED_SCHEMA_VERSIONS = frozenset({LEGACY_SCHEMA_VERSION, SCHEMA_VERSION})
 GENESIS_PARENT_HASH = "0" * 64
 
 STATE_CLASSES = ("E", "S", "F", "R_state")
+
+SLOT_STATUS_UNKNOWN = 0
+SLOT_STATUS_CURRENT = 1
+SLOT_STATUS_HISTORICAL = 2
+SLOT_STATUS_SUPERSEDED = 3
+SLOT_STATUS_NAMES: dict[int, str] = {
+    SLOT_STATUS_UNKNOWN: "UNKNOWN",
+    SLOT_STATUS_CURRENT: "CURRENT",
+    SLOT_STATUS_HISTORICAL: "HISTORICAL",
+    SLOT_STATUS_SUPERSEDED: "SUPERSEDED",
+}
+SLOT_STATUS_CODES: dict[str, int] = {name: value for value, name in SLOT_STATUS_NAMES.items()}
+ALLOWED_SLOT_STATUS_VALUES = frozenset(SLOT_STATUS_NAMES)
 
 ALLOWED_METADATA_KEYS = frozenset(
     {
@@ -31,7 +46,8 @@ ALLOWED_METADATA_KEYS = frozenset(
     }
 )
 
-ALLOWED_E_TENSORS = ("keys", "values", "occupancy", "strength")
+ALLOWED_E_TENSORS = ("keys", "values", "occupancy", "strength", "slot_status")
+LEGACY_E_TENSORS = ("keys", "values", "occupancy", "strength")
 ALLOWED_S_TENSORS = ("hidden",)
 ALLOWED_F_TENSORS = ("fast_weights", "momentum", "update_acc", "step_counter")
 ALLOWED_R_TENSORS = ("hidden", "step_counter")
@@ -69,14 +85,38 @@ def validate_metadata(metadata: Mapping[str, str]) -> dict[str, str]:
     return out
 
 
+def empty_slot_status(n_slots: int) -> torch.Tensor:
+    """Canonical empty currentness: UNKNOWN (0) for every slot."""
+    return torch.zeros(int(n_slots), dtype=torch.int32)
+
+
+def _validate_slot_status(tensor: torch.Tensor, n_slots: int) -> torch.Tensor:
+    status = _require_tensor(tensor, "E.slot_status")
+    if status.dtype != torch.int32:
+        raise CanonicalStateError("E.slot_status must be int32")
+    if status.shape != (n_slots,):
+        raise CanonicalStateError("E.slot_status must be [n_slots]")
+    codes = [int(v) for v in status.detach().cpu().reshape(-1).tolist()]
+    extra = sorted(set(codes) - set(ALLOWED_SLOT_STATUS_VALUES))
+    if extra:
+        raise CanonicalStateError(f"E.slot_status contains unregistered code(s): {extra}")
+    return status
+
+
 @dataclass
 class EpisodicState:
-    """Dynamic K/V slot bank plus occupancy/strength. Static anchors are parameters."""
+    """Dynamic K/V slot bank plus occupancy/strength/currentness.
+
+    ``slot_status`` is required for live schema 0.2. Schema 0.1 snapshots omit it
+    (``_omit_slot_status=True``) so historical hashes stay byte-identical.
+    """
 
     keys: torch.Tensor
     values: torch.Tensor
     occupancy: torch.Tensor
     strength: torch.Tensor
+    slot_status: torch.Tensor | None = None
+    _omit_slot_status: bool = field(default=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
         self.keys = _require_tensor(self.keys, "E.keys")
@@ -90,15 +130,24 @@ class EpisodicState:
             raise CanonicalStateError("E.occupancy must be [n_slots]")
         if self.strength.shape != (n_slots,):
             raise CanonicalStateError("E.strength must be [n_slots]")
+        if self._omit_slot_status:
+            self.slot_status = None
+        elif self.slot_status is None:
+            self.slot_status = empty_slot_status(n_slots)
+        else:
+            self.slot_status = _validate_slot_status(self.slot_status, n_slots)
         _ = key_dim
 
     def tensor_map(self) -> dict[str, torch.Tensor]:
-        return {
+        payload = {
             "E.keys": self.keys,
             "E.values": self.values,
             "E.occupancy": self.occupancy,
             "E.strength": self.strength,
         }
+        if self.slot_status is not None:
+            payload["E.slot_status"] = self.slot_status
+        return payload
 
     def clone(self) -> EpisodicState:
         return EpisodicState(
@@ -106,6 +155,8 @@ class EpisodicState:
             values=self.values.clone(),
             occupancy=self.occupancy.clone(),
             strength=self.strength.clone(),
+            slot_status=None if self.slot_status is None else self.slot_status.clone(),
+            _omit_slot_status=self._omit_slot_status,
         )
 
 
@@ -200,13 +251,20 @@ class IntegratedMemoryState:
     work_package: str = "F01"
 
     def __post_init__(self) -> None:
-        if self.schema_version != SCHEMA_VERSION:
+        if self.schema_version not in SUPPORTED_SCHEMA_VERSIONS:
             raise CanonicalStateError(f"unsupported schema_version {self.schema_version!r}")
         if self.transition_index < 0:
             raise CanonicalStateError("transition_index must be >= 0")
         if not isinstance(self.lineage_parent_hash, str) or len(self.lineage_parent_hash) != 64:
             raise CanonicalStateError("lineage_parent_hash must be a 64-char hex digest")
         self.metadata = validate_metadata(self.metadata)
+        if self.E is not None:
+            if self.schema_version == SCHEMA_VERSION and (
+                self.E.slot_status is None or self.E._omit_slot_status
+            ):
+                raise CanonicalStateError("schema 0.2 requires E.slot_status")
+            if self.schema_version == LEGACY_SCHEMA_VERSION and self.E.slot_status is not None:
+                raise CanonicalStateError("schema 0.1 must not include E.slot_status")
 
     def present(self) -> dict[str, bool]:
         return {
@@ -255,6 +313,7 @@ def empty_episodic(
     key_dim: int,
     value_dim: int,
     dtype: torch.dtype = torch.float32,
+    include_slot_status: bool = True,
 ) -> EpisodicState:
     """Zeroed E bank: unoccupied slots, byte-identical empty keys/values."""
     return EpisodicState(
@@ -262,6 +321,40 @@ def empty_episodic(
         values=torch.zeros(n_slots, value_dim, dtype=dtype),
         occupancy=torch.zeros(n_slots, dtype=dtype),
         strength=torch.zeros(n_slots, dtype=dtype),
+        slot_status=empty_slot_status(n_slots) if include_slot_status else None,
+        _omit_slot_status=not include_slot_status,
+    )
+
+
+def copy_episodic(
+    episodic: EpisodicState,
+    *,
+    keys: torch.Tensor | None = None,
+    values: torch.Tensor | None = None,
+    occupancy: torch.Tensor | None = None,
+    strength: torch.Tensor | None = None,
+    slot_status: torch.Tensor | None | object = ...,
+) -> EpisodicState:
+    """Rebuild E while preserving omitted tensors, including slot_status."""
+    new_status: torch.Tensor | None
+    if slot_status is ...:
+        new_status = episodic.slot_status
+        omit = episodic._omit_slot_status
+    elif isinstance(slot_status, torch.Tensor):
+        new_status = slot_status
+        omit = False
+    elif slot_status is None:
+        new_status = None
+        omit = True
+    else:
+        raise CanonicalStateError("slot_status must be a tensor or None")
+    return EpisodicState(
+        keys=episodic.keys if keys is None else keys,
+        values=episodic.values if values is None else values,
+        occupancy=episodic.occupancy if occupancy is None else occupancy,
+        strength=episodic.strength if strength is None else strength,
+        slot_status=new_status,
+        _omit_slot_status=omit,
     )
 
 

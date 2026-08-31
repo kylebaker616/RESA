@@ -1,0 +1,59 @@
+{
+  "lineage_parent_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "metadata": {},
+  "present": {
+    "E": true,
+    "F": false,
+    "R_state": false,
+    "S": true
+  },
+  "schema_version": "0.2",
+  "tensors": {
+    "E.keys": {
+      "content_hash": "6aa129a06f3609d0801efd831ec8222d23f0163d17d4b3b245d2db921f148889",
+      "dtype": "float32",
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    "E.occupancy": {
+      "content_hash": "ca22f632d0b62289be1f38bc348e636abf47dc4b7f49210a7afddbf574dcf0cd",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    },
+    "E.slot_status": {
+      "content_hash": "96e8d6be67215f75fe55a91989976093c8b9b3166ce945c98836ff230a5dd653",
+      "dtype": "int32",
+      "shape": [
+        32
+      ]
+    },
+    "E.strength": {
+      "content_hash": "a3c320f5ca88a5801158d2fad4ef6a6432a645ab06ee8c3e1835dba405b6db6b",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    },
+    "E.values": {
+      "content_hash": "8b245b1262e12ee21ab81234b7ba334e491c2323b55505d83e683377af75b238",
+      "dtype": "float32",
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    "S.hidden": {
+      "content_hash": "8abbed595f11d5acdcb5f6495a64eb70b93ed30d335146d4c5eb5ee50aaa7ed6",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    }
+  },
+  "transition_index": 0,
+  "work_package": "G01"
+}

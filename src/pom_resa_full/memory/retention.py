@@ -17,7 +17,12 @@ from pom_resa_full.memory.admission import (
     occupied_indices,
 )
 from pom_resa_full.memory.contracts import VARIANT_NOOP
-from pom_resa_full.state.schema import EpisodicState, IntegratedMemoryState
+from pom_resa_full.state.schema import (
+    SLOT_STATUS_UNKNOWN,
+    EpisodicState,
+    IntegratedMemoryState,
+    copy_episodic,
+)
 
 CLASS_STRENGTH_BASE: dict[str, float] = {
     "episodic": 1000.0,
@@ -77,7 +82,18 @@ def evict_slot(state: IntegratedMemoryState, slot: int) -> IntegratedMemoryState
     values[slot] = 0
     occ[slot] = 0.0
     strength[slot] = 0.0
-    out.E = EpisodicState(keys=keys, values=values, occupancy=occ, strength=strength)
+    status = None
+    if before.slot_status is not None:
+        status = before.slot_status.clone()
+        status[slot] = SLOT_STATUS_UNKNOWN
+    out.E = copy_episodic(
+        before,
+        keys=keys,
+        values=values,
+        occupancy=occ,
+        strength=strength,
+        slot_status=status if status is not None else ...,
+    )
     assert_untouched_slots(before, out.E, touched={int(slot)})
     return out
 
@@ -101,11 +117,14 @@ def slot_features(state: EpisodicState, slot: int, *, candidate_key: torch.Tenso
 def _single_slot_view(state: EpisodicState, slot: int) -> EpisodicState:
     occ = torch.zeros_like(state.occupancy)
     occ[slot] = 1.0
-    return EpisodicState(
-        keys=state.keys,
-        values=state.values,
+    status = None
+    if state.slot_status is not None:
+        status = torch.zeros_like(state.slot_status)
+        status[slot] = state.slot_status[slot]
+    return copy_episodic(
+        state,
         occupancy=occ,
-        strength=state.strength,
+        slot_status=status if status is not None else ...,
     )
 
 
@@ -368,6 +387,8 @@ def occupancy_bytes(state: EpisodicState) -> int:
         + int(state.occupancy.element_size())
         + int(state.strength.element_size())
     )
+    if state.slot_status is not None:
+        per += int(state.slot_status.element_size())
     return n_occ * per
 
 

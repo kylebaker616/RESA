@@ -4,4 +4,4 @@ __version__ = "0.1.0"
 
 TRACK_ID = "resa-full/integrated-v0.1"
 TRACK_CLASS = "exploratory engineering"
-SCHEMA_VERSION = "0.1"
+SCHEMA_VERSION = "0.2"

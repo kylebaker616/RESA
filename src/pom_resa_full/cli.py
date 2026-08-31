@@ -354,6 +354,36 @@ def _cmd_register_g01_d00(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
+
+    _ = args
+    summary = write_g01_d01a_artifacts()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": payload["status"] == "PASS",
+            "work_package": "G01",
+            "stage": "D01A",
+            "trained": False,
+            "promoted_holdout_run": False,
+            "f12_implemented": False,
+            "schema_version": payload["schema_version"],
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if payload["status"] == "PASS" else 1
+
+
+def _cmd_restore_state_hash_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01a import restore_state_hash_worker
+
+    restore_state_hash_worker(Path(args.snapshot), Path(args.out))
+    return 0
+
+
 def _cmd_f04_handoff_worker(args: argparse.Namespace) -> int:
     from pom_resa_full.f04_correction import handoff_worker_main
 
@@ -673,6 +703,20 @@ def build_parser() -> argparse.ArgumentParser:
         help="G01-D00 FEVG design freeze (no training, no promoted holdout, no F12)",
     )
     g01_d00.set_defaults(func=_cmd_register_g01_d00)
+
+    g01_d01a = sub.add_parser(
+        "register-g01-d01a",
+        help="G01-D01A currentness metadata implementation (no FEVG training, no F12)",
+    )
+    g01_d01a.set_defaults(func=_cmd_register_g01_d01a)
+
+    restore_hash = sub.add_parser(
+        "restore-state-hash-worker",
+        help="Fresh-process canonical state hash worker (safetensors/JSON only)",
+    )
+    restore_hash.add_argument("--snapshot", required=True)
+    restore_hash.add_argument("--out", required=True)
+    restore_hash.set_defaults(func=_cmd_restore_state_hash_worker)
 
     handoff_w = sub.add_parser(
         "f03-handoff-worker",

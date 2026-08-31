@@ -114,7 +114,20 @@ def isolate_occupied_slot(episodic: EpisodicState, slot: int) -> EpisodicState:
     values[slot] = episodic.values[slot]
     occupancy[slot] = 1.0
     strength[slot] = 1.0
-    return EpisodicState(keys=keys, values=values, occupancy=occupancy, strength=strength)
+    status = None
+    omit = episodic._omit_slot_status
+    if episodic.slot_status is not None:
+        status = torch.zeros_like(episodic.slot_status)
+        status[slot] = episodic.slot_status[slot]
+        omit = False
+    return EpisodicState(
+        keys=keys,
+        values=values,
+        occupancy=occupancy,
+        strength=strength,
+        slot_status=status,
+        _omit_slot_status=omit,
+    )
 
 
 def oracle_state_from_e(
@@ -147,6 +160,8 @@ def erase_bank(episodic: EpisodicState) -> EpisodicState:
     out.values = torch.zeros_like(out.values)
     out.occupancy = torch.zeros_like(out.occupancy)
     out.strength = torch.zeros_like(out.strength)
+    if out.slot_status is not None:
+        out.slot_status = torch.zeros_like(out.slot_status)
     return out
 
 
@@ -157,6 +172,8 @@ def random_same_shape(episodic: EpisodicState, *, seed: int) -> EpisodicState:
         values=torch.randn(episodic.values.shape, generator=g),
         occupancy=episodic.occupancy.clone(),
         strength=episodic.strength.clone(),
+        slot_status=None if episodic.slot_status is None else episodic.slot_status.clone(),
+        _omit_slot_status=episodic._omit_slot_status,
     )
 
 

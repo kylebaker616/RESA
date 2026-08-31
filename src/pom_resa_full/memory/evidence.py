@@ -78,17 +78,6 @@ FACTOR_OWNERSHIP: dict[str, tuple[str, ...]] = {
     "demand_harm": ("hidden_last", "logit_entropy", "logit_margin"),
 }
 
-SLOT_STATUS_UNKNOWN = 0
-SLOT_STATUS_CURRENT = 1
-SLOT_STATUS_HISTORICAL = 2
-SLOT_STATUS_SUPERSEDED = 3
-SLOT_STATUS_NAMES: dict[int, str] = {
-    SLOT_STATUS_UNKNOWN: "UNKNOWN",
-    SLOT_STATUS_CURRENT: "CURRENT",
-    SLOT_STATUS_HISTORICAL: "HISTORICAL",
-    SLOT_STATUS_SUPERSEDED: "SUPERSEDED",
-}
-
 
 def assert_evidence_fields_nonleaking(names: tuple[str, ...]) -> None:
     """Fail closed if a forbidden or undeclared EvidencePacket field is present."""

@@ -81,6 +81,8 @@ class WriteProposal:
     candidate_values: torch.Tensor | None = None
     slot_scores: torch.Tensor | None = None
     selected_slots: tuple[int, ...] = ()
+    currentness_event: str = "ordinary"
+    superseded_slot: int | None = None
 
 
 @dataclass
@@ -128,6 +130,8 @@ def destroy_write_proposal(proposal: WriteProposal | None) -> WriteProposal | No
     proposal.candidate_values = None
     proposal.slot_scores = None
     proposal.selected_slots = ()
+    proposal.currentness_event = "ordinary"
+    proposal.superseded_slot = None
     return None
 
 

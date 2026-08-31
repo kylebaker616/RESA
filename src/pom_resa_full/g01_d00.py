@@ -40,12 +40,11 @@ from pom_resa_full.memory.governance import (
 from pom_resa_full.paths import artifacts_dir, repo_root
 from pom_resa_full.state.census import census_state, logical_bytes
 from pom_resa_full.state.schema import (
-    ALLOWED_E_TENSORS,
     ALLOWED_S_TENSORS,
-    SCHEMA_VERSION,
+    LEGACY_SCHEMA_VERSION,
+    IntegratedMemoryState,
     empty_context,
     empty_episodic,
-    empty_state,
 )
 from pom_resa_full.telemetry.artifact_manifest import file_record, write_json, write_manifest
 from pom_resa_full.telemetry.resource_ledger import ResourceLedger
@@ -62,6 +61,8 @@ F06_R_CHECKPOINT = "artifacts/resa_full/checkpoints/F06_R_v1"
 F09_R_CHECKPOINT = "artifacts/resa_full/checkpoints/F09_selective_use_v1"
 F07_LEARNED_CHECKPOINT = "artifacts/resa_full/checkpoints/F07_admission_retention_v1"
 PROSPECTIVE_SCHEMA_VERSION = "0.2"
+D00_LIVE_SCHEMA_VERSION = LEGACY_SCHEMA_VERSION
+D00_ALLOWED_E_TENSORS = ("keys", "values", "occupancy", "strength")
 SLOT_STATUS_DTYPE = "int32"
 SLOT_STATUS_CODES = {
     "0": "UNKNOWN",
@@ -185,9 +186,17 @@ def assert_g01_branch(*, root: Path | None = None) -> dict[str, str]:
 def canonical_e_s_census(
     *, n_slots: int, key_dim: int, value_dim: int, s_dim: int
 ) -> dict[str, Any]:
-    state = empty_state(work_package=G01_WORK_PACKAGE)
-    state.E = empty_episodic(n_slots=n_slots, key_dim=key_dim, value_dim=value_dim)
-    state.S = empty_context(hidden_dim=s_dim)
+    state = IntegratedMemoryState(
+        schema_version=D00_LIVE_SCHEMA_VERSION,
+        E=empty_episodic(
+            n_slots=n_slots,
+            key_dim=key_dim,
+            value_dim=value_dim,
+            include_slot_status=False,
+        ),
+        S=empty_context(hidden_dim=s_dim),
+        work_package=G01_WORK_PACKAGE,
+    )
     census = census_state(state)
     fields: list[dict[str, Any]] = []
     for record in census.tensors:
@@ -202,8 +211,8 @@ def canonical_e_s_census(
             }
         )
     return {
-        "schema_version_live": SCHEMA_VERSION,
-        "allowed_e_tensors": list(ALLOWED_E_TENSORS),
+        "schema_version_live": D00_LIVE_SCHEMA_VERSION,
+        "allowed_e_tensors": list(D00_ALLOWED_E_TENSORS),
         "allowed_s_tensors": list(ALLOWED_S_TENSORS),
         "r_state_present": False,
         "r_state_logical_bytes": 0,
@@ -255,7 +264,7 @@ def state_schema_decision(*, n_slots: int) -> dict[str, Any]:
         "chosen_fields": [field],
         "logical_bytes_added": field["logical_bytes"],
         "schema_version_change": {
-            "live": SCHEMA_VERSION,
+            "live": D00_LIVE_SCHEMA_VERSION,
             "prospective": PROSPECTIVE_SCHEMA_VERSION,
             "implemented_in_d00": False,
         },

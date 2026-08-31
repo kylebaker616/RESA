@@ -13,7 +13,9 @@ from pom_resa_full.errors import CanonicalStateError, UnknownStateFieldError
 from pom_resa_full.state.hashing import hash_state, hash_tensor
 from pom_resa_full.state.schema import (
     ALLOWED_JSON_KEYS,
+    LEGACY_SCHEMA_VERSION,
     SCHEMA_VERSION,
+    SUPPORTED_SCHEMA_VERSIONS,
     ContextState,
     ControllerState,
     EpisodicState,
@@ -31,6 +33,7 @@ ALLOWED_TENSOR_NAMES = frozenset(
         "E.values",
         "E.occupancy",
         "E.strength",
+        "E.slot_status",
         "S.hidden",
         "F.fast_weights",
         "F.momentum",
@@ -40,6 +43,13 @@ ALLOWED_TENSOR_NAMES = frozenset(
         "R_state.step_counter",
     }
 )
+LEGACY_TENSOR_NAMES = frozenset(name for name in ALLOWED_TENSOR_NAMES if name != "E.slot_status")
+
+
+def allowed_tensor_names(schema_version: str) -> frozenset[str]:
+    if schema_version == LEGACY_SCHEMA_VERSION:
+        return LEGACY_TENSOR_NAMES
+    return ALLOWED_TENSOR_NAMES
 
 
 def _dtype_name(dtype: torch.dtype) -> str:
@@ -122,19 +132,26 @@ def _require_present_tensors(present: dict[str, bool], tensors: dict[str, torch.
             raise CanonicalStateError(f"present[{cls}]=false but tensors {names} were found")
 
 
-def _build_components(tensors: dict[str, torch.Tensor]) -> dict[str, Any]:
+def _build_components(tensors: dict[str, torch.Tensor], *, schema_version: str) -> dict[str, Any]:
     components: dict[str, Any] = {"E": None, "S": None, "F": None, "R_state": None}
     e_names = [n for n in tensors if n.startswith("E.")]
     if e_names:
-        required = ("E.keys", "E.values", "E.occupancy", "E.strength")
+        required = ["E.keys", "E.values", "E.occupancy", "E.strength"]
+        if schema_version == SCHEMA_VERSION:
+            required.append("E.slot_status")
         missing = [n for n in required if n not in tensors]
         if missing:
             raise CanonicalStateError(f"incomplete E tensors: {missing}")
+        omit_status = schema_version == LEGACY_SCHEMA_VERSION
+        if omit_status and "E.slot_status" in tensors:
+            raise UnknownStateFieldError("schema 0.1 must not include E.slot_status")
         components["E"] = EpisodicState(
             keys=tensors["E.keys"],
             values=tensors["E.values"],
             occupancy=tensors["E.occupancy"],
             strength=tensors["E.strength"],
+            slot_status=None if omit_status else tensors["E.slot_status"],
+            _omit_slot_status=omit_status,
         )
     if "S.hidden" in tensors:
         unexpected_s = [n for n in tensors if n.startswith("S.") and n != "S.hidden"]
@@ -180,8 +197,9 @@ def load_state(directory: Path) -> IntegratedMemoryState:
         raise UnknownStateFieldError(f"unknown state.json field(s): {', '.join(extra)}")
 
     schema_version = raw.get("schema_version")
-    if schema_version != SCHEMA_VERSION:
+    if schema_version not in SUPPORTED_SCHEMA_VERSIONS:
         raise CanonicalStateError(f"unsupported schema_version {schema_version!r}")
+    allowed_names = allowed_tensor_names(str(schema_version))
 
     present_raw = raw.get("present")
     if not isinstance(present_raw, dict):
@@ -195,7 +213,7 @@ def load_state(directory: Path) -> IntegratedMemoryState:
     tensor_meta = raw.get("tensors")
     if not isinstance(tensor_meta, dict):
         raise CanonicalStateError("tensors metadata must be an object")
-    extra_meta = sorted(set(tensor_meta) - ALLOWED_TENSOR_NAMES)
+    extra_meta = sorted(set(tensor_meta) - allowed_names)
     if extra_meta:
         raise UnknownStateFieldError(f"unknown tensor metadata field(s): {', '.join(extra_meta)}")
 
@@ -203,7 +221,7 @@ def load_state(directory: Path) -> IntegratedMemoryState:
     loaded: dict[str, torch.Tensor] = {}
     if tensor_path.is_file():
         loaded = dict(load_file(str(tensor_path)))
-    extra_loaded = sorted(set(loaded) - ALLOWED_TENSOR_NAMES)
+    extra_loaded = sorted(set(loaded) - allowed_names)
     if extra_loaded:
         raise UnknownStateFieldError(f"undeclared safetensors field(s): {', '.join(extra_loaded)}")
     extra_vs_meta = sorted(set(loaded) - set(tensor_meta))
@@ -232,7 +250,7 @@ def load_state(directory: Path) -> IntegratedMemoryState:
             raise CanonicalStateError(f"content hash mismatch on {name}")
 
     _require_present_tensors(present, loaded)
-    components = _build_components(loaded)
+    components = _build_components(loaded, schema_version=str(schema_version))
     metadata_raw = raw.get("metadata", {})
     if not isinstance(metadata_raw, dict):
         raise CanonicalStateError("metadata must be an object")
@@ -247,7 +265,7 @@ def load_state(directory: Path) -> IntegratedMemoryState:
     if not isinstance(work_package, str):
         raise CanonicalStateError("work_package must be a string")
     return IntegratedMemoryState(
-        schema_version=SCHEMA_VERSION,
+        schema_version=str(schema_version),
         lineage_parent_hash=parent,
         transition_index=index,
         E=components["E"],

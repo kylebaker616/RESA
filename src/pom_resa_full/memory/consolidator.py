@@ -10,9 +10,15 @@ from torch import nn
 from pom_resa_full.errors import CanonicalStateError
 from pom_resa_full.interventions.slot_swap import assert_untouched_slots
 from pom_resa_full.memory.contracts import VARIANT_NOOP
+from pom_resa_full.memory.currentness import (
+    CURRENTNESS_EVENT_ORDINARY,
+    CURRENTNESS_EVENT_REVISION_OVERWRITE,
+    apply_write_currentness,
+    touched_for_event,
+)
 from pom_resa_full.memory.provenance import ResearchProvenanceStore, tensor_sha
 from pom_resa_full.state.sanitation import WriteProposal
-from pom_resa_full.state.schema import EpisodicState, IntegratedMemoryState
+from pom_resa_full.state.schema import EpisodicState, IntegratedMemoryState, copy_episodic
 
 
 @dataclass
@@ -43,6 +49,8 @@ def apply_slot_writes(
     values: torch.Tensor,
     slots: tuple[int, ...],
     touched: set[int],
+    currentness_event: str = CURRENTNESS_EVENT_ORDINARY,
+    superseded_slot: int | None = None,
 ) -> IntegratedMemoryState:
     """Write K/V into ``slots`` only. Fail if any other slot changes."""
     out = state.clone()
@@ -55,6 +63,13 @@ def apply_slot_writes(
         values = values.unsqueeze(0)
     if keys.shape[0] != len(slots) or values.shape[0] != len(slots):
         raise CanonicalStateError("candidate K/V count must match write slots")
+    expected_touched = touched_for_event(
+        slots, event=currentness_event, superseded_slot=superseded_slot
+    )
+    if expected_touched - set(touched):
+        raise CanonicalStateError(
+            f"currentness touched {expected_touched} is not a subset of {touched}"
+        )
     new_keys = out.E.keys.clone()
     new_values = out.E.values.clone()
     new_occ = out.E.occupancy.clone()
@@ -64,7 +79,24 @@ def apply_slot_writes(
         new_values[slot] = values[row].detach().to(dtype=new_values.dtype, device=new_values.device)
         new_occ[slot] = 1.0
         new_str[slot] = 1.0
-    out.E = EpisodicState(keys=new_keys, values=new_values, occupancy=new_occ, strength=new_str)
+    new_status = None
+    status_kw: dict[str, torch.Tensor] = {}
+    if out.E.slot_status is not None:
+        new_status = apply_write_currentness(
+            out.E,
+            slots=slots,
+            event=currentness_event,
+            superseded_slot=superseded_slot,
+        )
+        status_kw["slot_status"] = new_status
+    out.E = copy_episodic(
+        out.E,
+        keys=new_keys,
+        values=new_values,
+        occupancy=new_occ,
+        strength=new_str,
+        **status_kw,
+    )
     assert_untouched_slots(before, out.E, touched=touched)
     return out
 
@@ -170,10 +202,21 @@ class FixedRawCommit(Consolidator):
             raise CanonicalStateError("Fixed Raw Commit requires candidate K/V")
         before = out.E.clone()
         slots = tuple(int(s) for s in proposal.selected_slots)
-        out = apply_slot_writes(out, keys=keys, values=values, slots=slots, touched=set(slots))
+        event = proposal.currentness_event or CURRENTNESS_EVENT_ORDINARY
+        superseded = proposal.superseded_slot
+        touched = touched_for_event(slots, event=event, superseded_slot=superseded)
+        out = apply_slot_writes(
+            out,
+            keys=keys,
+            values=values,
+            slots=slots,
+            touched=touched,
+            currentness_event=event,
+            superseded_slot=superseded,
+        )
         assert out.E is not None
         self.last_report = CommitReport(
-            touched_slots=slots,
+            touched_slots=tuple(sorted(touched)),
             cpsi_delta=slot_l2_delta(before, out.E, slots),
             revision=False,
             matched_slot=None,
@@ -321,10 +364,21 @@ class LearnedBoundaryConsolidator(Consolidator):
             return state.clone()
         self._reject_global(slots)
         before = state.E.clone()
-        out = apply_slot_writes(state, keys=keys, values=values, slots=slots, touched=set(slots))
+        event = proposal.currentness_event or CURRENTNESS_EVENT_ORDINARY
+        superseded = proposal.superseded_slot
+        touched = touched_for_event(slots, event=event, superseded_slot=superseded)
+        out = apply_slot_writes(
+            state,
+            keys=keys,
+            values=values,
+            slots=slots,
+            touched=touched,
+            currentness_event=event,
+            superseded_slot=superseded,
+        )
         assert out.E is not None
         self.last_report = CommitReport(
-            touched_slots=slots,
+            touched_slots=tuple(sorted(touched)),
             cpsi_delta=slot_l2_delta(before, out.E, slots),
             revision=False,
             matched_slot=matched_slot,
@@ -373,6 +427,7 @@ class LearnedBoundaryConsolidator(Consolidator):
             values=committed_v.unsqueeze(0),
             slots=slots,
             touched=set(slots),
+            currentness_event=CURRENTNESS_EVENT_REVISION_OVERWRITE,
         )
         assert out.E is not None
         self.last_report = CommitReport(

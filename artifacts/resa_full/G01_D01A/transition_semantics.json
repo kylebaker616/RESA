@@ -1,0 +1,150 @@
+{
+  "cases": [
+    {
+      "event": null,
+      "id": "empty_slot",
+      "result": "UNKNOWN"
+    },
+    {
+      "event": "ordinary",
+      "id": "fresh_ordinary_write",
+      "result": "UNKNOWN"
+    },
+    {
+      "event": "ordinary",
+      "id": "unrelated_write",
+      "result": "other slots unchanged"
+    },
+    {
+      "event": "revision_overwrite",
+      "id": "revision_overwrite",
+      "result": "surviving slot CURRENT; displaced K/V unavailable"
+    },
+    {
+      "event": "supersede",
+      "id": "explicit_supersession",
+      "result": "old SUPERSEDED, new CURRENT; both K/V survive"
+    },
+    {
+      "event": "historical",
+      "id": "historical_preservation",
+      "result": "old HISTORICAL in its own slot; new item occupies a distinct slot"
+    },
+    {
+      "event": "evict then write",
+      "id": "slot_eviction_replacement",
+      "result": "evicted slot UNKNOWN; replacement status follows the new write event"
+    },
+    {
+      "event": "reset / restore",
+      "id": "hard_reset_fresh_process_restore",
+      "result": "empty UNKNOWN; restore round-trips slot_status exactly"
+    }
+  ],
+  "decision_id": "DR-2026-08-31-RESA-FULL-006",
+  "empty_slot": {
+    "codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ok": true
+  },
+  "encoding": {
+    "codes": {
+      "0": "UNKNOWN",
+      "1": "CURRENT",
+      "2": "HISTORICAL",
+      "3": "SUPERSEDED"
+    },
+    "decision_id": "DR-2026-08-31-RESA-FULL-006",
+    "does_not_reconstruct_destroyed_kv": true,
+    "dtype": "int32",
+    "empty_slot": "UNKNOWN",
+    "empty_value": 0,
+    "events": {
+      "historical": {
+        "meaning": "observed past-state record without claiming a live successor",
+        "written_slot": "HISTORICAL"
+      },
+      "ordinary": {
+        "meaning": "fresh write with no observed update/currentness relation",
+        "written_slot": "UNKNOWN"
+      },
+      "present_state": {
+        "meaning": "observed present-state write of a new entity",
+        "written_slot": "CURRENT"
+      },
+      "revision_overwrite": {
+        "meaning": "in-place Cpsi overwrite; old K/V is gone; historical recovery is not available from this slot",
+        "written_slot": "CURRENT"
+      },
+      "supersede": {
+        "meaning": "observed revision that keeps the old slot; both slots survive",
+        "old_slot": "SUPERSEDED",
+        "written_slot": "CURRENT"
+      }
+    },
+    "eviction_replacement_hard_reset": "keys, values, occupancy, strength, and slot_status zero to UNKNOWN",
+    "field": "E.slot_status",
+    "names": {
+      "CURRENT": 1,
+      "HISTORICAL": 2,
+      "SUPERSEDED": 3,
+      "UNKNOWN": 0
+    },
+    "no_clairvoyant_inference": true,
+    "unrelated_write": "does not change another slot's status"
+  },
+  "explicit_supersession": {
+    "new_status": 1,
+    "ok": true,
+    "old_kv_survives": true,
+    "old_status": 3
+  },
+  "fresh_ordinary_write": {
+    "expected": 0,
+    "ok": true,
+    "slot": 0,
+    "status": 0
+  },
+  "hard_reset": {
+    "ok": true
+  },
+  "historical_preservation": {
+    "current_status": 1,
+    "historical_kv_available": true,
+    "historical_status": 2,
+    "ok": true
+  },
+  "ok": true,
+  "rejected_fields": [
+    "superseded_by_slot",
+    "last_update_transition"
+  ],
+  "revision_overwrite": {
+    "expected": 1,
+    "ok": true,
+    "old_kv_destroyed": true,
+    "status": 1
+  },
+  "slot_eviction_replacement": {
+    "occupancy_after_evict": 0.0,
+    "ok": true,
+    "status_after_evict": 0,
+    "status_after_replace": 0
+  },
+  "strength_is_not_currentness": true,
+  "unrelated_write": {
+    "kv_slot0_unchanged": true,
+    "ok": true,
+    "target_status_after": 0,
+    "target_status_before": 0,
+    "written_status": 0
+  }
+}

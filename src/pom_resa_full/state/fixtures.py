@@ -22,6 +22,7 @@ def make_episodic(
         values=torch.randn(n_slots, value_dim, generator=g),
         occupancy=torch.zeros(n_slots),
         strength=torch.zeros(n_slots),
+        slot_status=torch.zeros(n_slots, dtype=torch.int32),
     )
 
 

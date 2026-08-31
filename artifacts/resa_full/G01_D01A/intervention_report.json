@@ -1,0 +1,13 @@
+{
+  "kv_s_fixed_neutralize": true,
+  "kv_s_fixed_valid_donor": true,
+  "metadata_intact_hash": "b3f4800d1273833405a9ee431d714dda11d289d7ac78d379af492a8f00525b50",
+  "neutralized_all_unknown": true,
+  "ok": true,
+  "sham_kv_s_fixed": true,
+  "sham_pair_id": "g01-d01a-sham",
+  "sham_status_identical": true,
+  "valid_donor_copied_status": true,
+  "wrong_valid_changed_status": true,
+  "wrong_valid_kv_s_fixed": true
+}

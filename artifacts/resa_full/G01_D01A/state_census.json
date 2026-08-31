@@ -1,0 +1,75 @@
+{
+  "E_logical_bytes": 262528,
+  "F_logical_bytes": 0,
+  "R_state_logical_bytes": 0,
+  "S_logical_bytes": 128,
+  "hidden_carrier_scan": "PASS_declared_only",
+  "logical_bytes_by_class": {
+    "E": 262528,
+    "F": 0,
+    "R_state": 0,
+    "S": 128
+  },
+  "present": {
+    "E": true,
+    "F": false,
+    "R_state": false,
+    "S": true
+  },
+  "schema_version": "0.2",
+  "slot_status_logical_bytes": 128,
+  "state_hash": "63b2b252b522ee0a17eb02c5511f8ac9e2aacd99c27dccb4099e4b73a940cfd5",
+  "tensors": [
+    {
+      "dtype": "float32",
+      "logical_bytes": 131072,
+      "name": "E.keys",
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    {
+      "dtype": "float32",
+      "logical_bytes": 128,
+      "name": "E.occupancy",
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "int32",
+      "logical_bytes": 128,
+      "name": "E.slot_status",
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "float32",
+      "logical_bytes": 128,
+      "name": "E.strength",
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "float32",
+      "logical_bytes": 131072,
+      "name": "E.values",
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    {
+      "dtype": "float32",
+      "logical_bytes": 128,
+      "name": "S.hidden",
+      "shape": [
+        32
+      ]
+    }
+  ],
+  "total_logical_bytes": 262656
+}

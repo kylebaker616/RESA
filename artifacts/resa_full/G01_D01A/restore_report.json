@@ -1,0 +1,12 @@
+{
+  "fresh_process": true,
+  "hashes_equal": true,
+  "ok": true,
+  "parent_pid": 212466,
+  "parent_state_hash": "a18814c7bbfe25da023b1593e857214772a367deff8f02d4526bcfd752d3438c",
+  "reloaded_hash": "a18814c7bbfe25da023b1593e857214772a367deff8f02d4526bcfd752d3438c",
+  "restored_worker_state_hash": "a18814c7bbfe25da023b1593e857214772a367deff8f02d4526bcfd752d3438c",
+  "serializer": "safetensors+json",
+  "slot_status_roundtrip": true,
+  "worker_pid": 212982
+}

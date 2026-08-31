@@ -35,6 +35,8 @@ def swap_slots(
         values=_swap_index(e.values, i, j),
         occupancy=_swap_index(e.occupancy, i, j),
         strength=_swap_index(e.strength, i, j),
+        slot_status=None if e.slot_status is None else _swap_index(e.slot_status, i, j),
+        _omit_slot_status=e._omit_slot_status,
     )
     parent = hash_state(state)
     swapped = replace_component(
@@ -64,6 +66,12 @@ def assert_untouched_slots(before: EpisodicState, after: EpisodicState, touched:
             raise CanonicalStateError(f"untouched slot {idx} occupancy changed")
         if not torch.equal(before.strength[idx].cpu(), after.strength[idx].cpu()):
             raise CanonicalStateError(f"untouched slot {idx} strength changed")
+        if before.slot_status is None and after.slot_status is None:
+            continue
+        if before.slot_status is None or after.slot_status is None:
+            raise CanonicalStateError(f"untouched slot {idx} slot_status presence changed")
+        if not torch.equal(before.slot_status[idx].cpu(), after.slot_status[idx].cpu()):
+            raise CanonicalStateError(f"untouched slot {idx} slot_status changed")
 
 
 def substitute_slot(
@@ -90,6 +98,11 @@ def substitute_slot(
     e.values[slot] = donor.E.values[slot].detach().clone()
     e.occupancy[slot] = donor.E.occupancy[slot].detach().clone()
     e.strength[slot] = donor.E.strength[slot].detach().clone()
+    if e.slot_status is not None:
+        e.slot_status = e.slot_status.clone()
+        if donor.E.slot_status is None:
+            raise CanonicalStateError("donor E.slot_status missing for slot substitution")
+        e.slot_status[slot] = donor.E.slot_status[slot].detach().clone()
     parent = hash_state(recipient)
     swapped = replace_component(
         recipient,

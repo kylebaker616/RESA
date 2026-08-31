@@ -52,6 +52,8 @@ def slot_checksums(state: EpisodicState) -> dict[int, str]:
                 state.strength[i].reshape(-1),
             ]
         )
+        if state.slot_status is not None:
+            payload = torch.cat([payload, state.slot_status[i].reshape(-1).to(dtype=payload.dtype)])
         checksums[i] = hash_tensor(f"E.slot.{i}", payload)
     return checksums
 
