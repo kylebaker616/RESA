@@ -1,0 +1,72 @@
+{
+  "_form_s_parameters": [
+    "chassis",
+    "tokens"
+  ],
+  "d01c_s_only_auroc_unaltered": 0.994140625,
+  "direct_initialization_from_context_valid_label": false,
+  "direct_initialization_from_evaluator_target": false,
+  "direct_initialization_from_expected_use_none_action": false,
+  "direct_initialization_from_fixture_family": false,
+  "direct_target_label_leakage": false,
+  "label_shuffle": {
+    "label_shuffle_mean_s_auroc": 0.5677083333333334,
+    "mean_s_auroc_proxy": 0.4322916666666667,
+    "metadata_only_logistic": {
+      "auroc_train": 1.0,
+      "auroc_val": 1.0,
+      "balanced_accuracy_train": 1.0,
+      "balanced_accuracy_val": 1.0,
+      "dim": 2,
+      "model": "metadata_only_removed",
+      "n_train": 64,
+      "n_val": 32,
+      "ordinary_preservation_val": 1.0,
+      "positive_capture_val": 1.0,
+      "status": "ok",
+      "threshold": 0.500000040512532
+    },
+    "metadata_removed_from_s_features": true,
+    "n": 96,
+    "s_only_does_not_include_family_or_target_action": true,
+    "s_only_logistic": {
+      "auroc_train": 1.0,
+      "auroc_val": 1.0,
+      "balanced_accuracy_train": 1.0,
+      "balanced_accuracy_val": 0.9375,
+      "dim": 32,
+      "model": "s_only_review",
+      "n_train": 64,
+      "n_val": 32,
+      "ordinary_preservation_val": 1.0,
+      "positive_capture_val": 0.875,
+      "status": "ok",
+      "threshold": 0.5171096920967102
+    },
+    "status": "ok"
+  },
+  "prepare_episode_parameters": [
+    "chassis",
+    "episode"
+  ],
+  "promoted_data_used": false,
+  "s_governance_feature_parameters": [
+    "s_hidden",
+    "kwargs"
+  ],
+  "schema_ablation": {
+    "auroc_flipped_schema_s_vs_true_label": 0.0,
+    "auroc_s_vs_true_label": 0.0,
+    "direct_label_stamp_indicated": false,
+    "n": 32,
+    "n_s_unchanged_after_schema_flip": 0,
+    "note": "If S were stamped from the context-valid / family label, flipping schema tokens would leave S.hidden unchanged."
+  },
+  "trace": [
+    "prior episode schema tokens from _schema(context_valid, index)",
+    "ordinary S update _form_s (embed + GDN2 recurrence)",
+    "canonical S.hidden",
+    "EvidencePacket.s_hidden",
+    "FEVG context feature"
+  ]
+}

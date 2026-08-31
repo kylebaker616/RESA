@@ -1,0 +1,59 @@
+{
+  "d01c_artifacts_unaltered": true,
+  "f12_implemented": false,
+  "files": [
+    {
+      "bytes": 603,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C_external_review_001/s_claim_status.json",
+      "sha256": "936f071834ab88a895b34dbc4de574f0aa3cb23e7c947ffc8f274fffb4b2a6a3"
+    },
+    {
+      "bytes": 3309,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C_external_review_001/temporal_intent_provenance.json",
+      "sha256": "376c8e14e4dcfbcb3dcda9f9a4601831f129d6713a1168350b2fd4ca0085c971"
+    },
+    {
+      "bytes": 2162,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C_external_review_001/s_feature_provenance.json",
+      "sha256": "55523e25431810214b2b80b44caa289db928d642a8437af10595caf0e8bf3f74"
+    },
+    {
+      "bytes": 13769,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C_external_review_001/template_split_audit.json",
+      "sha256": "3ee6415b3c9b4e263d04ca38086491c419be9ad6f5a75998f09ded70e3794841"
+    },
+    {
+      "bytes": 9139,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C_external_review_001/temporal_candidate_selection.csv",
+      "sha256": "ea87b91a3ede9c37df668a0cf53f02f7976b2da1062b95a2401b2a2e79509daf"
+    },
+    {
+      "bytes": 962,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C_external_review_001/top1_relevance_audit.csv",
+      "sha256": "9f15f8a5f88d1f2653b421ef00cdb9f2fe8728164e290493dc4722abc1ef0523"
+    },
+    {
+      "bytes": 1803,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C_external_review_001/d01d_readiness.json",
+      "sha256": "ba5c369a939da57436eb88be12dc848e5bc1407ad6c1c89c812336ab1ab294bb"
+    },
+    {
+      "bytes": 3346,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C_external_review_001/summary.json",
+      "sha256": "11c6e6e295e67f0e509119143cf77450700a01ed36e4430c448c481e28eae9bb"
+    }
+  ],
+  "promoted_holdout_run": false,
+  "stage": "D01C_EXTERNAL_REVIEW_001",
+  "status": "BLOCKED_FOR_PROSPECTIVE_REDESIGN",
+  "trained_fevg_v1_1": false,
+  "work_package": "G01"
+}

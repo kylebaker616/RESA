@@ -1,0 +1,94 @@
+{
+  "branch": "resa-full/g01-fevg-v1",
+  "c01_frozen": false,
+  "cumulative_rental_usd": 34.22,
+  "d01b_implementation_commit": "2730f8df71c7f068789df9499b4783dd6417e4ec",
+  "d01b_report_commit": "6f2df5dc5d0e514b2699a2a1759343f3816eda31",
+  "d01c_implementation_commit": "9232f5593ab3f1a2979e2e9326e6f3fb9d395744",
+  "d01c_report_commit": "738b308d6b114d1801082ef20e9d490567362baa",
+  "enable_F": false,
+  "f12_complete_release_freeze_allowed": false,
+  "f12_guard": {
+    "F12_complete_release_freeze_allowed": false,
+    "blocked_while_unresolved": [
+      "selective_memory_use_governance",
+      "history_conditioned_acquisition"
+    ],
+    "do_not_silently_substitute_partial_packaging_for_complete_v1": true,
+    "g01_does_not_authorize_f12": true,
+    "partial_architecture_packaging_requires_separate_authorization": true,
+    "status": "blocked",
+    "this_correction_does_not_implement_f12": true
+  },
+  "f12_implemented": false,
+  "failed_f06_activated": false,
+  "failed_f09_activated_as_g01_policy": false,
+  "first_failing_dependency": "temporal_intent_fixture_family_marker_injection",
+  "historical_g01_authorization_unchanged": true,
+  "learned_f07_activated": false,
+  "n_dual_slot_rows": 40,
+  "n_s_provenance_episodes": 96,
+  "n_template_disjoint_episodes": 128,
+  "p_sep_enabled": false,
+  "promoted_holdout_inspected": false,
+  "promoted_holdout_run": false,
+  "r_state": 0,
+  "remaining_to_hard_stop_usd": 165.78,
+  "review_accelerator_hours": 0.017632237531296495,
+  "review_charged_usd_status": "pending_user_observed_billing",
+  "s_causal_governance_contribution_earned": false,
+  "s_to_e_addressing": false,
+  "starting_head": "738b308d6b114d1801082ef20e9d490567362baa",
+  "status": "BLOCKED_FOR_PROSPECTIVE_REDESIGN",
+  "template_disjoint_context_s_only_auroc_val": 0.96875,
+  "template_disjoint_demand_q_only_auroc_val": 0.5,
+  "template_disjoint_relevance": {
+    "irrelevant_capture_val": 0.375,
+    "irrelevant_top1_mean": 0.9838322065770626,
+    "ordinary_preservation_val": 1.0,
+    "ordinary_top1_mean": 0.9999991971999407,
+    "preferred_model": "top1_threshold",
+    "range_overlap": 5.364418029785156e-06,
+    "top1_threshold_auroc_val": 0.724609375
+  },
+  "top1_sufficiency": {
+    "all_values_unchanged": true,
+    "appropriate_in_topk_count": 40,
+    "by_condition": {
+      "A_explicit_CURRENT": {
+        "appropriate_in_topk_rate": 1.0,
+        "n": 8.0,
+        "top1_appropriate_rate": 0.0
+      },
+      "B_explicit_HISTORICAL": {
+        "appropriate_in_topk_rate": 1.0,
+        "n": 8.0,
+        "top1_appropriate_rate": 1.0
+      },
+      "C_paraphrased_CURRENT": {
+        "appropriate_in_topk_rate": 1.0,
+        "n": 8.0,
+        "top1_appropriate_rate": 0.0
+      },
+      "D_paraphrased_HISTORICAL": {
+        "appropriate_in_topk_rate": 1.0,
+        "n": 8.0,
+        "top1_appropriate_rate": 1.0
+      },
+      "E_UNSPECIFIED": {
+        "appropriate_in_topk_rate": 1.0,
+        "n": 8.0,
+        "top1_appropriate_rate": 0.0
+      }
+    },
+    "n_canaries": 40,
+    "top1_appropriate_count": 16,
+    "top1_appropriate_rate": 0.4,
+    "top1_before_governance_sufficient": false,
+    "values_injected": false,
+    "wrong_top1_but_appropriate_in_topk": 24
+  },
+  "trained_fevg_v1_1": false,
+  "user_observed_cumulative_rental_usd": 34.22,
+  "work_package": "G01-D01C-external-review-001"
+}

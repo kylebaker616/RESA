@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 1.1663692512703516,
+  "cumulative_accelerator_hours": 1.1840014888016481,
   "cumulative_rental_usd": 34.22,
   "entries": [
     {
@@ -694,6 +694,25 @@
       "provider": "RunPod",
       "quoted_usd_per_hour": 0.74,
       "recorded_at": "2026-08-31T20:10:52.335306+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "stage_d_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "G01"
+    },
+    {
+      "accelerator_hours": 0.017632237531296495,
+      "charged_usd": 0.0,
+      "charged_usd_status": "pending_user_observed_billing",
+      "description": "G01-D01C external-review correction / D01D readiness audit (no FEVG-v1.1 training; no 61000)",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1211227136,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-31T20:55:45.262714+00:00",
       "review_authorization": false,
       "stage_c_authorization": false,
       "stage_d_authorization": false,

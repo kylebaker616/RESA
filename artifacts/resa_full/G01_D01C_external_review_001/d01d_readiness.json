@@ -1,0 +1,54 @@
+{
+  "blockers": [
+    "temporal_intent_fixture_family_marker_injection",
+    "d01c_validation_not_template_disjoint",
+    "top1_temporal_candidate_surface_insufficient"
+  ],
+  "c01_frozen": false,
+  "decision": "BLOCKED_FOR_PROSPECTIVE_REDESIGN",
+  "f12_implemented": false,
+  "first_failing_dependency": "temporal_intent_fixture_family_marker_injection",
+  "promoted_61000_run": false,
+  "prospective_corrections_without_training": {
+    "s_causal_claim": "remains_false",
+    "template_disjoint_dev_split": {
+      "created": true,
+      "does_not_reinterpret_d01c_auroc": true,
+      "overlap_count": 0
+    },
+    "temporal_intent_extractor": {
+      "extractor": "temporal_intent_from_query_tokens",
+      "implemented_as_live_policy": false,
+      "queries_must_carry_markers_independently_of_fixture_family": true,
+      "trained_in_this_run": false
+    },
+    "topk_governance": {
+      "architecture": "fevg_v1_1_topk_pre_injection_governance",
+      "does_not_look_at_candidate_values": true,
+      "governance_inspects": [
+        "keys",
+        "slot_status",
+        "retrieval_scores",
+        "evidence"
+      ],
+      "governance_selects": [
+        "NONE",
+        "candidate_slot_i"
+      ],
+      "implemented_in_this_run": false,
+      "key_side_retrieval": "bounded top-k candidate metadata",
+      "pre_injection_governance": true,
+      "trained_in_this_run": false,
+      "value_injection": "only after selection"
+    }
+  },
+  "requirements": {
+    "fevg_v1_1_design_internally_coherent": false,
+    "no_s_target_label_leakage": true,
+    "no_temporal_intent_label_leakage": false,
+    "promoted_namespace_untouched": true,
+    "temporal_candidate_selection_surface_adequate": false,
+    "validation_basis_adequate_for_factor_selection": true
+  },
+  "trained_fevg_v1_1": false
+}

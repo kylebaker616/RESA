@@ -1,0 +1,21 @@
+{
+  "S_DEV_context_feature_supported": true,
+  "S_causal_governance_contribution_earned": false,
+  "S_hidden_DEV_context_AUROC": 0.994140625,
+  "S_selected_for_FEVG_v1_1_context_factor": true,
+  "causal_controls_hold_fixed": [
+    "E",
+    "slot_status",
+    "current_input"
+  ],
+  "causal_governance_credit_requires": [
+    "live_S",
+    "zero_S",
+    "valid_donor",
+    "matched_sham_donor"
+  ],
+  "corrected_project_state_interpretation": true,
+  "d01c_measurement_unaltered": true,
+  "do_not_call_s_earned_for_governance": true,
+  "historical_f05_narrow_s_qualification": "separate_and_unchanged"
+}

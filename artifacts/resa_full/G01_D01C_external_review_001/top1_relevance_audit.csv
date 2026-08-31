@@ -1,0 +1,6 @@
+split,model,auroc_val,auroc_val_scalar,ordinary_preservation_val,positive_capture_val,ordinary_top1_mean,irrelevant_top1_mean,range_overlap,n_ordinary,n_irrelevant,q01_gates_unchanged,restore_failed_neural_mlp
+template_disjoint_prospective,top1_threshold,0.2734375,0.724609375,1.0,0.375,0.9999991971999407,0.9838322065770626,5.364418029785156e-06,32,32,True,False
+template_disjoint_prospective,margin_threshold,0.5,0.5,0.0,1.0,0.9999991971999407,0.9838322065770626,5.364418029785156e-06,32,32,True,False
+template_disjoint_prospective,top1_plus_margin_monotone,0.5,0.5,0.0,1.0,0.9999991971999407,0.9838322065770626,5.364418029785156e-06,32,32,True,False
+template_disjoint_prospective,logistic_top1_margin,0.7265625,,1.0,0.375,0.9999991971999407,0.9838322065770626,5.364418029785156e-06,32,32,True,False
+template_disjoint_prospective,logistic_top1_top2_margin,0.7265625,,1.0,0.375,0.9999991971999407,0.9838322065770626,5.364418029785156e-06,32,32,True,False

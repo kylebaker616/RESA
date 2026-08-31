@@ -400,6 +400,30 @@ def _cmd_autopsy_g01_d01c(args: argparse.Namespace) -> int:
     return 0 if payload["status"] == "PASS" else 1
 
 
+def _cmd_review_g01_d01c_external(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01c_external_review import run_g01_d01c_external_review
+
+    _ = args
+    summary = run_g01_d01c_external_review()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01",
+            "stage": "D01C_EXTERNAL_REVIEW_001",
+            "decision": payload["status"],
+            "trained_fevg_v1_1": False,
+            "promoted_holdout_run": False,
+            "f12_implemented": False,
+            "s_causal_governance_contribution_earned": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -767,6 +791,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="G01-D01C DEV feature-sufficiency autopsy (no v1.1 training; no 61000)",
     )
     g01_d01c.set_defaults(func=_cmd_autopsy_g01_d01c)
+
+    g01_d01c_review = sub.add_parser(
+        "review-g01-d01c-external",
+        help="G01-D01C external-review correction / D01D readiness (no v1.1 training; no 61000)",
+    )
+    g01_d01c_review.set_defaults(func=_cmd_review_g01_d01c_external)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

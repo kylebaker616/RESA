@@ -1,0 +1,99 @@
+{
+  "d01c_construction_receives_intent_from_fixture_family": true,
+  "d01c_live_extractor": {
+    "algorithm": "If weights/bias are absent, return UNSPECIFIED. Otherwise softmax linear logits on flattened hidden_last; if max probability is below min_confidence, return UNSPECIFIED; else argmax over CURRENT/HISTORICAL/UNSPECIFIED.",
+    "consumes_fixture_or_evaluator_labels": false,
+    "default_without_weights": "UNSPECIFIED",
+    "forbidden_parameters_present": [],
+    "function": "temporal_intent_from_query_hidden",
+    "min_confidence_default": 0.6,
+    "parameters": [
+      "hidden_last",
+      "weights",
+      "bias",
+      "min_confidence"
+    ]
+  },
+  "d01c_paraphrase_marker_injection": {
+    "legitimate_inference_path": false,
+    "location": "src/pom_resa_full/g01_d01c.py:collect_autopsy_rows",
+    "selects_marker_from": "episode.spec.family (FAMILY_HISTORICAL vs FAMILY_ORDINARY)",
+    "uses_benchmark_label": false,
+    "uses_evaluator_condition": false,
+    "uses_expected_answer": false,
+    "uses_fixture_family": true,
+    "uses_fixture_id": false,
+    "uses_gold_slot_status_target": false,
+    "uses_hidden_promoted_metadata": false
+  },
+  "d01d_blocked_if_intent_from_fixture_metadata": true,
+  "forbidden_sources_not_used_by_token_extractor": [
+    "benchmark_label",
+    "episode",
+    "evaluation_condition_label",
+    "evaluator_condition",
+    "expected_answer",
+    "family",
+    "fixture_family",
+    "fixture_id",
+    "gold_currentness_decision",
+    "gold_slot_status",
+    "gold_slot_status_target",
+    "hidden_promoted_metadata",
+    "partition",
+    "query_kind",
+    "seed_offset",
+    "spec",
+    "target_action"
+  ],
+  "prospective_redesign": {
+    "algorithm": "CURRENT iff at least one CURRENT marker and no HISTORICAL marker; HISTORICAL iff at least one HISTORICAL marker and no CURRENT marker; else UNSPECIFIED (including collisions and unmarked queries).",
+    "examples": {
+      "collision": "UNSPECIFIED",
+      "current_marker": "CURRENT",
+      "historical_marker": "HISTORICAL",
+      "unmarked": "UNSPECIFIED"
+    },
+    "failure_default": "UNSPECIFIED",
+    "features": "current query token ids only",
+    "function": "temporal_intent_from_query_tokens",
+    "installed_as_live_fevg_policy": false,
+    "parameters": [
+      "query_token_ids"
+    ],
+    "static_parameters": {
+      "CURRENT_INTENT_MARKERS": [
+        30000,
+        30010,
+        30020,
+        30030
+      ],
+      "HISTORICAL_INTENT_MARKERS": [
+        31000,
+        31010,
+        31020,
+        31030
+      ]
+    },
+    "trained_in_this_run": false,
+    "unspecified_is_legitimate_output": true,
+    "wrapper": "compute_query_temporal_intent",
+    "wrapper_parameters": [
+      "query_token_ids",
+      "kwargs"
+    ],
+    "wrapper_rejects_forbidden_kwargs": true
+  },
+  "trace": [
+    "raw current query token ids",
+    "temporal_intent_from_query_tokens (prospective) or temporal_intent_from_query_hidden (D01C)",
+    "currentness_relation(slot_status, intent)",
+    "FEVG currentness veto / eligibility"
+  ],
+  "unmarked_dev_probes": {
+    "contains_registered_intent_markers": false,
+    "hidden_extractor_without_weights": "UNSPECIFIED",
+    "historical_probe_token_formula": "G01_HIST_CUE_START + index",
+    "ordinary_probe_token_formula": "G01_CUE_START + index"
+  }
+}
