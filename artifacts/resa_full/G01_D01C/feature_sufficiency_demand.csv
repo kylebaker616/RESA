@@ -1,0 +1,6 @@
+model,n_train,n_val,threshold,auroc_train,auroc_val,balanced_accuracy_train,balanced_accuracy_val,ordinary_preservation_val,positive_capture_val,status,dim
+q_only,128,64,0.4495029151439667,0.96435546875,0.8095703125,0.9375,0.75,0.875,0.625,ok,10
+q_plus_key,128,64,2.0,0.5,0.5,0.5,0.5,1.0,0.0,ok,9
+q_plus_retrieval,128,64,0.5094015598297119,0.774169921875,0.6259765625,0.7578125,0.671875,0.5625,0.78125,ok,5
+q_key_retrieval,128,64,2.0,0.5,0.5,0.5,0.5,1.0,0.0,ok,9
+q_key_v_summary,128,64,0.003930588951334357,0.776123046875,0.5673828125,0.71875,0.5625,0.5625,0.5625,ok,14

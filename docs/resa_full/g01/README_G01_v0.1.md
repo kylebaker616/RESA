@@ -46,6 +46,10 @@ Default action is `USE_E`.
 
 Strong registered negative evidence may veto memory and select `NONE`.
 
+G01-D01B preserved a negative DEV result for FEVG-v1. G01-D01C freezes
+prospective **FEVG-v1.1** from that DEV autopsy without training it and
+without opening the promoted `61000` holdout.
+
 ## Non-goals
 
 G01 does not:
@@ -79,6 +83,10 @@ G01 design-freeze evidence:
 
 `artifacts/resa_full/G01_D00/`
 
+G01-D01C autopsy / FEVG-v1.1 freeze:
+
+`artifacts/resa_full/G01_D01C/`
+
 G01 implementation/qualification evidence:
 
 `artifacts/resa_full/G01/`
@@ -104,6 +112,12 @@ external review
         v
 G01-D01
     development implementation/training
+        |
+        v
+G01-D01C
+    DEV feature-sufficiency autopsy
+    prospective FEVG-v1.1 design freeze
+    (no v1.1 training; 61000 untouched)
         |
         v
 candidate freeze

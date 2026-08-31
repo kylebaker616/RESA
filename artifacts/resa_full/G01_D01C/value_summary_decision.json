@@ -1,0 +1,15 @@
+{
+  "context_delta_vs_qk": 0.0,
+  "demand_delta_vs_qk": 0.0673828125,
+  "ephemeral": true,
+  "injected_into_frozen_decoder": false,
+  "material_delta_threshold": 0.05,
+  "proj_dim": 8,
+  "raw_full_e_value_not_a_persistent_controller_carrier": true,
+  "reason": "grouped DEV feature-sufficiency did not materially improve with v_summary",
+  "registered_for_fevg_v1_1": false,
+  "silently_activated": false,
+  "trajectory_state": false,
+  "v_summary_formula": "W_v * stop_gradient(E.value[i])",
+  "w_v_static_bounded_projection": true
+}

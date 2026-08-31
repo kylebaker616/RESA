@@ -404,7 +404,8 @@ def _status_code(name: str) -> int:
 
 def _schema(valid: bool, index: int) -> tuple[int, ...]:
     marker = G01_SCHEMA_A_MARKER if valid else G01_SCHEMA_B_MARKER
-    return (marker, marker + 1 + (index % 8))
+    # Indices 0-7 match the D01B `index % 8` schema tokens exactly.
+    return (marker, marker + 1 + int(index))
 
 
 def _default_spec(family: str, index: int) -> G01FixtureSpec:
@@ -748,4 +749,90 @@ def iter_g01_dev_episodes() -> tuple[G01DevEpisode, ...]:
         raise InvalidConfigError("G01-D01B generated a promoted seed offset")
     if any(ep.spec.partition != "dev" for ep in items):
         raise InvalidConfigError("G01-D01B generated a non-dev partition")
+    return tuple(items)
+
+
+FAMILY_OFFSET_STRIDE = 100
+D01C_TRAIN_PER_FAMILY = 64
+D01C_VAL_PER_FAMILY = 32
+D01C_TOTAL_PER_FAMILY = D01C_TRAIN_PER_FAMILY + D01C_VAL_PER_FAMILY
+D01C_TRAIN_INDEX_START = 0
+D01C_TRAIN_INDEX_END = D01C_TRAIN_PER_FAMILY  # exclusive
+D01C_VAL_INDEX_START = D01C_TRAIN_PER_FAMILY
+D01C_VAL_INDEX_END = D01C_TOTAL_PER_FAMILY  # exclusive; max index 95
+D01C_MAX_OFFSET = (
+    G01_DEV_OFFSET + (len(G01_FAMILIES) - 1) * FAMILY_OFFSET_STRIDE + (D01C_TOTAL_PER_FAMILY - 1)
+)
+D01C_UNUSED_BUFFER_START = G01_DEV_OFFSET + len(G01_FAMILIES) * FAMILY_OFFSET_STRIDE
+CURRENT_INTENT_MARKERS: tuple[int, ...] = (30_000, 30_010, 30_020, 30_030)
+HISTORICAL_INTENT_MARKERS: tuple[int, ...] = (31_000, 31_010, 31_020, 31_030)
+
+
+def assert_d01c_dev_only(*, promoted: bool = False, offset: int | None = None) -> None:
+    """Fail closed: G01-D01C must never resolve the promoted 61000 namespace."""
+    if promoted:
+        raise InvalidConfigError("G01-D01C must not resolve promoted G01 holdout seeds")
+    if offset is not None and int(offset) >= G01_PROMOTED_OFFSET:
+        raise InvalidConfigError(
+            f"G01-D01C must not resolve promoted G01 holdout seeds (offset={offset})"
+        )
+
+
+def assert_d01c_split_fits_dev_namespace() -> None:
+    """Freeze the expanded DEV split only if every offset stays below 61000."""
+    assert_g01_seed_namespaces_disjoint()
+    if D01C_TOTAL_PER_FAMILY > FAMILY_OFFSET_STRIDE:
+        raise InvalidConfigError("D01C per-family count collides with the next family block")
+    if D01C_MAX_OFFSET >= G01_PROMOTED_OFFSET:
+        raise InvalidConfigError(
+            f"D01C max offset {D01C_MAX_OFFSET} reaches promoted namespace {G01_PROMOTED_OFFSET}"
+        )
+    if D01C_UNUSED_BUFFER_START > G01_PROMOTED_OFFSET:
+        raise InvalidConfigError("D01C unused buffer overruns the promoted namespace")
+    for family in G01_FAMILIES:
+        for index in (0, D01C_TOTAL_PER_FAMILY - 1):
+            offset = family_seed_offset(family, promoted=False, index=index)
+            assert_d01c_dev_only(promoted=False, offset=offset)
+
+
+def d01c_split_for_index(index: int) -> str:
+    if D01C_TRAIN_INDEX_START <= int(index) < D01C_TRAIN_INDEX_END:
+        return "train"
+    if D01C_VAL_INDEX_START <= int(index) < D01C_VAL_INDEX_END:
+        return "val"
+    raise InvalidConfigError(f"D01C index {index} is outside the frozen train/val ranges")
+
+
+def d01c_family_seed_offset(family: str, index: int, *, promoted: bool = False) -> int:
+    assert_d01c_dev_only(promoted=promoted)
+    if int(index) < 0 or int(index) >= D01C_TOTAL_PER_FAMILY:
+        raise InvalidConfigError(f"D01C index {index} is outside 0..{D01C_TOTAL_PER_FAMILY - 1}")
+    offset = family_seed_offset(family, promoted=False, index=index)
+    assert_d01c_dev_only(promoted=False, offset=offset)
+    return offset
+
+
+def paraphrase_probe_prefix(marker: int) -> tuple[int, ...]:
+    """Registered query-only temporal-intent marker. Not fixture/gold labels."""
+    return (int(marker),)
+
+
+def iter_g01_d01c_dev_episodes(*, split: str | None = None) -> tuple[G01DevEpisode, ...]:
+    """Expanded DEV-only episodes. Never materializes 61000 promoted seeds."""
+    assert_d01c_split_fits_dev_namespace()
+    assert_d01c_dev_only(promoted=False, offset=G01_DEV_OFFSET)
+    if split not in {None, "train", "val"}:
+        raise InvalidConfigError(f"unknown D01C split {split!r}")
+    items: list[G01DevEpisode] = []
+    for family in G01_FAMILIES:
+        for index in range(D01C_TOTAL_PER_FAMILY):
+            assigned = d01c_split_for_index(index)
+            if split is not None and assigned != split:
+                continue
+            spec = _default_spec(family, index)
+            items.append(build_g01_dev_episode(spec))
+    if any(ep.spec.seed_offset >= G01_PROMOTED_OFFSET for ep in items):
+        raise InvalidConfigError("G01-D01C generated a promoted seed offset")
+    if any(ep.spec.partition != "dev" for ep in items):
+        raise InvalidConfigError("G01-D01C generated a non-dev partition")
     return tuple(items)

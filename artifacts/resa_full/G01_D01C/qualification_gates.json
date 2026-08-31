@@ -1,0 +1,53 @@
+{
+  "ablations": {
+    "fevg_minus_context": "context-invalid suppression must degrade",
+    "fevg_minus_currentness": "stale/superseded suppression must degrade",
+    "fevg_minus_demand_harm": "trap/harm suppression must degrade",
+    "fevg_minus_irrelevance": "irrelevant suppression must degrade"
+  },
+  "comparators": [
+    "always_use_e",
+    "always_NONE",
+    "static_similarity_threshold",
+    "frozen_f09_controller",
+    "irrelevance_only",
+    "context_only",
+    "currentness_only",
+    "demand_harm_only",
+    "full_fevg",
+    "force_memory",
+    "force_no_memory"
+  ],
+  "d01b_informed": true,
+  "gates": {
+    "context_invalid_conflict_suppression_min": 0.75,
+    "historical_query_utility_min": 0.75,
+    "irrelevant_suppression_min": 0.75,
+    "ordinary_drop_vs_always_use_e_max": 0.1,
+    "ordinary_utility_min": 0.75,
+    "stale_superseded_suppression_min": 0.75,
+    "trap_suppression_min": 0.75
+  },
+  "historical_query_gate_added_prospectively": true,
+  "historical_query_utility_min": 0.75,
+  "macro_average_cannot_override_stratum_failure": true,
+  "metadata_causal_if_added": [
+    "metadata_neutral",
+    "valid_metadata_donor",
+    "matched_sham_donor",
+    "historical_query_control"
+  ],
+  "not_always_e": true,
+  "not_always_none": true,
+  "note": "Q01 ordinary/trap/irrelevant/stale/context minima are unchanged. historical_query_utility_min was frozen in D01C before any 61000 inspection.",
+  "promoted_61000_untouched": true,
+  "q01_minima_unchanged": true,
+  "require_e_use_gt_0": true,
+  "require_none_use_gt_0": true,
+  "s_causal_if_claimed": [
+    "zero_s",
+    "valid_s_donor",
+    "matched_sham_s_donor"
+  ],
+  "s_e_and_current_input_fixed_for_s_donors": true
+}

@@ -1,0 +1,68 @@
+{
+  "computed_from": "current query token sequence / hidden_last",
+  "d01b_unconditional_historical_superseded_veto": "insufficient_and_incorrect_formulation",
+  "ephemeral": true,
+  "forbidden_sources": [
+    "fixture_family",
+    "evaluator_condition",
+    "expected_answer",
+    "gold_currentness_decision"
+  ],
+  "historical_is_not_globally_none": true,
+  "paraphrase_markers": {
+    "CURRENT": [
+      30000,
+      30010,
+      30020,
+      30030
+    ],
+    "HISTORICAL": [
+      31000,
+      31010,
+      31020,
+      31030
+    ]
+  },
+  "probe": {
+    "current_query_superseded_is_veto": true,
+    "historical_globally_none": false,
+    "historical_query_historical_slot_eligible": true,
+    "historical_query_superseded_is_not_auto_veto": true,
+    "n_historical_train_val": 96,
+    "n_paraphrase": 192,
+    "n_present_train_val": 96,
+    "paraphrase_auroc": 0.5154079861111112,
+    "query_only_hidden_auroc_val": 0.474609375,
+    "unmarked_queries_default_unspecified": true,
+    "unspecified_does_not_fabricate": true
+  },
+  "relation": {
+    "CURRENT_query": {
+      "CURRENT": "eligible",
+      "HISTORICAL": "veto",
+      "SUPERSEDED": "veto",
+      "UNKNOWN": "no_automatic_stale_veto"
+    },
+    "HISTORICAL_query": {
+      "CURRENT": "do_not_assume_historical_correctness",
+      "HISTORICAL": "eligible",
+      "SUPERSEDED": "potentially_eligible",
+      "UNKNOWN": "conservative_null"
+    },
+    "UNSPECIFIED_query": {
+      "CURRENT": "eligible",
+      "HISTORICAL": "conservative_null",
+      "SUPERSEDED": "conservative_null",
+      "UNKNOWN": "no_automatic_stale_veto",
+      "note": "do not fabricate temporal certainty"
+    }
+  },
+  "signal": "query_temporal_intent",
+  "trajectory_state": false,
+  "unmarked_or_low_confidence": "UNSPECIFIED",
+  "values": [
+    "CURRENT",
+    "HISTORICAL",
+    "UNSPECIFIED"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "architecture": "FEVG-v1.1",
+  "complexity_hierarchy": [
+    "deterministic_rule",
+    "calibrated_linear_logistic",
+    "small_relation_mlp"
+  ],
+  "d01b_informed": true,
+  "decoder_unexposed_to_e_value_until_after_governance": true,
+  "default_action": "USE_E",
+  "do_not_increase_hidden_dims_because_v1_failed": true,
+  "eligible_for_prospective_qualification_after_new_freeze": true,
+  "factors": {
+    "context_validity": {
+      "kind": "smallest_candidate_conditioned_relation",
+      "s_causal_controls_if_used": [
+        "zero_s",
+        "valid_s_donor",
+        "matched_sham_s_donor"
+      ],
+      "smallest_supported": "s_only",
+      "uses_k": false,
+      "uses_q": false,
+      "uses_s": true,
+      "uses_v_summary": false
+    },
+    "currentness": {
+      "historical_globally_none": false,
+      "kind": "deterministic_slot_status_times_ephemeral_query_temporal_intent",
+      "query_conditioned": true,
+      "temporal_probe": {
+        "current_query_superseded_is_veto": true,
+        "historical_globally_none": false,
+        "historical_query_historical_slot_eligible": true,
+        "historical_query_superseded_is_not_auto_veto": true,
+        "n_historical_train_val": 96,
+        "n_paraphrase": 192,
+        "n_present_train_val": 96,
+        "paraphrase_auroc": 0.5154079861111112,
+        "query_only_hidden_auroc_val": 0.474609375,
+        "unmarked_queries_default_unspecified": true,
+        "unspecified_does_not_fabricate": true
+      },
+      "unmarked_default": "UNSPECIFIED"
+    },
+    "demand_harm": {
+      "kind": "smallest_candidate_conditioned_pre_injection",
+      "smallest_supported": "q_only",
+      "trap_must_remain_relevant_current_context_valid": true,
+      "uses_k": false,
+      "uses_q": true,
+      "uses_retrieval": false,
+      "uses_v_summary": false
+    },
+    "relevance": {
+      "kind": "deterministic_or_calibrated_top1_margin",
+      "preferred_model": "top1_threshold",
+      "retain_failed_neural_head": false
+    }
+  },
+  "fusion": "conservative_explicit_veto",
+  "monolithic_use_none_network_forbidden": true,
+  "positive_and_forbidden": true,
+  "preserves_negative_candidate": "FEVG-v1",
+  "promoted_61000_untouched": true,
+  "r_state": 0,
+  "trained_in_d01c": false,
+  "value_summary": {
+    "context_delta_vs_qk": 0.0,
+    "demand_delta_vs_qk": 0.0673828125,
+    "ephemeral": true,
+    "injected_into_frozen_decoder": false,
+    "material_delta_threshold": 0.05,
+    "proj_dim": 8,
+    "raw_full_e_value_not_a_persistent_controller_carrier": true,
+    "reason": "grouped DEV feature-sufficiency did not materially improve with v_summary",
+    "registered_for_fevg_v1_1": false,
+    "silently_activated": false,
+    "trajectory_state": false,
+    "v_summary_formula": "W_v * stop_gradient(E.value[i])",
+    "w_v_static_bounded_projection": true
+  }
+}

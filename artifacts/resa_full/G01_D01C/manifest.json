@@ -1,0 +1,70 @@
+{
+  "f12_implemented": false,
+  "files": [
+    {
+      "bytes": 992,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C/accounting_reconciliation.json",
+      "sha256": "f5d24f541840747be827377f66f933bf1dc99ae87e83bbffc5eb9e6ae48aedff"
+    },
+    {
+      "bytes": 829,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C/feature_sufficiency_relevance.csv",
+      "sha256": "85c1d2abd863670da6e4b63178198c38ced18a26596b1f246beaf249371e78a5"
+    },
+    {
+      "bytes": 1150,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C/feature_sufficiency_context.csv",
+      "sha256": "52969143e9045e1f922a1bbaedc8751fd7dc1ad4a5e83dabc6bc61dacfaa766d"
+    },
+    {
+      "bytes": 576,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C/feature_sufficiency_demand.csv",
+      "sha256": "e861f8cefdf37169cd91227246ed85d681a0974757a3da0ca7036c5b0ca21005"
+    },
+    {
+      "bytes": 1838,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C/temporal_intent_design.json",
+      "sha256": "1dfa9a7fcdf40002c0715405084adeb9f665a57ddc282027bc1c7245ef257f7b"
+    },
+    {
+      "bytes": 535,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C/value_summary_decision.json",
+      "sha256": "7159f2ec042f9f818a79f3e5ecd6893228f1073a02d632113e0b4cc35a774cac"
+    },
+    {
+      "bytes": 16937,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C/dev_split_manifest.json",
+      "sha256": "08efbece5f3b2cfb6ea09207407bd819d67518bda24774684e24f43b3475bf69"
+    },
+    {
+      "bytes": 2830,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C/fevg_v1_1_architecture.json",
+      "sha256": "ee92cf5e9e6132eded5869b3650041eddc2bfffa02d184fc043f7089dc5170bd"
+    },
+    {
+      "bytes": 1701,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C/qualification_gates.json",
+      "sha256": "660c276cdc151394cb45fcb9c76b2d3d1f617f4426107af7ec6a6e31f82c0ce2"
+    },
+    {
+      "bytes": 2464,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01C/summary.json",
+      "sha256": "dcdc3cefdadd87524b462f02d1c28ab52481435f00ef0a55b9d56c4d9e722619"
+    }
+  ],
+  "promoted_holdout_run": false,
+  "stage": "D01C",
+  "status": "PASS",
+  "trained_fevg_v1_1": false,
+  "work_package": "G01"
+}

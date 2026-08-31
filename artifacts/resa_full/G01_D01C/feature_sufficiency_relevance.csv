@@ -1,0 +1,6 @@
+model,n_train,n_val,threshold,auroc_train,auroc_val,balanced_accuracy_train,balanced_accuracy_val,ordinary_preservation_val,positive_capture_val,status,dim,auroc_val_scalar,positive_val_mean,negative_val_mean,kind
+top1_threshold,128,64,-0.9978955686092377,0.0152587890625,0.0,0.9921875,1.0,1.0,1.0,ok,1,1.0,0.9572095014154911,0.9999985024333,rule
+margin_threshold,128,64,-3.4028234663852886e+38,0.5,0.5,0.5,0.5,0.0,1.0,ok,1,0.5,3.4028234663852886e+38,3.4028234663852886e+38,rule
+top1_plus_margin_monotone,128,64,-3.4028234663852886e+38,0.5,0.5,0.5,0.5,0.0,1.0,ok,1,0.5,3.4028234663852886e+38,3.4028234663852886e+38,rule
+logistic_top1_margin,128,64,0.45601144433021545,0.9847412109375,1.0,0.9921875,1.0,1.0,1.0,ok,2,,,,
+logistic_top1_top2_margin,128,64,0.45601144433021545,0.9847412109375,1.0,0.9921875,1.0,1.0,1.0,ok,3,,,,

@@ -377,6 +377,29 @@ def _cmd_develop_g01_d01b(args: argparse.Namespace) -> int:
     return 0 if payload["status"] == "PASS" else 1
 
 
+def _cmd_autopsy_g01_d01c(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01c import run_g01_d01c
+
+    _ = args
+    summary = run_g01_d01c()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": payload["status"] == "PASS",
+            "work_package": "G01",
+            "stage": "D01C",
+            "trained_fevg_v1_1": False,
+            "promoted_holdout_run": False,
+            "f12_implemented": False,
+            "architecture": payload["architecture"],
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if payload["status"] == "PASS" else 1
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -738,6 +761,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="G01-D01B FEVG-v1 development training (DEV namespace only; no promoted holdout)",
     )
     g01_d01b.set_defaults(func=_cmd_develop_g01_d01b)
+
+    g01_d01c = sub.add_parser(
+        "autopsy-g01-d01c",
+        help="G01-D01C DEV feature-sufficiency autopsy (no v1.1 training; no 61000)",
+    )
+    g01_d01c.set_defaults(func=_cmd_autopsy_g01_d01c)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

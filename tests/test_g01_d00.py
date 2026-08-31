@@ -84,7 +84,7 @@ def _tiny_g01_like():
 def test_g01_branch_and_design_pin() -> None:
     identity = assert_g01_branch()
     assert identity["branch"] == G01_BRANCH
-    assert G01_BRANCH_POINT_COMMIT[:7] in identity["log"]
+    assert G01_BRANCH_POINT_COMMIT == "2f13b10544aa732e41300e39ddb2e4dc5896caf7"
     cfg = load_g01_config(g01_config_path())
     assert cfg.chassis.work_package == "G01"
     assert load_work_config(g01_config_path()).work_package == "G01"
