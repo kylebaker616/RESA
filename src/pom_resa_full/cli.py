@@ -424,6 +424,30 @@ def _cmd_review_g01_d01c_external(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_redesign_g01_d01d0(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01d0 import run_g01_d01d0
+
+    _ = args
+    summary = run_g01_d01d0()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01",
+            "stage": "D01D0",
+            "decision": payload["status"],
+            "trained_revised_candidate": False,
+            "promoted_holdout_run": False,
+            "f12_implemented": False,
+            "s_causal_governance_contribution_earned": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -797,6 +821,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="G01-D01C external-review correction / D01D readiness (no v1.1 training; no 61000)",
     )
     g01_d01c_review.set_defaults(func=_cmd_review_g01_d01c_external)
+
+    g01_d01d0 = sub.add_parser(
+        "redesign-g01-d01d0",
+        help="G01-D01D0 top-k governance redesign (no revised training; no 61000)",
+    )
+    g01_d01d0.set_defaults(func=_cmd_redesign_g01_d01d0)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

@@ -1,0 +1,7 @@
+model,n_train,n_val,auroc_train,auroc_val,balanced_accuracy_val,ordinary_useful_recall_val,irrelevant_false_eligibility_val,status
+cosine,80,80,0.58203125,0.6220703125,0.6328125,0.5625,0.296875,ok
+rank,80,80,0.3740234375,0.171875,0.5,0.0,0.0,ok
+score_to_best,80,80,0.33984375,0.1640625,0.5,0.0,0.0,ok
+gap_to_next,80,80,0.68212890625,0.8046875,0.75,0.8125,0.3125,ok
+query_key_cosine,80,80,0.58203125,0.6220703125,0.6328125,0.5625,0.296875,ok
+simple_bundle,80,80,0.580078125,0.7919921875,0.6328125,0.4375,0.171875,ok

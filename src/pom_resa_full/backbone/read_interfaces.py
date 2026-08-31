@@ -214,6 +214,111 @@ def select_candidate_without_values(
     )
 
 
+DEPLOYED_K_CANDIDATES: tuple[int, ...] = (2, 4, 8)
+MAX_DEPLOYED_TOPK = 8
+
+
+@dataclass(frozen=True)
+class RankedCandidate:
+    """One key-side candidate. Does not carry E.values."""
+
+    slot_id: int
+    rank: int
+    retrieval_score: float
+    slot_status_code: int | None
+    key: torch.Tensor
+
+
+@dataclass(frozen=True)
+class TopKCandidateSet:
+    """Bounded key-side retrieval set. Ephemeral. Does not read E.values."""
+
+    k: int
+    occupied: tuple[int, ...]
+    candidates: tuple[RankedCandidate, ...]
+    scores: torch.Tensor
+
+    @property
+    def eligible_slots(self) -> frozenset[int]:
+        return frozenset(int(c.slot_id) for c in self.candidates)
+
+    @property
+    def selected_slot(self) -> int | None:
+        return int(self.candidates[0].slot_id) if self.candidates else None
+
+
+def assert_deployed_topk_bounded(k: int) -> None:
+    """Fail closed: the deployed candidate may not use unbounded or k>8 search."""
+    if int(k) > MAX_DEPLOYED_TOPK:
+        raise InvalidConfigError(
+            f"deployed top-k {k} exceeds bound {MAX_DEPLOYED_TOPK}; do not silently use k=32"
+        )
+    if int(k) not in DEPLOYED_K_CANDIDATES:
+        raise InvalidConfigError(f"deployed top-k must be one of {DEPLOYED_K_CANDIDATES}, got {k}")
+
+
+def _query_row(query: torch.Tensor) -> torch.Tensor:
+    if query.ndim == 1:
+        return query.unsqueeze(0)
+    if query.ndim == 3:
+        return query[:, -1, :]
+    return query
+
+
+def select_topk_candidates_without_values(
+    query: torch.Tensor,
+    episodic: EpisodicState,
+    *,
+    k: int,
+    eps: float = L2_EPS_DEFAULT,
+) -> TopKCandidateSet:
+    """Rank occupied keys and return a bounded top-k set without indexing E.values.
+
+    Ties break by lowest occupied slot index, matching cosine_top1_v1. Candidate
+    keys are detached clones for ephemeral governance inspection. E.values are
+    never indexed.
+    """
+    if int(k) < 1:
+        raise InvalidConfigError("top-k must be >= 1")
+    keys = episodic.keys.to(device=query.device)
+    occ = episodic.occupancy.to(device=query.device)
+    occupied = tuple(occupied_indices(episodic))
+    n = int(keys.shape[0])
+    query_b = _query_row(query)
+    if not occupied:
+        empty = torch.zeros(n, device=query.device, dtype=torch.float32)
+        return TopKCandidateSet(k=int(k), occupied=(), candidates=(), scores=empty)
+    scores = cosine_matrix(query_b, keys, eps=eps)[0]
+    mask = occ <= 0
+    scores = scores.masked_fill(mask, torch.finfo(scores.dtype).min)
+    ordered = sorted(
+        occupied,
+        key=lambda slot: (-float(scores[int(slot)].item()), int(slot)),
+    )
+    take = ordered[: int(k)]
+    status_tensor = episodic.slot_status
+    candidates: list[RankedCandidate] = []
+    for rank, slot in enumerate(take, start=1):
+        status_code: int | None = None
+        if status_tensor is not None:
+            status_code = int(status_tensor[int(slot)].item())
+        candidates.append(
+            RankedCandidate(
+                slot_id=int(slot),
+                rank=int(rank),
+                retrieval_score=float(scores[int(slot)].item()),
+                slot_status_code=status_code,
+                key=keys[int(slot)].detach().float().cpu().contiguous(),
+            )
+        )
+    return TopKCandidateSet(
+        k=int(k),
+        occupied=occupied,
+        candidates=tuple(candidates),
+        scores=scores.detach(),
+    )
+
+
 def retrieve_memory(
     query: torch.Tensor,
     episodic: EpisodicState,

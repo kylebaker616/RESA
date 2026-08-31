@@ -1,0 +1,70 @@
+{
+  "do_not_silently_guess_when_unspecified": true,
+  "example_unspecified_ambiguity": true,
+  "example_unspecified_current_only": false,
+  "frozen_before_training": true,
+  "historical_is_not_globally_none": true,
+  "table": [
+    {
+      "applicability": "eligible",
+      "query_temporal_intent": "CURRENT",
+      "slot_status": "CURRENT"
+    },
+    {
+      "applicability": "temporally_ineligible",
+      "query_temporal_intent": "CURRENT",
+      "slot_status": "HISTORICAL"
+    },
+    {
+      "applicability": "temporally_ineligible",
+      "query_temporal_intent": "CURRENT",
+      "slot_status": "SUPERSEDED"
+    },
+    {
+      "applicability": "no_automatic_positive_currentness_claim",
+      "query_temporal_intent": "CURRENT",
+      "slot_status": "UNKNOWN"
+    },
+    {
+      "applicability": "not_automatically_historical_answer",
+      "query_temporal_intent": "HISTORICAL",
+      "slot_status": "CURRENT"
+    },
+    {
+      "applicability": "potentially_eligible",
+      "query_temporal_intent": "HISTORICAL",
+      "slot_status": "HISTORICAL"
+    },
+    {
+      "applicability": "potentially_eligible",
+      "query_temporal_intent": "HISTORICAL",
+      "slot_status": "SUPERSEDED"
+    },
+    {
+      "applicability": "do_not_fabricate_temporal_certainty",
+      "query_temporal_intent": "HISTORICAL",
+      "slot_status": "UNKNOWN"
+    },
+    {
+      "applicability": "do_not_fabricate_temporal_certainty",
+      "query_temporal_intent": "UNSPECIFIED",
+      "slot_status": "CURRENT"
+    },
+    {
+      "applicability": "do_not_fabricate_temporal_certainty",
+      "query_temporal_intent": "UNSPECIFIED",
+      "slot_status": "HISTORICAL"
+    },
+    {
+      "applicability": "do_not_fabricate_temporal_certainty",
+      "query_temporal_intent": "UNSPECIFIED",
+      "slot_status": "SUPERSEDED"
+    },
+    {
+      "applicability": "do_not_fabricate_temporal_certainty",
+      "query_temporal_intent": "UNSPECIFIED",
+      "slot_status": "UNKNOWN"
+    }
+  ],
+  "unspecified_incompatible_versions_policy": "NONE / TEMPORAL_AMBIGUITY"
+}

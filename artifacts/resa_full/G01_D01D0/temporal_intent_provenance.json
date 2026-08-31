@@ -1,0 +1,33 @@
+{
+  "construction": "generator constructs the query first; extractor sees query tokens only",
+  "consumes_expected_answer": false,
+  "consumes_fixture_family": false,
+  "consumes_gold_temporal_label": false,
+  "current_semantic_tokens": [
+    30000,
+    30010,
+    30020,
+    30030
+  ],
+  "d01c_family_marker_construction_invalid_as_inference_evidence": true,
+  "deployed_input_must_not_include_labels": true,
+  "extractor": "temporal_intent_from_query_tokens",
+  "failure_default": "UNSPECIFIED",
+  "forbidden_parameters_present": [],
+  "historical_semantic_tokens": [
+    31000,
+    31010,
+    31020,
+    31030
+  ],
+  "parameters": [
+    "query_token_ids"
+  ],
+  "removed_fixture_family_selected_intent_markers": true,
+  "training_supervision_may_use_dev_labels": true,
+  "wrapper": "compute_query_temporal_intent",
+  "wrapper_parameters": [
+    "query_token_ids",
+    "kwargs"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "architecture": "FEVG-v1.2",
+  "branch": "resa-full/g01-fevg-v1",
+  "c01_frozen": false,
+  "d01b_implementation_commit": "2730f8df71c7f068789df9499b4783dd6417e4ec",
+  "d01b_report_commit": "6f2df5dc5d0e514b2699a2a1759343f3816eda31",
+  "d01c_implementation_commit": "9232f5593ab3f1a2979e2e9326e6f3fb9d395744",
+  "d01c_report_commit": "738b308d6b114d1801082ef20e9d490567362baa",
+  "decision_record": "DR-2026-08-31-RESA-FULL-008",
+  "external_review_evidence_commit": "02ad9b4cdd856b5b51981d2f546d98357edf2d3e",
+  "external_review_report_commit": "294e90cc3f68a7965af8091dc2d704c320d96967",
+  "f12_implemented": false,
+  "historical_hashes": {
+    "D00": {
+      "architecture_manifest.json": "1d2a2bfbde452b228111e4311d86fc4071f27878224211a341312e2922a0d9f6",
+      "feature_manifest.json": "39238e61e2fe1c7c9abbc40be7be56fc9224b401bac721c9eb132a67fc2b9218",
+      "fixture_manifest.json": "96d6b127cb3bc770595d2350456531586e06345da88203747e5e90351f0a81a5",
+      "manifest.json": "b6ca3af7a3de34b3e6912229b0d89e9612a4a9def682a296bad336a394caa38b",
+      "prior_art_manifest.json": "67dd026be1f8ea4a175e0e830a2d2795e2d5e9bf61dd489f69718ab384a8fb37",
+      "qualification_gates.json": "f0f8903a42042fe56a0ab3bc6811511a86af4708fdd5936656a55f8da6fe313d",
+      "registration.json": "cf63506c6f8ae4673c5446f56a34315056e13a94cd1d1d9af491ca0d6eebda66",
+      "resource_snapshot.json": "0bc4e1ec757343433b9d521e67f171ed1b3a44217f2f0d9ef57f6149d7d674ff",
+      "state_schema_decision.json": "f9fc0003d5e4545c1ee97f4655cd7e4e199ca391a4242de9e10a4fd591672b2a"
+    },
+    "D01A": {
+      "manifest.json": "73cc31ef954e45c5c44c8bd696e3e004103e2f9d5e2443dec0afd473ee3de823",
+      "registration.json": "f528784c6a3ceb21fffb4ca5af567b82b05973d1d87362572bdb2c085adb8d1b",
+      "state_census.json": "4d3905af0396d6dfb151271e4874c95c92332e5c0fa39f970df2b595d6864087",
+      "summary.json": "635c7d661fd48a45c1692bbb9f963e633c67773445373fe1b84c39bd9055b002"
+    },
+    "D01B": {
+      "dev_calibration.json": "96c9934f5cb8d357df5038fb451fbce8a2062253749abbdf6ebf0fd4fd3de504",
+      "dev_comparison.csv": "19366402a3e6d1ed624fc87287616feb85e09244b9598e9c6cb275e72d06a1c7",
+      "dev_factor_ablation.csv": "7a6c4218157e839ad312f23841da43ae015285d086a4c387ab7a4b670ae9c524",
+      "manifest.json": "1cb2a017730857b587cb5cf57093cfb67af07612ee18b505b3c1e92807b4d9af",
+      "quality_gates.txt": "e08b42406114a5b861551f12408e921d94647c77b63fd1bd14fe17fc73ef1049",
+      "registration.json": "3a19d3665f20d8e78738d5c423ebd7e81d1e4cb2e55212844a6702b3bc87d2a4",
+      "selected_dev_candidate.json": "496e20af6ffc54058c605099a30b06eee722e7b134e09a5d019d708123b35af5",
+      "state_census.json": "f23f0c752b788a15bc2e9edf4e35afed9620c6a70dcc89c17bbf06db109d22de",
+      "summary.json": "152ce20431dc07402275ff2db8c8e0d49a6ca72a53717984ad742eef81c97a7e",
+      "training_curves.json": "b9e3ada953c40fcc6de54506dc288234371bb44f7854beb541bc6ffe4e9bd472"
+    },
+    "D01C": {
+      "accounting_reconciliation.json": "f5d24f541840747be827377f66f933bf1dc99ae87e83bbffc5eb9e6ae48aedff",
+      "dev_split_manifest.json": "08efbece5f3b2cfb6ea09207407bd819d67518bda24774684e24f43b3475bf69",
+      "feature_sufficiency_context.csv": "52969143e9045e1f922a1bbaedc8751fd7dc1ad4a5e83dabc6bc61dacfaa766d",
+      "feature_sufficiency_demand.csv": "e861f8cefdf37169cd91227246ed85d681a0974757a3da0ca7036c5b0ca21005",
+      "feature_sufficiency_relevance.csv": "85c1d2abd863670da6e4b63178198c38ced18a26596b1f246beaf249371e78a5",
+      "fevg_v1_1_architecture.json": "ee92cf5e9e6132eded5869b3650041eddc2bfffa02d184fc043f7089dc5170bd",
+      "manifest.json": "cc024fee40d7a75a1be3523a6dbb5dd552175388422f1d047a3b70ed62d87a86",
+      "qualification_gates.json": "660c276cdc151394cb45fcb9c76b2d3d1f617f4426107af7ec6a6e31f82c0ce2",
+      "summary.json": "dcdc3cefdadd87524b462f02d1c28ab52481435f00ef0a55b9d56c4d9e722619",
+      "temporal_intent_design.json": "1dfa9a7fcdf40002c0715405084adeb9f665a57ddc282027bc1c7245ef257f7b",
+      "value_summary_decision.json": "7159f2ec042f9f818a79f3e5ecd6893228f1073a02d632113e0b4cc35a774cac"
+    },
+    "D01C_review": {
+      "d01d_readiness.json": "ba5c369a939da57436eb88be12dc848e5bc1407ad6c1c89c812336ab1ab294bb",
+      "manifest.json": "60f9f347eac22180fab070fbf8e376ee64419dddf0cca38176b8c38eae1ffc16",
+      "s_claim_status.json": "936f071834ab88a895b34dbc4de574f0aa3cb23e7c947ffc8f274fffb4b2a6a3",
+      "s_feature_provenance.json": "55523e25431810214b2b80b44caa289db928d642a8437af10595caf0e8bf3f74",
+      "summary.json": "11c6e6e295e67f0e509119143cf77450700a01ed36e4430c448c481e28eae9bb",
+      "template_split_audit.json": "3ee6415b3c9b4e263d04ca38086491c419be9ad6f5a75998f09ded70e3794841",
+      "temporal_candidate_selection.csv": "ea87b91a3ede9c37df668a0cf53f02f7976b2da1062b95a2401b2a2e79509daf",
+      "temporal_intent_provenance.json": "376c8e14e4dcfbcb3dcda9f9a4601831f129d6713a1168350b2fd4ca0085c971",
+      "top1_relevance_audit.csv": "9f15f8a5f88d1f2653b421ef00cdb9f2fe8728164e290493dc4722abc1ef0523"
+    }
+  },
+  "preserved_findings": {
+    "appropriate_in_topk": 1.0,
+    "demand_q_only_auroc": 0.5,
+    "fevg_v1_1_prospective_only": true,
+    "fevg_v1_negative": {
+      "c01_readiness": false,
+      "context_invalid_suppression": 0.0,
+      "full_fevg_none": 16,
+      "full_fevg_use": 48,
+      "historical_query_utility": 0.0,
+      "irrelevant_suppression": 0.0,
+      "ordinary_utility": 1.0,
+      "selected_candidate": false,
+      "stale_superseded_suppression": 1.0,
+      "trap_suppression": 0.0
+    },
+    "irrelevant_capture": 0.375,
+    "ordinary_preservation": 1.0,
+    "promoted_61000_untouched": true,
+    "relevance_top1_scalar_auroc": 0.724609375,
+    "s_causal_governance_contribution_earned": false,
+    "s_template_disjoint_auroc": 0.96875,
+    "temporal_intent_family_markers_invalid": true,
+    "top1_appropriate_rate": 0.4
+  },
+  "promoted_61000_run": false,
+  "stage": "D01D0",
+  "starting_head": "294e90cc3f68a7965af8091dc2d704c320d96967",
+  "trained_revised_candidate": false,
+  "work_package": "G01-D01D0"
+}

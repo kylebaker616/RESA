@@ -1,0 +1,72 @@
+{
+  "action_space": [
+    "NONE",
+    "SLOT_0 .. SLOT_(n_slots-1)"
+  ],
+  "architecture": "FEVG-v1.2",
+  "c01_frozen": false,
+  "creates_external_archive": false,
+  "creates_new_persistent_memory_class": false,
+  "default_action": "NONE",
+  "deployed_k_candidates_evaluated": [
+    2,
+    4,
+    8
+  ],
+  "eligibility": "only candidates present in the bounded retrieved set",
+  "ephemeral": [
+    "topk_candidate_lists",
+    "temporal_intent",
+    "shadow_read_features",
+    "shadow_branch_activations"
+  ],
+  "fusion": "conservative factorized arbitration; not a monolithic trust network",
+  "k": 8,
+  "kind": "bounded_topk_pre_injection_arbitration",
+  "live_gate_installed": false,
+  "max_deployed_k": 8,
+  "not_trajectory_state": [
+    "retrieval_history",
+    "persistent_gate_confidence",
+    "online_optimizer_state"
+  ],
+  "ordering": [
+    "query",
+    "legitimate_temporal_intent",
+    "key_side_bounded_topk",
+    "per_candidate_evidence",
+    "candidate_arbitration",
+    "optional_registered_shadow_utility",
+    "NONE_or_SLOT_i",
+    "selected_value_injection"
+  ],
+  "preserved_negative": "FEVG-v1",
+  "preserved_prospective_untrained": "FEVG-v1.1",
+  "r_state": 0,
+  "readiness": {
+    "blockers": [
+      "candidate_level_context",
+      "trap_harm_feature_surface"
+    ],
+    "bounded_topk_structural_coverage": true,
+    "c01_frozen": false,
+    "candidate_level_context": false,
+    "candidate_level_relevance": true,
+    "decision": "BLOCKED_FOR_FURTHER_REDESIGN",
+    "f12_implemented": false,
+    "first_failing_dependency": "candidate_level_context",
+    "legitimate_temporal_intent": true,
+    "no_fixture_label_leakage": true,
+    "promoted_61000_untouched": true,
+    "revised_generator_frozen": true,
+    "s_causal_governance_contribution_earned": false,
+    "selected_k": 8,
+    "state_ontology_complete": true,
+    "trained_revised_candidate": false,
+    "trap_harm_feature_surface": false
+  },
+  "s_causal_governance_contribution_earned": false,
+  "still_e_governance": true,
+  "trained_in_this_run": false,
+  "unbounded_all_slot_search_is_not_the_deployed_candidate": true
+}

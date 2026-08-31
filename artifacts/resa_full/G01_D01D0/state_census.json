@@ -1,0 +1,22 @@
+{
+  "ephemeral": [
+    "topk_candidate_lists",
+    "temporal_intent",
+    "shadow_read_features",
+    "shadow_branch_activations"
+  ],
+  "logical_bytes_by_class": {
+    "E": 262528,
+    "F": 0,
+    "R_state": 0,
+    "S": 128
+  },
+  "no_online_optimizer_state": true,
+  "no_persistent_gate_confidence": true,
+  "no_retrieval_history": true,
+  "r_state": 0,
+  "s_causal_governance_contribution_earned": false,
+  "schema_version": "0.2",
+  "total_logical_bytes": 262656,
+  "unavoidable_new_trajectory_state": false
+}

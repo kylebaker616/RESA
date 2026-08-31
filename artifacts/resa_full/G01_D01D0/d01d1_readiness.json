@@ -1,0 +1,22 @@
+{
+  "blockers": [
+    "candidate_level_context",
+    "trap_harm_feature_surface"
+  ],
+  "bounded_topk_structural_coverage": true,
+  "c01_frozen": false,
+  "candidate_level_context": false,
+  "candidate_level_relevance": true,
+  "decision": "BLOCKED_FOR_FURTHER_REDESIGN",
+  "f12_implemented": false,
+  "first_failing_dependency": "candidate_level_context",
+  "legitimate_temporal_intent": true,
+  "no_fixture_label_leakage": true,
+  "promoted_61000_untouched": true,
+  "revised_generator_frozen": true,
+  "s_causal_governance_contribution_earned": false,
+  "selected_k": 8,
+  "state_ontology_complete": true,
+  "trained_revised_candidate": false,
+  "trap_harm_feature_surface": false
+}

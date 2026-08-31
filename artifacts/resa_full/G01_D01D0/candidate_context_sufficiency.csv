@@ -1,0 +1,6 @@
+model,n_train,n_val,auroc_train,auroc_val,balanced_accuracy_val,positive_capture_val,negative_preservation_val,dim,status
+s_only,32,32,0.5,0.5,0.5,0.0,1.0,32,ok
+s_plus_key,32,32,0.453125,0.53125,0.4375,0.25,0.625,36,ok
+s_plus_query,32,32,0.5,0.5,0.5,0.0,1.0,36,ok
+s_plus_query_plus_key,32,32,0.4296875,0.4375,0.5,0.0,1.0,44,ok
+relation,32,32,0.56640625,0.61328125,0.53125,0.4375,0.625,12,ok

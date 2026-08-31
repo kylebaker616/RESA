@@ -48,7 +48,11 @@ Strong registered negative evidence may veto memory and select `NONE`.
 
 G01-D01B preserved a negative DEV result for FEVG-v1. G01-D01C freezes
 prospective **FEVG-v1.1** from that DEV autopsy without training it and
-without opening the promoted `61000` holdout.
+without opening the promoted `61000` holdout. G01-D01C external review
+accepted that package as PASS WITH CORRECTIONS and blocked D01D for
+prospective redesign. G01-D01D0 freezes prospective **FEVG-v1.2**
+(bounded top-k pre-injection arbitration) without training it and without
+opening `61000`.
 
 ## Non-goals
 
@@ -87,6 +91,14 @@ G01-D01C autopsy / FEVG-v1.1 freeze:
 
 `artifacts/resa_full/G01_D01C/`
 
+G01-D01C external review:
+
+`artifacts/resa_full/G01_D01C_external_review_001/`
+
+G01-D01D0 top-k redesign / FEVG-v1.2 freeze:
+
+`artifacts/resa_full/G01_D01D0/`
+
 G01 implementation/qualification evidence:
 
 `artifacts/resa_full/G01/`
@@ -118,6 +130,16 @@ G01-D01C
     DEV feature-sufficiency autopsy
     prospective FEVG-v1.1 design freeze
     (no v1.1 training; 61000 untouched)
+        |
+        v
+G01-D01C external review
+    BLOCKED_FOR_PROSPECTIVE_REDESIGN
+        |
+        v
+G01-D01D0
+    bounded top-k redesign
+    DEV sufficiency for FEVG-v1.2
+    (no v1.2 training; 61000 untouched)
         |
         v
 candidate freeze

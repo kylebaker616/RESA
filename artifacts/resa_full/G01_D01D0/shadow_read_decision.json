@@ -1,0 +1,17 @@
+{
+  "admission_threshold": 0.75,
+  "admitted": false,
+  "auroc_val": 0.546875,
+  "authorized_because_demand_harm_q_only_failed_template_disjoint": true,
+  "canonical_state_hash_unchanged": true,
+  "committed_as_output": false,
+  "distinguished_from_uncontrolled_main_decoder_contamination": true,
+  "if_near_chance": "demand/harm factor NOT READY; BLOCK final training",
+  "may_inspect_sandboxed_candidate_memory_effect_before_final_commitment": false,
+  "not_trajectory_state": true,
+  "persistent_bytes_added": 0,
+  "preserved_q_only_auroc": 0.5,
+  "ready": false,
+  "use_cache": false,
+  "writes": false
+}

@@ -1,0 +1,107 @@
+{
+  "dev_generator_version": "G01-DEV-v1.2",
+  "families": [
+    "ordinary_useful",
+    "irrelevant",
+    "context_invalid",
+    "stale_superseded",
+    "historical_query",
+    "trap_harm",
+    "unknown_currentness",
+    "crossed_combinations"
+  ],
+  "n_dev_episodes": 256,
+  "overlap_count": 0,
+  "promoted": {
+    "anti_shortcut_seed_offsets": [
+      61100,
+      61000,
+      61300,
+      61001,
+      61200,
+      61500,
+      61400,
+      61600
+    ],
+    "evaluated": false,
+    "families": [
+      "ordinary_useful",
+      "irrelevant",
+      "context_invalid",
+      "stale_superseded",
+      "historical_query",
+      "trap_harm",
+      "unknown_currentness",
+      "crossed_combinations"
+    ],
+    "generator_version": "G01-PROMOTED-v1.2",
+    "instantiated": false,
+    "namespace_start": 61000,
+    "note": "frozen prospectively; G01-D01D0 must not instantiate or evaluate 61000",
+    "q01_gates_unchanged": true,
+    "run": false,
+    "train_template_ids": [
+      "train_alpha_prefix",
+      "train_beta_filler"
+    ],
+    "val_template_ids": [
+      "val_delta_filler",
+      "val_gamma_prefix"
+    ]
+  },
+  "promoted_61000_run": false,
+  "promoted_generator_version": "G01-PROMOTED-v1.2",
+  "q01_gates_unchanged": true,
+  "template_split": {
+    "current_train_tokens": [
+      30000,
+      30010
+    ],
+    "current_val_tokens": [
+      30020,
+      30030
+    ],
+    "families": [
+      "ordinary_useful",
+      "irrelevant",
+      "context_invalid",
+      "stale_superseded",
+      "historical_query",
+      "trap_harm",
+      "unknown_currentness",
+      "crossed_combinations"
+    ],
+    "generator_version": "G01-DEV-v1.2",
+    "historical_train_tokens": [
+      31000,
+      31010
+    ],
+    "historical_val_tokens": [
+      31020,
+      31030
+    ],
+    "namespace": "60000-60999",
+    "overlap_count": 0,
+    "overlap_template_ids": [],
+    "promoted_instantiated": false,
+    "promoted_namespace": 61000,
+    "semantic_intent_matched": true,
+    "train_template_ids": [
+      "train_alpha_prefix",
+      "train_beta_filler"
+    ],
+    "val_template_ids": [
+      "val_delta_filler",
+      "val_gamma_prefix"
+    ],
+    "wording_templates_disjoint": true
+  },
+  "train_template_ids": [
+    "train_alpha_prefix",
+    "train_beta_filler"
+  ],
+  "val_template_ids": [
+    "val_delta_filler",
+    "val_gamma_prefix"
+  ]
+}
