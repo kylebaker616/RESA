@@ -354,6 +354,29 @@ def _cmd_register_g01_d00(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_develop_g01_d01b(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01b import run_g01_d01b
+
+    _ = args
+    summary = run_g01_d01b()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": payload["status"] == "PASS",
+            "work_package": "G01",
+            "stage": "D01B",
+            "trained": True,
+            "promoted_holdout_run": False,
+            "f12_implemented": False,
+            "dev_candidate_quality": payload["dev_candidate_quality"],
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0 if payload["status"] == "PASS" else 1
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -709,6 +732,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="G01-D01A currentness metadata implementation (no FEVG training, no F12)",
     )
     g01_d01a.set_defaults(func=_cmd_register_g01_d01a)
+
+    g01_d01b = sub.add_parser(
+        "develop-g01-d01b",
+        help="G01-D01B FEVG-v1 development training (DEV namespace only; no promoted holdout)",
+    )
+    g01_d01b.set_defaults(func=_cmd_develop_g01_d01b)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

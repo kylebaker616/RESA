@@ -1,0 +1,69 @@
+{
+  "f12_implemented": false,
+  "files": [
+    {
+      "bytes": 3324,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01B/training_curves.json",
+      "sha256": "b9e3ada953c40fcc6de54506dc288234371bb44f7854beb541bc6ffe4e9bd472"
+    },
+    {
+      "bytes": 1037,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01B/dev_comparison.csv",
+      "sha256": "19366402a3e6d1ed624fc87287616feb85e09244b9598e9c6cb275e72d06a1c7"
+    },
+    {
+      "bytes": 1062,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01B/dev_factor_ablation.csv",
+      "sha256": "7a6c4218157e839ad312f23841da43ae015285d086a4c387ab7a4b670ae9c524"
+    },
+    {
+      "bytes": 1997,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01B/dev_calibration.json",
+      "sha256": "96c9934f5cb8d357df5038fb451fbce8a2062253749abbdf6ebf0fd4fd3de504"
+    },
+    {
+      "bytes": 166,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01B/selected_dev_candidate.json",
+      "sha256": "496e20af6ffc54058c605099a30b06eee722e7b134e09a5d019d708123b35af5"
+    },
+    {
+      "bytes": 1478,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01B/state_census.json",
+      "sha256": "f23f0c752b788a15bc2e9edf4e35afed9620c6a70dcc89c17bbf06db109d22de"
+    },
+    {
+      "bytes": 2660,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01B/summary.json",
+      "sha256": "152ce20431dc07402275ff2db8c8e0d49a6ca72a53717984ad742eef81c97a7e"
+    },
+    {
+      "bytes": 403,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01B/registration.json",
+      "sha256": "3a19d3665f20d8e78738d5c423ebd7e81d1e4cb2e55212844a6702b3bc87d2a4"
+    },
+    {
+      "bytes": 290,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01B/quality_gates.txt",
+      "sha256": "e08b42406114a5b861551f12408e921d94647c77b63fd1bd14fe17fc73ef1049"
+    },
+    {
+      "bytes": 171456,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01B/fevg_v1.safetensors",
+      "sha256": "f5902b91fba4f98c3eab62f3ec8103c02a6f360b6c7a3ab0eef94212f3af8e79"
+    }
+  ],
+  "promoted_holdout_run": false,
+  "stage": "D01B",
+  "status": "PASS",
+  "work_package": "G01"
+}

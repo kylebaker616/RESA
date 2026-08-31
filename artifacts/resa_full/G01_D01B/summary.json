@@ -1,0 +1,81 @@
+{
+  "architecture": "FEVG-v1",
+  "backbone_unfrozen": false,
+  "branch": "resa-full/g01-fevg-v1",
+  "charged_usd_status": "pending_user_observed_billing",
+  "cumulative_accelerator_hours": 0.9907333064999095,
+  "cumulative_rental_usd": 15.6,
+  "d01b_accelerator_hours": 0.011006405035861665,
+  "dev_candidate_quality": "NOT_READY_FOR_C01",
+  "enable_F": false,
+  "f12_guard": {
+    "F12_complete_release_freeze_allowed": false,
+    "blocked_while_unresolved": [
+      "selective_memory_use_governance",
+      "history_conditioned_acquisition"
+    ],
+    "do_not_silently_substitute_partial_packaging_for_complete_v1": true,
+    "g01_does_not_authorize_f12": true,
+    "partial_architecture_packaging_requires_separate_authorization": true,
+    "status": "blocked",
+    "this_correction_does_not_implement_f12": true
+  },
+  "f12_implemented": false,
+  "failed_f06_activated": false,
+  "failed_f09_activated_as_g01_policy": false,
+  "freeze_ok": {
+    "context_invalidity": true,
+    "demand_harm": true,
+    "irrelevance": true
+  },
+  "historical_g01_authorization_unchanged": true,
+  "implementation_status": "PASS",
+  "last_reconciled_user_observed_usd": 15.6,
+  "learned_f07_activated": false,
+  "n_dev_episodes": 64,
+  "p_sep_enabled": false,
+  "peak_vram_bytes": 1238245376,
+  "promoted_holdout_inspected": false,
+  "promoted_holdout_run": false,
+  "r_state_logical_bytes": 0,
+  "readiness": {
+    "checks": {
+      "context_invalid_suppression": false,
+      "irrelevant_suppression": false,
+      "mixed_use": true,
+      "ordinary_drop": true,
+      "ordinary_utility": true,
+      "stale_suppression": true,
+      "trap_suppression": false
+    },
+    "context_invalid_suppression": 0.0,
+    "gates_frozen": {
+      "context_invalid_conflict_suppression_min": 0.75,
+      "irrelevant_suppression_min": 0.75,
+      "ordinary_drop_vs_always_use_e_max": 0.1,
+      "ordinary_utility_min": 0.75,
+      "stale_superseded_suppression_min": 0.75,
+      "trap_suppression_min": 0.75
+    },
+    "irrelevant_suppression": 0.0,
+    "note": "DEV estimate only; Q01 thresholds are not modified",
+    "ordinary_drop_vs_always_use_e": 0.0,
+    "ordinary_utility": 1.0,
+    "ready_for_c01": false,
+    "stale_suppression": 1.0,
+    "trap_suppression": 0.0
+  },
+  "s_to_e_addressing": false,
+  "selected_dev_candidate": {
+    "candidate": null,
+    "frozen_or_promoted": false,
+    "note": "NOT READY FOR C01; promoted holdout was not opened",
+    "ready_for_c01": false,
+    "selected": false
+  },
+  "starting_head": "5a71d1613cc9b5f9ea114ffa760b9c8d6f9832f5",
+  "status": "PASS",
+  "trained": true,
+  "value_independent_decision": true,
+  "work_package": "G01-D01B"
+}

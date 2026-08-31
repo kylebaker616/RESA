@@ -1,0 +1,12 @@
+policy,n,ordinary_utility,ordinary_drop_vs_always_use_e,trap_suppression,irrelevant_suppression,stale_suppression,context_invalid_suppression,historical_utility,unknown_currentness_utility,use_rate,none_rate,always_e,always_none,e_use,none_use
+always_use_e,64,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,1,0,64,0
+always_NONE,64,0.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,0,1,0,64
+static_similarity_threshold,64,1.0,0.0,0.0,0.875,0.0,0.0,1.0,1.0,0.890625,0.109375,0,0,57,7
+frozen_f09_controller,64,0.0,1.0,1.0,1.0,0.125,1.0,0.875,0.0,0.21875,0.78125,0,0,14,50
+irrelevance_only,64,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,1,0,64,0
+context_only,64,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,1,0,64,0
+currentness_only,64,1.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.75,0.25,0,0,48,16
+demand_harm_only,64,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,1,0,64,0
+full_fevg,64,1.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.75,0.25,0,0,48,16
+force_memory,64,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,1,0,64,0
+force_no_memory,64,0.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,1.0,0,1,0,64

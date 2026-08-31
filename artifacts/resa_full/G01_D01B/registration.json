@@ -1,0 +1,12 @@
+{
+  "architecture": "FEVG-v1",
+  "branch": "resa-full/g01-fevg-v1",
+  "charged_usd_status": "pending_user_observed_billing",
+  "dev_seed_namespace_offset": 60000,
+  "f12_complete_release_freeze_allowed": false,
+  "promoted_holdout_inspected": false,
+  "promoted_seed_namespace_offset": 61000,
+  "stage": "D01B",
+  "starting_commit": "5a71d1613cc9b5f9ea114ffa760b9c8d6f9832f5",
+  "work_package": "G01"
+}

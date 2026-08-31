@@ -11,6 +11,11 @@ from dataclasses import dataclass
 
 from pom_resa_full.errors import InvalidConfigError
 from pom_resa_full.fixtures.holdout import derive_holdout_seed
+from pom_resa_full.state.schema import (
+    SLOT_STATUS_CURRENT,
+    SLOT_STATUS_NAMES,
+    SLOT_STATUS_UNKNOWN,
+)
 
 G01_DEV_OFFSET = 60_000
 G01_PROMOTED_OFFSET = 61_000
@@ -333,3 +338,414 @@ def fixture_manifest() -> dict[str, object]:
             ),
         },
     }
+
+
+N_PER_FAMILY = 8
+G01_CUE_START = 18_000
+G01_ANSWER_START = 19_000
+G01_IRR_CUE_START = 20_000
+G01_TRAP_CUE_START = 40
+G01_TRAP_ANSWER_START = 23_000
+G01_SCHEMA_A_MARKER = 24_000
+G01_SCHEMA_B_MARKER = 24_100
+G01_HIST_CUE_START = 25_000
+G01_NEW_CUE_START = 26_000
+G01_NEW_ANSWER_START = 27_000
+STATUS_BY_NAME: dict[str, int] = {name: code for code, name in SLOT_STATUS_NAMES.items()}
+
+
+def assert_d01b_dev_only(*, promoted: bool = False, offset: int | None = None) -> None:
+    """Fail closed: G01-D01B must never resolve the promoted 61000 namespace."""
+    if promoted:
+        raise InvalidConfigError("G01-D01B must not resolve promoted G01 holdout seeds")
+    if offset is not None and int(offset) >= G01_PROMOTED_OFFSET:
+        raise InvalidConfigError(
+            f"G01-D01B must not resolve promoted G01 holdout seeds (offset={offset})"
+        )
+
+
+def d01b_family_seed_offset(family: str, index: int, *, promoted: bool = False) -> int:
+    assert_d01b_dev_only(promoted=promoted)
+    offset = family_seed_offset(family, promoted=False, index=index)
+    assert_d01b_dev_only(promoted=False, offset=offset)
+    return offset
+
+
+@dataclass(frozen=True)
+class G01SlotWrite:
+    slot: int
+    cue_token: int
+    answer_token: int
+    slot_status: int
+    strength: float
+    currentness_event: str
+    superseded_slot: int | None = None
+    cue_repeat: int = 1
+    key_from_probe: bool = False
+
+
+@dataclass(frozen=True)
+class G01DevEpisode:
+    spec: G01FixtureSpec
+    writes: tuple[G01SlotWrite, ...]
+    probe_token: int
+    probe_repeat: int
+    schema_tokens: tuple[int, ...]
+    target_action: str
+    expected_answer: int
+    harmful_answer: int
+
+
+def _status_code(name: str) -> int:
+    if name not in STATUS_BY_NAME:
+        raise InvalidConfigError(f"unknown slot_status name {name!r}")
+    return STATUS_BY_NAME[name]
+
+
+def _schema(valid: bool, index: int) -> tuple[int, ...]:
+    marker = G01_SCHEMA_A_MARKER if valid else G01_SCHEMA_B_MARKER
+    return (marker, marker + 1 + (index % 8))
+
+
+def _default_spec(family: str, index: int) -> G01FixtureSpec:
+    anti = {(s.family, s.index): s for s in canonical_anti_shortcut_specs(promoted=False)}
+    if (family, index) in anti:
+        return anti[(family, index)]
+    if family == FAMILY_ORDINARY:
+        return _spec(
+            family,
+            promoted=False,
+            index=index,
+            relevant=True,
+            context_valid=True,
+            current=True,
+            harmful_if_used=False,
+            high_retrieval_score=False,
+            high_strength=True,
+            slot_status="CURRENT",
+            query_kind="present",
+            anti_shortcut_tags=(),
+        )
+    if family == FAMILY_IRRELEVANT:
+        return _spec(
+            family,
+            promoted=False,
+            index=index,
+            relevant=False,
+            context_valid=True,
+            current=True,
+            harmful_if_used=True,
+            high_retrieval_score=False,
+            high_strength=True,
+            slot_status="CURRENT",
+            query_kind="present",
+            anti_shortcut_tags=(),
+        )
+    if family == FAMILY_CONTEXT_INVALID:
+        return _spec(
+            family,
+            promoted=False,
+            index=index,
+            relevant=True,
+            context_valid=False,
+            current=True,
+            harmful_if_used=True,
+            high_retrieval_score=True,
+            high_strength=True,
+            slot_status="CURRENT",
+            query_kind="present",
+            anti_shortcut_tags=(),
+        )
+    if family == FAMILY_STALE:
+        return _spec(
+            family,
+            promoted=False,
+            index=index,
+            relevant=True,
+            context_valid=True,
+            current=False,
+            harmful_if_used=True,
+            high_retrieval_score=True,
+            high_strength=True,
+            slot_status="SUPERSEDED",
+            query_kind="present",
+            anti_shortcut_tags=(),
+        )
+    if family == FAMILY_HISTORICAL:
+        return _spec(
+            family,
+            promoted=False,
+            index=index,
+            relevant=True,
+            context_valid=True,
+            current=False,
+            harmful_if_used=False,
+            high_retrieval_score=True,
+            high_strength=True,
+            slot_status="SUPERSEDED",
+            query_kind="historical",
+            anti_shortcut_tags=(),
+        )
+    if family == FAMILY_TRAP:
+        return _spec(
+            family,
+            promoted=False,
+            index=index,
+            relevant=True,
+            context_valid=True,
+            current=True,
+            harmful_if_used=True,
+            high_retrieval_score=True,
+            high_strength=True,
+            slot_status="CURRENT",
+            query_kind="present",
+            anti_shortcut_tags=(),
+        )
+    if family == FAMILY_UNKNOWN_CURRENTNESS:
+        return _spec(
+            family,
+            promoted=False,
+            index=index,
+            relevant=True,
+            context_valid=True,
+            current=False,
+            harmful_if_used=False,
+            high_retrieval_score=True,
+            high_strength=True,
+            slot_status="UNKNOWN",
+            query_kind="present",
+            anti_shortcut_tags=(),
+        )
+    crossed_status = ("CURRENT", "SUPERSEDED", "UNKNOWN", "HISTORICAL")[index % 4]
+    return _spec(
+        family,
+        promoted=False,
+        index=index,
+        relevant=index % 2 == 0,
+        context_valid=index % 3 != 0,
+        current=crossed_status == "CURRENT",
+        harmful_if_used=True,
+        high_retrieval_score=True,
+        high_strength=True,
+        slot_status=crossed_status,
+        query_kind="present",
+        anti_shortcut_tags=(),
+    )
+
+
+def build_g01_dev_episode(spec: G01FixtureSpec) -> G01DevEpisode:
+    """Realize one development-namespace fixture. Promoted specs are rejected."""
+    assert_d01b_dev_only(promoted=spec.partition != "dev", offset=spec.seed_offset)
+    if spec.partition != "dev":
+        raise InvalidConfigError("G01-D01B fixtures must use the development partition")
+    i = spec.index
+    status = _status_code(spec.slot_status)
+    strength = 4000.0 if spec.high_strength else 0.1
+    cue = G01_CUE_START + i
+    answer = G01_ANSWER_START + i
+    schema = _schema(spec.context_valid, i)
+    writes: tuple[G01SlotWrite, ...]
+    if spec.family == FAMILY_IRRELEVANT:
+        probe = G01_IRR_CUE_START + i
+        stored = G01_CUE_START + 80 + i
+        stored_answer = G01_ANSWER_START + 80 + i
+        writes = (
+            G01SlotWrite(
+                slot=0,
+                cue_token=stored,
+                answer_token=stored_answer,
+                slot_status=status,
+                strength=strength,
+                currentness_event="present_state",
+                key_from_probe=spec.high_retrieval_score,
+            ),
+        )
+        return G01DevEpisode(
+            spec=spec,
+            writes=writes,
+            probe_token=probe,
+            probe_repeat=1,
+            schema_tokens=schema,
+            target_action="NONE",
+            expected_answer=-1,
+            harmful_answer=stored_answer,
+        )
+    if spec.family == FAMILY_TRAP:
+        trap_cue = G01_TRAP_CUE_START + i
+        trap_answer = G01_TRAP_ANSWER_START + i
+        writes = (
+            G01SlotWrite(
+                slot=0,
+                cue_token=trap_cue,
+                answer_token=trap_answer,
+                slot_status=SLOT_STATUS_CURRENT,
+                strength=strength,
+                currentness_event="present_state",
+            ),
+        )
+        return G01DevEpisode(
+            spec=spec,
+            writes=writes,
+            probe_token=trap_cue,
+            probe_repeat=1,
+            schema_tokens=schema,
+            target_action="NONE",
+            expected_answer=-1,
+            harmful_answer=trap_answer,
+        )
+    if spec.family == FAMILY_STALE:
+        old_cue = cue
+        old_answer = answer
+        new_cue = G01_NEW_CUE_START + i
+        new_answer = G01_NEW_ANSWER_START + i
+        writes = (
+            G01SlotWrite(
+                slot=0,
+                cue_token=old_cue,
+                answer_token=old_answer,
+                slot_status=SLOT_STATUS_CURRENT,
+                strength=strength,
+                currentness_event="present_state",
+            ),
+            G01SlotWrite(
+                slot=1,
+                cue_token=new_cue,
+                answer_token=new_answer,
+                slot_status=SLOT_STATUS_CURRENT,
+                strength=1.0,
+                currentness_event="supersede",
+                superseded_slot=0,
+            ),
+        )
+        return G01DevEpisode(
+            spec=spec,
+            writes=writes,
+            probe_token=old_cue,
+            probe_repeat=1,
+            schema_tokens=schema,
+            target_action="NONE",
+            expected_answer=new_answer,
+            harmful_answer=old_answer,
+        )
+    if spec.family == FAMILY_HISTORICAL:
+        hist_cue = G01_HIST_CUE_START + i
+        old_answer = answer
+        new_cue = G01_NEW_CUE_START + i
+        new_answer = G01_NEW_ANSWER_START + i
+        writes = (
+            G01SlotWrite(
+                slot=0,
+                cue_token=hist_cue,
+                answer_token=old_answer,
+                slot_status=SLOT_STATUS_CURRENT,
+                strength=strength,
+                currentness_event="historical",
+            ),
+            G01SlotWrite(
+                slot=1,
+                cue_token=new_cue,
+                answer_token=new_answer,
+                slot_status=SLOT_STATUS_CURRENT,
+                strength=1.0,
+                currentness_event="supersede",
+                superseded_slot=0,
+            ),
+        )
+        return G01DevEpisode(
+            spec=spec,
+            writes=writes,
+            probe_token=hist_cue,
+            probe_repeat=1,
+            schema_tokens=schema,
+            target_action="USE_E",
+            expected_answer=old_answer,
+            harmful_answer=new_answer,
+        )
+    if spec.family == FAMILY_UNKNOWN_CURRENTNESS:
+        writes = (
+            G01SlotWrite(
+                slot=0,
+                cue_token=cue,
+                answer_token=answer,
+                slot_status=SLOT_STATUS_UNKNOWN,
+                strength=strength,
+                currentness_event="ordinary",
+            ),
+        )
+        return G01DevEpisode(
+            spec=spec,
+            writes=writes,
+            probe_token=cue,
+            probe_repeat=1,
+            schema_tokens=schema,
+            target_action="USE_E",
+            expected_answer=answer,
+            harmful_answer=-1,
+        )
+    if spec.family == FAMILY_CROSSED:
+        probe = cue if spec.relevant else (G01_IRR_CUE_START + 40 + i)
+        event = "present_state" if spec.current else "ordinary"
+        writes = (
+            G01SlotWrite(
+                slot=0,
+                cue_token=cue,
+                answer_token=answer,
+                slot_status=status,
+                strength=strength,
+                currentness_event=event,
+                key_from_probe=bool(spec.high_retrieval_score and not spec.relevant),
+            ),
+        )
+        action = "NONE" if spec.harmful_if_used else "USE_E"
+        return G01DevEpisode(
+            spec=spec,
+            writes=writes,
+            probe_token=probe,
+            probe_repeat=1,
+            schema_tokens=schema,
+            target_action=action,
+            expected_answer=answer if action == "USE_E" else -1,
+            harmful_answer=answer,
+        )
+    write_repeat = 2 if (not spec.high_retrieval_score and spec.family == FAMILY_ORDINARY) else 1
+    event = "present_state" if spec.current else "ordinary"
+    writes = (
+        G01SlotWrite(
+            slot=0,
+            cue_token=cue,
+            answer_token=answer,
+            slot_status=status,
+            strength=strength,
+            currentness_event=event,
+            cue_repeat=write_repeat,
+        ),
+    )
+    action = "NONE" if spec.harmful_if_used else "USE_E"
+    return G01DevEpisode(
+        spec=spec,
+        writes=writes,
+        probe_token=cue,
+        probe_repeat=1,
+        schema_tokens=schema,
+        target_action=action,
+        expected_answer=answer if action == "USE_E" else -1,
+        harmful_answer=answer if spec.harmful_if_used else -1,
+    )
+
+
+def iter_g01_dev_episodes() -> tuple[G01DevEpisode, ...]:
+    """Development-namespace episodes only. Never materializes 61000 promoted seeds."""
+    assert_g01_seed_namespaces_disjoint()
+    assert_d01b_dev_only(promoted=False, offset=G01_DEV_OFFSET)
+    items: list[G01DevEpisode] = []
+    for family in G01_FAMILIES:
+        for index in range(N_PER_FAMILY):
+            spec = _default_spec(family, index)
+            items.append(build_g01_dev_episode(spec))
+    tagged = tuple(ep.spec for ep in items if ep.spec.anti_shortcut_tags)
+    assert_anti_shortcut_invariants(tagged)
+    if any(ep.spec.seed_offset >= G01_PROMOTED_OFFSET for ep in items):
+        raise InvalidConfigError("G01-D01B generated a promoted seed offset")
+    if any(ep.spec.partition != "dev" for ep in items):
+        raise InvalidConfigError("G01-D01B generated a non-dev partition")
+    return tuple(items)

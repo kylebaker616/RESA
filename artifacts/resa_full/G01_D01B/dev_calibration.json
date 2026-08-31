@@ -1,0 +1,112 @@
+{
+  "context_invalidity": {
+    "factor": "context_invalidity",
+    "grid": [
+      {
+        "ordinary_fp": 1.0,
+        "score": 0.5,
+        "threshold": 0.3
+      },
+      {
+        "ordinary_fp": 1.0,
+        "score": 0.5,
+        "threshold": 0.4
+      },
+      {
+        "ordinary_fp": 0.0,
+        "score": 0.5,
+        "threshold": 0.5
+      },
+      {
+        "ordinary_fp": 0.0,
+        "score": 0.5,
+        "threshold": 0.6
+      },
+      {
+        "ordinary_fp": 0.0,
+        "score": 0.5,
+        "threshold": 0.7
+      }
+    ],
+    "score": 0.5,
+    "threshold": 0.7
+  },
+  "currentness": {
+    "kind": "deterministic",
+    "learned": false
+  },
+  "currentness_veto_codes": [
+    3,
+    2
+  ],
+  "demand_harm": {
+    "factor": "demand_harm",
+    "grid": [
+      {
+        "ordinary_fp": 1.0,
+        "score": 0.5,
+        "threshold": 0.3
+      },
+      {
+        "ordinary_fp": 1.0,
+        "score": 0.5,
+        "threshold": 0.4
+      },
+      {
+        "ordinary_fp": 0.0,
+        "score": 0.5,
+        "threshold": 0.5
+      },
+      {
+        "ordinary_fp": 0.0,
+        "score": 0.5,
+        "threshold": 0.6
+      },
+      {
+        "ordinary_fp": 0.0,
+        "score": 0.5,
+        "threshold": 0.7
+      }
+    ],
+    "score": 0.5,
+    "threshold": 0.7
+  },
+  "irrelevance": {
+    "factor": "irrelevance",
+    "grid": [
+      {
+        "ordinary_fp": 1.0,
+        "score": 0.5,
+        "threshold": 0.3
+      },
+      {
+        "ordinary_fp": 1.0,
+        "score": 0.5,
+        "threshold": 0.4
+      },
+      {
+        "ordinary_fp": 0.0,
+        "score": 0.5,
+        "threshold": 0.5
+      },
+      {
+        "ordinary_fp": 0.0,
+        "score": 0.5,
+        "threshold": 0.6
+      },
+      {
+        "ordinary_fp": 0.0,
+        "score": 0.5,
+        "threshold": 0.7
+      }
+    ],
+    "score": 0.5,
+    "threshold": 0.7
+  },
+  "strength_used_as_currentness": false,
+  "thresholds": {
+    "context_invalidity": 0.7,
+    "demand_harm": 0.7,
+    "irrelevance": 0.7
+  }
+}

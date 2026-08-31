@@ -1,0 +1,13 @@
+{
+  "architecture": "FEVG-v1",
+  "checkpoint_name": "G01_FEVG_v1",
+  "frozen_for_c01": false,
+  "promoted": false,
+  "r_state": 0,
+  "stage": "D01B",
+  "thresholds": {
+    "context_invalidity": 0.7,
+    "demand_harm": 0.7,
+    "irrelevance": 0.7
+  }
+}

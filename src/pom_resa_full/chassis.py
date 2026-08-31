@@ -516,7 +516,9 @@ class IntegratedChassis:
             logits=decoded.logits,
             token_history=cue_ids.detach().cpu().reshape(-1).tolist(),
         )
-        decision, read = self._governed_read(decoded.hidden, input_ids=cue_ids)
+        decision, read = self._governed_read(
+            decoded.hidden, input_ids=cue_ids, logits=decoded.logits
+        )
         logits = self._logits_from_read(decoded.logits, read)
         proposal, _inter, untouched, touched, cpsi_delta = self.commit_write(
             cue_ids,
@@ -586,7 +588,9 @@ class IntegratedChassis:
             logits=decoded.logits,
             token_history=cue_ids.detach().cpu().reshape(-1).tolist(),
         )
-        decision, read = self._governed_read(decoded.hidden, input_ids=cue_ids)
+        decision, read = self._governed_read(
+            decoded.hidden, input_ids=cue_ids, logits=decoded.logits
+        )
         force = flags.force_no_memory
         logits = self._logits_with_f(decoded.hidden, decoded.logits, read, force_no_memory=force)
         value = encode_value(
@@ -701,7 +705,11 @@ class IntegratedChassis:
         return sorted(set(undeclared))
 
     def _governed_read(
-        self, hidden: torch.Tensor, *, input_ids: torch.Tensor | None = None
+        self,
+        hidden: torch.Tensor,
+        *,
+        input_ids: torch.Tensor | None = None,
+        logits: torch.Tensor | None = None,
     ) -> tuple[GovernanceDecision, MemoryReadResult]:
         """Apply governance then the memory interface. Decoder is not re-entered except kv_prefix.
 
@@ -711,9 +719,22 @@ class IntegratedChassis:
         """
         force = self.effective_flags().force_no_memory
         force_mem = bool(self.runtime.force_memory)
-        decision = self.governance.decide(
-            hidden, self.state, force_no_memory=force, force_memory=force_mem
-        )
+        from pom_resa_full.memory.fevg import FEVGGovernance
+
+        if isinstance(self.governance, FEVGGovernance):
+            if logits is None:
+                raise InvalidConfigError(
+                    "FEVG requires memory-free logits before candidate value injection"
+                )
+            packet, _selection = build_evidence_packet(hidden, logits, self.state)
+            assert_no_value_injection_in_packet(packet)
+            decision = self.governance.decide_from_packet(
+                packet, self.state, force_no_memory=force, force_memory=force_mem
+            )
+        else:
+            decision = self.governance.decide(
+                hidden, self.state, force_no_memory=force, force_memory=force_mem
+            )
         assert_force_no_memory_honored(decision, force_no_memory=force)
         query_hidden = hidden
         flags = self.effective_flags()
@@ -775,7 +796,9 @@ class IntegratedChassis:
     def probe(self, input_ids: torch.Tensor) -> torch.Tensor:
         """Read-only continuation from current canonical state. Does not commit."""
         decoded = self.decoder.forward(input_ids)
-        decision, read = self._governed_read(decoded.hidden, input_ids=input_ids)
+        decision, read = self._governed_read(
+            decoded.hidden, input_ids=input_ids, logits=decoded.logits
+        )
         _ = decision
         force = self.effective_flags().force_no_memory
         logits = self._logits_with_f(decoded.hidden, decoded.logits, read, force_no_memory=force)
@@ -801,7 +824,9 @@ class IntegratedChassis:
             past_key_values=None,
             ephemeral_prefix=None,
         )
-        decision, read = self._governed_read(decoded.hidden, input_ids=input_ids)
+        decision, read = self._governed_read(
+            decoded.hidden, input_ids=input_ids, logits=decoded.logits
+        )
         if read.ephemeral_prefix is not None:
             self.workspace.ephemeral_prefix = read.ephemeral_prefix
         force = flags.force_no_memory

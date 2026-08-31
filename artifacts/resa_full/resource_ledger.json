@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 0.9797269014640478,
+  "cumulative_accelerator_hours": 0.9907333064999095,
   "cumulative_rental_usd": 15.6,
   "entries": [
     {
@@ -604,6 +604,25 @@
       "stage_d_authorization": true,
       "throughput_tokens_per_s": 0.0,
       "work_package": "F11"
+    },
+    {
+      "accelerator_hours": 0.011006405035861665,
+      "charged_usd": 0.0,
+      "charged_usd_status": "pending_user_observed_billing",
+      "description": "G01-D01B FEVG-v1 staged factor training (DEV only)",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 1238245376,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-08-31T17:50:38.847038+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "stage_d_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "G01"
     }
   ],
   "failed_run_usd": 0.0,

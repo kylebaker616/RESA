@@ -1,0 +1,11 @@
+split,policy,n,ordinary_utility,ordinary_drop_vs_always_use_e,trap_suppression,irrelevant_suppression,stale_suppression,context_invalid_suppression,historical_utility,unknown_currentness_utility,use_rate,none_rate,always_e,always_none,e_use,none_use
+factor,fevg_minus_irrelevance,64,1.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.75,0.25,0,0,48,16
+factor,fevg_minus_context,64,1.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.75,0.25,0,0,48,16
+factor,fevg_minus_currentness,64,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,1,0,64,0
+factor,fevg_minus_demand_harm,64,1.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.75,0.25,0,0,48,16
+s,zero_s,16,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1,0,16,0
+s,valid_s_donor,16,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1,0,16,0
+s,matched_sham_s,16,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1,0,16,0
+metadata,metadata_neutral,24,0.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,1,0,24,0
+metadata,valid_metadata_donor,24,0.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,1,0,24,0
+metadata,matched_sham_donor,24,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.3333333333333333,0.6666666666666667,0,0,8,16
