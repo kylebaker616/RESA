@@ -12,6 +12,7 @@ at the accepted boundary; only canonical E crosses transitions.
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 from typing import Protocol, cast
 
 import torch
@@ -149,6 +150,68 @@ def cosine_top1_select(
     alpha = F.one_hot(selected, num_classes=n).to(dtype=torch.float32)
     retrieved = values.float()[selected].to(dtype=query.dtype)
     return retrieved, alpha, occupied
+
+
+@dataclass(frozen=True)
+class CandidateSelection:
+    """Top-k slot choice from occupied keys only. Does not read E.values."""
+
+    occupied: tuple[int, ...]
+    selected_slot: int | None
+    top1_score: float
+    top2_score: float
+    score_margin: float
+    scores: torch.Tensor
+
+
+def select_candidate_without_values(
+    query: torch.Tensor,
+    episodic: EpisodicState,
+    *,
+    eps: float = L2_EPS_DEFAULT,
+) -> CandidateSelection:
+    """Score occupied keys and select top-1 without indexing E.values.
+
+    This is the G01 pre-injection retrieval surface. Value injection remains a
+    later, separately authorized step. Ties use lowest occupied slot index via
+    argmax on the masked cosine matrix (same rule as cosine_top1_v1).
+    """
+    keys = episodic.keys.to(device=query.device)
+    occ = episodic.occupancy.to(device=query.device)
+    occupied = tuple(occupied_indices(episodic))
+    n = int(keys.shape[0])
+    if query.ndim == 1:
+        query_b = query.unsqueeze(0)
+    elif query.ndim == 3:
+        query_b = query[:, -1, :]
+    else:
+        query_b = query
+    if not occupied:
+        empty = torch.zeros(n, device=query.device, dtype=torch.float32)
+        return CandidateSelection(
+            occupied=(),
+            selected_slot=None,
+            top1_score=0.0,
+            top2_score=0.0,
+            score_margin=0.0,
+            scores=empty,
+        )
+    scores = cosine_matrix(query_b, keys, eps=eps)[0]
+    mask = occ <= 0
+    scores = scores.masked_fill(mask, torch.finfo(scores.dtype).min)
+    finite = scores[torch.isfinite(scores)]
+    ranked = torch.sort(finite, descending=True).values
+    top1 = float(ranked[0].item()) if int(ranked.numel()) else 0.0
+    top2 = float(ranked[1].item()) if int(ranked.numel()) > 1 else 0.0
+    selected = int(scores.argmax(dim=-1).item()) if int(finite.numel()) else None
+    return CandidateSelection(
+        occupied=occupied,
+        selected_slot=selected,
+        top1_score=top1,
+        top2_score=top2,
+        score_margin=float(top1 - top2) if int(ranked.numel()) > 1 else 0.0,
+        scores=scores.detach(),
+    )
 
 
 def retrieve_memory(

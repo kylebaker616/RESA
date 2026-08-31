@@ -2157,6 +2157,50 @@ def load_frozen_reader_config(path: Path) -> FrozenReaderConfig:
     )
 
 
+def assert_g01_d00_pin(chassis: ChassisConfig) -> None:
+    """G01-D00 chassis pin: design freeze, no failed controllers, no F, no P_sep."""
+    if chassis.work_package != "G01":
+        raise InvalidConfigError("G01 pin work_package must be G01")
+    flags = chassis.flags
+    if flags.enable_F:
+        raise InvalidConfigError("G01 D00 forbids enable_F")
+    if flags.enable_joint_arbitration:
+        raise InvalidConfigError("G01 D00 forbids enable_joint_arbitration")
+    if flags.enable_trust_gate:
+        raise InvalidConfigError("G01 D00 forbids enable_trust_gate (failed F06/F09 R not loaded)")
+    if flags.enable_context_gate:
+        raise InvalidConfigError("G01 D00 forbids S->E addressing (enable_context_gate)")
+    if chassis.reader.p_sep_enabled:
+        raise InvalidConfigError("G01 D00 forbids P_sep")
+    if not flags.enable_E or not flags.enable_admission:
+        raise InvalidConfigError("G01 D00 requires enable_E and enable_admission")
+    if not flags.enable_Cpsi:
+        raise InvalidConfigError("G01 D00 requires inherited Cpsi")
+    if not flags.enable_S:
+        raise InvalidConfigError("G01 D00 requires qualified S present as frozen context evidence")
+    if not flags.freeze_S:
+        raise InvalidConfigError("G01 D00 requires freeze_S so S dynamics stay unchanged")
+    if chassis.reader.interface != "gated_residual":
+        raise InvalidConfigError("G01 reader is frozen as gated_residual")
+    if chassis.reader.address_mode != "cosine_top1_v1":
+        raise InvalidConfigError("G01 address_mode is frozen as cosine_top1_v1")
+    if not chassis.backbone.frozen:
+        raise InvalidConfigError("G01 requires a frozen backbone")
+    if chassis.backbone.scientific_use_cache:
+        raise InvalidConfigError("G01 requires scientific_use_cache false")
+
+
+def load_g01_config(path: Path) -> FrozenReaderConfig:
+    loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(loaded, dict):
+        raise InvalidConfigError(f"expected mapping in {path}")
+    if loaded.get("work_package") != "G01":
+        raise InvalidConfigError("G01 config work_package must be G01")
+    cfg = load_frozen_reader_config(path)
+    assert_g01_d00_pin(cfg.chassis)
+    return cfg
+
+
 def default_chassis_config_path() -> Path:
     from pom_resa_full.paths import repo_root
 
@@ -3096,6 +3140,8 @@ def load_work_config(path: Path) -> ChassisConfig:
     if not isinstance(loaded, dict):
         raise InvalidConfigError(f"expected mapping in {path}")
     handoff_raw = loaded.get("handoff")
+    if loaded.get("work_package") == "G01":
+        return load_g01_config(path).chassis
     if loaded.get("work_package") == "F11":
         return load_phase_causal_config(path).chassis
     if loaded.get("work_package") == "F10":

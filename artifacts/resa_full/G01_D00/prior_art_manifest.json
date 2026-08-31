@@ -1,0 +1,60 @@
+{
+  "document": "docs/resa_full/g01/G01_FEVG_Architecture_and_Prior_Art_v0.1.md",
+  "historical_failures": {
+    "F06": "stateless_trust_v1 collapsed always-NONE",
+    "F09": "selective_use_v1 collapsed always-NONE",
+    "F10": "always_use_e preserves ordinary memory; fails trap/irrelevant/stale/conflict"
+  },
+  "literature_cutoff": "2026-08-30",
+  "sources": [
+    {
+      "id": "arXiv:2608.02113",
+      "name": "MemArbiter"
+    },
+    {
+      "id": "arXiv:2608.23982",
+      "name": "Memory Is Not Always Needed"
+    },
+    {
+      "id": "arXiv:2608.20202",
+      "name": "MemTrapBench"
+    },
+    {
+      "id": "arXiv:2606.22844",
+      "name": "RaMem"
+    },
+    {
+      "id": "arXiv:2605.20926",
+      "name": "MemConflict"
+    },
+    {
+      "id": "arXiv:2605.06527",
+      "name": "STALE / CUPMem"
+    },
+    {
+      "id": "arXiv:2608.19652",
+      "name": "StateMem"
+    },
+    {
+      "id": "arXiv:2606.01435",
+      "name": "Don't Ask the LLM to Track Freshness"
+    },
+    {
+      "id": "arXiv:2606.27472",
+      "name": "Supersede"
+    },
+    {
+      "id": "arXiv:2606.06054",
+      "name": "MemGate"
+    },
+    {
+      "id": "arXiv:2403.14403",
+      "name": "Adaptive-RAG"
+    },
+    {
+      "id": "arXiv:2310.11511",
+      "name": "Self-RAG"
+    }
+  ],
+  "status": "design_hypothesis_not_novelty_or_qualification"
+}

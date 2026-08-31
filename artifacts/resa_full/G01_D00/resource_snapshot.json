@@ -1,0 +1,12 @@
+{
+  "active_hard_ceiling_usd": 200.0,
+  "cumulative_accelerator_hours": 0.9797269014640478,
+  "cumulative_rental_usd": 15.6,
+  "d00_accelerator_hours_added": 0.0,
+  "d00_promoted_holdout_run": false,
+  "d00_trained": false,
+  "ledger_path": "/workspace/pom/pom-resa-full/artifacts/resa_full/resource_ledger.json",
+  "remaining_to_hard_stop_usd": 184.4,
+  "stage": "E",
+  "work_package": "G01"
+}

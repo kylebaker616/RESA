@@ -1,0 +1,43 @@
+{
+  "chosen_fields": [
+    {
+      "bounded": true,
+      "codes": {
+        "0": "UNKNOWN",
+        "1": "CURRENT",
+        "2": "HISTORICAL",
+        "3": "SUPERSEDED"
+      },
+      "deterministic_serialize_restore": true,
+      "donor_sham_intervention_ready": true,
+      "dtype": "int32",
+      "empty_value": 0,
+      "enters_state_hashing": true,
+      "eviction": "zeroed to UNKNOWN with keys/values/occupancy/strength",
+      "logical_bytes": 128,
+      "name": "E.slot_status",
+      "serialized_bytes": 128,
+      "shape": [
+        32
+      ],
+      "trajectory_dependent": true
+    }
+  ],
+  "decision_id": "DR-2026-08-31-RESA-FULL-006",
+  "existing_state_sufficient": false,
+  "logical_bytes_added": 128,
+  "metadata_extension_required": true,
+  "promoted_qualification_of_amendment": false,
+  "reason": "Canonical E has keys/values/occupancy/strength only. Cpsi revision is transient. Provenance is a non-canonical sidecar. Strength is a retention stamp. No live field represents UNKNOWN/CURRENT/HISTORICAL/SUPERSEDED. low strength == stale is forbidden as the sole mechanism.",
+  "rejected_fields": [
+    "superseded_by_slot",
+    "last_update_transition"
+  ],
+  "schema_version_change": {
+    "implemented_in_d00": false,
+    "live": "0.1",
+    "prospective": "0.2"
+  },
+  "strength_is_not_currentness": true,
+  "unknown_currentness_representable": true
+}

@@ -1,0 +1,69 @@
+{
+  "f12_guard": {
+    "F12_complete_release_freeze_allowed": false,
+    "blocked_while_unresolved": [
+      "selective_memory_use_governance",
+      "history_conditioned_acquisition"
+    ],
+    "do_not_silently_substitute_partial_packaging_for_complete_v1": true,
+    "g01_does_not_authorize_f12": true,
+    "partial_architecture_packaging_requires_separate_authorization": true,
+    "status": "blocked",
+    "this_correction_does_not_implement_f12": true
+  },
+  "files": [
+    {
+      "bytes": 1340,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D00/registration.json",
+      "sha256": "cf63506c6f8ae4673c5446f56a34315056e13a94cd1d1d9af491ca0d6eebda66"
+    },
+    {
+      "bytes": 5880,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D00/architecture_manifest.json",
+      "sha256": "1d2a2bfbde452b228111e4311d86fc4071f27878224211a341312e2922a0d9f6"
+    },
+    {
+      "bytes": 1432,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D00/feature_manifest.json",
+      "sha256": "39238e61e2fe1c7c9abbc40be7be56fc9224b401bac721c9eb132a67fc2b9218"
+    },
+    {
+      "bytes": 1652,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D00/fixture_manifest.json",
+      "sha256": "96d6b127cb3bc770595d2350456531586e06345da88203747e5e90351f0a81a5"
+    },
+    {
+      "bytes": 1373,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D00/state_schema_decision.json",
+      "sha256": "f9fc0003d5e4545c1ee97f4655cd7e4e199ca391a4242de9e10a4fd591672b2a"
+    },
+    {
+      "bytes": 1318,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D00/qualification_gates.json",
+      "sha256": "f0f8903a42042fe56a0ab3bc6811511a86af4708fdd5936656a55f8da6fe313d"
+    },
+    {
+      "bytes": 1334,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D00/prior_art_manifest.json",
+      "sha256": "67dd026be1f8ea4a175e0e830a2d2795e2d5e9bf61dd489f69718ab384a8fb37"
+    },
+    {
+      "bytes": 395,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D00/resource_snapshot.json",
+      "sha256": "0bc4e1ec757343433b9d521e67f171ed1b3a44217f2f0d9ef57f6149d7d674ff"
+    }
+  ],
+  "promoted_g01_result_artifacts": false,
+  "stage": "D00",
+  "status": "PASS",
+  "trained": false,
+  "work_package": "G01"
+}

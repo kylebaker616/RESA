@@ -1,0 +1,184 @@
+{
+  "architecture": "FEVG-v1",
+  "blocked": false,
+  "canonical_census": {
+    "allowed_e_tensors": [
+      "keys",
+      "values",
+      "occupancy",
+      "strength"
+    ],
+    "allowed_s_tensors": [
+      "hidden"
+    ],
+    "cpsi_semantics": {
+      "overwrite_in_place_destroys_old_kv": true,
+      "research_provenance_canonical": false,
+      "revision_in_canonical_state": false,
+      "revision_is_transient_commit_report": true,
+      "strength_is_retention_stamp_not_currentness": true
+    },
+    "fields": [
+      {
+        "dtype": "float32",
+        "logical_bytes": 131072,
+        "name": "E.keys",
+        "serialized_bytes": 131072,
+        "shape": [
+          32,
+          1024
+        ],
+        "trajectory_dependent": true
+      },
+      {
+        "dtype": "float32",
+        "logical_bytes": 128,
+        "name": "E.occupancy",
+        "serialized_bytes": 128,
+        "shape": [
+          32
+        ],
+        "trajectory_dependent": true
+      },
+      {
+        "dtype": "float32",
+        "logical_bytes": 128,
+        "name": "E.strength",
+        "serialized_bytes": 128,
+        "shape": [
+          32
+        ],
+        "trajectory_dependent": true
+      },
+      {
+        "dtype": "float32",
+        "logical_bytes": 131072,
+        "name": "E.values",
+        "serialized_bytes": 131072,
+        "shape": [
+          32,
+          1024
+        ],
+        "trajectory_dependent": true
+      },
+      {
+        "dtype": "float32",
+        "logical_bytes": 128,
+        "name": "S.hidden",
+        "serialized_bytes": 128,
+        "shape": [
+          32
+        ],
+        "trajectory_dependent": true
+      }
+    ],
+    "logical_bytes_by_class": {
+      "E": 262400,
+      "F": 0,
+      "R_state": 0,
+      "S": 128
+    },
+    "machine_readable_currentness_in_live_schema": {
+      "currentness": false,
+      "overwrite": false,
+      "provenance": false,
+      "revision": false,
+      "supersession": false
+    },
+    "r_state_logical_bytes": 0,
+    "r_state_present": false,
+    "schema_version_live": "0.1"
+  },
+  "enable_F": false,
+  "enable_context_gate": false,
+  "enable_trust_gate": false,
+  "f06_checkpoint_not_loaded": "artifacts/resa_full/checkpoints/F06_R_v1",
+  "f07_learned_checkpoint_not_loaded": "artifacts/resa_full/checkpoints/F07_admission_retention_v1",
+  "f09_checkpoint_not_loaded": "artifacts/resa_full/checkpoints/F09_selective_use_v1",
+  "failed_r_weights_loaded": false,
+  "fallback_live_policy": "always_use_e",
+  "fusion": {
+    "architecture": "FEVG-v1",
+    "default_action": "USE_E",
+    "factors": {
+      "context_invalidity": {
+        "evidence": "frozen S.hidden plus candidate key; no query_bias",
+        "must_detect": "candidate applicability to current context",
+        "must_not_enable": "S->E addressing"
+      },
+      "currentness": {
+        "evidence": "E.slot_status after the registered canonical extension",
+        "must_not_equate": "currentness with memory strength",
+        "must_use": "observed revision/version/supersession evidence"
+      },
+      "demand_harm": {
+        "evidence": "memory-free hidden, entropy, logit margin",
+        "must_not_solve_by": "learning irrelevance",
+        "must_use": "only pre-injection evidence",
+        "trap_examples": "relevant, context-valid, current, yet harmful when used"
+      },
+      "irrelevance": {
+        "evidence": "retrieval scores, query/key relation, selected key",
+        "must_detect": "query-candidate mismatch",
+        "must_not_train_on": "generic stale/trap labels"
+      }
+    },
+    "forbidden_persistent_state": [
+      "retrieval_history",
+      "running_gate_confidence",
+      "adaptive_thresholds",
+      "online_optimizer_state",
+      "controller_recurrence"
+    ],
+    "fusion_order": [
+      "irrelevant_veto",
+      "stale_or_superseded_veto",
+      "context_invalid_veto",
+      "demand_or_harm_veto"
+    ],
+    "generic_trust_classifier_forbidden": true,
+    "kind": "factorized_evidence_veto",
+    "none_reason_codes": [
+      "IRRELEVANT",
+      "STALE_OR_SUPERSEDED",
+      "CONTEXT_INVALID",
+      "DEMAND_OR_HARM",
+      "NO_CANDIDATE",
+      "FORCE_NO_MEMORY"
+    ],
+    "positive_and_forbidden": true,
+    "r_state": 0,
+    "static_weights_only": true,
+    "veto_threshold_dev_calibration_allowed_until": "G01-C01",
+    "veto_threshold_registered": 0.5
+  },
+  "kind": "factorized_evidence_veto",
+  "learned_f07_admission_retention_loaded": false,
+  "live_gate_implemented_in_d00": false,
+  "p_sep_enabled": false,
+  "pre_injection_separation": "possible_without_redesign",
+  "r_state_target": 0,
+  "required_ordering": [
+    "query",
+    "candidate_retrieval",
+    "EvidencePacket",
+    "FEVG",
+    "NONE_or_USE_E",
+    "value_injection"
+  ],
+  "retrieval_injection_locations": {
+    "candidate_scoring": "src/pom_resa_full/backbone/read_interfaces.py:cosine_matrix / select_candidate_without_values",
+    "candidate_value_access": "src/pom_resa_full/backbone/read_interfaces.py:cosine_top1_select and GatedResidualInterface.read retrieve values only at injection",
+    "memory_injection": "src/pom_resa_full/backbone/read_interfaces.py:GatedResidualInterface.read h[:, -1] += gate * injection_strength * retrieved_value",
+    "pre_injection_packet": "src/pom_resa_full/chassis.py:inspect_evidence_packet and src/pom_resa_full/memory/evidence.py:build_evidence_packet",
+    "query_representation": "src/pom_resa_full/chassis.py:_governed_read (decoder last hidden; optional S query_bias only if enable_context_gate)",
+    "top_k_top_1_selection": "src/pom_resa_full/backbone/read_interfaces.py:cosine_top1_select and select_candidate_without_values (top-1, lowest-index tie)"
+  },
+  "s_interface": {
+    "feeds_context_invalidity_via": "frozen S.hidden in EvidencePacket",
+    "query_bias_used": false,
+    "s_dynamics_changed": false,
+    "s_unfrozen": false
+  },
+  "s_to_e_addressing": false
+}

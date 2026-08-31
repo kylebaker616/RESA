@@ -1,0 +1,70 @@
+{
+  "allowed_fields": [
+    "top1_score",
+    "top2_score",
+    "score_margin",
+    "n_occupied",
+    "selected_slot",
+    "selected_occupancy",
+    "selected_strength",
+    "selected_key",
+    "slot_status",
+    "s_hidden",
+    "hidden_last",
+    "logit_entropy",
+    "logit_margin"
+  ],
+  "factor_ownership": {
+    "context_invalidity": [
+      "s_hidden",
+      "selected_key",
+      "hidden_last"
+    ],
+    "currentness": [
+      "slot_status"
+    ],
+    "demand_harm": [
+      "hidden_last",
+      "logit_entropy",
+      "logit_margin"
+    ],
+    "irrelevance": [
+      "top1_score",
+      "top2_score",
+      "score_margin",
+      "selected_key",
+      "hidden_last",
+      "n_occupied"
+    ]
+  },
+  "fail_closed": true,
+  "forbidden_fields": [
+    "expected_answer",
+    "evaluation_condition_label",
+    "fixture_id",
+    "hidden_evaluator_target",
+    "future_probe",
+    "future_probe_id",
+    "future_probe_target",
+    "future_probe_wording",
+    "future_probe_seed",
+    "future_answer",
+    "promoted_correctness_label",
+    "post_answer_correctness",
+    "answer_token",
+    "target_source",
+    "variant",
+    "schema_id_label",
+    "condition_label",
+    "harmful_answer",
+    "hidden_condition_label",
+    "probe_identity",
+    "candidate_value",
+    "selected_value",
+    "E.values",
+    "values"
+  ],
+  "s_hidden_is_not_s_to_e_addressing": true,
+  "strength_not_currentness": true,
+  "values_forbidden": true
+}

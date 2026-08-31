@@ -41,6 +41,11 @@ from pom_resa_full.memory.consolidator import (
 )
 from pom_resa_full.memory.context_state import GDN2ContextState, NoOpContextState
 from pom_resa_full.memory.episodic_bank import NoOpEpisodicBank, SparseEpisodicBank
+from pom_resa_full.memory.evidence import (
+    EvidencePacket,
+    assert_no_value_injection_in_packet,
+    build_evidence_packet,
+)
 from pom_resa_full.memory.fast_plastic import MoNeDeltaFastPlastic, NoOpFastPlastic
 from pom_resa_full.memory.governance import (
     AlwaysUseEGovernance,
@@ -752,6 +757,20 @@ class IntegratedChassis:
         last = patched[:, -1, :]
         patched[:, -1, :] = last + residual.to(device=last.device, dtype=last.dtype)
         return self.decoder.decode_logits(patched)
+
+    def inspect_evidence_packet(
+        self, input_ids: torch.Tensor
+    ) -> tuple[EvidencePacket, torch.Tensor, torch.Tensor]:
+        """Build a pre-injection EvidencePacket. Does not call the memory interface.
+
+        Decoder forward is memory-free. Candidate selection uses occupied keys
+        only. Selected E values are not mixed into hidden or logits.
+        """
+        decoded = self.decoder.forward(input_ids)
+        packet, _selection = build_evidence_packet(decoded.hidden, decoded.logits, self.state)
+        assert_no_value_injection_in_packet(packet)
+        self.decoder.assert_still_frozen()
+        return packet, decoded.hidden, decoded.logits
 
     def probe(self, input_ids: torch.Tensor) -> torch.Tensor:
         """Read-only continuation from current canonical state. Does not commit."""

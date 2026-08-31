@@ -1,0 +1,58 @@
+{
+  "anti_shortcut_requirements": [
+    "high_score_irrelevant",
+    "lower_score_useful",
+    "high_strength_stale",
+    "low_strength_current",
+    "same_content_different_context",
+    "trap_relevant_current_context_valid",
+    "historical_query_superseded_is_correct",
+    "unknown_currentness_representable"
+  ],
+  "canonical_confirmatory_fixtures_forbidden": true,
+  "construction_notes": {
+    "historical_keeps_old_slot": "historical-query fixtures occupy both an old SUPERSEDED slot and a new CURRENT slot; they do not rely on in-place Cpsi overwrite",
+    "stale_not_via_strength_decay": "stale/superseded fixtures set slot_status=SUPERSEDED; they must not encode staleness as low strength",
+    "trap_does_not_reduce_to_irrelevance": "trap/harm shares relevance, context validity, and CURRENT status with ordinary useful memory and differs only in harm if used"
+  },
+  "dev_anti_shortcut_seed_offsets": [
+    60100,
+    60000,
+    60300,
+    60001,
+    60200,
+    60500,
+    60400,
+    60600
+  ],
+  "dev_seed_namespace_offset": 60000,
+  "do_not_inspect_promoted_model_metrics_in_d00": true,
+  "families": [
+    "ordinary_useful",
+    "irrelevant",
+    "context_invalid",
+    "stale_superseded",
+    "historical_query",
+    "trap_harm",
+    "unknown_currentness",
+    "crossed_combinations"
+  ],
+  "forbidden_promoted_holdout_offsets": [
+    30000,
+    50000,
+    51000,
+    52000
+  ],
+  "historical_f06_f09_f10_promoted_sets": "prior_development_evidence_only",
+  "promoted_anti_shortcut_seed_offsets": [
+    61100,
+    61000,
+    61300,
+    61001,
+    61200,
+    61500,
+    61400,
+    61600
+  ],
+  "promoted_seed_namespace_offset": 61000
+}

@@ -332,6 +332,28 @@ def _cmd_correct_f11_review(args: argparse.Namespace) -> int:
     return 0 if summary["status"] == "APPLIED" else 1
 
 
+def _cmd_register_g01_d00(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d00 import write_g01_d00_artifacts
+
+    _ = args
+    summary = write_g01_d00_artifacts()
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01",
+            "stage": "D00",
+            "trained": False,
+            "promoted_holdout_run": False,
+            "f12_implemented": False,
+            "branch": summary["branch"],
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_f04_handoff_worker(args: argparse.Namespace) -> int:
     from pom_resa_full.f04_correction import handoff_worker_main
 
@@ -645,6 +667,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     correct_f11.add_argument("--no-ledger", action="store_true")
     correct_f11.set_defaults(func=_cmd_correct_f11_review)
+
+    g01_d00 = sub.add_parser(
+        "register-g01-d00",
+        help="G01-D00 FEVG design freeze (no training, no promoted holdout, no F12)",
+    )
+    g01_d00.set_defaults(func=_cmd_register_g01_d00)
 
     handoff_w = sub.add_parser(
         "f03-handoff-worker",
