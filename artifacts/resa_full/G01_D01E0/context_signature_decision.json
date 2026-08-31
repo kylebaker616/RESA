@@ -1,0 +1,33 @@
+{
+  "CONTEXT_PROVENANCE_NOT_SUPPORTED": false,
+  "admission_threshold": 0.75,
+  "best_auroc_val": 1.0,
+  "best_model": "s32_cosine",
+  "capture_timing": "S_at_commit",
+  "context_dim": 32,
+  "live_implemented": false,
+  "s_causal_governance_contribution_earned": false,
+  "semantics": {
+    "capture_timing": "S_at_commit",
+    "dtype": "bfloat16",
+    "eviction_reset": "clears signature to zeros",
+    "field": "E.context_signature",
+    "initialization": "zeros for unoccupied slots",
+    "live_schema_mutated": false,
+    "logical_bytes": 2048,
+    "ordinary_write": "new memory captures legitimate formation context at write",
+    "overwrite": "in-place overwrite replaces the slot signature with the new write's context",
+    "requires_byte_census": true,
+    "requires_donor_sham_intervention": true,
+    "requires_later_schema_version": true,
+    "requires_serialization_hashing_restore": true,
+    "shape": [
+      "n_slots",
+      32
+    ],
+    "source": "ordinary model/state transitions; not labels",
+    "supersession": "superseded historical memory retains its original context signature; the new current successor receives its own new formation context",
+    "unrelated_write": "does not mutate other signatures"
+  },
+  "supported": true
+}

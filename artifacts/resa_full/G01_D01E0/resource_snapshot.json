@@ -1,0 +1,10 @@
+{
+  "accelerator_hours": 0.04363261185534712,
+  "charged_usd_status": "pending_user_observed_billing",
+  "cumulative_accelerator_hours": 1.3198004745998706,
+  "new_accounting_reconciliation": false,
+  "peak_vram_bytes": 1257715712,
+  "remaining_to_hard_stop_usd": 165.78,
+  "user_observed_cumulative_rental_usd": 34.22,
+  "work_package": "G01-D01E0"
+}

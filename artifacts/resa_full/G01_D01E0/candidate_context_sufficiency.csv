@@ -1,0 +1,5 @@
+model,n_train,n_val,auroc_train,auroc_val,balanced_accuracy_val,dim,status
+s32_cosine,32,32,1.0,1.0,1.0,1,ok
+s32_elementwise,32,32,1.0,1.0,1.0,18,ok
+s32_relation,32,32,1.0,1.0,1.0,4,ok
+s32_concat,32,32,1.0,1.0,1.0,64,ok

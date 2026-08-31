@@ -1,0 +1,15 @@
+{
+  "E.context_signature": 2048,
+  "E.keys": 65536,
+  "E.occupancy": 128,
+  "E.slot_status": 128,
+  "E.strength": 128,
+  "E.values": 65536,
+  "E_total": 133504,
+  "F": 0,
+  "R_state": 0,
+  "S.hidden": 128,
+  "S_total": 128,
+  "remaining_under_hard_ceiling": 128512,
+  "total_logical_bytes": 133632
+}

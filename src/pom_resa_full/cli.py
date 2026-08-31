@@ -448,6 +448,31 @@ def _cmd_redesign_g01_d01d0(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_audit_g01_d01e0(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01e0 import run_g01_d01e0
+
+    _ = args
+    summary = run_g01_d01e0()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01",
+            "stage": "D01E0",
+            "decision": payload["status"],
+            "trained_final_candidate": False,
+            "promoted_holdout_run": False,
+            "f12_implemented": False,
+            "live_schema_mutated": False,
+            "s_causal_governance_contribution_earned": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -827,6 +852,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="G01-D01D0 top-k governance redesign (no revised training; no 61000)",
     )
     g01_d01d0.set_defaults(func=_cmd_redesign_g01_d01d0)
+
+    g01_d01e0 = sub.add_parser(
+        "audit-g01-d01e0",
+        help="G01-D01E0 compact-state and identifiability audit (no final training; no 61000)",
+    )
+    g01_d01e0.set_defaults(func=_cmd_audit_g01_d01e0)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

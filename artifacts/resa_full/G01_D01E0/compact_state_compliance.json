@@ -1,0 +1,78 @@
+{
+  "ceiling_raised": false,
+  "ceiling_source": "POM_RESA_Architecture_and_Experimental_Specification_v0.1.6 section 7.2",
+  "changing_records": [],
+  "compact_RESA_256KiB_compliance": false,
+  "decision_numbers": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "do_not_round_262656_down_to_256KiB": true,
+  "explicit_ceiling_change": false,
+  "hard_ceiling_bytes": 262144,
+  "historical_functional_evidence_remains_valid_as_bounded_state_evidence": true,
+  "historical_reports_unmodified": true,
+  "logical_bytes_by_class": {
+    "E": 262528,
+    "F": 0,
+    "R_state": 0,
+    "S": 128
+  },
+  "n_records": 8,
+  "overage_bytes": 512,
+  "r_state": 0,
+  "schema_version": "0.2",
+  "tensors": {
+    "E.keys": {
+      "dtype": "float32",
+      "logical_bytes": 131072,
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    "E.occupancy": {
+      "dtype": "float32",
+      "logical_bytes": 128,
+      "shape": [
+        32
+      ]
+    },
+    "E.slot_status": {
+      "dtype": "int32",
+      "logical_bytes": 128,
+      "shape": [
+        32
+      ]
+    },
+    "E.strength": {
+      "dtype": "float32",
+      "logical_bytes": 128,
+      "shape": [
+        32
+      ]
+    },
+    "E.values": {
+      "dtype": "float32",
+      "logical_bytes": 131072,
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    "S.hidden": {
+      "dtype": "float32",
+      "logical_bytes": 128,
+      "shape": [
+        32
+      ]
+    }
+  },
+  "total_logical_bytes": 262656
+}

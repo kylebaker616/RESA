@@ -1,0 +1,9 @@
+model,level,n_train,n_val,auroc_train,auroc_val,balanced_accuracy_val,dim,status
+A_pre_memory,A,32,32,0.5,0.5,0.5,55,ok
+B_value_query,B,32,32,0.91015625,0.68359375,0.6875,20,ok
+C_scalar_delta,C,32,32,0.4609375,0.53515625,0.5625,6,ok
+C_hidden_pair,C,32,32,1.0,0.96875,0.90625,48,ok
+C_logits_pair,C,32,32,0.90625,0.72265625,0.75,24,ok
+C_lowrank_paired_hidden,C,32,32,0.984375,0.666015625,0.59375,16,ok
+C_full_pair_bundle,C,32,32,1.0,1.0,0.9375,70,ok
+C_pair_mlp,C,32,32,,0.96875,,70,ok

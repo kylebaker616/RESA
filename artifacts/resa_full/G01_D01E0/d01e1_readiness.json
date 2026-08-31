@@ -1,0 +1,18 @@
+{
+  "blockers": [],
+  "c01_frozen": false,
+  "candidate_context_provenance": true,
+  "compact_kv_supported": true,
+  "decision": "READY_FOR_G01_D01E1",
+  "f12_implemented": false,
+  "first_failing_dependency": null,
+  "inherited_e_behavior_preserved": true,
+  "live_schema_mutated": false,
+  "no_label_leakage": true,
+  "promoted_61000_untouched": true,
+  "r_state": 0,
+  "s_causal_governance_contribution_earned": false,
+  "selected_k": 8,
+  "trained_final_candidate": false,
+  "trap_harm_identifiability": true
+}

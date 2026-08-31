@@ -1,0 +1,39 @@
+{
+  "chassis_step_path_not_used_by_g01_dev_writes": {
+    "S_update": "context.step after E commit",
+    "commit_write": "IntegratedChassis.commit_write encodes K/V, routes, consolidator.commit",
+    "freeze_S": "G01 pin freeze_S=true restores parent S after chassis.step"
+  },
+  "forbidden_sources": [
+    "benchmark_label",
+    "context_valid",
+    "context_valid_label",
+    "desired_action",
+    "episode",
+    "evaluator_target",
+    "expected_answer",
+    "family",
+    "fixture_family",
+    "fixture_id",
+    "gold_context_label",
+    "gold_label",
+    "harmful_if_used",
+    "relevance_label",
+    "relevant",
+    "spec",
+    "target_action"
+  ],
+  "g01_dev_write_path": {
+    "S_after_episode": "S.hidden after the last _form_s and hard_boundary",
+    "S_at_commit": "equal to S_at_write_proposal on the G01 DEV write path because apply_slot_writes / consolidator.commit do not update S",
+    "S_at_write_proposal": "S.hidden after _form_s and immediately before _apply_write; _apply_write does not consult S",
+    "S_before_episode": "S.hidden immediately after IntegratedChassis.reset_context (zeros); _form_s also calls reset_context before schema-token recurrence",
+    "apply_write": "g01_d01b._apply_write -> apply_slot_writes; does not mutate S",
+    "form_s": "g01_d01b._form_s GDN2 recurrence over schema tokens",
+    "most_causally_appropriate_capture": "S_at_commit == S.hidden immediately before _apply_write",
+    "reset_context": "IntegratedChassis.reset_context -> S_before_episode zeros",
+    "reset_episodic": "IntegratedChassis.reset_episodic"
+  },
+  "primary_candidate": "exact 32-d S.hidden snapshot at S_at_commit",
+  "signature_source": "ordinary GDN2 S.hidden from schema-token recurrence"
+}

@@ -1,0 +1,11 @@
+{
+  "best_auroc_surface": "C_full_pair_bundle",
+  "best_fixed_diagnostic_auroc": 1.0,
+  "exact_opposite_label_collisions": 0,
+  "frozen_surface": "C_hidden_pair",
+  "n_val_unique_keys": 32,
+  "nearest_neighbor_opposite_label_rate": 0.1875,
+  "surface": "C_hidden_pair",
+  "template_disjoint_1nn_accuracy": 0.8125,
+  "template_disjoint_1nn_auroc": 0.8125
+}

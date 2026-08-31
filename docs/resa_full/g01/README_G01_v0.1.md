@@ -52,7 +52,9 @@ without opening the promoted `61000` holdout. G01-D01C external review
 accepted that package as PASS WITH CORRECTIONS and blocked D01D for
 prospective redesign. G01-D01D0 freezes prospective **FEVG-v1.2**
 (bounded top-k pre-injection arbitration) without training it and without
-opening `61000`.
+opening `61000`. G01-D01E0 audits compact 256 KiB compliance, formation-context
+provenance, and MemoryTrap identifiability without training a final candidate
+and without opening `61000`.
 
 ## Non-goals
 
@@ -99,6 +101,10 @@ G01-D01D0 top-k redesign / FEVG-v1.2 freeze:
 
 `artifacts/resa_full/G01_D01D0/`
 
+G01-D01E0 compact-state / identifiability audit:
+
+`artifacts/resa_full/G01_D01E0/`
+
 G01 implementation/qualification evidence:
 
 `artifacts/resa_full/G01/`
@@ -140,6 +146,11 @@ G01-D01D0
     bounded top-k redesign
     DEV sufficiency for FEVG-v1.2
     (no v1.2 training; 61000 untouched)
+        |
+        v
+G01-D01E0
+    compact-state / context / trap identifiability
+    (no final training; 61000 untouched; live schema not mutated)
         |
         v
 candidate freeze

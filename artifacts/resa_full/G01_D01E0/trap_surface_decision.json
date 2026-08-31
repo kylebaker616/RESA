@@ -1,0 +1,16 @@
+{
+  "TRAP_HARM_NOT_IDENTIFIABLE_UNDER_CURRENT_SURFACE": false,
+  "admission_threshold": 0.75,
+  "best_auroc_val": 0.96875,
+  "best_model": "C_hidden_pair",
+  "counterfactual_memory_utility_critic": true,
+  "do_not_add_larger_arbitrary_verifier": true,
+  "live_implemented": false,
+  "narrow_job": "choose USE candidate vs NONE after relevance/currentness/context",
+  "next_scientifically_justified_branch": null,
+  "not_generic_trust": true,
+  "peak_auroc_model": "C_full_pair_bundle",
+  "peak_auroc_val": 1.0,
+  "smallest_successful_surface": true,
+  "supported": true
+}

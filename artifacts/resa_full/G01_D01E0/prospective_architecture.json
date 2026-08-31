@@ -1,0 +1,33 @@
+{
+  "architecture": "FEVG-v1.3",
+  "c01_frozen": false,
+  "compact_kv_dtype": "bfloat16",
+  "context_dim": 32,
+  "default_action": "NONE",
+  "frozen": true,
+  "hard_ceiling_bytes": 262144,
+  "k": 8,
+  "kind": "topk_arbitration_with_formation_context",
+  "live_schema_mutated": false,
+  "monolithic_trust_network": false,
+  "ordering": [
+    "query",
+    "legitimate_temporal_intent",
+    "bounded_topk_key_retrieval_k8",
+    "candidate_relevance",
+    "temporal_applicability",
+    "context_compatibility_current_S_vs_per_slot_formation_context",
+    "select_NONE_or_SLOT_i",
+    "optional_narrow_utility_critic_if_earned",
+    "NONE_or_SLOT_i",
+    "final_E_value_injection"
+  ],
+  "promoted_61000_untouched": true,
+  "r_state": 0,
+  "remaining_under_hard_ceiling": 128512,
+  "s_causal_governance_contribution_earned": false,
+  "total_logical_bytes": 133632,
+  "trained_in_this_run": false,
+  "trap_surface": "C_hidden_pair",
+  "utility_critic": "counterfactual_memory_utility_critic"
+}
