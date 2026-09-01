@@ -1,0 +1,26 @@
+{
+  "authorizes_canonical_migration": false,
+  "authorizes_f12": false,
+  "authorizes_governance_fevg_training": false,
+  "authorizes_learned_f07": false,
+  "authorizes_memorytrap_training": false,
+  "authorizes_p_sep": false,
+  "authorizes_s_to_e_context_gate": false,
+  "authorizes_schema_0_3": false,
+  "capability_if_pass": "contextual_state_discrimination_and_donor_sensitive_causal_use",
+  "does_not_establish": [
+    "S-conditioned E addressing",
+    "learned context-gate utility",
+    "semantic world-state representation",
+    "rich high-dimensional context",
+    "governance / NULL choice",
+    "MemoryTrap suppression",
+    "history-conditioned acquisition",
+    "canonical 8B migration",
+    "FEVG success",
+    "F12 authorization"
+  ],
+  "next_dependency_if_pass": "STOP and return for external review; do not train governance",
+  "primary": "8B_S_CONTEXT_ACCESS_PORTABILITY_PASS",
+  "return_for_external_review": true
+}

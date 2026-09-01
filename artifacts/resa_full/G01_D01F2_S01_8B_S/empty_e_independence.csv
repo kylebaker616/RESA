@@ -1,0 +1,17 @@
+schema_id,predicted,correct,logit_0,logit_1,seed,partition,variant,condition,e_occupied,writes_frozen
+0,0,1,3.0799455642700195,-2.4903407096862793,218109714,engineering_holdout,plain,empty_e,0,True
+0,0,1,4.574794292449951,-3.880441188812256,1106397037,engineering_holdout,distractor,empty_e,0,True
+0,0,1,4.2764153480529785,-3.610703468322754,2520953259,engineering_holdout,delayed,empty_e,0,True
+0,0,1,4.035276889801025,-3.315108299255371,4146715958,engineering_holdout,plain,empty_e,0,True
+0,0,1,4.660272121429443,-3.932877540588379,1777948468,engineering_holdout,distractor,empty_e,0,True
+0,0,1,4.221379280090332,-3.4316964149475098,582346935,engineering_holdout,delayed,empty_e,0,True
+0,0,1,2.511198043823242,-2.096923351287842,3889153981,engineering_holdout,plain,empty_e,0,True
+0,0,1,4.591482162475586,-3.894467830657959,3040284708,engineering_holdout,distractor,empty_e,0,True
+1,1,1,-4.379660129547119,3.9382872581481934,2354462752,engineering_holdout,plain,empty_e,0,True
+1,1,1,-4.652657508850098,4.164085865020752,883954123,engineering_holdout,distractor,empty_e,0,True
+1,1,1,-4.379660129547119,3.9382872581481934,1206990515,engineering_holdout,delayed,empty_e,0,True
+1,1,1,-4.222265720367432,3.7474207878112793,2712274857,engineering_holdout,plain,empty_e,0,True
+1,1,1,-4.681446552276611,4.210318565368652,3840810753,engineering_holdout,distractor,empty_e,0,True
+1,1,1,-4.438065052032471,3.992079734802246,1581494762,engineering_holdout,delayed,empty_e,0,True
+1,1,1,-4.222265720367432,3.7474207878112793,3955889354,engineering_holdout,plain,empty_e,0,True
+1,1,1,-4.67728853225708,4.21400260925293,1292059535,engineering_holdout,distractor,empty_e,0,True

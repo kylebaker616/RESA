@@ -1,0 +1,15 @@
+{
+  "e_cpsi_reader_writer_router_identical": true,
+  "only_s_causal_influence_removed": true,
+  "required_later_for_governance_ablations": true,
+  "s_bypass": "S.hidden zeroed; context gate remains OFF",
+  "s_earns_active_role_only_through": [
+    "deployed readout discrimination",
+    "valid donor causal use",
+    "hard-boundary persistence"
+  ],
+  "s_not_claimed_necessary_merely_because_it_exists": true,
+  "s_static_path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_S01_8B_S/s_static.safetensors",
+  "s_static_sha256": "aa4522120343086e5c35e92629082c55f5f880d4cd7ae84085fc02ebc5039e15",
+  "same_static_checkpoint": true
+}

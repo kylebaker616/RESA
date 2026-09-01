@@ -1,0 +1,183 @@
+{
+  "batch": 1,
+  "broad_phi_search_repeated": false,
+  "checkpoint_selection_rule": "last_registered_training_step",
+  "detach_sites": [
+    "hard_boundary",
+    "workspace",
+    "write_proposal"
+  ],
+  "development_curves": [
+    {
+      "accuracy": 0.9375,
+      "epoch": 0,
+      "loss": 0.38229651330038905,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 1,
+      "loss": 0.012791369896149263,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 2,
+      "loss": 0.0025224980381608475,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 3,
+      "loss": 0.0013297691330080852,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 4,
+      "loss": 0.001043783049681224,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 5,
+      "loss": 0.0008952372772910167,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 6,
+      "loss": 0.0007762042441754602,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 7,
+      "loss": 0.0006894840316817863,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 8,
+      "loss": 0.0006081132451072335,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 9,
+      "loss": 0.000544522739801323,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 10,
+      "loss": 0.0004888269086222863,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 11,
+      "loss": 0.00044151974725537,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 12,
+      "loss": 0.00040146933133655693,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 13,
+      "loss": 0.00036437594553717645,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 14,
+      "loss": 0.00033413138135074405,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 15,
+      "loss": 0.0003068426321988227,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 16,
+      "loss": 0.0002824062066792976,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 17,
+      "loss": 0.0002613128663142561,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 18,
+      "loss": 0.00024250579554063734,
+      "n": 16
+    },
+    {
+      "accuracy": 1.0,
+      "epoch": 19,
+      "loss": 0.00022594744950765744,
+      "n": 16
+    }
+  ],
+  "e_cpsi_must_not_coadapt": true,
+  "early_stop_rule": "none",
+  "eight_b_deviations": [
+    "GDN2 input_dim is 4096 (Qwen3-8B embed width) vs historical 1024",
+    "static 4096->32 maps are parameters, not S.hidden trajectory state",
+    "inherited compact E is BF16 1024-d from C01, not F05 float32 1024-d",
+    "context tokens sampled in 67000-band; historical F05 IDs not copied",
+    "Cpsi loaded from exact C01 checkpoint, not F04 0.6B weights",
+    "freeze_E_writes remains true in YAML; runtime unfreeze is only for E/Cpsi regression and restore writes"
+  ],
+  "frozen": [
+    "backbone",
+    "reader",
+    "key_pca",
+    "alt_b",
+    "e_writer",
+    "router",
+    "cpsi",
+    "W_q",
+    "context_gate_scale"
+  ],
+  "frozen_before_inspection": true,
+  "frozen_query_bias_parameter_count": 135168,
+  "historical_failed_phi": "qwen_last_hidden",
+  "historical_n_epochs": 20,
+  "historical_s_lr": 0.003,
+  "historical_successful_phi": "frozen_input_embeddings",
+  "historical_tbptt_horizon": 1,
+  "initialization": {
+    "context_gate_scale": 0.0,
+    "erase_init_bias": 2.0,
+    "query_bias": "zeros_frozen",
+    "write_init_bias": 1.0
+  },
+  "learned_cpsi_parameter_utility": "NOT_EARNED",
+  "learned_router_utility_earned": false,
+  "lr": 0.003,
+  "max_steps": "n_epochs * registered_dev_episodes",
+  "microbatch": 1,
+  "n_dev_episodes": 16,
+  "n_epochs": 20,
+  "n_holdout_episodes": 16,
+  "optimizer": "Adam",
+  "phi": "frozen_qwen3_8b_input_embeddings",
+  "readout_architecture": "SReadout rho Linear(32,32)+tanh then cls Linear(32,2)",
+  "s_lr": 0.003,
+  "scheduler": "none",
+  "tbptt_horizon": 1,
+  "trainable": "GDN2 static parameters + deployed S readout only",
+  "trainable_parameter_count": 398467,
+  "training_seed": 0
+}

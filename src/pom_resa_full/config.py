@@ -102,6 +102,7 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "f03_checkpoint",
         "e01_checkpoint",
         "f04_checkpoint",
+        "c01_checkpoint",
         "s_operator",
         "context_curriculum",
         "f05_checkpoint",
@@ -123,7 +124,7 @@ PHASE_C_EXTRA_KEYS = PHASE_E_EXTRA_KEYS | frozenset(
     {"consolidator", "f03_checkpoint", "e01_checkpoint"}
 )
 PHASE_S_EXTRA_KEYS = PHASE_C_EXTRA_KEYS | frozenset(
-    {"f04_checkpoint", "s_operator", "context_curriculum"}
+    {"f04_checkpoint", "c01_checkpoint", "s_operator", "context_curriculum"}
 )
 PHASE_G_EXTRA_KEYS = PHASE_S_EXTRA_KEYS | frozenset(
     {
@@ -2403,32 +2404,39 @@ def load_g01_d01f2_c01_config(path: Path) -> PhaseCConfig:
     )
 
 
-def load_phase_s_config(path: Path) -> PhaseSConfig:
+def _load_s_phase_config(
+    path: Path,
+    *,
+    work_package: str,
+    checkpoint_key: str,
+    default_ckpt: str,
+) -> PhaseSConfig:
     loaded, chassis = _load_shared_phase_mapping(path)
-    if chassis.work_package != "F05":
-        raise InvalidConfigError("phase_s work_package must be F05")
+    label = "phase_s" if work_package == "F05" else work_package
+    if chassis.work_package != work_package:
+        raise InvalidConfigError(f"{label} work_package must be {work_package}")
     if not chassis.flags.enable_E:
-        raise InvalidConfigError("phase_s requires enable_E")
+        raise InvalidConfigError(f"{label} requires enable_E")
     if not chassis.flags.enable_Cpsi:
-        raise InvalidConfigError("phase_s preserves earned Cpsi; enable_Cpsi must be true")
+        raise InvalidConfigError(f"{label} preserves earned Cpsi; enable_Cpsi must be true")
     if not chassis.flags.enable_S:
-        raise InvalidConfigError("phase_s requires enable_S")
+        raise InvalidConfigError(f"{label} requires enable_S")
     if chassis.flags.enable_F:
-        raise InvalidConfigError("phase_s forces F OFF")
+        raise InvalidConfigError(f"{label} forces F OFF")
     if chassis.flags.enable_retention:
-        raise InvalidConfigError("phase_s retention is no-op; enable_retention must be false")
+        raise InvalidConfigError(f"{label} retention is no-op; enable_retention must be false")
     if chassis.flags.enable_context_gate:
         raise InvalidConfigError(
-            "phase_s trains S with context_gate OFF; enable only after SQUAL_PASS"
+            f"{label} trains S with context_gate OFF; enable only after SQUAL_PASS"
         )
     if not chassis.flags.freeze_E_writes:
-        raise InvalidConfigError("phase_s freezes E/C writer; freeze_E_writes must be true")
+        raise InvalidConfigError(f"{label} freezes E/C writer; freeze_E_writes must be true")
     if chassis.reader.interface != "gated_residual":
-        raise InvalidConfigError("phase_s reader is frozen as gated_residual")
+        raise InvalidConfigError(f"{label} reader is frozen as gated_residual")
     if chassis.reader.address_mode != "cosine_top1_v1":
-        raise InvalidConfigError("phase_s address_mode is frozen as cosine_top1_v1")
+        raise InvalidConfigError(f"{label} address_mode is frozen as cosine_top1_v1")
     if chassis.reader.p_sep_enabled:
-        raise InvalidConfigError("phase_s does not authorize P_sep")
+        raise InvalidConfigError(f"{label} does not authorize P_sep")
     oracle_raw = loaded.get("oracle", {})
     thresh_raw = loaded.get("thresholds", {})
     geom_raw = loaded.get("geometry", {})
@@ -2440,7 +2448,7 @@ def load_phase_s_config(path: Path) -> PhaseSConfig:
     consolidator_raw = loaded.get("consolidator", {})
     s_op_raw = loaded.get("s_operator", {})
     ctx_raw = loaded.get("context_curriculum", {})
-    ckpt = loaded.get("f04_checkpoint", "artifacts/resa_full/checkpoints/F04_E_Cpsi_v1")
+    ckpt = loaded.get(checkpoint_key, loaded.get("f04_checkpoint", default_ckpt))
     for name, raw in (
         ("oracle", oracle_raw),
         ("thresholds", thresh_raw),
@@ -2457,16 +2465,18 @@ def load_phase_s_config(path: Path) -> PhaseSConfig:
         if not isinstance(raw, dict):
             raise InvalidConfigError(f"{name} must be a mapping")
     if not isinstance(ckpt, str) or not ckpt:
-        raise InvalidConfigError("f04_checkpoint must be a non-empty string")
+        raise InvalidConfigError(f"{checkpoint_key} must be a non-empty string")
     writer = parse_writer_spec(writer_raw)
     oracle = parse_oracle_spec(oracle_raw)
     if abs(writer.value_scale - oracle.value_scale) > 0.0:
         raise InvalidConfigError("writer.value_scale must match sealed oracle.value_scale")
     consolidator = parse_consolidator_spec(consolidator_raw)
     if consolidator.kind != CONSOLIDATOR_KIND_LEARNED:
-        raise InvalidConfigError("phase_s consolidator.kind must remain learned_boundary")
-    if chassis.context.hidden_dim < 8:
-        raise InvalidConfigError("phase_s context.hidden_dim must be >= 8")
+        raise InvalidConfigError(f"{label} consolidator.kind must remain learned_boundary")
+    if chassis.context.hidden_dim != 32:
+        raise InvalidConfigError(f"{label} context.hidden_dim is sealed at 32")
+    if chassis.context.dtype != "float32":
+        raise InvalidConfigError(f"{label} context.dtype is sealed as float32")
     return PhaseSConfig(
         chassis=chassis,
         oracle=oracle,
@@ -2481,6 +2491,24 @@ def load_phase_s_config(path: Path) -> PhaseSConfig:
         f04_checkpoint=ckpt,
         s_operator=parse_s_operator_spec(s_op_raw),
         context_curriculum=parse_context_curriculum_spec(ctx_raw),
+    )
+
+
+def load_phase_s_config(path: Path) -> PhaseSConfig:
+    return _load_s_phase_config(
+        path,
+        work_package="F05",
+        checkpoint_key="f04_checkpoint",
+        default_ckpt="artifacts/resa_full/checkpoints/F04_E_Cpsi_v1",
+    )
+
+
+def load_g01_d01f2_s01_config(path: Path) -> PhaseSConfig:
+    return _load_s_phase_config(
+        path,
+        work_package="G01-D01F2-S01",
+        checkpoint_key="c01_checkpoint",
+        default_ckpt="artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/cpsi_static.pt",
     )
 
 
@@ -3188,6 +3216,8 @@ def load_work_config(path: Path) -> ChassisConfig:
         return load_f06_fallback_config(path).phase.chassis
     if loaded.get("work_package") == "F06" or "governance_operator" in loaded:
         return load_phase_g_config(path).chassis
+    if loaded.get("work_package") == "G01-D01F2-S01":
+        return load_g01_d01f2_s01_config(path).chassis
     if loaded.get("work_package") == "F05" or "s_operator" in loaded:
         return load_phase_s_config(path).chassis
     if loaded.get("work_package") == "F04" or "consolidator" in loaded:

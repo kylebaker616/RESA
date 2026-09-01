@@ -203,6 +203,7 @@ def test_g01_decision_exists_unresolved_and_forbids_inspected_holdouts() -> None
     assert STAGE_BY_WORK_PACKAGE["G01-D01F2-R01"] == "E"
     assert STAGE_BY_WORK_PACKAGE["G01-D01F2-E01"] == "E"
     assert STAGE_BY_WORK_PACKAGE["G01-D01F2-C01"] == "E"
+    assert STAGE_BY_WORK_PACKAGE["G01-D01F2-S01"] == "E"
 
 
 def test_f12_complete_release_freeze_blocked() -> None:

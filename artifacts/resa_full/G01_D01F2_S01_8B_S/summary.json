@@ -1,0 +1,20 @@
+{
+  "c01_report_commit": "a90ad5360a88237c9ea4b2499cd5c04c3a8e559f",
+  "canary": "SELECTIVE_PASS",
+  "capability_label": "contextual_state_discrimination_and_donor_sensitive_causal_use",
+  "compact_bytes": 131584,
+  "donor_accuracy": 1.0,
+  "empty_e_readout_accuracy": 1.0,
+  "learned_cpsi_parameter_utility": "NOT_EARNED",
+  "learned_router_utility_earned": false,
+  "opened_61000": false,
+  "primary": "8B_S_CONTEXT_ACCESS_PORTABILITY_PASS",
+  "readout_accuracy": 1.0,
+  "restore_ok": true,
+  "s_geometry_warning": true,
+  "s_to_e_context_gate": false,
+  "sham_accuracy": 0.3333333333333333,
+  "trained_fevg": false,
+  "wall_time_s": 321.2210398502648,
+  "work_package": "G01-D01F2-S01"
+}

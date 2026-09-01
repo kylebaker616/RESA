@@ -1,0 +1,103 @@
+{
+  "adapter_does_not_enlarge_s": true,
+  "allowed_s_tensors": [
+    "hidden"
+  ],
+  "contract_ok": true,
+  "extra_recurrent_variables": [],
+  "gdn2_named_buffers": [],
+  "items": [
+    {
+      "class": "static_trained_parameter",
+      "item": "delta.W_k.weight",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "delta.W_v.weight",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "delta.W_alpha.weight",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "delta.W_alpha.bias",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "delta.W_beta.weight",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "delta.W_beta.bias",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "readout.rho.weight",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "readout.rho.bias",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "readout.cls.weight",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "readout.cls.bias",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "W_q.weight",
+      "notes": "frozen zeros; context gate OFF",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "W_q.bias",
+      "notes": "frozen zeros; context gate OFF",
+      "trajectory_state": false
+    },
+    {
+      "class": "static_trained_parameter",
+      "item": "context_gate_scale",
+      "notes": "frozen zero; context gate OFF",
+      "trajectory_state": false
+    },
+    {
+      "class": "trajectory_state",
+      "dtype": "float32",
+      "item": "S.hidden",
+      "logical_bytes": 128,
+      "shape": [
+        32
+      ],
+      "trajectory_state": true
+    }
+  ],
+  "no_e_context_signature": true,
+  "no_hidden_recurrent_buffer": true,
+  "phi_input_dim": 4096,
+  "probe_gdn2_named_buffers": [],
+  "python_runtime_attributes": {
+    "input_dim": 4096,
+    "n_contexts": 2,
+    "state_dim": 32
+  },
+  "s_dtype": "float32",
+  "s_hidden_dim": 32,
+  "s_logical_bytes": 128,
+  "schema_0_3_installed": false,
+  "static_adapter_4096_to_32": true
+}

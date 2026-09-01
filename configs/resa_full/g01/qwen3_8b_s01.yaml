@@ -1,0 +1,223 @@
+# G01-D01F2-S01 Qwen3-8B compact S context/access portability.
+# Frozen R01 reader. Frozen E01 DualProjected writer/router. Frozen C01 Cpsi.
+# E ON. Cpsi ON. S ON. Context gate OFF. F/P_sep OFF. freeze_E_writes true.
+# YAML token IDs are schema placeholders only; governing tokens are sampled
+# from the 67000-band engineering namespace and frozen in registration.json.
+schema_version: "0.1"
+track: resa-full
+work_package: G01-D01F2-S01
+
+backbone:
+  kind: qwen3_8b
+  n_layer: 36
+  n_head: 32
+  n_embd: 4096
+  vocab_size: 151936
+  n_positions: 40960
+  n_inner: 12288
+  frozen: true
+  scientific_use_cache: false
+  seed: 0
+  model_id: Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
+  dtype: bfloat16
+  device: cuda
+
+episodic:
+  n_slots: 32
+  key_dim: 1024
+  value_dim: 1024
+  dtype: bfloat16
+
+context:
+  hidden_dim: 32
+  dtype: float32
+
+fast_plastic:
+  n_layers: 1
+  rank: 8
+  hidden_dim: 16
+  dtype: float32
+
+controller:
+  hidden_dim: 16
+  dtype: float32
+
+flags:
+  enable_E: true
+  enable_Cpsi: true
+  enable_S: true
+  enable_context_gate: false
+  enable_trust_gate: false
+  enable_admission: true
+  enable_retention: false
+  enable_F: false
+  enable_joint_arbitration: false
+  force_no_memory: false
+  freeze_E_writes: true
+  freeze_S: false
+  freeze_F: false
+  restore_pre_event_state: false
+
+restore_tolerance:
+  logits_max_abs: 1.0e-5
+  logits_rtol: 0.0
+  state_bytes_must_match: true
+
+external_archive:
+  enabled: false
+
+reader:
+  selected_interface: gated_residual
+  selected_address_mode: cosine_top1_v1
+  interface: gated_residual
+  address_mode: cosine_top1_v1
+  l2_eps: 1.0e-12
+  candidates:
+    - cosine_softmax_v1
+    - cosine_top1_v1
+  injection_layer: -1
+  gating: fixed_one
+  gate: 1.0
+  softmax_temperature: 0.1
+  n_heads: 8
+  trainable_parameter_count: 0
+  p_sep_enabled: false
+  geometry_failure_authorized: false
+
+oracle:
+  partition: dev
+  n_bindings: 8
+  seed: 0
+  cue_token_start: 8
+  answer_token_start: 24
+  value_scale: 50.0
+  key_from: frozen_last_hidden
+  value_from: unit_unembed
+  payload_rule: >-
+    R01 canary uses experimenter oracle installer on the R01 holdout.
+    S01 S phi is frozen Qwen3-8B input embeddings. S does not receive
+    E answer tokens, slot identity, future probe identity, or hidden
+    context labels as features.
+
+thresholds:
+  o1_require_argmax: true
+  o1_min_logprob_lift: 0.25
+  o2_min_diagonal_accuracy: 1.0
+  o2_min_logprob_margin: 0.0
+  slot_swap_target_must_change: true
+  slot_swap_unrelated_argmax_must_hold: true
+  slot_swap_unrelated_max_logprob_abs_delta: 2.0
+  control_max_accuracy: 0.375
+  restore_logits_max_abs: 1.0e-5
+  revision_min_accuracy: 0.75
+  revision_min_lift_vs_raw: 0.25
+  lesion_min_drop: 0.25
+  f03_regression_min_accuracy: 0.95
+  unrelated_max_drop: 0.05
+  revision_metric_variants:
+    - revision
+    - conflict
+    - delayed_correction
+    - partial_cue_update
+  squal_readout_min_accuracy: 0.875
+  squal_donor_min_accuracy: 0.875
+  squal_sham_max_accuracy: 0.625
+  s_geometry_max_mean_cosine: 0.99
+  s_geometry_min_effective_rank: 1.5
+  s_e_duplicate_max_drop: 0.05
+
+geometry:
+  tap: last_hidden
+  paraphrase_mode: repeat_token
+  max_mean_cosine_distinct: 0.85
+  min_paraphrase_minus_distinct: 0.05
+  projection_search_budget: 0
+
+writer:
+  kind: sparse_routed_kv
+  top_k: 1
+  key_from: cue_last_hidden
+  value_from: unit_unembed
+  value_scale: 50.0
+  router: independent_slot_scores
+  collapse_min_unique_frac: 0.25
+
+training:
+  seed: 0
+  lr: 0.003
+  s_lr: 0.003
+  cpsi_lr: 0.001
+  n_epochs: 20
+  episodes_per_load: 2
+  aux_entropy_weight: 0.05
+  gate_aux_weight: 1.0
+  freeze_router: true
+  device_override: null
+
+curriculum:
+  n_bindings: [1, 4, 8]
+  include_distractors: true
+  include_partial_cues: true
+  include_delayed_probes: true
+  include_similar_key: true
+  include_revision: true
+  include_conflict: true
+  include_exception: true
+  include_delayed_correction: true
+  include_partial_cue_update: true
+  revision_n_bindings: [1, 2, 4, 8]
+  n_unrelated: 1
+  correction_answer_offset: 16
+  n_distractors: 2
+  delay_steps: 2
+  cue_token_start: 1000
+  answer_token_start: 3000
+  holdout_cue_token_start: 5000
+  holdout_answer_token_start: 7000
+
+comparator:
+  kind: gmem_matched
+
+direct_eopt:
+  enabled: false
+  steps: 40
+  lr: 0.05
+
+consolidator:
+  kind: learned_boundary
+  init: near_raw_commit
+  match_scale: 10000.05859375
+  match_bias: -9994.94140625
+  residual_scale: 0.0
+  gate_threshold: 0.5
+  match_min_cosine: 0.9995
+  allow_global_rewrite: false
+  research_provenance: true
+  max_touched: 1
+
+s_operator:
+  kind: gdn2
+  n_contexts: 2
+  erase_init_bias: 2.0
+  write_init_bias: 1.0
+
+context_curriculum:
+  n_schemas: 2
+  history_len: 2
+  n_tokens_per_schema: 8
+  episodes_per_schema: 8
+  holdout_per_schema: 8
+  schema_a_marker: 90000
+  schema_b_marker: 90100
+  schema_a_token_start: 90001
+  schema_b_token_start: 90101
+  holdout_schema_a_token_start: 90201
+  holdout_schema_b_token_start: 90301
+  ambiguous_probe_token: 90400
+  distractor_token_start: 90500
+  n_distractors: 2
+  delay_steps: 1
+
+c01_checkpoint: artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/cpsi_static.pt
+e01_checkpoint: artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/router_static.pt

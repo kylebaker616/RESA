@@ -1,0 +1,15 @@
+condition,kind,n_bindings,variant,accuracy,n
+s_active,basic_e,1,plain,1.0,1
+s_active,basic_e,4,plain,1.0,4
+s_active,basic_e,8,plain,1.0,8
+s_active,similar_key_n8,8,similar_key,0.75,8
+s_active,c01_revision,1,revision,1.0,1
+s_active,c01_revision,4,revision,1.0,4
+s_active,c01_revision,8,revision,1.0,8
+s_zero,basic_e,1,plain,1.0,1
+s_zero,basic_e,4,plain,1.0,4
+s_zero,basic_e,8,plain,1.0,8
+s_zero,similar_key_n8,8,similar_key,0.75,8
+s_zero,c01_revision,1,revision,1.0,1
+s_zero,c01_revision,4,revision,1.0,4
+s_zero,c01_revision,8,revision,1.0,8

@@ -1,0 +1,12 @@
+{
+  "classification": "SELECTIVE_PASS",
+  "erased_accuracy": 0.0,
+  "force_no_memory_accuracy": 0.0,
+  "intact_accuracy": 1.0,
+  "n": 8,
+  "namespace": "r01_engineering_holdout_64000_canary_only",
+  "permuted_accuracy": 0.0,
+  "random_accuracy": 0.0,
+  "selective_pass": true,
+  "wrong_donor_accuracy": 0.0
+}

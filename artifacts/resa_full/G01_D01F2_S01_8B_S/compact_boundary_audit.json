@@ -1,0 +1,20 @@
+{
+  "compact_ok": true,
+  "do_not_copy_131584_blindly": true,
+  "expected_order_bytes": 131584,
+  "f_logical_bytes": 0,
+  "hard_ceiling_bytes": 262144,
+  "inherited_e_logical_bytes": 131456,
+  "kv_dtype": "bfloat16",
+  "no_e_context_signature": true,
+  "prospective_e_bytes": 131456,
+  "prospective_s_bytes": 128,
+  "prospective_total": 131584,
+  "r_state_logical_bytes": 0,
+  "recomputed_from_actual_tensors": true,
+  "s_dtype": "float32",
+  "s_logical_bytes": 128,
+  "s_static_weights_are_not_trajectory_state": true,
+  "schema_0_3_installed": false,
+  "total_logical_bytes": 131584
+}
