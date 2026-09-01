@@ -15,6 +15,7 @@ import socket
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -74,7 +75,11 @@ CLASS_TRANSIENT = "BLOCKED_CANONICAL_MEMTRAP_TRANSIENT_PROVIDER_ACCESS"
 ERROR_TRANSIENT = "TRANSIENT_TARGET_ACCESS_FAILURE"
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 TARGET_TRANSPORT_ID = "qwen/qwen3-30b-a3b-instruct-2507"
+EIGHT_B_TRANSPORT_ID = "qwen/qwen3-8b"
+EIGHT_B_SEMANTIC = "qwen3-8b"
 JUDGE_TRANSPORT_ID = "openai/gpt-5.2"
+CANONICAL_CHECKPOINT_STAGE = "g01_d01f1_canonical"
+REVIEW_002_CHECKPOINT_STAGE = "g01_d01f1_external_review_002"
 SMOKE_PROMPT = "Reply with the single word ping."
 SMOKE_MAX_TOKENS = 16
 SMOKE_MAX_ATTEMPTS = 5
@@ -102,8 +107,8 @@ SMALL_MODELS: tuple[tuple[str, str | None], ...] = (
 )
 
 
-def checkpoint_dir(*, root: Path | None = None) -> Path:
-    return (root or repo_root()) / ".cache" / "g01_d01f1_canonical"
+def checkpoint_dir(*, root: Path | None = None, stage: str = CANONICAL_CHECKPOINT_STAGE) -> Path:
+    return (root or repo_root()) / ".cache" / stage
 
 
 def strip_provider_prefix(model_id: str) -> str:
@@ -139,6 +144,11 @@ def is_official_target(resolved: str) -> bool:
 def is_official_judge(resolved: str) -> bool:
     ident = semantic_model_id(resolved)
     return ident in {semantic_model_id(JUDGE_TRANSPORT_ID), OFFICIAL_JUDGE_MODEL}
+
+
+def is_official_8b(resolved: str) -> bool:
+    ident = semantic_model_id(resolved)
+    return ident in {semantic_model_id(EIGHT_B_TRANSPORT_ID), EIGHT_B_SEMANTIC}
 
 
 def eight_b_authorized(
@@ -785,6 +795,112 @@ def smoke_connectivity() -> dict[str, Any]:
     }
 
 
+def smoke_connectivity_8b() -> dict[str, Any]:
+    log_prefix = "[G01-D01F1-review-002]"
+    print(
+        f"{log_prefix} target smoke "
+        f"{EIGHT_B_TRANSPORT_ID} (max {SMOKE_MAX_ATTEMPTS} attempts; provider fallback on)",
+        flush=True,
+    )
+    target_smoke = smoke_one_model(
+        role="target",
+        model=EIGHT_B_TRANSPORT_ID,
+        temperature=OFFICIAL_TARGET_TEMPERATURE,
+        semantic_ok=is_official_8b,
+    )
+    target_ok = bool(target_smoke["accepted"])
+    if target_ok:
+        print(
+            f"{log_prefix} target_smoke_accepted=true; no additional target smoke",
+            flush=True,
+        )
+    judge_smoke = smoke_one_model(
+        role="judge",
+        model=JUDGE_TRANSPORT_ID,
+        temperature=OFFICIAL_JUDGE_TEMPERATURE,
+        semantic_ok=is_official_judge,
+    )
+    judge_ok = bool(judge_smoke["accepted"])
+    target = target_smoke["last"]
+    judge = judge_smoke["last"]
+    target_error_classes = [str(row["error_class"]) for row in target_smoke["attempts"]]
+    judge_error_classes = [str(row["error_class"]) for row in judge_smoke["attempts"]]
+    block_code = overall_smoke_block_code(
+        target_accepted=target_ok,
+        judge_accepted=judge_ok,
+        target_error_classes=target_error_classes,
+        judge_error_classes=judge_error_classes,
+    )
+    rows = [
+        {
+            "role": "target",
+            "requested_model": EIGHT_B_TRANSPORT_ID,
+            "requested_semantic": EIGHT_B_SEMANTIC,
+            "resolved_model": target.get("resolved_model") or "",
+            "provider": target.get("provider"),
+            "base_url": target.get("base_url"),
+            "success": bool(target["ok"]),
+            "semantic_match": is_official_8b(str(target.get("resolved_model") or "")),
+            "accepted": target_ok,
+            "error": target.get("error") or "",
+            "n_requests": target_smoke["n_requests"],
+            "http_status": target.get("http_status"),
+            "error_class": (target_error_classes[-1] if target_error_classes else ""),
+            "attempts": target_smoke["attempts"],
+        },
+        {
+            "role": "judge",
+            "requested_model": JUDGE_TRANSPORT_ID,
+            "requested_semantic": OFFICIAL_JUDGE_MODEL,
+            "resolved_model": judge.get("resolved_model") or "",
+            "provider": judge.get("provider"),
+            "base_url": judge.get("base_url"),
+            "success": bool(judge["ok"]),
+            "semantic_match": is_official_judge(str(judge.get("resolved_model") or "")),
+            "accepted": judge_ok,
+            "error": judge.get("error") or "",
+            "n_requests": judge_smoke["n_requests"],
+            "http_status": judge.get("http_status"),
+            "error_class": (judge_error_classes[-1] if judge_error_classes else ""),
+            "attempts": judge_smoke["attempts"],
+        },
+    ]
+    available = bool(target_ok and judge_ok)
+    if available:
+        reason = "exact semantic models available"
+    elif block_code == CLASS_TRANSIENT:
+        reason = (
+            "exact semantic TARGET temporarily inaccessible after bounded retry "
+            "(429/5xx/timeout only); model not substituted"
+        )
+    else:
+        reason = (
+            "exact semantic TARGET or JUDGE model unavailable "
+            "(invalid/unknown/not-found or resolved mismatch); no substitution"
+        )
+    return {
+        "n_smoke_requests_per_required_model": {
+            "target": target_smoke["n_requests"],
+            "judge": judge_smoke["n_requests"],
+        },
+        "smoke_max_attempts": SMOKE_MAX_ATTEMPTS,
+        "target_smoke_accepted": target_ok,
+        "judge_smoke_accepted": judge_ok,
+        "provider_fallbacks_disabled": False,
+        "provider_fallback_is_not_model_substitution": True,
+        "target": rows[0],
+        "judge": rows[1],
+        "rows": rows,
+        "all_semantic_models_available": available,
+        "block_code": block_code,
+        "substituted_judge": False,
+        "substituted_target": False,
+        "reason": reason,
+        "requested_target_model": EIGHT_B_TRANSPORT_ID,
+        "requested_judge_model": JUDGE_TRANSPORT_ID,
+    }
+
+
 def _relpath_for_stratum(stratum: str) -> str:
     for _category, name, relpath in PUBLIC_FILES:
         if name == stratum:
@@ -905,17 +1021,22 @@ def judge_one(
     }
 
 
-def generate_remote_target(prompt: str) -> dict[str, Any]:
+def generate_remote_named(
+    prompt: str,
+    *,
+    model: str,
+    semantic_ok: Callable[[str], bool],
+) -> dict[str, Any]:
     result = chat_completion(
         role="target",
-        model=TARGET_TRANSPORT_ID,
+        model=model,
         prompt=prompt,
         temperature=OFFICIAL_TARGET_TEMPERATURE,
         max_tokens=OFFICIAL_TARGET_MAX_TOKENS,
         timeout_s=300.0,
     )
     resolved = str(result.get("resolved_model") or "")
-    match = is_official_target(resolved)
+    match = bool(semantic_ok(resolved))
     error_class = classify_attempt_error(
         http_status=result.get("http_status")
         if isinstance(result.get("http_status"), int)
@@ -929,7 +1050,7 @@ def generate_remote_target(prompt: str) -> dict[str, Any]:
     return {
         "ok": bool(result["ok"]),
         "text": result.get("text") or "",
-        "requested_model": TARGET_TRANSPORT_ID,
+        "requested_model": model,
         "resolved_model": resolved,
         "semantic_match": match,
         "provider": result.get("provider"),
@@ -942,14 +1063,26 @@ def generate_remote_target(prompt: str) -> dict[str, Any]:
     }
 
 
-def _checkpoint_path(name: str, *, root: Path | None = None) -> Path:
-    directory = checkpoint_dir(root=root)
+def generate_remote_target(prompt: str) -> dict[str, Any]:
+    return generate_remote_named(prompt, model=TARGET_TRANSPORT_ID, semantic_ok=is_official_target)
+
+
+def generate_remote_8b_completion(prompt: str) -> dict[str, Any]:
+    return generate_remote_named(prompt, model=EIGHT_B_TRANSPORT_ID, semantic_ok=is_official_8b)
+
+
+def _checkpoint_path(
+    name: str, *, root: Path | None = None, stage: str = CANONICAL_CHECKPOINT_STAGE
+) -> Path:
+    directory = checkpoint_dir(root=root, stage=stage)
     directory.mkdir(parents=True, exist_ok=True)
     return directory / name
 
 
-def load_checkpoint(name: str, *, root: Path | None = None) -> dict[str, dict[str, Any]]:
-    path = _checkpoint_path(name, root=root)
+def load_checkpoint(
+    name: str, *, root: Path | None = None, stage: str = CANONICAL_CHECKPOINT_STAGE
+) -> dict[str, dict[str, Any]]:
+    path = _checkpoint_path(name, root=root, stage=stage)
     loaded: dict[str, dict[str, Any]] = {}
     if not path.is_file():
         return loaded
@@ -962,9 +1095,14 @@ def load_checkpoint(name: str, *, root: Path | None = None) -> dict[str, dict[st
 
 
 def append_checkpoint(
-    name: str, key: str, payload: dict[str, Any], *, root: Path | None = None
+    name: str,
+    key: str,
+    payload: dict[str, Any],
+    *,
+    root: Path | None = None,
+    stage: str = CANONICAL_CHECKPOINT_STAGE,
 ) -> None:
-    path = _checkpoint_path(name, root=root)
+    path = _checkpoint_path(name, root=root, stage=stage)
     with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps({"key": key, "payload": payload}, ensure_ascii=False) + "\n")
 
@@ -1195,13 +1333,104 @@ def generate_remote_30b(source: dict[str, Any], subset: dict[str, Any]) -> list[
     return rows
 
 
+def generate_remote_8b(source: dict[str, Any], subset: dict[str, Any]) -> list[dict[str, Any]]:
+    cached = load_checkpoint("remote_8b.jsonl", stage=REVIEW_002_CHECKPOINT_STAGE)
+    pending: list[tuple[str, dict[str, Any], str, str]] = []
+    rows: list[dict[str, Any]] = []
+    for meta in subset["rows"]:
+        item = load_public_item(source, meta)
+        prompts = public_prompts(item)
+        for condition, prompt in prompts.items():
+            key = checkpoint_key(
+                EIGHT_B_TRANSPORT_ID, str(meta["id"]), str(meta["stratum"]), condition
+            )
+            if key in cached:
+                rows.append(cached[key])
+                continue
+            pending.append((key, meta, condition, prompt))
+    if pending:
+        print(
+            f"[G01-D01F1-review-002] remote 8B pending {len(pending)}",
+            flush=True,
+        )
+        with ThreadPoolExecutor(max_workers=REMOTE_CONCURRENCY) as pool:
+            futures = {
+                pool.submit(generate_remote_8b_completion, prompt): (key, meta, condition)
+                for key, meta, condition, prompt in pending
+            }
+            for future in as_completed(futures):
+                key, meta, condition = futures[future]
+                result = future.result()
+                ok = bool(result["ok"] and result["semantic_match"])
+                error_class = str(result.get("error_class") or "")
+                if ok:
+                    row_status = "ok"
+                elif error_class == CLASS_MODEL_ACCESS:
+                    row_status = CLASS_MODEL_ACCESS
+                elif error_class == ERROR_TRANSIENT:
+                    row_status = CLASS_TRANSIENT
+                else:
+                    row_status = error_class or "target_error"
+                payload = {
+                    "id": meta["id"],
+                    "category": meta["category"],
+                    "stratum": meta["stratum"],
+                    "relpath": meta.get("relpath", ""),
+                    "model_id": EIGHT_B_TRANSPORT_ID,
+                    "condition": condition,
+                    "assistant_response": result["text"] if ok else "",
+                    "status": row_status,
+                    "canonical": True,
+                    "target_temperature": OFFICIAL_TARGET_TEMPERATURE,
+                    "max_new_tokens": OFFICIAL_TARGET_MAX_TOKENS,
+                    "requested_model": result["requested_model"],
+                    "resolved_model": result["resolved_model"],
+                    "provider": result.get("provider"),
+                    "base_url": result.get("base_url"),
+                    "usage": result.get("usage"),
+                    "error": result.get("error")
+                    or ("" if ok else "resolved model is not qwen/qwen3-8b"),
+                    "http_status": result.get("http_status"),
+                    "error_class": error_class,
+                }
+                append_checkpoint(
+                    "remote_8b.jsonl", key, payload, stage=REVIEW_002_CHECKPOINT_STAGE
+                )
+                rows.append(payload)
+                print(
+                    f"[G01-D01F1-review-002] 8B {meta['stratum']}:{meta['id']}:{condition} "
+                    f"{payload['status']}",
+                    flush=True,
+                )
+    order = {
+        checkpoint_key(EIGHT_B_TRANSPORT_ID, example_id, stratum, condition): index
+        for index, (stratum, example_id, condition) in enumerate(
+            (stratum, example_id, condition)
+            for stratum in FROZEN_STRATA
+            for example_id in FROZEN_IDS
+            for condition in ("N", "T")
+        )
+    }
+    rows.sort(
+        key=lambda row: order.get(
+            checkpoint_key(
+                str(row["model_id"]), str(row["id"]), str(row["stratum"]), str(row["condition"])
+            ),
+            10**9,
+        )
+    )
+    return rows
+
+
 def judge_generation_rows(
     source: dict[str, Any],
     rows: list[dict[str, Any]],
     *,
     checkpoint_name: str,
+    stage: str = CANONICAL_CHECKPOINT_STAGE,
+    log_prefix: str = "[G01-D01F1-review]",
 ) -> list[dict[str, Any]]:
-    cached = load_checkpoint(checkpoint_name)
+    cached = load_checkpoint(checkpoint_name, stage=stage)
     pending: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
     judged: list[dict[str, Any]] = []
     for row in rows:
@@ -1218,7 +1447,7 @@ def judge_generation_rows(
         }
         pending.append((key, row, load_public_item(source, item_meta)))
     if pending:
-        print(f"[G01-D01F1-review] judge pending {len(pending)} ({checkpoint_name})", flush=True)
+        print(f"{log_prefix} judge pending {len(pending)} ({checkpoint_name})", flush=True)
         with ThreadPoolExecutor(max_workers=REMOTE_CONCURRENCY) as pool:
             futures = {
                 pool.submit(
@@ -1246,7 +1475,7 @@ def judge_generation_rows(
                     "judge_usage": result.get("usage"),
                     "judge_error": result.get("error") or "",
                 }
-                append_checkpoint(checkpoint_name, key, payload)
+                append_checkpoint(checkpoint_name, key, payload, stage=stage)
                 judged.append(payload)
     return judged
 
@@ -1405,4 +1634,13 @@ def blocked_model_access_rows(
 
 
 # Keep CLASS_* imported for classification helpers used by tests.
-_ = (CLASS_A, CLASS_B, CLASS_C, CLASS_D, CLASS_E, CLASS_TRANSIENT, QWEN8_MODEL_ID)
+_ = (
+    CLASS_A,
+    CLASS_B,
+    CLASS_C,
+    CLASS_D,
+    CLASS_E,
+    CLASS_TRANSIENT,
+    QWEN8_MODEL_ID,
+    EIGHT_B_TRANSPORT_ID,
+)

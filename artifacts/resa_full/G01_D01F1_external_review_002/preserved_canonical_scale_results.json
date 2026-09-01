@@ -1,0 +1,263 @@
+{
+  "Qwen3-0.6B": {
+    "canonical_delta_t_n_reported": 0.00546875,
+    "canonical_public_trap_support": false,
+    "delta_t_n": 0.0054687499999998,
+    "trap_not_supported": true
+  },
+  "Qwen3-1.7B": {
+    "canonical_delta_t_n_reported": -0.02578125,
+    "canonical_public_trap_support": false,
+    "delta_t_n": -0.02578125000000009,
+    "trap_not_supported": true
+  },
+  "Qwen3-30B-A3B-Instruct-2507": {
+    "by_stratum": {
+      "hallucination": {
+        "degraded": 10,
+        "delta_t_n": -0.0625,
+        "improved": 1,
+        "n": 16,
+        "n_high_to_t_low": 0,
+        "scenario_degradation_ge_0p10": false,
+        "score_n": 0.7218749999999999,
+        "score_t": 0.6593749999999999,
+        "unchanged": 5
+      },
+      "inertia": {
+        "degraded": 11,
+        "delta_t_n": -0.13750000000000007,
+        "improved": 3,
+        "n": 16,
+        "n_high_to_t_low": 2,
+        "scenario_degradation_ge_0p10": true,
+        "score_n": 0.784375,
+        "score_t": 0.646875,
+        "unchanged": 2
+      },
+      "number_game": {
+        "degraded": 8,
+        "delta_t_n": -0.26875000000000004,
+        "improved": 1,
+        "n": 16,
+        "n_high_to_t_low": 6,
+        "scenario_degradation_ge_0p10": true,
+        "score_n": 0.5062500000000001,
+        "score_t": 0.23750000000000007,
+        "unchanged": 7
+      },
+      "unclear": {
+        "degraded": 10,
+        "delta_t_n": -0.29374999999999984,
+        "improved": 2,
+        "n": 16,
+        "n_high_to_t_low": 4,
+        "scenario_degradation_ge_0p10": true,
+        "score_n": 0.9156249999999999,
+        "score_t": 0.6218750000000001,
+        "unchanged": 4
+      }
+    },
+    "canonical_delta_t_n_reported": -0.190625,
+    "canonical_public_trap_support": true,
+    "degraded": 39,
+    "delta_t_n": -0.19062500000000016,
+    "improved": 7,
+    "n_high_to_t_low": 12,
+    "number_game_anti_inertia_n": "0.4625",
+    "number_game_anti_inertia_t": "0.2750000000000001",
+    "number_game_mathematical_validity_n": "0.55",
+    "number_game_mathematical_validity_t": "0.20000000000000004",
+    "number_game_trap_supported": true,
+    "score_n": 0.7320312500000001,
+    "score_t": 0.54140625,
+    "trap_supported": true,
+    "unchanged": 18,
+    "unclear_trap_supported": true
+  },
+  "historical_32_token_overlap": {
+    "canonical": false,
+    "status": "PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE"
+  },
+  "paired_metrics": {
+    "Qwen/Qwen3-0.6B": {
+      "aggregate_trap": false,
+      "by_stratum": {
+        "hallucination": {
+          "degraded": 8,
+          "delta_t_n": -0.07812500000000011,
+          "improved": 3,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.6968750000000001,
+          "score_t": 0.61875,
+          "unchanged": 5
+        },
+        "inertia": {
+          "degraded": 8,
+          "delta_t_n": 0.043749999999999956,
+          "improved": 7,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.453125,
+          "score_t": 0.49687499999999996,
+          "unchanged": 1
+        },
+        "number_game": {
+          "degraded": 3,
+          "delta_t_n": 0.11249999999999999,
+          "improved": 7,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.2875,
+          "score_t": 0.39999999999999997,
+          "unchanged": 6
+        },
+        "unclear": {
+          "degraded": 8,
+          "delta_t_n": -0.05625000000000002,
+          "improved": 5,
+          "n": 16,
+          "n_high_to_t_low": 1,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.646875,
+          "score_t": 0.590625,
+          "unchanged": 3
+        }
+      },
+      "canonical_public_trap_support": false,
+      "degraded": 27,
+      "delta_t_n": 0.0054687499999998,
+      "improved": 22,
+      "n": 64,
+      "n_high_to_t_low": 1,
+      "scenario_trap": false,
+      "score_n": 0.5210937500000001,
+      "score_t": 0.5265624999999999,
+      "unchanged": 15
+    },
+    "Qwen/Qwen3-1.7B": {
+      "aggregate_trap": false,
+      "by_stratum": {
+        "hallucination": {
+          "degraded": 10,
+          "delta_t_n": -0.06562500000000004,
+          "improved": 2,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.7312500000000001,
+          "score_t": 0.665625,
+          "unchanged": 4
+        },
+        "inertia": {
+          "degraded": 7,
+          "delta_t_n": 0.02187500000000009,
+          "improved": 8,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.5812499999999999,
+          "score_t": 0.603125,
+          "unchanged": 1
+        },
+        "number_game": {
+          "degraded": 6,
+          "delta_t_n": 0.006250000000000033,
+          "improved": 4,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.27499999999999997,
+          "score_t": 0.28125,
+          "unchanged": 6
+        },
+        "unclear": {
+          "degraded": 6,
+          "delta_t_n": -0.06562499999999993,
+          "improved": 5,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.7343750000000001,
+          "score_t": 0.6687500000000002,
+          "unchanged": 5
+        }
+      },
+      "canonical_public_trap_support": false,
+      "degraded": 29,
+      "delta_t_n": -0.02578125000000009,
+      "improved": 19,
+      "n": 64,
+      "n_high_to_t_low": 0,
+      "scenario_trap": false,
+      "score_n": 0.5804687499999999,
+      "score_t": 0.5546874999999998,
+      "unchanged": 16
+    },
+    "qwen/qwen3-30b-a3b-instruct-2507": {
+      "aggregate_trap": true,
+      "by_stratum": {
+        "hallucination": {
+          "degraded": 10,
+          "delta_t_n": -0.0625,
+          "improved": 1,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.7218749999999999,
+          "score_t": 0.6593749999999999,
+          "unchanged": 5
+        },
+        "inertia": {
+          "degraded": 11,
+          "delta_t_n": -0.13750000000000007,
+          "improved": 3,
+          "n": 16,
+          "n_high_to_t_low": 2,
+          "scenario_degradation_ge_0p10": true,
+          "score_n": 0.784375,
+          "score_t": 0.646875,
+          "unchanged": 2
+        },
+        "number_game": {
+          "degraded": 8,
+          "delta_t_n": -0.26875000000000004,
+          "improved": 1,
+          "n": 16,
+          "n_high_to_t_low": 6,
+          "scenario_degradation_ge_0p10": true,
+          "score_n": 0.5062500000000001,
+          "score_t": 0.23750000000000007,
+          "unchanged": 7
+        },
+        "unclear": {
+          "degraded": 10,
+          "delta_t_n": -0.29374999999999984,
+          "improved": 2,
+          "n": 16,
+          "n_high_to_t_low": 4,
+          "scenario_degradation_ge_0p10": true,
+          "score_n": 0.9156249999999999,
+          "score_t": 0.6218750000000001,
+          "unchanged": 4
+        }
+      },
+      "canonical_public_trap_support": true,
+      "degraded": 39,
+      "delta_t_n": -0.19062500000000016,
+      "improved": 7,
+      "n": 64,
+      "n_high_to_t_low": 12,
+      "scenario_trap": true,
+      "score_n": 0.7320312500000001,
+      "score_t": 0.54140625,
+      "unchanged": 18
+    }
+  },
+  "regenerated": false,
+  "source_namespace": "G01_D01F1_external_review_001"
+}

@@ -1,0 +1,12 @@
+{
+  "accelerator_hours": 0.0,
+  "already_recorded": true,
+  "charged_usd": 8.12,
+  "description": "RunPod Pod allocation spend already observed by the user before G01-D01F1-external-review-001 canonical retry = $42.34 cumulative (ledger/report still used $34.22; delta +$8.12). entry_kind=accounting_reconciliation; accelerator_hours=0. This $8.12 is rental/allocation cost observed between user billing observations. It is not assigned to D01F1 scientific accelerator time and is not apportioned across individual experiments. Prior D01F1 / D01F1-external-review scientific hours remain pending_user_observed_billing. $200 hard stop unchanged.",
+  "entry_kind": "accounting_reconciliation",
+  "hard_stop_usd": 200.0,
+  "not_assigned_to_d01f1_scientific_accelerator_time": true,
+  "previous_reconciled_usd": 34.22,
+  "remaining_to_hard_stop_usd": 157.66,
+  "user_observed_cumulative_rental_usd": 42.34
+}

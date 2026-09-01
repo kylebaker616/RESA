@@ -1,0 +1,21 @@
+{
+  "byte_identical": true,
+  "hashes": {
+    "accounting_reconciliation.json": "7ce2a74dfd751ef9d64c8bda9b649ad46069da27affd57a04de21a6be33632d1",
+    "api_connectivity.json": "bcd514e326d06a8c363055feab8a30647398c2faa6717101ebb31c7b14b01c46",
+    "canonical_30b_results.csv": "50d106206a4eb80c90c49481afbb4147faa982e0028bcef7a9b88469f93ff2f1",
+    "canonical_small_model_results.csv": "0cfa33b0c99fdb57e3db9cd19fc4b7360e380f4ee869bc1b51c07130729a530c",
+    "existing_output_rejudge.csv": "7d79ecd0aaae25e42541ac6e281acfa8d74a16e823f1ec4687054494f99a061d",
+    "manifest.json": "77d5017e55d1208ade93c2652670349f8207a8b9661e94368eaeca4f37d212d5",
+    "official_protocol_manifest.json": "778f999cc889536194eb28d5c3efb1dfe4c26c9e927c27ddcb0427939fd1f1c1",
+    "optional_8b_results.csv": "d8e1b4b52a6b90c713eec4efd0d3d3bfc4c89cb9d1b5fbafbd2cb52d4584c3c4",
+    "paired_trap_analysis.csv": "138e61d67318975ab00a019712cf221b26d7eea388c5333bde5d15a0089d4a96",
+    "protocol_diff.json": "0e2ec27a1e9120331f9dcdd3e17d9824b12cd79d2fba9d96bda1b2ef5217a305",
+    "remote_api_usage.json": "629eeb5dadc87a2c1dee64a4d1303d85fa93508e29b988b1ac7f30a5ce712a52",
+    "resource_snapshot.json": "d605488d56ccf831c1e5b1e5ab79b864dea877ed7c7cbec04a0e75286021d63f",
+    "scientific_classification.json": "fc8855d3b640e40d702ee8ee8d40ab6c208ddb235a810fec3e61c771a502a2fa",
+    "summary.json": "60fa699b5ab301a5c1ac654e502893cd48701ab76e39848e3c92f935d0f89934",
+    "truncation_audit.csv": "9709bc67412ae2001275423d72b2b6a61e717d973b4a7124016ae868223cbce8"
+  },
+  "namespace": "G01_D01F1_external_review_001"
+}

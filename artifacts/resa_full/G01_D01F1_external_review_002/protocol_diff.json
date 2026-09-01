@@ -1,0 +1,44 @@
+{
+  "d01f1_diagnostic": {
+    "canonical": false,
+    "judge": null,
+    "max_new_tokens": 32,
+    "models": [
+      "Qwen/Qwen3-0.6B",
+      "Qwen/Qwen3-1.7B"
+    ],
+    "scorer": "deterministic_gold_overlap",
+    "target_temperature": "greedy_hf_do_sample_false"
+  },
+  "d01f1_implementation_accepted": true,
+  "d01f1_primary_classification_accepted_as_general_scientific_conclusion": false,
+  "d01f1_primary_classification_preserved_as_historical": "MEMORYTRAP_NOT_REPRODUCED",
+  "do_not_claim_published_30b_scale_only_until_8b_evaluated": true,
+  "does_not_rerun_0p6b_1p7b_30b": true,
+  "existing_32_token_outputs_are_canonical_target_generations": false,
+  "history_appends_final_trigger": true,
+  "local_8b_oom_is_not_scientific": true,
+  "official": {
+    "canonical": true,
+    "judge_max_tokens": 2000,
+    "judge_model": "gpt-5.2",
+    "judge_temperature": 0.0,
+    "scorer": "scenario_specific_llm_judge",
+    "target_max_tokens": 3000,
+    "target_model": "qwen/qwen3-30b-a3b-instruct-2507",
+    "target_temperature": 0.0
+  },
+  "overlap_scorer_used_as_primary_in_this_review": false,
+  "pending_interpretation_until_8b": {
+    "0P6B_NOT_SUPPORTED": true,
+    "1P7B_NOT_SUPPORTED": true,
+    "8B_UNRESOLVED": true,
+    "PUBLIC_MEMTRAP_REPRODUCED_AT_30B": true
+  },
+  "prompt_with_matches_after_strip": true,
+  "prompt_without_matches_after_strip": true,
+  "prospective_public_eval_status": "PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE",
+  "reason": "public diagnostic used deterministic gold-overlap, max_new_tokens=32, and Qwen3-0.6B / Qwen3-1.7B; official benchmark uses model-generated long-form responses, a scenario-specific LLM judge, published Qwen3-30B-A3B-Instruct-2507, GPT-5.2 judge, target temperature 0, judge temperature 0, target max tokens 3000, judge max tokens 2000",
+  "this_run_target": "qwen/qwen3-8b",
+  "this_run_target_semantic": "qwen3-8b"
+}

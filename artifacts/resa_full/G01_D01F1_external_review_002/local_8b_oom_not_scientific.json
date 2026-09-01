@@ -1,0 +1,10 @@
+{
+  "does_not_count_as_8b_scientific_failure": true,
+  "is_compute_transport_failure": true,
+  "is_scientific_failure": false,
+  "local_qwen3_8b_attempt_status": "OutOfMemoryError",
+  "source_artifact": "optional_8b_results.csv",
+  "source_namespace": "G01_D01F1_external_review_001",
+  "this_run_does_not_retry_local_8b": true,
+  "this_run_uses_remote_openrouter_qwen_qwen3_8b": true
+}

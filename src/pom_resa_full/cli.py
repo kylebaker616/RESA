@@ -569,6 +569,30 @@ def _cmd_review_g01_d01f1_external(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_review_g01_d01f1_external_002(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f1_external_review_002 import run_g01_d01f1_external_review_002
+
+    _ = args
+    summary = run_g01_d01f1_external_review_002()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01",
+            "stage": "D01F1_EXTERNAL_REVIEW_002",
+            "decision": payload["status"],
+            "trained_fevg": False,
+            "promoted_holdout_run": False,
+            "f12_implemented": False,
+            "live_schema_mutated": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -978,6 +1002,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="G01-D01F1 external-review correction (canonical MemTrapBench; no FEVG; no 61000)",
     )
     g01_d01f1_review.set_defaults(func=_cmd_review_g01_d01f1_external)
+
+    g01_d01f1_review_002 = sub.add_parser(
+        "review-g01-d01f1-external-002",
+        help=(
+            "G01-D01F1 external-review 002 remote Qwen3-8B MemoryTrap scale bridge "
+            "(no FEVG; no 61000; does not rerun 0.6B/1.7B/30B)"
+        ),
+    )
+    g01_d01f1_review_002.set_defaults(func=_cmd_review_g01_d01f1_external_002)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

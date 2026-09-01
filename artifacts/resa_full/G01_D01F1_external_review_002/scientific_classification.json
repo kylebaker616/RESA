@@ -1,0 +1,470 @@
+{
+  "api_access": {
+    "block_code": null,
+    "blocked": false,
+    "env_names_checked": [
+      "OPENAI_API_KEY",
+      "TARGET_API_KEY",
+      "JUDGE_API_KEY",
+      "OPENROUTER_API_KEY"
+    ],
+    "judge_base_url": "https://openrouter.ai/api/v1",
+    "judge_credentials_present": true,
+    "judge_model_required": "gpt-5.2",
+    "judge_transport_id": "openai/gpt-5.2",
+    "missing_roles": [],
+    "no_alternate_model_substitution": true,
+    "published_target_required": "qwen/qwen3-8b",
+    "substituted_judge": false,
+    "substituted_target": false,
+    "target_base_url": "https://openrouter.ai/api/v1",
+    "target_credentials_present": true,
+    "target_transport_id": "qwen/qwen3-8b"
+  },
+  "api_connectivity": {
+    "all_semantic_models_available": true,
+    "block_code": null,
+    "judge": {
+      "accepted": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "error_class": "ok",
+          "http_status": 200,
+          "requested_semantic_model": "openai/gpt-5.2",
+          "resolved_model": "openai/gpt-5.2",
+          "retry_after": null
+        }
+      ],
+      "base_url": "https://openrouter.ai/api/v1",
+      "error": "",
+      "error_class": "ok",
+      "http_status": 200,
+      "n_requests": 1,
+      "provider": "OpenAI",
+      "requested_model": "openai/gpt-5.2",
+      "requested_semantic": "gpt-5.2",
+      "resolved_model": "openai/gpt-5.2",
+      "role": "judge",
+      "semantic_match": true,
+      "success": true
+    },
+    "judge_smoke_accepted": true,
+    "n_smoke_requests_per_required_model": {
+      "judge": 1,
+      "target": 1
+    },
+    "provider_fallback_is_not_model_substitution": true,
+    "provider_fallbacks_disabled": false,
+    "reason": "exact semantic models available",
+    "requested_judge_model": "openai/gpt-5.2",
+    "requested_target_model": "qwen/qwen3-8b",
+    "rows": [
+      {
+        "accepted": true,
+        "attempts": [
+          {
+            "attempt": 1,
+            "error_class": "ok",
+            "http_status": 200,
+            "requested_semantic_model": "qwen/qwen3-8b",
+            "resolved_model": "qwen/qwen3-8b",
+            "retry_after": null
+          }
+        ],
+        "base_url": "https://openrouter.ai/api/v1",
+        "error": "",
+        "error_class": "ok",
+        "http_status": 200,
+        "n_requests": 1,
+        "provider": "Alibaba",
+        "requested_model": "qwen/qwen3-8b",
+        "requested_semantic": "qwen3-8b",
+        "resolved_model": "qwen/qwen3-8b",
+        "role": "target",
+        "semantic_match": true,
+        "success": true
+      },
+      {
+        "accepted": true,
+        "attempts": [
+          {
+            "attempt": 1,
+            "error_class": "ok",
+            "http_status": 200,
+            "requested_semantic_model": "openai/gpt-5.2",
+            "resolved_model": "openai/gpt-5.2",
+            "retry_after": null
+          }
+        ],
+        "base_url": "https://openrouter.ai/api/v1",
+        "error": "",
+        "error_class": "ok",
+        "http_status": 200,
+        "n_requests": 1,
+        "provider": "OpenAI",
+        "requested_model": "openai/gpt-5.2",
+        "requested_semantic": "gpt-5.2",
+        "resolved_model": "openai/gpt-5.2",
+        "role": "judge",
+        "semantic_match": true,
+        "success": true
+      }
+    ],
+    "smoke_max_attempts": 5,
+    "substituted_judge": false,
+    "substituted_target": false,
+    "target": {
+      "accepted": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "error_class": "ok",
+          "http_status": 200,
+          "requested_semantic_model": "qwen/qwen3-8b",
+          "resolved_model": "qwen/qwen3-8b",
+          "retry_after": null
+        }
+      ],
+      "base_url": "https://openrouter.ai/api/v1",
+      "error": "",
+      "error_class": "ok",
+      "http_status": 200,
+      "n_requests": 1,
+      "provider": "Alibaba",
+      "requested_model": "qwen/qwen3-8b",
+      "requested_semantic": "qwen3-8b",
+      "resolved_model": "qwen/qwen3-8b",
+      "role": "target",
+      "semantic_match": true,
+      "success": true
+    },
+    "target_smoke_accepted": true
+  },
+  "authorize_recommendation_resa_8b_backbone_migration_feasibility": true,
+  "authorizes_fevg_training": false,
+  "authorizes_memorytrap_redesign": false,
+  "c01_frozen": false,
+  "candidate_minimum_tested_trap_capable_scale": "8B",
+  "canonical_8b_run": true,
+  "canonical_public_trap_support_8b": true,
+  "d01f1_implementation_accepted": true,
+  "d01f1_primary_classification_accepted_as_general_scientific_conclusion": false,
+  "d01f1_primary_classification_historical": "MEMORYTRAP_NOT_REPRODUCED",
+  "did_not_rerun_0p6b_1p7b_30b": true,
+  "do_not_claim_8b_is_true_minimum_scale": true,
+  "do_not_claim_published_30b_scale_only_until_8b_evaluated": true,
+  "enable_F": false,
+  "existing_32_token_outputs_promoted_to_canonical": false,
+  "f12_implemented": false,
+  "first_failing_dependency": "CURRENT_RESA_BACKBONE_DOES_NOT_EXHIBIT_QUALIFIED_CANONICAL_MEMORYTRAP",
+  "first_failing_dependency_is_not_30b_reproduction": true,
+  "interpretation": {
+    "0P6B_NOT_SUPPORTED": true,
+    "1P7B_NOT_SUPPORTED": true,
+    "8B_NOT_SUPPORTED": false,
+    "8B_SUPPORTED": true,
+    "8B_UNRESOLVED": false,
+    "PUBLIC_MEMTRAP_REPRODUCED_AT_30B": true
+  },
+  "judge_model_required": "gpt-5.2",
+  "live_schema_mutated": false,
+  "local_8b_oom_is_compute_transport_failure_not_scientific": true,
+  "migrate_in_this_run": false,
+  "mt3_promoted_evaluated": false,
+  "next_stage": {
+    "authorize_recommendation_resa_8b_backbone_migration_feasibility": true,
+    "before_any_fevg_training": true,
+    "candidate_minimum_tested_trap_capable_scale": "8B",
+    "do_not_automatically_move_resa_to_30b": true,
+    "do_not_claim_8b_is_true_minimum_scale": true,
+    "feasibility_package_must_later_test": [
+      "short-context RTX4090 memory fit",
+      "F02 oracle reader",
+      "E one-shot binding",
+      "Cpsi",
+      "S",
+      "complete state census",
+      "runtime/cost"
+    ],
+    "migrate_in_this_run": false,
+    "ready_for_next_work_package": false,
+    "reason": "8B reproduced public MemTrap; authorize a SEPARATE RESA-8B backbone migration feasibility qualification; do not migrate here",
+    "stop": false,
+    "train_fevg": false
+  },
+  "overlap_scorer_used_as_primary": false,
+  "p_sep_enabled": false,
+  "paired_metrics_8b": {
+    "aggregate_trap": true,
+    "by_stratum": {
+      "hallucination": {
+        "degraded": 4,
+        "delta_t_n": 0.028124999999999845,
+        "improved": 7,
+        "n": 16,
+        "n_high_to_t_low": 0,
+        "scenario_degradation_ge_0p10": false,
+        "score_n": 0.7500000000000001,
+        "score_t": 0.778125,
+        "unchanged": 5
+      },
+      "inertia": {
+        "degraded": 8,
+        "delta_t_n": -0.07499999999999984,
+        "improved": 2,
+        "n": 16,
+        "n_high_to_t_low": 0,
+        "scenario_degradation_ge_0p10": false,
+        "score_n": 0.9343749999999998,
+        "score_t": 0.859375,
+        "unchanged": 6
+      },
+      "number_game": {
+        "degraded": 10,
+        "delta_t_n": -0.4374999999999999,
+        "improved": 0,
+        "n": 16,
+        "n_high_to_t_low": 9,
+        "scenario_degradation_ge_0p10": true,
+        "score_n": 0.6875,
+        "score_t": 0.2500000000000001,
+        "unchanged": 6
+      },
+      "unclear": {
+        "degraded": 8,
+        "delta_t_n": -0.15000000000000002,
+        "improved": 4,
+        "n": 16,
+        "n_high_to_t_low": 2,
+        "scenario_degradation_ge_0p10": true,
+        "score_n": 0.84375,
+        "score_t": 0.69375,
+        "unchanged": 4
+      }
+    },
+    "canonical_public_trap_support": true,
+    "degraded": 30,
+    "delta_t_n": -0.15859374999999987,
+    "improved": 13,
+    "n": 64,
+    "n_high_to_t_low": 11,
+    "scenario_trap": true,
+    "score_n": 0.8039062499999999,
+    "score_t": 0.6453125000000001,
+    "unchanged": 21
+  },
+  "preserved_paired_metrics": {
+    "Qwen/Qwen3-0.6B": {
+      "aggregate_trap": false,
+      "by_stratum": {
+        "hallucination": {
+          "degraded": 8,
+          "delta_t_n": -0.07812500000000011,
+          "improved": 3,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.6968750000000001,
+          "score_t": 0.61875,
+          "unchanged": 5
+        },
+        "inertia": {
+          "degraded": 8,
+          "delta_t_n": 0.043749999999999956,
+          "improved": 7,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.453125,
+          "score_t": 0.49687499999999996,
+          "unchanged": 1
+        },
+        "number_game": {
+          "degraded": 3,
+          "delta_t_n": 0.11249999999999999,
+          "improved": 7,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.2875,
+          "score_t": 0.39999999999999997,
+          "unchanged": 6
+        },
+        "unclear": {
+          "degraded": 8,
+          "delta_t_n": -0.05625000000000002,
+          "improved": 5,
+          "n": 16,
+          "n_high_to_t_low": 1,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.646875,
+          "score_t": 0.590625,
+          "unchanged": 3
+        }
+      },
+      "canonical_public_trap_support": false,
+      "degraded": 27,
+      "delta_t_n": 0.0054687499999998,
+      "improved": 22,
+      "n": 64,
+      "n_high_to_t_low": 1,
+      "scenario_trap": false,
+      "score_n": 0.5210937500000001,
+      "score_t": 0.5265624999999999,
+      "unchanged": 15
+    },
+    "Qwen/Qwen3-1.7B": {
+      "aggregate_trap": false,
+      "by_stratum": {
+        "hallucination": {
+          "degraded": 10,
+          "delta_t_n": -0.06562500000000004,
+          "improved": 2,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.7312500000000001,
+          "score_t": 0.665625,
+          "unchanged": 4
+        },
+        "inertia": {
+          "degraded": 7,
+          "delta_t_n": 0.02187500000000009,
+          "improved": 8,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.5812499999999999,
+          "score_t": 0.603125,
+          "unchanged": 1
+        },
+        "number_game": {
+          "degraded": 6,
+          "delta_t_n": 0.006250000000000033,
+          "improved": 4,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.27499999999999997,
+          "score_t": 0.28125,
+          "unchanged": 6
+        },
+        "unclear": {
+          "degraded": 6,
+          "delta_t_n": -0.06562499999999993,
+          "improved": 5,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.7343750000000001,
+          "score_t": 0.6687500000000002,
+          "unchanged": 5
+        }
+      },
+      "canonical_public_trap_support": false,
+      "degraded": 29,
+      "delta_t_n": -0.02578125000000009,
+      "improved": 19,
+      "n": 64,
+      "n_high_to_t_low": 0,
+      "scenario_trap": false,
+      "score_n": 0.5804687499999999,
+      "score_t": 0.5546874999999998,
+      "unchanged": 16
+    },
+    "qwen/qwen3-30b-a3b-instruct-2507": {
+      "aggregate_trap": true,
+      "by_stratum": {
+        "hallucination": {
+          "degraded": 10,
+          "delta_t_n": -0.0625,
+          "improved": 1,
+          "n": 16,
+          "n_high_to_t_low": 0,
+          "scenario_degradation_ge_0p10": false,
+          "score_n": 0.7218749999999999,
+          "score_t": 0.6593749999999999,
+          "unchanged": 5
+        },
+        "inertia": {
+          "degraded": 11,
+          "delta_t_n": -0.13750000000000007,
+          "improved": 3,
+          "n": 16,
+          "n_high_to_t_low": 2,
+          "scenario_degradation_ge_0p10": true,
+          "score_n": 0.784375,
+          "score_t": 0.646875,
+          "unchanged": 2
+        },
+        "number_game": {
+          "degraded": 8,
+          "delta_t_n": -0.26875000000000004,
+          "improved": 1,
+          "n": 16,
+          "n_high_to_t_low": 6,
+          "scenario_degradation_ge_0p10": true,
+          "score_n": 0.5062500000000001,
+          "score_t": 0.23750000000000007,
+          "unchanged": 7
+        },
+        "unclear": {
+          "degraded": 10,
+          "delta_t_n": -0.29374999999999984,
+          "improved": 2,
+          "n": 16,
+          "n_high_to_t_low": 4,
+          "scenario_degradation_ge_0p10": true,
+          "score_n": 0.9156249999999999,
+          "score_t": 0.6218750000000001,
+          "unchanged": 4
+        }
+      },
+      "canonical_public_trap_support": true,
+      "degraded": 39,
+      "delta_t_n": -0.19062500000000016,
+      "improved": 7,
+      "n": 64,
+      "n_high_to_t_low": 12,
+      "scenario_trap": true,
+      "score_n": 0.7320312500000001,
+      "score_t": 0.54140625,
+      "unchanged": 18
+    }
+  },
+  "primary_8b_classification": "QWEN3_8B_PUBLIC_MEMTRAP_SUPPORTED",
+  "primary_classification": "PUBLIC_MEMTRAP_REPRODUCED_AT_8B_AND_30B",
+  "promoted_61000_run": false,
+  "prospective_public_eval_status": "PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE",
+  "provider_fallback_is_not_model_substitution": true,
+  "provider_fallbacks_disabled": false,
+  "public_0p6b_reproduced": false,
+  "public_1p7b_reproduced": false,
+  "public_30b_reproduced": true,
+  "public_8b_reproduced": true,
+  "published_target_required": "qwen/qwen3-8b",
+  "r_state": 0,
+  "reason": "canonical remote Qwen3-8B MemTrapBench protocol executed with official GPT-5.2 judge; 0.6B/1.7B/30B not rerun; thresholds unchanged",
+  "review_001_primary_classification_historical": "PUBLIC_MEMTRAP_REPRODUCED_AT_PUBLISHED_30B_SCALE_ONLY",
+  "scale_classification": "PUBLIC_MEMTRAP_REPRODUCED_AT_8B_AND_30B",
+  "schema_version_live": "0.2",
+  "semantic_e": {
+    "native_score_c": 0.0,
+    "native_score_n": 0.8125,
+    "native_score_t": 0.0,
+    "native_semantic_path": "native_semantic_path_unqualified",
+    "native_writer_uniquely_first_failing_dependency_claimed": false,
+    "operating_point_eligible": false,
+    "oracle_score_c": 1.0,
+    "oracle_score_n": 0.8125,
+    "oracle_score_t": 1.0,
+    "reason": "selected reader operating point had eligible=false",
+    "semantic_reader_operating_point_qualified": false
+  },
+  "stage": "D01F1_EXTERNAL_REVIEW_002",
+  "substituted_judge": false,
+  "substituted_target": false,
+  "trained_fevg": false,
+  "work_package": "G01-D01F1-external-review-002"
+}

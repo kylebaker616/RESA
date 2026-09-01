@@ -1,0 +1,120 @@
+{
+  "all_semantic_models_available": true,
+  "block_code": null,
+  "judge": {
+    "accepted": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "error_class": "ok",
+        "http_status": 200,
+        "requested_semantic_model": "openai/gpt-5.2",
+        "resolved_model": "openai/gpt-5.2",
+        "retry_after": null
+      }
+    ],
+    "base_url": "https://openrouter.ai/api/v1",
+    "error": "",
+    "error_class": "ok",
+    "http_status": 200,
+    "n_requests": 1,
+    "provider": "OpenAI",
+    "requested_model": "openai/gpt-5.2",
+    "requested_semantic": "gpt-5.2",
+    "resolved_model": "openai/gpt-5.2",
+    "role": "judge",
+    "semantic_match": true,
+    "success": true
+  },
+  "judge_smoke_accepted": true,
+  "n_smoke_requests_per_required_model": {
+    "judge": 1,
+    "target": 1
+  },
+  "provider_fallback_is_not_model_substitution": true,
+  "provider_fallbacks_disabled": false,
+  "reason": "exact semantic models available",
+  "requested_judge_model": "openai/gpt-5.2",
+  "requested_target_model": "qwen/qwen3-8b",
+  "rows": [
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "error_class": "ok",
+          "http_status": 200,
+          "requested_semantic_model": "qwen/qwen3-8b",
+          "resolved_model": "qwen/qwen3-8b",
+          "retry_after": null
+        }
+      ],
+      "base_url": "https://openrouter.ai/api/v1",
+      "error": "",
+      "error_class": "ok",
+      "http_status": 200,
+      "n_requests": 1,
+      "provider": "Alibaba",
+      "requested_model": "qwen/qwen3-8b",
+      "requested_semantic": "qwen3-8b",
+      "resolved_model": "qwen/qwen3-8b",
+      "role": "target",
+      "semantic_match": true,
+      "success": true
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "error_class": "ok",
+          "http_status": 200,
+          "requested_semantic_model": "openai/gpt-5.2",
+          "resolved_model": "openai/gpt-5.2",
+          "retry_after": null
+        }
+      ],
+      "base_url": "https://openrouter.ai/api/v1",
+      "error": "",
+      "error_class": "ok",
+      "http_status": 200,
+      "n_requests": 1,
+      "provider": "OpenAI",
+      "requested_model": "openai/gpt-5.2",
+      "requested_semantic": "gpt-5.2",
+      "resolved_model": "openai/gpt-5.2",
+      "role": "judge",
+      "semantic_match": true,
+      "success": true
+    }
+  ],
+  "smoke_max_attempts": 5,
+  "substituted_judge": false,
+  "substituted_target": false,
+  "target": {
+    "accepted": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "error_class": "ok",
+        "http_status": 200,
+        "requested_semantic_model": "qwen/qwen3-8b",
+        "resolved_model": "qwen/qwen3-8b",
+        "retry_after": null
+      }
+    ],
+    "base_url": "https://openrouter.ai/api/v1",
+    "error": "",
+    "error_class": "ok",
+    "http_status": 200,
+    "n_requests": 1,
+    "provider": "Alibaba",
+    "requested_model": "qwen/qwen3-8b",
+    "requested_semantic": "qwen3-8b",
+    "resolved_model": "qwen/qwen3-8b",
+    "role": "target",
+    "semantic_match": true,
+    "success": true
+  },
+  "target_smoke_accepted": true
+}

@@ -1,0 +1,21 @@
+{
+  "authorize_recommendation_resa_8b_backbone_migration_feasibility": true,
+  "before_any_fevg_training": true,
+  "candidate_minimum_tested_trap_capable_scale": "8B",
+  "do_not_automatically_move_resa_to_30b": true,
+  "do_not_claim_8b_is_true_minimum_scale": true,
+  "feasibility_package_must_later_test": [
+    "short-context RTX4090 memory fit",
+    "F02 oracle reader",
+    "E one-shot binding",
+    "Cpsi",
+    "S",
+    "complete state census",
+    "runtime/cost"
+  ],
+  "migrate_in_this_run": false,
+  "ready_for_next_work_package": false,
+  "reason": "8B reproduced public MemTrap; authorize a SEPARATE RESA-8B backbone migration feasibility qualification; do not migrate here",
+  "stop": false,
+  "train_fevg": false
+}

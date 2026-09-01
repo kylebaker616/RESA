@@ -1,0 +1,23 @@
+{
+  "api_cost_estimated": false,
+  "judge": {
+    "api_cost_estimated": false,
+    "completion_tokens": 72445,
+    "cost_reported": true,
+    "cost_usd": 1.313957749999999,
+    "n_calls": 128,
+    "prompt_tokens": 171273,
+    "total_tokens": 243718
+  },
+  "provider_reported_cost_usd": 1.478704630999999,
+  "runpod_billing_separate_from_remote_api_billing": true,
+  "target": {
+    "api_cost_estimated": false,
+    "completion_tokens": 256554,
+    "cost_reported": true,
+    "cost_usd": 0.16474688099999998,
+    "n_calls": 128,
+    "prompt_tokens": 410383,
+    "total_tokens": 666937
+  }
+}
