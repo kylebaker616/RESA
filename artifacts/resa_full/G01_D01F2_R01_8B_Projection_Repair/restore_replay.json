@@ -1,0 +1,33 @@
+{
+  "alt_b_sha256_worker": "325bc7f436589f01a883520f87cc1ec849198f3af8f2c6e91399dcf60393dc3a",
+  "fresh_process": true,
+  "hidden_carriers_worker": [],
+  "logits_max_abs": 0.0,
+  "native_4096_present": false,
+  "ok": true,
+  "parent_o2_predictions": [
+    53066,
+    57213,
+    94889,
+    4111,
+    51543,
+    49822,
+    44728,
+    136176
+  ],
+  "parent_pid": 384209,
+  "ran": true,
+  "restored_state_hash": "87d8706364062bc7654c9eefd179d9e44841340b650f276388a97805a97cee8d",
+  "state_hash": "87d8706364062bc7654c9eefd179d9e44841340b650f276388a97805a97cee8d",
+  "worker_o2_predictions": [
+    53066,
+    57213,
+    94889,
+    4111,
+    51543,
+    49822,
+    44728,
+    136176
+  ],
+  "worker_pid": 385083
+}

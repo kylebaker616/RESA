@@ -1,0 +1,133 @@
+{
+  "alt_b_is_static_parameter": true,
+  "canonical_topology": {
+    "E.keys": [
+      32,
+      1024
+    ],
+    "E.values": [
+      32,
+      1024
+    ],
+    "E_slots": 32,
+    "F": 0,
+    "R_state": 0,
+    "S": 32
+  },
+  "compact_under_ceiling": true,
+  "hard_ceiling_bytes": 262144,
+  "live_float32_census": {
+    "extras": {},
+    "hidden_carrier_scan": "PASS_declared_only",
+    "lineage_parent_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "logical_bytes_by_class": {
+      "E": 262528,
+      "F": 0,
+      "R_state": 0,
+      "S": 128
+    },
+    "notes": "",
+    "present": {
+      "E": true,
+      "F": false,
+      "R_state": false,
+      "S": true
+    },
+    "schema_version": "0.2",
+    "serialized_bytes_by_class": {
+      "E": 0,
+      "F": 0,
+      "R_state": 0,
+      "S": 0,
+      "json": 0,
+      "safetensors": 0
+    },
+    "state_hash": "193881ee7ff8e6155387e128aa25b5371b13d55f928817b03a2185f2438f9c93",
+    "tensors": [
+      {
+        "declared": true,
+        "device": "cpu",
+        "dtype": "float32",
+        "logical_bytes": 131072,
+        "name": "E.keys",
+        "shape": [
+          32,
+          1024
+        ]
+      },
+      {
+        "declared": true,
+        "device": "cpu",
+        "dtype": "float32",
+        "logical_bytes": 128,
+        "name": "E.occupancy",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "declared": true,
+        "device": "cpu",
+        "dtype": "int32",
+        "logical_bytes": 128,
+        "name": "E.slot_status",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "declared": true,
+        "device": "cpu",
+        "dtype": "float32",
+        "logical_bytes": 128,
+        "name": "E.strength",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "declared": true,
+        "device": "cpu",
+        "dtype": "float32",
+        "logical_bytes": 131072,
+        "name": "E.values",
+        "shape": [
+          32,
+          1024
+        ]
+      },
+      {
+        "declared": true,
+        "device": "cpu",
+        "dtype": "float32",
+        "logical_bytes": 128,
+        "name": "S.hidden",
+        "shape": [
+          32
+        ]
+      }
+    ],
+    "total_logical_bytes": 262656,
+    "total_serialized_bytes": 0,
+    "transition_index": 0,
+    "undeclared": []
+  },
+  "pca_key_is_static_parameter": true,
+  "projected_compact_bf16": {
+    "E.keys": 65536,
+    "E.occupancy": 128,
+    "E.slot_status": 128,
+    "E.strength": 128,
+    "E.values": 65536,
+    "E_total": 131456,
+    "F": 0,
+    "R_state": 0,
+    "S.hidden": 128,
+    "S_total": 128,
+    "remaining_under_hard_ceiling": 130560,
+    "total_logical_bytes": 131584
+  },
+  "projected_compact_total": 131584,
+  "recomputed_from_actual_tensors": true,
+  "schema_0_3_installed": false
+}

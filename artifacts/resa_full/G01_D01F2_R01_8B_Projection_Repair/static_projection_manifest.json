@@ -1,0 +1,122 @@
+{
+  "alt_b": {
+    "algorithm": "torch.linalg.svd_full_matrices_false_cpu",
+    "canonical_state": false,
+    "centered": false,
+    "dtype_used_to_derive": "float32",
+    "e_dim": 1024,
+    "hidden_dim": 4096,
+    "kind": "static_shared_tied_svd_last_mlp_down_proj",
+    "logical_bytes": 16777216,
+    "n_parameters": 4194304,
+    "niter": null,
+    "npy_path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/alt_b_w_down.npy",
+    "npy_sha256": "d329c9b6cdd6689770eed3ba86b0048cb974b706a024a4b1fcf67412c432b3c4",
+    "rank": 1024,
+    "requires_grad": false,
+    "shared_across_trajectories": true,
+    "sign_convention": "each W_down row is flipped so the leftmost maximum-absolute-value component is strictly positive; zero-sign rows are left unchanged",
+    "singular_values_head": [
+      12.514768600463867,
+      8.737944602966309,
+      7.361232280731201,
+      6.538289546966553,
+      5.9451494216918945,
+      5.654654502868652,
+      5.529057025909424,
+      5.445540904998779
+    ],
+    "singular_values_tail": [
+      3.2866897583007812,
+      3.286097764968872,
+      3.2852675914764404,
+      3.284756660461426,
+      3.2832231521606445,
+      3.2829113006591797,
+      3.2821104526519775,
+      3.2812142372131348
+    ],
+    "sorting_convention": "descending_singular_values_as_returned_by_torch_linalg_svd",
+    "source_tensor_dtype": "bfloat16",
+    "source_weight_shape": [
+      4096,
+      12288
+    ],
+    "uses_f02_labels": false,
+    "w_down_sha256": "325bc7f436589f01a883520f87cc1ec849198f3af8f2c6e91399dcf60393dc3a",
+    "w_down_shape": [
+      1024,
+      4096
+    ],
+    "w_up_shape": [
+      4096,
+      1024
+    ]
+  },
+  "canonical_pom_memory": false,
+  "canonical_state": false,
+  "dtype_used_to_derive_the_basis": "float32",
+  "fresh_process_reload": {
+    "alt_b_file_sha256": "d329c9b6cdd6689770eed3ba86b0048cb974b706a024a4b1fcf67412c432b3c4",
+    "alt_b_match": true,
+    "alt_b_sha256": "325bc7f436589f01a883520f87cc1ec849198f3af8f2c6e91399dcf60393dc3a",
+    "canonical_state": false,
+    "pca_file_sha256": "ed0347f2b12a06cb276ca430f31ed98e610fdc24657efa730c2a8e254f246f14",
+    "pca_match": true,
+    "pca_sha256": "b0482fc3f86c068f94318fa55249aa50c0bb9b79b59078ab054bf5ddb730b342",
+    "pid": 384658
+  },
+  "model_pin": {
+    "attention_implementation": "sdpa",
+    "backbone_frozen": true,
+    "dtype": "bfloat16",
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "kind": "qwen3_8b",
+    "max_position_embeddings": 40960,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8,
+    "remote_openrouter_semantic_id": "qwen/qwen3-8b",
+    "repository_model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "scientific_use_cache": false,
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "vocab_size": 151936
+  },
+  "pca_key": {
+    "canonical_state": false,
+    "center": true,
+    "e_dim": 1024,
+    "hidden_dim": 4096,
+    "kind": "static_shared_tied_pca_unembed",
+    "logical_bytes": 16777216,
+    "n_parameters": 4194304,
+    "npy_path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/pca_key_w_down.npy",
+    "npy_sha256": "ed0347f2b12a06cb276ca430f31ed98e610fdc24657efa730c2a8e254f246f14",
+    "requires_grad": false,
+    "sample_rows": 8192,
+    "seed": 0,
+    "shared_across_trajectories": true,
+    "w_down_sha256": "b0482fc3f86c068f94318fa55249aa50c0bb9b79b59078ab054bf5ddb730b342"
+  },
+  "rank": 1024,
+  "sign_convention": "each W_down row is flipped so the leftmost maximum-absolute-value component is strictly positive; zero-sign rows are left unchanged",
+  "sorting_convention": "descending_singular_values_as_returned_by_torch_linalg_svd",
+  "source_tensor_name": "model.layers.35.mlp.down_proj.weight",
+  "source_tensor_sha256": "a7ac691470014ddd7307c72f6eaeda57a5c68cdc06bf80dd08185fcd0c6e1aaf",
+  "source_tensor_shape": [
+    4096,
+    12288
+  ],
+  "svd_algorithm": "torch.linalg.svd_full_matrices_false_cpu",
+  "trajectory_state": false,
+  "w_down_shape": [
+    1024,
+    4096
+  ],
+  "w_up_shape": [
+    4096,
+    1024
+  ]
+}

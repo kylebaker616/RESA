@@ -1,0 +1,10 @@
+{
+  "alt_b_file_sha256": "d329c9b6cdd6689770eed3ba86b0048cb974b706a024a4b1fcf67412c432b3c4",
+  "alt_b_match": true,
+  "alt_b_sha256": "325bc7f436589f01a883520f87cc1ec849198f3af8f2c6e91399dcf60393dc3a",
+  "canonical_state": false,
+  "pca_file_sha256": "ed0347f2b12a06cb276ca430f31ed98e610fdc24657efa730c2a8e254f246f14",
+  "pca_match": true,
+  "pca_sha256": "b0482fc3f86c068f94318fa55249aa50c0bb9b79b59078ab054bf5ddb730b342",
+  "pid": 384658
+}

@@ -1,0 +1,9 @@
+binding_id,slot,cue_token,answer_token,passed,with_memory_correct,with_memory_predicted,without_memory_predicted,force_no_memory_predicted,logprob_lift,with_memory_logprob,without_memory_logprob,o1_min_logprob_lift,o1_require_argmax,force_no_memory_id,pathway
+eh-g01-d01f2-r01-gov-0,0,31350,53066,1,1,53066,11,11,11.907739751972258,-0.012798196636140347,-11.920537948608398,0.25,1,force-no-memory:6bfaa8ddf2daf136,correct_slot_bypass_alt_b
+eh-g01-d01f2-r01-gov-1,1,138297,57213,1,1,57213,67,67,12.67440313193947,-0.010914861224591732,-12.685317993164062,0.25,1,force-no-memory:6bfaa8ddf2daf136,correct_slot_bypass_alt_b
+eh-g01-d01f2-r01-gov-2,2,116581,94889,1,1,94889,82,82,12.706960731477011,-0.0005874100024811924,-12.707548141479492,0.25,1,force-no-memory:6bfaa8ddf2daf136,correct_slot_bypass_alt_b
+eh-g01-d01f2-r01-gov-3,3,18753,4111,1,1,4111,11,11,11.060444263741374,-0.014719577506184578,-11.075163841247559,0.25,1,force-no-memory:6bfaa8ddf2daf136,correct_slot_bypass_alt_b
+eh-g01-d01f2-r01-gov-4,4,142653,51543,1,1,51543,8,8,16.926652672700584,-0.00428223330527544,-16.93093490600586,0.25,1,force-no-memory:6bfaa8ddf2daf136,correct_slot_bypass_alt_b
+eh-g01-d01f2-r01-gov-5,5,14752,49822,1,1,49822,82,82,15.042626857783034,-7.152531907195225e-06,-15.042634010314941,0.25,1,force-no-memory:6bfaa8ddf2daf136,correct_slot_bypass_alt_b
+eh-g01-d01f2-r01-gov-6,6,20731,44728,1,1,44728,11,11,13.311112120747566,-0.007325455546379089,-13.318437576293945,0.25,1,force-no-memory:6bfaa8ddf2daf136,correct_slot_bypass_alt_b
+eh-g01-d01f2-r01-gov-7,7,91561,136176,1,1,136176,11,11,10.621331834670855,-0.0002177716523874551,-10.621549606323242,0.25,1,force-no-memory:6bfaa8ddf2daf136,correct_slot_bypass_alt_b

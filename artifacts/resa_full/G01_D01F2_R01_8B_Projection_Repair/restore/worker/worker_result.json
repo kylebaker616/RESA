@@ -1,0 +1,19 @@
+{
+  "alt_b_sha256": "325bc7f436589f01a883520f87cc1ec849198f3af8f2c6e91399dcf60393dc3a",
+  "hidden_carriers": [],
+  "native_4096_present": false,
+  "o2_predictions": [
+    53066,
+    57213,
+    94889,
+    4111,
+    51543,
+    49822,
+    44728,
+    136176
+  ],
+  "pca_sha256": "b0482fc3f86c068f94318fa55249aa50c0bb9b79b59078ab054bf5ddb730b342",
+  "pid": 385083,
+  "restored_state_hash": "87d8706364062bc7654c9eefd179d9e44841340b650f276388a97805a97cee8d",
+  "use_cache": false
+}

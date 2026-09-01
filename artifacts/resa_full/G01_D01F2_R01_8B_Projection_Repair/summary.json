@@ -1,0 +1,22 @@
+{
+  "accelerator_hours": 0.1268049924629223,
+  "alt_b_o1_8_of_8": true,
+  "d01f2_d01_evidence_commit": "5d0311d32e8482ceee369294347e919325048144",
+  "d01f2_d01_report_commit": "40694f7b3b383541dbd0fea5ed9cb95648097cb4",
+  "d01f2_evidence_commit": "edd1cb6719e91a9ac437afc1ebbe9822c3e66090",
+  "enable_F": false,
+  "evaluated_63000": false,
+  "f12_implemented": false,
+  "migrated": false,
+  "native_o1_8_of_8": true,
+  "opened_61000": false,
+  "p_sep": false,
+  "primary": "8B_READER_SELECTIVE_PASS_ALT_B",
+  "schema_0_3_installed": false,
+  "selective_pass": true,
+  "stop_reason": null,
+  "trained_e": false,
+  "trained_fevg": false,
+  "user_observed_cumulative_usd": 42.34,
+  "work_package": "G01-D01F2-R01"
+}

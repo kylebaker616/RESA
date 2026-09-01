@@ -644,6 +644,56 @@ def _cmd_diagnose_g01_d01f2_d01(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_qualify_g01_d01f2_r01(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f2_r01 import run_g01_d01f2_r01
+
+    _ = args
+    summary = run_g01_d01f2_r01()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F2-R01",
+            "stage": "D01F2_R01_8B_PROJECTION_REPAIR",
+            "primary": payload["primary"],
+            "trained_e": False,
+            "trained_fevg": False,
+            "migrated": False,
+            "schema_0_3_installed": False,
+            "f12_implemented": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_g01_d01f2_r01_projection_reload_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f2_r01 import run_projection_reload_worker
+
+    run_projection_reload_worker(
+        alt_b_path=Path(args.alt_b),
+        pca_path=Path(args.pca),
+        out_dir_path=Path(args.out),
+        expected_alt_b=str(args.expected_alt_b),
+        expected_pca=str(args.expected_pca),
+    )
+    return 0
+
+
+def _cmd_g01_d01f2_r01_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f2_r01 import run_restore_worker
+
+    run_restore_worker(
+        snapshot=Path(args.snapshot),
+        out_dir_path=Path(args.out),
+        alt_b_path=Path(args.alt_b),
+        pca_path=Path(args.pca),
+    )
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -1077,6 +1127,36 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     g01_d01f2_d01.set_defaults(func=_cmd_diagnose_g01_d01f2_d01)
+
+    g01_d01f2_r01 = sub.add_parser(
+        "qualify-g01-d01f2-r01",
+        help=(
+            "G01-D01F2-R01 Qwen3-8B compact value-projection repair "
+            "(F02 only; no E; no FEVG; no migrate; no F12)"
+        ),
+    )
+    g01_d01f2_r01.set_defaults(func=_cmd_qualify_g01_d01f2_r01)
+
+    r01_proj = sub.add_parser(
+        "g01-d01f2-r01-projection-reload-worker",
+        help="Fresh-process ALT-B/PCA static projection reload (no 8B load)",
+    )
+    r01_proj.add_argument("--alt-b", required=True)
+    r01_proj.add_argument("--pca", required=True)
+    r01_proj.add_argument("--expected-alt-b", required=True)
+    r01_proj.add_argument("--expected-pca", required=True)
+    r01_proj.add_argument("--out", required=True)
+    r01_proj.set_defaults(func=_cmd_g01_d01f2_r01_projection_reload_worker)
+
+    r01_restore = sub.add_parser(
+        "g01-d01f2-r01-restore-worker",
+        help="Fresh-process 8B dual-projection reader restore worker",
+    )
+    r01_restore.add_argument("--snapshot", required=True)
+    r01_restore.add_argument("--alt-b", required=True)
+    r01_restore.add_argument("--pca", required=True)
+    r01_restore.add_argument("--out", required=True)
+    r01_restore.set_defaults(func=_cmd_g01_d01f2_r01_restore_worker)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

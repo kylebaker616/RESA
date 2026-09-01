@@ -1,0 +1,122 @@
+{
+  "files": [
+    {
+      "bytes": 13859,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/registration.json",
+      "sha256": "919a91bbdc370a46742386c29412c5ed23348f6480e5192cd60e47eb4b5eaeec"
+    },
+    {
+      "bytes": 4167,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/static_projection_manifest.json",
+      "sha256": "3f9db8d52eee5b25de8ed9d49189ff4b45dfe4c792050c35b2294c9994d71e9b"
+    },
+    {
+      "bytes": 3993,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/fresh_holdout_manifest.json",
+      "sha256": "e41445d56e6404527f2e12c223c2979c983b8215302fdaa3f71f145c38bfecbd"
+    },
+    {
+      "bytes": 1504,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/projection_global_sanity.json",
+      "sha256": "29b880f78333c4f8a085d5993eedf3a6adbfcabf0ceb0cd81308935e951f7f58"
+    },
+    {
+      "bytes": 1732,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/native_o1.csv",
+      "sha256": "fcaf21606c3262ac8bda07d4958d016f6d4e0055cd4ce1eec69646dcde4bbbb5"
+    },
+    {
+      "bytes": 1877,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/projected_o1.csv",
+      "sha256": "5e2161f863bbe6e56c4f7c4e37ce410b8ffb1906e4ca812dc264c996dd1623a8"
+    },
+    {
+      "bytes": 1710,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/correct_slot_bypass.csv",
+      "sha256": "ddd05994881e07ce13edd6e404d8199c72dcc81edd63bd71dad05aea8d1781b1"
+    },
+    {
+      "bytes": 2007,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/address_score_matrix.csv",
+      "sha256": "30ed4188380c14cdf729f1becf00868982f574fd7999edae5d112308cbbfa89a"
+    },
+    {
+      "bytes": 4302,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/full_reader_controls.csv",
+      "sha256": "5ff8e311972302efe33bf5769b4d37a07af42a7f3f85f6116620e07c984b638f"
+    },
+    {
+      "bytes": 2406,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/slot_interventions.csv",
+      "sha256": "978edb4ecb6bb58525c26dce1ba8e6fbe06b6783938cff3431fd20e0509423b2"
+    },
+    {
+      "bytes": 706,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/restore_replay.json",
+      "sha256": "f13680db5a2c7abbfcf64c639d8bf52ca6f7cc7a937ef391b7eaff23669932a3"
+    },
+    {
+      "bytes": 2797,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/state_census.json",
+      "sha256": "6d570705ffdd54991c56360ca3e6f46f01e490505f0c67c2bb6d5d4986c9cef0"
+    },
+    {
+      "bytes": 133,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/hidden_carrier_audit.json",
+      "sha256": "a1b47a4f32ffd85d5124adce5db10a389d10ba32370eafd3b4e31e5b2c44a288"
+    },
+    {
+      "bytes": 1500,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/scientific_classification.json",
+      "sha256": "c45d4bdc5e8a2b65480b3c9c42f29c15097a26e6cf09a812319beb77269b2c1e"
+    },
+    {
+      "bytes": 458,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/next_stage_readiness.json",
+      "sha256": "07ea80575c08e943c7a461f0f47bbe30945cc3bc6423966706d8322242e6976a"
+    },
+    {
+      "bytes": 419,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/resource_snapshot.json",
+      "sha256": "b2b9a695b10897a80133baae7aa6eecebf2687f585f3c6acbaf5bfba60beae0c"
+    },
+    {
+      "bytes": 713,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/summary.json",
+      "sha256": "f1b1f9dbd14dc1e53e483abb8cb47e542df6d6b48c363c8408387e6eb45121a9"
+    },
+    {
+      "bytes": 16777344,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/alt_b_w_down.npy",
+      "sha256": "d329c9b6cdd6689770eed3ba86b0048cb974b706a024a4b1fcf67412c432b3c4"
+    },
+    {
+      "bytes": 16777344,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/pca_key_w_down.npy",
+      "sha256": "ed0347f2b12a06cb276ca430f31ed98e610fdc24657efa730c2a8e254f246f14"
+    }
+  ],
+  "selective_pass_claimed": true,
+  "status": "8B_READER_SELECTIVE_PASS_ALT_B",
+  "trained_fevg": false,
+  "work_package": "G01-D01F2-R01"
+}

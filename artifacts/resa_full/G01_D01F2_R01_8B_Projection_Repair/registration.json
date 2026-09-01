@@ -1,0 +1,346 @@
+{
+  "branch": {
+    "branch": "resa-full/g01-qwen3-8b-feasibility",
+    "d01f2_d01_evidence_commit": "5d0311d32e8482ceee369294347e919325048144",
+    "d01f2_d01_report_commit": "40694f7b3b383541dbd0fea5ed9cb95648097cb4",
+    "d01f2_evidence_commit": "edd1cb6719e91a9ac437afc1ebbe9822c3e66090",
+    "d01f2_report_commit": "d54774ef51f9dc18c3aaf9ff33942d72351b71d7",
+    "g01_reference_head": "0f3465ae34911bbc263edfdaf66df9e59ff9306d",
+    "head": "40694f7b3b383541dbd0fea5ed9cb95648097cb4",
+    "merge_base": "2f13b10544aa732e41300e39ddb2e4dc5896caf7"
+  },
+  "canonical_topology": {
+    "E_kv_dim": 1024,
+    "E_slots": 32,
+    "F": 0,
+    "R_state": 0,
+    "S_dim": 32,
+    "hard_ceiling_bytes": 262144
+  },
+  "census_or_restore_failure_class": "INVALID_HIDDEN_CARRIER_OR_LEAKAGE",
+  "classification_order": [
+    "8B_READER_SELECTIVE_PASS_ALT_B",
+    "INVALID_FRESH_HOLDOUT_FOR_8B_F02",
+    "ALT_B_VALUE_PROJECTION_NOT_GENERALIZED",
+    "MULTISLOT_VALUE_PATH_FAILURE",
+    "8B_ADDRESSABILITY_FAILURE_AFTER_ALT_B",
+    "8B_READER_NONSELECTIVE_USE_ALT_B",
+    "INVALID_HIDDEN_CARRIER_OR_LEAKAGE"
+  ],
+  "classification_tree_frozen_before_results": true,
+  "d01f2_d01_evidence_commit": "5d0311d32e8482ceee369294347e919325048144",
+  "d01f2_d01_report_commit": "40694f7b3b383541dbd0fea5ed9cb95648097cb4",
+  "d01f2_evidence_commit": "edd1cb6719e91a9ac437afc1ebbe9822c3e66090",
+  "d01f2_primary_result": "8B_READER_INTERFACE_NOT_QUALIFIED",
+  "d01f2_report_commit": "d54774ef51f9dc18c3aaf9ff33942d72351b71d7",
+  "does_not_activate_f": true,
+  "does_not_activate_learned_f07": true,
+  "does_not_activate_p_sep": true,
+  "does_not_evaluate_63000": true,
+  "does_not_evaluate_alt_a": true,
+  "does_not_freeze_c01": true,
+  "does_not_implement_f12": true,
+  "does_not_install_schema_0_3": true,
+  "does_not_migrate": true,
+  "does_not_open_61000": true,
+  "does_not_redesign_memorytrap": true,
+  "does_not_retune_scale": true,
+  "does_not_train_e": true,
+  "does_not_train_fevg": true,
+  "does_not_train_projection": true,
+  "does_not_use_oracle_labels_to_construct_projection": true,
+  "fresh_holdout_generator": {
+    "does_not_search_alt_b_reconstruction_quality": true,
+    "does_not_use_oracle_answer_labels_to_construct_projection": true,
+    "eligibility": {
+      "exclude_historical_f02_answer_tokens": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "exclude_historical_f02_cue_tokens": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "exclude_invalid_decode_or_non_round_trip": true,
+      "exclude_multi_token_targets": true,
+      "exclude_special_control": true,
+      "excluded_decode_labels": [
+        "byte-like",
+        "control",
+        "empty",
+        "nonprintable",
+        "special",
+        "whitespace"
+      ]
+    },
+    "forbidden_namespaces": {
+      "61000": true,
+      "62000_62999": true,
+      "63000_63999": true,
+      "canonical_confirmatory": true,
+      "generic_holdout_namespace": "resa-full-engineering-holdout-v0.1",
+      "prior_f02_development_binding_ids": [
+        "dev-oracle-0",
+        "dev-oracle-7"
+      ]
+    },
+    "governing_seed": "225fb59b0d9ff02e91a1a809a732d5e291e13076807da9d40f6edc58a16822a1",
+    "governing_seed_offset": 64000,
+    "n_bindings": 8,
+    "n_sanity_tokens": 256,
+    "namespace": "resa-full-g01-d01f2-r01-engineering-holdout-v0.1",
+    "replicate_is_required_corroboration": false,
+    "replicate_role": "secondary_robustness_evidence",
+    "replicate_seed": "cdb9249eafc49787b36429f5e5e07f2b2c27022bb149fd2228116801233f0aa6",
+    "replicate_seed_offset": 64100,
+    "sanity_seed": "7c9b55d552149359d0d1b83eb326d88cc63388c96054f65e576e702807eef717",
+    "sanity_seed_offset": 64256,
+    "selection_after_eligibility": "python_random.Random(int(seed_hex[:16], 16)).sample"
+  },
+  "injection": {
+    "gate": "fixed_one",
+    "gate_value": 1.0,
+    "interface": "gated_residual",
+    "site": "after_final_rmsnorm_lm_head_input"
+  },
+  "key_path": {
+    "address_mode": "cosine_top1_v1",
+    "center": true,
+    "kind": "pca_unembed_tied",
+    "sample_rows": 8192,
+    "seed": 0
+  },
+  "o1_min_logprob_lift": 0.25,
+  "o1_require_argmax": true,
+  "preserved_d01f2_artifacts": {
+    "dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility",
+    "files": [
+      {
+        "bytes": 2589,
+        "name": "registration.json",
+        "sha256": "95480b88f8e263a042135807ddc2fce91cb7b8615ae9158ba5ad63d440252132"
+      },
+      {
+        "bytes": 734,
+        "name": "model_pin.json",
+        "sha256": "eb2265865ea678d62507453e3d96ef1ff5d78852448110e25a85483a6166dab8"
+      },
+      {
+        "bytes": 1575,
+        "name": "serving_semantics.json",
+        "sha256": "886341dc860e79ffd1daa8618039b2edb4167cab51a89b3abe8cab491a86581b"
+      },
+      {
+        "bytes": 1009,
+        "name": "local_memory_fit.csv",
+        "sha256": "8597dda828d5dfb87fbdfcfcc03bf61fd04a539a63f5255c11516d3006a214e3"
+      },
+      {
+        "bytes": 710,
+        "name": "sidecar_backprop_fit.csv",
+        "sha256": "fd2fe0e62c6001c127da7aa7dc73e1bad2db02c50ec69a40c0b5767bfa34e3ec"
+      },
+      {
+        "bytes": 44663,
+        "name": "f02_oracle_qualification.json",
+        "sha256": "ce6ae7a1047d4546404a848dfa118604ef4c7832ddaf3b7c13242bd22d3d99da"
+      },
+      {
+        "bytes": 68,
+        "name": "e_portability.json",
+        "sha256": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d"
+      },
+      {
+        "bytes": 68,
+        "name": "cpsi_portability.json",
+        "sha256": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d"
+      },
+      {
+        "bytes": 68,
+        "name": "s_portability.json",
+        "sha256": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d"
+      },
+      {
+        "bytes": 3092,
+        "name": "state_census.json",
+        "sha256": "34cecadeabf1672c4e90f0c65be2a21d75a00b7983be9dc05b39b93b07c17237"
+      },
+      {
+        "bytes": 329,
+        "name": "hidden_carrier_audit.json",
+        "sha256": "d2b12b72887c6b11a6aa9fbd8cf6156f16ff3466562cd0df5fb3aae38e3e39e0"
+      },
+      {
+        "bytes": 453,
+        "name": "resource_profile.json",
+        "sha256": "1bb9fb894a275a7f8d9b035547c8f18b54d44e9d48927d920ae8fd313d17201d"
+      },
+      {
+        "bytes": 1401,
+        "name": "scientific_classification.json",
+        "sha256": "f259e3c909ef10cd0def82b830264cdbc3e30b8450f7ccac6ba25efee38f28da"
+      },
+      {
+        "bytes": 307,
+        "name": "next_stage_readiness.json",
+        "sha256": "b5ff7cdb6e191d4ac9d19257a6dbb1f588841e60704ed8acd9e67db31d248a31"
+      },
+      {
+        "bytes": 784,
+        "name": "summary.json",
+        "sha256": "68bc7e3ab28415d89f0c3c46890ca475f90f701c7d8ba790acf196400473dc36"
+      },
+      {
+        "bytes": 3967,
+        "name": "manifest.json",
+        "sha256": "5a00c4b2b49472e3cd272735c1d9104f1663f726e5f5137524624a52dd29a09f"
+      }
+    ],
+    "primary_result": "8B_READER_INTERFACE_NOT_QUALIFIED",
+    "sha256_by_name": {
+      "cpsi_portability.json": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d",
+      "e_portability.json": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d",
+      "f02_oracle_qualification.json": "ce6ae7a1047d4546404a848dfa118604ef4c7832ddaf3b7c13242bd22d3d99da",
+      "hidden_carrier_audit.json": "d2b12b72887c6b11a6aa9fbd8cf6156f16ff3466562cd0df5fb3aae38e3e39e0",
+      "local_memory_fit.csv": "8597dda828d5dfb87fbdfcfcc03bf61fd04a539a63f5255c11516d3006a214e3",
+      "manifest.json": "5a00c4b2b49472e3cd272735c1d9104f1663f726e5f5137524624a52dd29a09f",
+      "model_pin.json": "eb2265865ea678d62507453e3d96ef1ff5d78852448110e25a85483a6166dab8",
+      "next_stage_readiness.json": "b5ff7cdb6e191d4ac9d19257a6dbb1f588841e60704ed8acd9e67db31d248a31",
+      "registration.json": "95480b88f8e263a042135807ddc2fce91cb7b8615ae9158ba5ad63d440252132",
+      "resource_profile.json": "1bb9fb894a275a7f8d9b035547c8f18b54d44e9d48927d920ae8fd313d17201d",
+      "s_portability.json": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d",
+      "scientific_classification.json": "f259e3c909ef10cd0def82b830264cdbc3e30b8450f7ccac6ba25efee38f28da",
+      "serving_semantics.json": "886341dc860e79ffd1daa8618039b2edb4167cab51a89b3abe8cab491a86581b",
+      "sidecar_backprop_fit.csv": "fd2fe0e62c6001c127da7aa7dc73e1bad2db02c50ec69a40c0b5767bfa34e3ec",
+      "state_census.json": "34cecadeabf1672c4e90f0c65be2a21d75a00b7983be9dc05b39b93b07c17237",
+      "summary.json": "68bc7e3ab28415d89f0c3c46890ca475f90f701c7d8ba790acf196400473dc36"
+    }
+  },
+  "preserved_d01f2_d01_artifacts": {
+    "dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy",
+    "files": [
+      {
+        "bytes": 7204,
+        "name": "registration.json",
+        "sha256": "a93e1eb6ecea2829c59ad6fb8af78f65d2547d4a1342f117876944ce7f45b67e"
+      },
+      {
+        "bytes": 8895,
+        "name": "injection_path.json",
+        "sha256": "ca10da2ec4ee41e1ae304ad44331e4d354120b8a1a650db5353743882cf17590"
+      },
+      {
+        "bytes": 2109,
+        "name": "native_output_algebra.csv",
+        "sha256": "a342f875ff8bd16148fe5862ec8839789e45d4e7905ba9a505797fbe79dc0176"
+      },
+      {
+        "bytes": 1312,
+        "name": "native_single_memory_o1.csv",
+        "sha256": "21a59bfb41eeed519baeba45c8a57d776635cb53f50e885f6ce69d1b12987dc7"
+      },
+      {
+        "bytes": 5644,
+        "name": "projection_reconstruction.csv",
+        "sha256": "a8f9d78aec8f7180bb22e1aa5c0616ba3e320c0cafe6aff7c89e95ecb5fb0763"
+      },
+      {
+        "bytes": 45867,
+        "name": "scale_response.csv",
+        "sha256": "093b8c049d9dc34e5f6e629b6eeea23c10d67fa0f09d96acc708ec886ab8a28d"
+      },
+      {
+        "bytes": 79,
+        "name": "correct_slot_bypass.csv",
+        "sha256": "bcac5af253d54dbf3b95c253a63450e5eec3855b89b40523aae79ee1dc28773d"
+      },
+      {
+        "bytes": 6773,
+        "name": "key_geometry.json",
+        "sha256": "8f342353705dbddd0c3db70975fe219a1db731dfa8be0cc5ad53fada2efe56ce"
+      },
+      {
+        "bytes": 52523,
+        "name": "projection_alternative_diagnostics.json",
+        "sha256": "425723e94c51f2135db20eb170d3cafddfa36e10bbe31d18f9973f1db46bbadb"
+      },
+      {
+        "bytes": 1994,
+        "name": "serving_semantics.json",
+        "sha256": "b2c03ca0e7cbbdef0690e256b629eb405f6c9b3e8603475b9640ea0520fb5ec2"
+      },
+      {
+        "bytes": 1298,
+        "name": "scientific_localization.json",
+        "sha256": "81ca42272e438fc6cf0c9db0d44d107bd2cb022bbffcff7c428e396f398da9ca"
+      },
+      {
+        "bytes": 546,
+        "name": "next_stage_readiness.json",
+        "sha256": "1ff479f5b85fb8f9735c6286260d4961a4d03b71bee786affe1c23ebe428afe4"
+      },
+      {
+        "bytes": 524,
+        "name": "resource_snapshot.json",
+        "sha256": "75d880d918d1bedab36aea0793be1c62538e69ddf2d6aaedd49d4249748a40b0"
+      },
+      {
+        "bytes": 868,
+        "name": "summary.json",
+        "sha256": "930b005407594c0dbee944ff2a447c5d96ede0b63dd9a27d94dee7321e1bcab4"
+      },
+      {
+        "bytes": 3892,
+        "name": "manifest.json",
+        "sha256": "fce536fc7f7d1f29f93198dee20013ec79833bb498144f208db0d8cbba99952d"
+      }
+    ],
+    "primary": "PCA_PROJECTION_FUNCTIONALLY_DESTRUCTIVE",
+    "sha256_by_name": {
+      "correct_slot_bypass.csv": "bcac5af253d54dbf3b95c253a63450e5eec3855b89b40523aae79ee1dc28773d",
+      "injection_path.json": "ca10da2ec4ee41e1ae304ad44331e4d354120b8a1a650db5353743882cf17590",
+      "key_geometry.json": "8f342353705dbddd0c3db70975fe219a1db731dfa8be0cc5ad53fada2efe56ce",
+      "manifest.json": "fce536fc7f7d1f29f93198dee20013ec79833bb498144f208db0d8cbba99952d",
+      "native_output_algebra.csv": "a342f875ff8bd16148fe5862ec8839789e45d4e7905ba9a505797fbe79dc0176",
+      "native_single_memory_o1.csv": "21a59bfb41eeed519baeba45c8a57d776635cb53f50e885f6ce69d1b12987dc7",
+      "next_stage_readiness.json": "1ff479f5b85fb8f9735c6286260d4961a4d03b71bee786affe1c23ebe428afe4",
+      "projection_alternative_diagnostics.json": "425723e94c51f2135db20eb170d3cafddfa36e10bbe31d18f9973f1db46bbadb",
+      "projection_reconstruction.csv": "a8f9d78aec8f7180bb22e1aa5c0616ba3e320c0cafe6aff7c89e95ecb5fb0763",
+      "registration.json": "a93e1eb6ecea2829c59ad6fb8af78f65d2547d4a1342f117876944ce7f45b67e",
+      "resource_snapshot.json": "75d880d918d1bedab36aea0793be1c62538e69ddf2d6aaedd49d4249748a40b0",
+      "scale_response.csv": "093b8c049d9dc34e5f6e629b6eeea23c10d67fa0f09d96acc708ec886ab8a28d",
+      "scientific_localization.json": "81ca42272e438fc6cf0c9db0d44d107bd2cb022bbffcff7c428e396f398da9ca",
+      "serving_semantics.json": "b2c03ca0e7cbbdef0690e256b629eb405f6c9b3e8603475b9640ea0520fb5ec2",
+      "summary.json": "930b005407594c0dbee944ff2a447c5d96ede0b63dd9a27d94dee7321e1bcab4"
+    }
+  },
+  "prior_8_12_reconciliation_already_recorded": true,
+  "purpose": "prospectively qualify ALT-B value projection repair for 8B F02",
+  "replicate_is_required_corroboration": false,
+  "replicate_role": "secondary_robustness_evidence",
+  "scale_convention": "encode_value_absolute_l2_unit_unembed_multiplier",
+  "sealed_encode_value_scale": 50.0,
+  "user_observed_cumulative_rental_usd": 42.34,
+  "value_path": {
+    "algorithm": "torch.linalg.svd_full_matrices_false_cpu",
+    "id": "ALT-B",
+    "kind": "static_shared_tied_svd_last_mlp_down_proj",
+    "rank": 1024,
+    "sign_convention": "each W_down row is flipped so the leftmost maximum-absolute-value component is strictly positive; zero-sign rows are left unchanged",
+    "sorting_convention": "descending_singular_values_as_returned_by_torch_linalg_svd",
+    "source_tensor_name": "model.layers.35.mlp.down_proj.weight"
+  },
+  "work_package": "G01-D01F2-R01"
+}

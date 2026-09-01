@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "answer_token": 53066,
+      "cue_token": 31350,
+      "id": "eh-g01-d01f2-r01-gov-0",
+      "slot": 0
+    },
+    {
+      "answer_token": 57213,
+      "cue_token": 138297,
+      "id": "eh-g01-d01f2-r01-gov-1",
+      "slot": 1
+    },
+    {
+      "answer_token": 94889,
+      "cue_token": 116581,
+      "id": "eh-g01-d01f2-r01-gov-2",
+      "slot": 2
+    },
+    {
+      "answer_token": 4111,
+      "cue_token": 18753,
+      "id": "eh-g01-d01f2-r01-gov-3",
+      "slot": 3
+    },
+    {
+      "answer_token": 51543,
+      "cue_token": 142653,
+      "id": "eh-g01-d01f2-r01-gov-4",
+      "slot": 4
+    },
+    {
+      "answer_token": 49822,
+      "cue_token": 14752,
+      "id": "eh-g01-d01f2-r01-gov-5",
+      "slot": 5
+    },
+    {
+      "answer_token": 44728,
+      "cue_token": 20731,
+      "id": "eh-g01-d01f2-r01-gov-6",
+      "slot": 6
+    },
+    {
+      "answer_token": 136176,
+      "cue_token": 91561,
+      "id": "eh-g01-d01f2-r01-gov-7",
+      "slot": 7
+    }
+  ],
+  "kind": "oracle_nonce_bindings",
+  "n_bindings": 8,
+  "namespace": "resa-full-g01-d01f2-r01-engineering-holdout-v0.1",
+  "note": "Governing engineering-holdout nonce bindings. Frozen before reader scores.",
+  "partition": "engineering_holdout",
+  "seed": "225fb59b0d9ff02e91a1a809a732d5e291e13076807da9d40f6edc58a16822a1",
+  "seed_offset": 64000,
+  "track": "resa-full",
+  "work_package": "G01-D01F2-R01"
+}

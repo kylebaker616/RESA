@@ -46,6 +46,103 @@ def _trace(
     )
 
 
+class DualProjectedGatedResidualInterface(MemoryInterface):
+    """gated_residual with separate static key and value projections.
+
+    Query/keys use the D01F2 PCA map. Stored values are ALT-B coordinates
+    reconstructed through the tied ALT-B ``W_up`` at the injection site.
+    """
+
+    variant = "gated_residual"
+    name = "gated_residual_dual_projected"
+
+    def __init__(
+        self,
+        spec: ReaderSpec,
+        key_projection: StaticSharedProjection,
+        value_projection: StaticSharedProjection,
+    ) -> None:
+        if key_projection.e_dim != value_projection.e_dim:
+            from pom_resa_full.errors import InvalidConfigError
+
+            raise InvalidConfigError("key and value projections must share canonical E dim")
+        self.spec = spec
+        self.key_projection = key_projection
+        self.value_projection = value_projection
+
+    def is_noop(self) -> bool:
+        return False
+
+    def read(
+        self,
+        hidden: torch.Tensor,
+        state: IntegratedMemoryState,
+        decision: GovernanceDecision,
+        *,
+        decoder: object | None = None,
+        input_ids: torch.Tensor | None = None,
+    ) -> MemoryReadResult:
+        _ = decoder
+        _ = input_ids
+        if decision.source == "NONE" or decision.injection_strength == 0.0 or state.E is None:
+            return MemoryReadResult(
+                hidden=hidden,
+                injected=False,
+                source="NONE",
+                trace=_trace(
+                    interface=self.variant,
+                    occupied=[],
+                    alpha=None,
+                    decision=decision,
+                    injected=False,
+                    layer=self.spec.injection_layer,
+                ),
+            )
+        last = hidden[:, -1, :]
+        query = self.key_projection.project_down(last)
+        retrieved_e, alpha, occupied = retrieve_memory(
+            query,
+            state.E,
+            temperature=self.spec.softmax_temperature,
+            address_mode=self.spec.address_mode,
+            eps=self.spec.l2_eps,
+        )
+        if not occupied:
+            return MemoryReadResult(
+                hidden=hidden,
+                injected=False,
+                source="NONE",
+                trace=_trace(
+                    interface=self.variant,
+                    occupied=[],
+                    alpha=alpha,
+                    decision=decision,
+                    injected=False,
+                    layer=self.spec.injection_layer,
+                ),
+            )
+        retrieved_h = self.value_projection.project_up(retrieved_e).to(
+            device=last.device, dtype=last.dtype
+        )
+        injected_hidden = hidden.clone()
+        injected_hidden[:, -1, :] = (
+            last + self.spec.gate * decision.injection_strength * retrieved_h
+        )
+        return MemoryReadResult(
+            hidden=injected_hidden,
+            injected=True,
+            source="E",
+            trace=_trace(
+                interface=self.variant,
+                occupied=occupied,
+                alpha=alpha,
+                decision=decision,
+                injected=True,
+                layer=self.spec.injection_layer,
+            ),
+        )
+
+
 class ProjectedGatedResidualInterface(MemoryInterface):
     """gated_residual with static down-project query and up-project value."""
 
@@ -171,6 +268,41 @@ def build_projected_oracle_episodic(
         )
         values[binding.slot] = (
             projection.project_down(
+                encode_value(decoder, binding.answer_token, value_scale=value_scale)
+            )
+            .detach()
+            .cpu()
+        )
+        occupancy[binding.slot] = 1.0
+        strength[binding.slot] = 1.0
+    return EpisodicState(keys=keys, values=values, occupancy=occupancy, strength=strength)
+
+
+def build_dual_projected_oracle_episodic(
+    decoder: FrozenDecoder,
+    bindings: list[OracleBinding],
+    key_projection: StaticSharedProjection,
+    value_projection: StaticSharedProjection,
+    *,
+    n_slots: int,
+    value_scale: float,
+    key_dim: int,
+    value_dim: int,
+) -> EpisodicState:
+    if key_dim != key_projection.e_dim or value_dim != value_projection.e_dim:
+        from pom_resa_full.errors import InvalidConfigError
+
+        raise InvalidConfigError("dual projected oracle E dims must match canonical E dim")
+    keys = torch.zeros(n_slots, key_dim)
+    values = torch.zeros(n_slots, value_dim)
+    occupancy = torch.zeros(n_slots)
+    strength = torch.zeros(n_slots)
+    for binding in bindings:
+        keys[binding.slot] = (
+            key_projection.project_down(encode_key(decoder, binding.cue_ids())).detach().cpu()
+        )
+        values[binding.slot] = (
+            value_projection.project_down(
                 encode_value(decoder, binding.answer_token, value_scale=value_scale)
             )
             .detach()

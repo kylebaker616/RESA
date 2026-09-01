@@ -1,0 +1,15 @@
+{
+  "authorizes_backbone_migration": false,
+  "authorizes_c01": false,
+  "authorizes_e_training_in_this_run": false,
+  "authorizes_e_writer_portability_review": true,
+  "authorizes_f12": false,
+  "authorizes_fevg": false,
+  "does_not_migrate": true,
+  "does_not_train_e": true,
+  "does_not_train_fevg": true,
+  "f02_selective_pass": true,
+  "install_schema_0_3": false,
+  "primary": "8B_READER_SELECTIVE_PASS_ALT_B",
+  "ready_for_next_work_package": false
+}

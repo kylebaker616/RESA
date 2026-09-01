@@ -1,0 +1,154 @@
+{
+  "did_not_search_alt_b_reconstruction_quality": true,
+  "did_not_use_dev_oracle_bindings_json": true,
+  "fixture_path": "/workspace/pom/pom-resa-full/data/resa_full/engineering_holdout/g01_d01f2_r01_oracle_bindings.json",
+  "governing": {
+    "binding_ids": [
+      "eh-g01-d01f2-r01-gov-0",
+      "eh-g01-d01f2-r01-gov-1",
+      "eh-g01-d01f2-r01-gov-2",
+      "eh-g01-d01f2-r01-gov-3",
+      "eh-g01-d01f2-r01-gov-4",
+      "eh-g01-d01f2-r01-gov-5",
+      "eh-g01-d01f2-r01-gov-6",
+      "eh-g01-d01f2-r01-gov-7"
+    ],
+    "historical_overlap": {
+      "answer_overlap_with_historical_f02": [],
+      "cue_overlap_with_historical_f02": [],
+      "disjoint_from_d01_d01f2_development_oracle": true,
+      "id_overlap_with_dev_oracle": [],
+      "n_bindings": 8,
+      "pair_overlap_with_historical_f02": []
+    },
+    "items": [
+      {
+        "answer_token": 53066,
+        "cue_token": 31350,
+        "id": "eh-g01-d01f2-r01-gov-0",
+        "slot": 0
+      },
+      {
+        "answer_token": 57213,
+        "cue_token": 138297,
+        "id": "eh-g01-d01f2-r01-gov-1",
+        "slot": 1
+      },
+      {
+        "answer_token": 94889,
+        "cue_token": 116581,
+        "id": "eh-g01-d01f2-r01-gov-2",
+        "slot": 2
+      },
+      {
+        "answer_token": 4111,
+        "cue_token": 18753,
+        "id": "eh-g01-d01f2-r01-gov-3",
+        "slot": 3
+      },
+      {
+        "answer_token": 51543,
+        "cue_token": 142653,
+        "id": "eh-g01-d01f2-r01-gov-4",
+        "slot": 4
+      },
+      {
+        "answer_token": 49822,
+        "cue_token": 14752,
+        "id": "eh-g01-d01f2-r01-gov-5",
+        "slot": 5
+      },
+      {
+        "answer_token": 44728,
+        "cue_token": 20731,
+        "id": "eh-g01-d01f2-r01-gov-6",
+        "slot": 6
+      },
+      {
+        "answer_token": 136176,
+        "cue_token": 91561,
+        "id": "eh-g01-d01f2-r01-gov-7",
+        "slot": 7
+      }
+    ],
+    "role": "governing_qualification",
+    "seed": "225fb59b0d9ff02e91a1a809a732d5e291e13076807da9d40f6edc58a16822a1",
+    "seed_offset": 64000
+  },
+  "n_eligible_tokens": 144630,
+  "replicate": {
+    "binding_ids": [
+      "eh-g01-d01f2-r01-rep-0",
+      "eh-g01-d01f2-r01-rep-1",
+      "eh-g01-d01f2-r01-rep-2",
+      "eh-g01-d01f2-r01-rep-3",
+      "eh-g01-d01f2-r01-rep-4",
+      "eh-g01-d01f2-r01-rep-5",
+      "eh-g01-d01f2-r01-rep-6",
+      "eh-g01-d01f2-r01-rep-7"
+    ],
+    "historical_overlap": {
+      "answer_overlap_with_historical_f02": [],
+      "cue_overlap_with_historical_f02": [],
+      "disjoint_from_d01_d01f2_development_oracle": true,
+      "id_overlap_with_dev_oracle": [],
+      "n_bindings": 8,
+      "pair_overlap_with_historical_f02": []
+    },
+    "items": [
+      {
+        "answer_token": 55704,
+        "cue_token": 68988,
+        "id": "eh-g01-d01f2-r01-rep-0",
+        "slot": 0
+      },
+      {
+        "answer_token": 73151,
+        "cue_token": 151091,
+        "id": "eh-g01-d01f2-r01-rep-1",
+        "slot": 1
+      },
+      {
+        "answer_token": 10302,
+        "cue_token": 92306,
+        "id": "eh-g01-d01f2-r01-rep-2",
+        "slot": 2
+      },
+      {
+        "answer_token": 80494,
+        "cue_token": 92000,
+        "id": "eh-g01-d01f2-r01-rep-3",
+        "slot": 3
+      },
+      {
+        "answer_token": 21070,
+        "cue_token": 77568,
+        "id": "eh-g01-d01f2-r01-rep-4",
+        "slot": 4
+      },
+      {
+        "answer_token": 986,
+        "cue_token": 72518,
+        "id": "eh-g01-d01f2-r01-rep-5",
+        "slot": 5
+      },
+      {
+        "answer_token": 80535,
+        "cue_token": 42599,
+        "id": "eh-g01-d01f2-r01-rep-6",
+        "slot": 6
+      },
+      {
+        "answer_token": 48137,
+        "cue_token": 110350,
+        "id": "eh-g01-d01f2-r01-rep-7",
+        "slot": 7
+      }
+    ],
+    "ran": false,
+    "required_corroboration": false,
+    "role": "secondary_robustness_evidence",
+    "seed": "cdb9249eafc49787b36429f5e5e07f2b2c27022bb149fd2228116801233f0aa6",
+    "seed_offset": 64100
+  }
+}

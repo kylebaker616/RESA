@@ -1,0 +1,55 @@
+{
+  "lineage_parent_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "metadata": {
+    "created_by": "oracle_payload_builder",
+    "work_package": "G01-D01F2-R01"
+  },
+  "present": {
+    "E": true,
+    "F": false,
+    "R_state": false,
+    "S": false
+  },
+  "schema_version": "0.2",
+  "tensors": {
+    "E.keys": {
+      "content_hash": "e92e16da24bb4a49022f9fe31fa6ae48f48b7c7ce010ff1b0a69e7b873671d29",
+      "dtype": "float32",
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    "E.occupancy": {
+      "content_hash": "6f3c7a971fdb9980fc0b6a6a42d3bf11bf7b34af8d34645ef6f1f5b3137a1b01",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    },
+    "E.slot_status": {
+      "content_hash": "5f3da5fe7e02c0eb5b9946f35304883254269926c91dab0b012fc52a2138ecdf",
+      "dtype": "int32",
+      "shape": [
+        32
+      ]
+    },
+    "E.strength": {
+      "content_hash": "43d879d7e9bf223ac32dfe9bd69287067568a43ef9b3f5722ce962089b16795d",
+      "dtype": "float32",
+      "shape": [
+        32
+      ]
+    },
+    "E.values": {
+      "content_hash": "44a71526dee955ac53606b6c7dae8f742b4acc7c112812efc7dc3385324d8d2a",
+      "dtype": "float32",
+      "shape": [
+        32,
+        1024
+      ]
+    }
+  },
+  "transition_index": 0,
+  "work_package": "G01-D01F2-R01"
+}

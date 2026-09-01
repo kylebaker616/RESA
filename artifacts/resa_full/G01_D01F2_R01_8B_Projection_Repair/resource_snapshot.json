@@ -1,0 +1,12 @@
+{
+  "accelerator_hours": 0.1268049924629223,
+  "charged_usd_not_estimated": true,
+  "charged_usd_status": "pending_user_observed_billing",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "hard_stop_usd": 200.0,
+  "new_accounting_reconciliation": false,
+  "peak_vram_bytes": 19282340352,
+  "prior_8_12_reconciliation_already_recorded": true,
+  "remaining_authorization_usd": 157.66,
+  "user_observed_cumulative_usd": 42.34
+}
