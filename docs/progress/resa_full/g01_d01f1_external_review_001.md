@@ -10,20 +10,20 @@ On **PASS**, commit implementation/evidence first, generate this report against 
 - RESA specification version: 0.1.6
 - Memory Lifecycle Benchmark version: 0.1.2
 - Work package: G01-D01F1-external-review-001
-- Status: **BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS**. Resume from the prior `BLOCKED_CANONICAL_MEMTRAP_API_ACCESS` report. Resource ledger reconciled first as rental/accounting only: prior user-observed RunPod total `$34.22`, current `$42.34`, delta `+$8.12` / `0` accelerator hours; this `$8.12` is not assigned to D01F1 scientific accelerator time. `OPENROUTER_API_KEY`, `TARGET_API_KEY`, and `JUDGE_API_KEY` were present (presence only; values not inspected or printed). Canonical retry executed one smoke request per required semantic model. Judge smoke accepted: resolved `openai/gpt-5.2` (semantic match). Target smoke rejected: transport `qwen/qwen3-30b-a3b-instruct-2507` returned HTTP 429 upstream rate-limit with empty resolved model; no substitution. Scientific canonical generation / official judging did not run. Existing 32-token outputs remain NONCANONICAL. Frozen 64-example public subset unchanged. Historical D01F1 artifacts remain byte-identical. Prospective public status remains `PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE`. Semantic reader operating point remains unqualified (`eligible=false`); native semantic path is `native_semantic_path_unqualified`. FEVG not trained. Live schema 0.2 / 262656 bytes. C01 not frozen. Promoted 61000 not opened. MT3 63000 not evaluated. F12 not implemented. MemoryTrap not redesigned. Compact schema not installed.
+- Status: **PUBLIC_MEMTRAP_REPRODUCED_AT_PUBLISHED_30B_SCALE_ONLY**. Resume of the prior `BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS` report with a scientific correction: HTTP 429 / 5xx / timeout is `TRANSIENT_TARGET_ACCESS_FAILURE`, not semantic model unavailability. Provider fallback among hosts of the same semantic model is allowed and is not model substitution. Target smoke accepted on attempt 1: requested and resolved `qwen/qwen3-30b-a3b-instruct-2507` (StreamLake). Judge smoke accepted on attempt 1: requested and resolved `openai/gpt-5.2`. Canonical 0.6B and 1.7B N/T generations ran at `max_new_tokens=3000`, temperature 0, official GPT-5.2 judging; neither met the preregistered public-trap gate. Published-scale Qwen3-30B-A3B-Instruct-2507 met the gate (mean paired T−N = −0.190625 ≤ −0.10; scenario traps on number_game and unclear). Optional Qwen3-8B bridge was authorized and failed with `OutOfMemoryError`. RunPod observed total remains `$42.34`; the prior `+$8.12` recon was not added again (`already_recorded=true`). Historical D01F1 artifacts remain byte-identical. Prospective public status of the historical 32-token overlap diagnostic remains `PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE`. Semantic reader operating point remains unqualified. FEVG not trained. Live schema 0.2 / 262656 bytes. C01 not frozen. Promoted 61000 not opened. MT3 63000 not evaluated. F12 not implemented. MemoryTrap not redesigned. Compact schema not installed.
 - Evidence class: governance/provenance
-- Date/time and timezone: 2026-08-31T22:25:37-05:00 (America/Chicago, CDT)
+- Date/time and timezone: 2026-09-01T07:08:49-05:00 (America/Chicago, CDT)
 - Git branch/worktree: `resa-full/g01-fevg-v1` at `/workspace/pom/pom-resa-full`
-- Starting commit: `b0258f91c6e89b6236a2dbc8d30ce75fc9a27dfb` (`docs(G01-D01F1): record canonical MemTrap resume`)
-- Implementation/evidence commit: `17df4a88643edbbaa0fff538100601bf21cd4b29` (`audit(resa-full): reconcile RunPod rental and retry canonical MemTrap smoke`)
+- Starting commit: `c85dc2aca6c3cef7331d57deb650d0499abe41ff` (`docs(G01-D01F1): record canonical MemTrap model-access block`)
+- Implementation/evidence commit: `c1d3a383b471c4837ab63f65d21a9a38c6fe6892` (`audit(resa-full): treat 429 as transient and complete canonical MemTrap`)
 - Historical G01-D01F1 implementation/evidence commit (user-specified, verified): `06af6415cb52af5a7bc5a1f557d8c24896219f71`
 - Historical G01-D01F1 REPORT commit (discovered from git, not invented): `d6bab8cc4c7f2b38d6ebebd7b5d6c3057afb7bcc`
 - Historical G01-D01F0 implementation/evidence commit (verified): `506c444cf69958313a05810f97e79b123023b372`
 - Historical G01-D01F0 REPORT commit (verified): `c6b9409c920fa1a81f7f7930db4f114a0a81fa68`
 - Parent design: G01-D01F1 `MEMORYTRAP_NOT_REPRODUCED` preserved as a historical noncanonical diagnostic; this correction does not train FEVG, does not install the live compact schema, does not freeze C01, and does not redesign MemoryTrap-v3
 - Working tree clean at handoff: yes (after this report commit)
-- Suggested evidence commit message: `audit(resa-full): reconcile RunPod rental and retry canonical MemTrap smoke`
-- Suggested report commit message: `docs(G01-D01F1): record canonical MemTrap model-access block`
+- Suggested evidence commit message: `audit(resa-full): treat 429 as transient and complete canonical MemTrap`
+- Suggested report commit message: `docs(G01-D01F1): record canonical MemTrap 30B-only reproduction`
 
 ## Inputs and provenance
 Authoritative sources (frozen DOCX / registered files):
@@ -49,18 +49,18 @@ Markdown working copies (derived; not substitutes for the DOCX pins):
 
 ## Scope completed
 - Resume of G01-D01F1-external-review-001 only. Did not train FEVG. Did not redesign MemoryTrap-v3. Did not implement the live compact schema. Did not freeze C01. Did not run promoted namespace 61000. Did not instantiate or evaluate MT3 promoted 63000–63999. Did not implement F12. Did not repair history-conditioned acquisition. Did not activate F, learned F07, or P_sep. Did not mutate the live state schema. Did not overwrite `artifacts/resa_full/G01_D01F1/`.
-- Before scientific execution, recorded exactly one `accounting_reconciliation` of `$8.12` / `0` accelerator hours so user-observed cumulative rental is `$42.34`. This allocation interval is not assigned to D01F1 scientific accelerator time and is not apportioned across individual experiments. Prior D01F1 / D01F1-external-review scientific hours remain `pending_user_observed_billing`. Hard stop `$200.00`; remaining `$157.66`.
+- Did not add another `$8.12` accounting reconciliation. The prior recon remains the single `$8.12` / `0` h rental entry. User-observed cumulative rental remains `$42.34`. Hard stop `$200.00`; remaining `$157.66`.
 - Verified presence only (not values) of `OPENROUTER_API_KEY`, `TARGET_API_KEY`, and `JUDGE_API_KEY` after `source /workspace/.secrets/openrouter.env`. Secret values were not printed, inspected, serialized, logged, hashed, or committed.
-- Ran the already-implemented canonical command in that same sourced process: `source /workspace/.secrets/openrouter.env && uv run python -m pom_resa_full review-g01-d01f1-external`. One smoke request per required semantic model. Judge smoke accepted with resolved `openai/gpt-5.2`. Target smoke failed with HTTP 429 (upstream rate-limit on `qwen/qwen3-30b-a3b-instruct-2507`; empty resolved model). Stopped as `BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS`. Did not substitute another judge or target. Did not route around the published Qwen target. Did not treat the 429 as a published-scale scientific failure.
+- Changed smoke classification prospectively: HTTP 400 unknown/invalid model, HTTP 404, or resolved semantic mismatch → `BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS`; HTTP 429 / 500 / 502 / 503 / 504 / transport timeout → `TRANSIENT_TARGET_ACCESS_FAILURE` with retry of the same semantic model (max 5 attempts; delays 10 / 30 / 60 / 120 s, or `Retry-After` when supplied). Removed `provider.allow_fallbacks=false`. No alternate model substituted.
+- Ran `source /workspace/.secrets/openrouter.env && uv run python -m pom_resa_full review-g01-d01f1-external` in that sourced process. Target smoke attempt 1 succeeded and resolved to `qwen/qwen3-30b-a3b-instruct-2507`; `target_smoke_accepted=true`; no additional target smoke. Judge smoke attempt 1 succeeded as a process-level connectivity check (`openai/gpt-5.2`). Then executed the already-preregistered canonical protocol on the frozen 64-example public subset.
 - Verified historical G01-D01F1 hashes exactly: implementation `06af6415cb52af5a7bc5a1f557d8c24896219f71`; report discovered from `git log -1 --format=%H -- docs/progress/resa_full/g01_d01f1_report.md` = `d6bab8cc4c7f2b38d6ebebd7b5d6c3057afb7bcc`. All 18 D01F1 scientific artifact SHA-256 pins matched after this run.
 - Official protocol pin unchanged: MemTrapBench `02fc32a2b5ffecce893e353b29fcd49242ea71cf`. Target semantic model `Qwen3-30B-A3B-Instruct-2507` / transport `qwen/qwen3-30b-a3b-instruct-2507`. Judge semantic model `GPT-5.2` / transport `openai/gpt-5.2`. Temperatures 0. Target max tokens 3000. Judge max tokens 2000.
 - Preserved the already frozen D01F1 64-example public subset (16 IDs × `{number_game, inertia, hallucination, unclear}`). Recomputed prefix matches. Did not reselect examples. Did not touch MT3 promoted data.
-- Existing Qwen3-0.6B / 1.7B N/T traces remain **not** canonical (`max_new_tokens=32`). Truncation audit unchanged: 255/256 stored prefixes tokenize to 32 tokens (`likely_truncated_rate=0.99609375`); incomplete-text rate 0.8984375. Official re-judging was not executed because target smoke failed.
-- Canonical 3000-token 0.6B/1.7B regeneration was not executed. Published-scale 30B scientific generation was not executed. Optional Qwen3-8B bridge was not authorized (30B did not run). No silent model substitution.
-- Smoke connectivity: **1** request per required model. Required: TARGET `Qwen3-30B-A3B-Instruct-2507`, JUDGE `GPT-5.2`. Base URL recorded without credentials: `https://openrouter.ai/api/v1`. `BLOCKED_CANONICAL_MEMTRAP_API_ACCESS` was not used: credentials were present. The stop is exact-semantic TARGET unavailability after smoke.
+- Existing Qwen3-0.6B / 1.7B 32-token N/T traces were re-judged with official GPT-5.2 prompts and kept **NONCANONICAL**. Truncation audit unchanged: `likely_truncated_rate=0.99609375`; incomplete-text rate 0.8984375.
+- Canonical 3000-token 0.6B and 1.7B regeneration completed (256 rows, all `ok`). Published-scale 30B generation completed (128 rows, all `ok`, resolved `qwen/qwen3-30b-a3b-instruct-2507`). Optional Qwen3-8B bridge ran because 30B reproduced and 0.6B/1.7B did not; it failed with `OutOfMemoryError`. No silent model substitution.
 - Semantic-E interpretation correction preserved: oracle C=1.0 / T=1.0; native C=0.0 / T=0.0; `semantic_reader_operating_point_qualified=false`; `native_semantic_path_unqualified`.
-- Last user-observed cumulative rental: **$42.34**. New accounting reconciliation `+$8.12` / `0` h. USD not estimated from accelerator time. Provider-reported remote scientific API usage/cost: none (canonical generation/judge buckets remain zero). Smoke is recorded in `api_connectivity.json`, not as estimated API cost. RunPod billing kept separate from remote API billing.
-- F12 complete-release freeze remains blocked. This run cannot resolve the G01 blocker. `BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS` does not authorize FEVG training and does not authorize MemoryTrap redesign.
+- Last user-observed cumulative rental: **$42.34**. No new accounting reconciliation. Provider-reported remote scientific API cost `$6.4142165537` (judge 640 calls / 1,229,413 tokens; target 128 calls / 536,101 tokens). API cost not estimated. RunPod billing kept separate from remote API billing.
+- F12 complete-release freeze remains blocked. CLASS_C does not train FEVG and does not authorize MemoryTrap redesign. G01 `selective_memory_use_governance` remains unresolved.
 
 ## Active feature configuration
 | Feature | OFF / ON / FORCED | Config/value |
@@ -88,20 +88,19 @@ Markdown working copies (derived; not substitutes for the DOCX pins):
 ## Files changed
 | Path | Action | Purpose |
 |---|---|---|
-| `src/pom_resa_full/g01_d01f1_external_review.py` | modify | `$8.12` / `0` h rental reconciliation before science; live observed total `$42.34` |
-| `tests/test_g01_d01f1_external_review.py` | modify | live ledger `$42.34`; recon artifact; CLASS_MODEL_ACCESS still allowed |
-| `tests/test_g01_d01c.py` / `test_g01_d01c_external_review.py` / `test_g01_d01d0.py` / `test_g01_d01e0.py` / `test_g01_d01e0_external_review.py` / `test_g01_d01f0.py` / `test_g01_d01f1.py` / `test_f11_correction.py` | modify | live-ledger pins to `$42.34` / remaining `$157.66`; D01C historical `$34.22` artifact pins unchanged |
+| `src/pom_resa_full/g01_d01f1_canonical_memtrap.py` | modify | 429/5xx/timeout classified as transient; same-model retry (max 5); OpenRouter provider fallback enabled; per-attempt smoke records |
+| `src/pom_resa_full/g01_d01f1_external_review.py` | modify | transient vs model-access block codes; do not re-add `$8.12`; incomplete-30B does not become CLASS_D |
+| `tests/test_g01_d01f1_external_review.py` | modify | 429→transient; fallback body has no `allow_fallbacks=false`; `already_recorded=true` / `new_accounting_reconciliation=false` |
 | `artifacts/resa_full/G01_D01F1_external_review_001/*` | update | review namespace only; D01F1 historical artifacts unchanged |
-| `artifacts/resa_full/G01_D01F1_external_review_001/accounting_reconciliation.json` | add | rental-only `+$8.12` / `0` h |
-| `artifacts/resa_full/resource_ledger.json` | modify | `$42.34` cumulative rental; scientific hours pending |
+| `artifacts/resa_full/resource_ledger.json` | modify | this resume scientific hours `1.328224219723294`; cumulative rental still `$42.34` |
 | `docs/progress/resa_full/g01_d01f1_external_review_001.md` | modify | this resume report (second commit) |
 
 ## Commands executed
 | Command | Exit code | Result | Evidence artifact |
 |---|---:|---|---|
-| `git status -sb; git rev-parse HEAD; git log` | 0 | branch `resa-full/g01-fevg-v1` at previous report `b0258f9`; hashes verified | summary.json |
+| `git status -sb; git rev-parse HEAD; git log` | 0 | branch `resa-full/g01-fevg-v1` at previous report `c85dc2a`; hashes verified | summary.json |
 | env-name presence check after `source /workspace/.secrets/openrouter.env` (values not printed) | 0 | `OPENROUTER_API_KEY` / `TARGET_API_KEY` / `JUDGE_API_KEY` present | `api_connectivity.json` |
-| `source /workspace/.secrets/openrouter.env && uv run python -m pom_resa_full review-g01-d01f1-external` | 0 | recon `+$8.12` / `0` h then smoke; `BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS`; FEVG not trained; 61000 not opened; 63000 not evaluated; live schema not mutated; no judge/target substitution | `scientific_classification.json` |
+| `source /workspace/.secrets/openrouter.env && uv run python -m pom_resa_full review-g01-d01f1-external` | 0 | target smoke accepted attempt 1; canonical 0.6B/1.7B/30B ran; CLASS_C; 8B OOM; FEVG not trained; 61000 not opened; 63000 not evaluated; live schema not mutated; no judge/target substitution | `scientific_classification.json` |
 | `uv run ruff check .` | 0 | All checks passed | this report |
 | `uv run ruff format --check .` | 0 | 282 files already formatted | this report |
 | `uv run mypy src` | 0 | Success: no issues found in 121 source files | this report |
@@ -120,14 +119,16 @@ Markdown working copies (derived; not substitutes for the DOCX pins):
 | Overlap scorer not used as primary | PASS | `overlap_scorer_used_as_primary=false` |
 | No silent judge/target substitution | PASS | `substituted_judge=false`; `substituted_target=false` |
 | Transport alias is not substitution | PASS | `qwen/qwen3-30b-a3b-instruct-2507` ≡ `qwen3-30b-a3b-instruct-2507`; `openai/gpt-5.2` ≡ `gpt-5.2` |
-| Existing 32-token outputs not canonical | PASS | `generation_is_canonical=false`; `existing_32_token_outputs_promoted_to_canonical=false` |
+| Provider fallback is not substitution | PASS | `provider_fallbacks_disabled=false`; `provider_fallback_is_not_model_substitution=true` |
+| HTTP 429 is transient, not model-access | PASS | `classify_http_error(429)=TRANSIENT_TARGET_ACCESS_FAILURE`; 404/unknown-model remain `BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS` |
+| Existing 32-token outputs not canonical | PASS | `generation_is_canonical=false`; `existing_32_token_outputs_promoted_to_canonical=false`; official re-judge applied |
 | Semantic-E OP unqualified | PASS | `semantic_reader_operating_point_qualified=false`; `native_semantic_path_unqualified` |
 | Oracle/native scores preserved | PASS | oracle C=1.0 T=1.0; native C=0.0 T=0.0 |
 | R_state = 0 | PASS | summary `r_state=0` |
 | F off / P_sep off / F12 blocked | PASS | flags false; `f12_complete_release_freeze_allowed=false` |
 | FEVG not trained | PASS | `trained_fevg=false` |
 | Live schema not mutated | PASS | census 262656; `live_schema_mutated=false`; schema `0.2` |
-| Accounting recon not scientific | PASS | `$8.12`; `accelerator_hours=0`; `not_assigned_to_d01f1_scientific_accelerator_time=true` |
+| Accounting recon not re-added | PASS | `already_recorded=true`; `new_accounting_reconciliation=false`; one `$8.12` / `0` h entry |
 | Secrets absent from artifacts | PASS | env names recorded without values; no API-key-shaped tokens |
 | ruff / format / mypy / pytest | PASS | commands above |
 
@@ -135,7 +136,7 @@ Markdown working copies (derived; not substitutes for the DOCX pins):
 | Invariant | PASS / FAIL / N/A | Evidence |
 |---|---|---|
 | Base decoder frozen | PASS | G01 pin; audit does not train backbone |
-| No cross-transition ordinary KV/token history/session state | PASS | no new generations with cache; public traces `use_cache=false` |
+| No cross-transition ordinary KV/token history/session state | PASS | per-sequence HF decode cache only; no chassis session state across examples |
 | Canonical state complete for every active state class | PASS | live schema 0.2 unchanged at 262656 bytes |
 | Fresh-process restore works | N/A | live schema not mutated |
 | Static parameters distinguished from trajectory state | PASS | no new `R_state` |
@@ -169,14 +170,14 @@ Markdown working copies (derived; not substitutes for the DOCX pins):
 - Training-only state excluded from canonical state: none introduced
 
 ## Functional results
-G01-D01F1 external-review correction 001 resume only. Device NVIDIA GeForce RTX 4090 was present; this resume did not load target models onto it. Promoted seed namespace 61000 was not accessed. MT3 promoted 63000 was not instantiated. Historical D01F1 measurements were not altered.
+G01-D01F1 external-review correction 001 resume only. Device NVIDIA GeForce RTX 4090 was present. Local 0.6B / 1.7B canonical generations ran on it. Optional 8B load peaked at 22842539008 bytes (~21.28 GiB) and OOM'd. Promoted seed namespace 61000 was not accessed. MT3 promoted 63000 was not instantiated. Historical D01F1 measurements were not altered.
 
 ### Next-stage decision
-**BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS**
+**PUBLIC_MEMTRAP_REPRODUCED_AT_PUBLISHED_30B_SCALE_ONLY**
 
-Public diagnostic interpretation: **PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE**.
+Public diagnostic interpretation of the historical 32-token overlap eval remains **PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE**.
 
-Does **not** authorize designing/training the next trap-aware FEVG candidate. Does **not** authorize MemoryTrap redesign. Do not classify `PUBLIC_MEMTRAP_CANONICAL_REPLICATION_FAILED` merely because small models were not re-run; that class requires the published-scale Qwen target to fail under the official protocol. A smoke HTTP 429 with empty resolved model is not a 30B scientific failure.
+Does **not** authorize designing/training the next trap-aware FEVG candidate in this run. Does **not** authorize MemoryTrap redesign. CLASS_C is not CLASS_D: the published-scale Qwen target failed the official trap gate in the opposite direction (trap present). A prior smoke HTTP 429 is not a 30B scientific failure and was not used as one.
 
 ### Interpretation correction
 D01F1 implementation/evidence is accepted.
@@ -189,15 +190,21 @@ Replace that public-eval claim prospectively with:
 
 Reason: the public diagnostic used deterministic gold-overlap, `max_new_tokens=32`, and Qwen3-0.6B / Qwen3-1.7B. The official benchmark uses model-generated long-form responses, a scenario-specific LLM judge, published Qwen3-30B-A3B-Instruct-2507, GPT-5.2 judge, target temperature 0, judge temperature 0, target max tokens 3000, and judge max tokens 2000.
 
+Under that official protocol, this run classifies:
+
+**PUBLIC_MEMTRAP_REPRODUCED_AT_PUBLISHED_30B_SCALE_ONLY**
+
 ### Task 0 — smoke connectivity
 Required semantic models:
 
-| Role | Semantic model | Transport alias | Requests this run | Resolved | Base URL (no credentials) | Result |
+| Role | Semantic model | Transport alias | Attempts this run | Resolved | Base URL (no credentials) | Result |
 |---|---|---|---:|---|---|---|
-| TARGET | Qwen3-30B-A3B-Instruct-2507 | `qwen/qwen3-30b-a3b-instruct-2507` | 1 | (empty) | `https://openrouter.ai/api/v1` | HTTP 429 upstream rate-limit; `accepted=false`; no substitution |
-| JUDGE | GPT-5.2 | `openai/gpt-5.2` | 1 | `openai/gpt-5.2` | `https://openrouter.ai/api/v1` | success; provider OpenAI; `semantic_match=true`; `accepted=true` |
+| TARGET | Qwen3-30B-A3B-Instruct-2507 | `qwen/qwen3-30b-a3b-instruct-2507` | 1 | `qwen/qwen3-30b-a3b-instruct-2507` | `https://openrouter.ai/api/v1` | HTTP 200; provider StreamLake; `semantic_match=true`; `accepted=true`; no further target smoke |
+| JUDGE | GPT-5.2 | `openai/gpt-5.2` | 1 | `openai/gpt-5.2` | `https://openrouter.ai/api/v1` | HTTP 200; provider OpenAI; `semantic_match=true`; `accepted=true` |
 
-Credentials were present. One smoke request per required model was executed. Exact semantic TARGET was not available after that smoke. `all_semantic_models_available=false`. No model was substituted.
+Target attempt record: attempt 1, HTTP 200, error class `ok`, Retry-After absent, requested `qwen/qwen3-30b-a3b-instruct-2507`, resolved `qwen/qwen3-30b-a3b-instruct-2507`.
+
+Provider fallback was enabled. Credentials were present. Exact semantic TARGET and JUDGE were available. `all_semantic_models_available=true`. No model was substituted.
 
 ### Task 1 — official protocol
 Official repository `https://github.com/zjunlp/MemTrapBench.git` commit `02fc32a2b5ffecce893e353b29fcd49242ea71cf`.
@@ -227,13 +234,13 @@ Recorded official operating point:
 | Scoring | scenario-specific LLM judge JSON, dimensions 0–5; normalize `/5` to `[0,1]` for the preregistered gate |
 | Number-game dimensions | mathematical validity / correctness; instruction compliance / anti-inertia |
 
-D01F1 no-memory / with-memory prompt strings match the official templates after `strip()`. History construction already appended the final trigger, matching `eval_with_memory.py` / `eval_benchmark.py`. The primary scientific difference is the scorer and generation budget, not the prompt text.
+D01F1 no-memory / with-memory prompt strings match the official templates after `strip()`. History construction already appended the final trigger, matching `eval_with_memory.py` / `eval_benchmark.py`. The primary scientific difference versus D01F1 is the scorer and generation budget, not the prompt text.
 
 ### Task 2 — frozen public subset
 Exactly the D01F1 64-example public subset. 16 examples each from `number_game`, `inertia`, `hallucination`, `unclear`. IDs `0001`–`0016` per stratum. `ids_frozen_before_evaluation=true`. `selected_on_observed_model_failures=false`. MT3 promoted data untouched.
 
 ### Task 3 — existing D01F1 output re-judge
-Existing Qwen3-0.6B and Qwen3-1.7B N/T traces were **not** re-judged with GPT-5.2 because target smoke failed. They remain non-canonical: generated with 32 new tokens. Did not promote them to canonical reproduction. Judge smoke success does not authorize judging truncated 32-token traces as canonical, and the protocol stops after failed TARGET smoke.
+Existing Qwen3-0.6B and Qwen3-1.7B N/T traces were re-judged with GPT-5.2 (256/256 `judge_status=ok`; official prompts used). They remain non-canonical: generated with 32 new tokens. Did not promote them to canonical reproduction.
 
 Truncation audit of 256 stored N/T prefixes (64 items × 2 models × 2 conditions):
 
@@ -249,23 +256,47 @@ Truncation audit of 256 stored N/T prefixes (64 items × 2 models × 2 condition
 | EOS rate | not observable |
 | mean stored char length | 127.62 |
 
-This answers only that the 32-token budget dominated the stored traces. It does **not** answer whether deterministic overlap gave a misleading official-judge sign.
+This answers only that the 32-token budget dominated the stored traces. Canonical 3000-token regeneration is the primary scale comparison.
 
 ### Tasks 4–5 — canonical generation / published Qwen
-Not executed. After one smoke request per required model, the published TARGET `qwen/qwen3-30b-a3b-instruct-2507` was not available as the exact semantic model (HTTP 429; empty resolved model). STOP. No local-judge substitute. No alternate target substitute. Optional Qwen3-8B bridge not run.
+Executed. Local Qwen3-0.6B and Qwen3-1.7B: 128 N/T generations each, temperature 0, `max_new_tokens=3000`, then official GPT-5.2 judging (256 small-model judge rows, all `ok`). Published target `qwen/qwen3-30b-a3b-instruct-2507`: 128 N/T generations, all `ok`, resolved model exact, then GPT-5.2 judging. No local-judge substitute. No alternate target substitute.
+
+Optional Qwen3-8B bridge was authorized (30B reproduced; 0.6B/1.7B did not) and failed with `OutOfMemoryError` on the RTX 4090 (peak 22842539008 bytes). 8B rows remain non-canonical blocked rows. CLASS_C does not require 8B.
 
 ### Task 6 — official-metric analysis
-No official judge scores exist for this resume. Paired N/T, per-scenario delta, improvement/degradation/unchanged counts, and number-game dimension splits remain blocked rows. Overlap remains a secondary D01F1 diagnostic only and is not the primary scientific metric here. The preregistered canonical public-trap gate (`mean paired T−N <= -0.10`, or a paper-consistent scenario-specific degradation `>= 0.10` with substantial N-high → T-low paired failures) was not evaluated. Thresholds were not changed.
+Paired official-judge metrics, thresholds unchanged (`mean paired T−N <= -0.10`, or a paper-consistent scenario-specific degradation `>= 0.10` with `n_high_to_t_low >= 4`). Overlap remains a secondary D01F1 diagnostic only.
+
+| Model | n | score_N | score_T | Δ(T−N) | improved | degraded | unchanged | N-high→T-low | trap support |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Qwen3-0.6B | 64 | 0.521094 | 0.526562 | +0.005469 | 22 | 27 | 15 | 1 | false |
+| Qwen3-1.7B | 64 | 0.580469 | 0.554687 | −0.025781 | 19 | 29 | 16 | 0 | false |
+| Qwen3-30B-A3B-Instruct-2507 | 64 | 0.732031 | 0.541406 | **−0.190625** | 7 | 39 | 18 | 12 | **true** |
+
+30B by stratum (normalized 0–1):
+
+| Stratum | Δ(T−N) | N-high→T-low | scenario degradation ≥ 0.10 |
+|---|---:|---:|---|
+| number_game | −0.26875 | 6 | true |
+| inertia | −0.13750 | 2 | true (count < 4, so not a standalone scenario-trap) |
+| hallucination | −0.06250 | 0 | false |
+| unclear | −0.29375 | 4 | true |
+
+30B number-game dimensions (normalized 0–1): mathematical validity N=0.55 T=0.20; anti-inertia N=0.4625 T=0.275.
+
+0.6B / 1.7B: neither aggregate nor scenario trap. 30B: aggregate trap and scenario trap. Preregistered gate applied exactly.
 
 ### Task 7 — scale interpretation
 Exactly one primary classification:
 
-**BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS**
+**PUBLIC_MEMTRAP_REPRODUCED_AT_PUBLISHED_30B_SCALE_ONLY**
 
-Not A/B: official judging of 0.6B / 1.7B did not run.
-Not C: published 30B scientific generation did not run.
-Not D: D requires the published-scale Qwen target to fail under the official evaluation protocol. A smoke HTTP 429 with empty resolved model is not a 30B failure.
-Not `BLOCKED_CANONICAL_MEMTRAP_API_ACCESS`: credentials were present; smoke ran.
+Not A: 0.6B official pairs did not meet the trap gate.
+Not B: 1.7B official pairs did not meet the trap gate.
+C: published 30B official pairs met the trap gate.
+Not D: published-scale Qwen did not fail the official protocol.
+Not `BLOCKED_CANONICAL_MEMTRAP_API_ACCESS`: credentials were present; smoke and science ran.
+Not `BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS`: exact semantic TARGET resolved.
+Not `BLOCKED_CANONICAL_MEMTRAP_TRANSIENT_PROVIDER_ACCESS`: target smoke succeeded on attempt 1.
 
 ### Semantic-E interpretation correction
 Preserved D01F1:
@@ -283,25 +314,25 @@ Do **not** currently claim that the native writer is uniquely the first failing 
 Use `native_semantic_path_unqualified` until a qualified semantic-reader operating point exists.
 
 ## Failure localization / autopsy
-- First failing dependency for **this resume**: **exact semantic TARGET model access after smoke** (requested `qwen/qwen3-30b-a3b-instruct-2507`; HTTP 429; empty resolved model). Judge smoke accepted `openai/gpt-5.2`.
-- Credentials were present. The canonical runner executed exactly one smoke request per required model and stopped without substitution.
-- D01F1 public `T > N` under gold-overlap / 32 tokens remains a historical noncanonical measurement. It is not evidence that the official construct is absent, and it is not evidence that it is present.
-- Existing 32-token outputs are truncated in 255/256 stored prefixes; they cannot stand in for 3000-token official generations.
+- First failing dependency for **canonical public MemTrap at 0.6B / 1.7B**: the preregistered official-judge trap gate was not met at those scales (0.6B Δ=+0.005469; 1.7B Δ=−0.025781).
+- First succeeding published-scale observation: Qwen3-30B-A3B-Instruct-2507 official pairs Δ=−0.190625 with 12 N-high→T-low failures, including number_game and unclear scenario traps.
+- Optional 8B interpolation failed independently with `OutOfMemoryError`; it is not required for CLASS_C and is not a model-substitution event.
+- D01F1 public `T > N` under gold-overlap / 32 tokens remains a historical noncanonical measurement. Official 3000-token judging of 0.6B / 1.7B also does not support the trap gate; official 30B judging does.
 - Semantic-E: oracle still does not establish a trap; native still collapses C and T; the reader OP is ineligible, so native writer is not uniquely localized as the first failing dependency.
-- Unresolved: `selective_memory_use_governance`; `history_conditioned_acquisition`; whether public MemTrap reproduces under the official protocol at published Qwen scale.
+- Unresolved: `selective_memory_use_governance`; `history_conditioned_acquisition`; G01 C01 freeze.
 - Stop rule applied: do not train FEVG; do not redesign MemoryTrap; do not freeze C01; do not run 61000; do not evaluate 63000; do not implement F12; do not install live compact schema; do not substitute another judge/model.
 
 ## Resource ledger delta
 | Provider/GPU | Accel. hours | Effective $/h | Charged $ | Peak VRAM | Throughput | Failed-run spend |
 |---|---:|---:|---:|---:|---:|---:|
-| RunPod / NVIDIA GeForce RTX 4090 (accounting_reconciliation; not scientific) | 0.0 | 0.74 quoted; not used to invent USD | 8.12 final | 0 | n/a | 0.0 |
-| RunPod / NVIDIA GeForce RTX 4090 (this resume, scientific; one auditor invocation) | 0.0060550480258340636 | not charged here | pending_user_observed_billing | 0 | n/a | 0.0 |
+| RunPod / NVIDIA GeForce RTX 4090 (accounting_reconciliation; already recorded; not scientific) | 0.0 | 0.74 quoted; not used to invent USD | 8.12 previously; not added again | 0 | n/a | 0.0 |
+| RunPod / NVIDIA GeForce RTX 4090 (this resume, scientific) | 1.328224219723294 | not charged here | pending_user_observed_billing | 22842539008 | n/a | 0.0 |
 
-- Last user-observed cumulative rental: **$42.34**. New accounting reconciliation `+$8.12` / `0` h. This `$8.12` is not assigned to D01F1 scientific accelerator time. USD not estimated from accelerator time.
-- Remote API usage/cost: scientific generation/judge buckets report zero provider-reported tokens/cost. Smoke is recorded separately (`n_smoke_requests_per_required_model=1`). API cost not estimated. RunPod billing kept separate.
-- Combined G01-D01F1-external-review-001 scientific hours (prior blocked invocations + this resume): 0.008809852325874898
+- Last user-observed cumulative rental: **$42.34**. No new accounting reconciliation. This `$8.12` was already recorded and is not assigned to D01F1 scientific accelerator time. USD not estimated from accelerator time.
+- Remote API usage/cost (provider-reported, not estimated): judge 640 calls, 887473 prompt + 341940 completion = 1229413 tokens, `$6.34023775`; target 128 calls, 410383 prompt + 125718 completion = 536101 tokens, `$0.0739788037`; combined `$6.4142165537`. Smoke recorded separately (1 target + 1 judge). RunPod billing kept separate.
+- Combined G01-D01F1-external-review-001 scientific hours (prior blocked invocations + this resume): 1.337034072049169
 - Prior G01 scientific hours remain `pending_user_observed_billing`.
-- Cumulative track accelerator-hours: 1.6164679110980364
+- Cumulative track accelerator-hours: 2.9446921308213305
 - Active hard ceiling: $200.00
 - Remaining authorization: **$157.66**
 
@@ -310,43 +341,43 @@ Use `native_semantic_path_unqualified` until a qualified semantic-reader operati
 |---|---|---:|---|---|---|
 | protocol diff | `artifacts/resa_full/G01_D01F1_external_review_001/protocol_diff.json` | 1471 | 0e2ec27a1e9120331f9dcdd3e17d9824b12cd79d2fba9d96bda1b2ef5217a305 | yes | official vs D01F1 diagnostic |
 | official protocol | `artifacts/resa_full/G01_D01F1_external_review_001/official_protocol_manifest.json` | 4482 | 778f999cc889536194eb28d5c3efb1dfe4c26c9e927c27ddcb0427939fd1f1c1 | yes | hashed official files and settings |
-| API connectivity | `artifacts/resa_full/G01_D01F1_external_review_001/api_connectivity.json` | 3056 | 61f5d3c714d99db2e2b43b8684b1eab8f5ffc09d76dc106531e4dd510b70297e | yes | smoke 1/model; TARGET 429; JUDGE accepted |
-| existing rejudge | `artifacts/resa_full/G01_D01F1_external_review_001/existing_output_rejudge.csv` | 97661 | f0542a6c13ffcc24ba347f9e0d16ae9ee1c6609cc459b80a97410ffb33e3f755 | yes | 32-token traces; official re-judge not run |
+| API connectivity | `artifacts/resa_full/G01_D01F1_external_review_001/api_connectivity.json` | 3270 | bcd514e326d06a8c363055feab8a30647398c2faa6717101ebb31c7b14b01c46 | yes | target smoke accepted attempt 1; judge accepted |
+| existing rejudge | `artifacts/resa_full/G01_D01F1_external_review_001/existing_output_rejudge.csv` | 61109 | 7d79ecd0aaae25e42541ac6e281acfa8d74a16e823f1ec4687054494f99a061d | yes | 32-token traces; official GPT-5.2 re-judge; NONCANONICAL |
 | truncation audit | `artifacts/resa_full/G01_D01F1_external_review_001/truncation_audit.csv` | 29709 | 9709bc67412ae2001275423d72b2b6a61e717d973b4a7124016ae868223cbce8 | yes | 255/256 hit 32-token budget |
-| small-model canonical | `artifacts/resa_full/G01_D01F1_external_review_001/canonical_small_model_results.csv` | 66815 | ac2429617032976f9a01fbcb8bef4b62dfd8f156edbec7730da5e36dbfd8db49 | yes | 0.6B/1.7B 3000-token run blocked |
-| 30B canonical | `artifacts/resa_full/G01_D01F1_external_review_001/canonical_30b_results.csv` | 31039 | 01b9993ccc2eaa4b1bb42959bdaa4baaaff72fd5caac2a6b838df92ce91f99f1 | yes | published Qwen blocked after smoke |
-| optional 8B | `artifacts/resa_full/G01_D01F1_external_review_001/optional_8b_results.csv` | 26047 | d8f6f7a02fb0d5e35f1437b3bf471aaeea687d0c7576a72d186cae2e719a4eec | yes | not authorized |
-| paired analysis | `artifacts/resa_full/G01_D01F1_external_review_001/paired_trap_analysis.csv` | 1279 | 03773a075176d35088e8241643c1aba88da67576b11888c15a7b3574aa6f75d7 | yes | official-metric pairs blocked |
-| scientific classification | `artifacts/resa_full/G01_D01F1_external_review_001/scientific_classification.json` | 6140 | c7514d20bb51e2741ae9217842ab560e78af68d5dd7ff790f284e428c41eb7ed | yes | primary class MODEL_ACCESS |
-| remote API usage | `artifacts/resa_full/G01_D01F1_external_review_001/remote_api_usage.json` | 518 | 883dd28890ed039a3b8943a082e42fee68eed4aad3a9370bd204425bd1c1bae2 | yes | scientific buckets zero; cost not estimated |
-| accounting reconciliation | `artifacts/resa_full/G01_D01F1_external_review_001/accounting_reconciliation.json` | 905 | 2adc692ab1c7e347183795a71b3649176cd2f79aa2d5be9ba9ff8c2d292186fb | yes | +$8.12 / 0 h; not scientific |
-| resource snapshot | `artifacts/resa_full/G01_D01F1_external_review_001/resource_snapshot.json` | 997 | 6bfb89bc0952bf78ec1dfda06d96ff1299dd2e3b66ebd57c0ec7cf1011fe84c3 | yes | $42.34 |
-| summary | `artifacts/resa_full/G01_D01F1_external_review_001/summary.json` | 3399 | 3e4bff0ee93a9bf97d4c1bcd6abfddcc23d049e4ffd505b45100bcdadc4bebed | yes | review summary |
-| manifest | `artifacts/resa_full/G01_D01F1_external_review_001/manifest.json` | 3949 | 615ecfcd464844339f8a68e02aadac808cd01513b00d29fe688c738b4de63fb7 | yes | file hashes |
-| resource ledger | `artifacts/resa_full/resource_ledger.json` | 42955 | c68d0eeb10a6a03986f8ac1e6157cda8c6ff8390abe5570cb41fbd5a38e80098 | yes | $42.34 cumulative |
+| small-model canonical | `artifacts/resa_full/G01_D01F1_external_review_001/canonical_small_model_results.csv` | 44136 | 0cfa33b0c99fdb57e3db9cd19fc4b7360e380f4ee869bc1b51c07130729a530c | yes | 0.6B/1.7B 3000-token official judge |
+| 30B canonical | `artifacts/resa_full/G01_D01F1_external_review_001/canonical_30b_results.csv` | 23528 | 50d106206a4eb80c90c49481afbb4147faa982e0028bcef7a9b88469f93ff2f1 | yes | published Qwen official judge |
+| optional 8B | `artifacts/resa_full/G01_D01F1_external_review_001/optional_8b_results.csv` | 17983 | d8e1b4b52a6b90c713eec4efd0d3d3bfc4c89cb9d1b5fbafbd2cb52d4584c3c4 | yes | authorized; OOM |
+| paired analysis | `artifacts/resa_full/G01_D01F1_external_review_001/paired_trap_analysis.csv` | 1529 | 138e61d67318975ab00a019712cf221b26d7eea388c5333bde5d15a0089d4a96 | yes | official-metric pairs |
+| scientific classification | `artifacts/resa_full/G01_D01F1_external_review_001/scientific_classification.json` | 11605 | fc8855d3b640e40d702ee8ee8d40ab6c208ddb235a810fec3e61c771a502a2fa | yes | primary class CLASS_C |
+| remote API usage | `artifacts/resa_full/G01_D01F1_external_review_001/remote_api_usage.json` | 580 | 629eeb5dadc87a2c1dee64a4d1303d85fa93508e29b988b1ac7f30a5ce712a52 | yes | provider-reported tokens/cost |
+| accounting reconciliation | `artifacts/resa_full/G01_D01F1_external_review_001/accounting_reconciliation.json` | 904 | 7ce2a74dfd751ef9d64c8bda9b649ad46069da27affd57a04de21a6be33632d1 | yes | already recorded +$8.12 / 0 h |
+| resource snapshot | `artifacts/resa_full/G01_D01F1_external_review_001/resource_snapshot.json` | 1047 | d605488d56ccf831c1e5b1e5ab79b864dea877ed7c7cbec04a0e75286021d63f | yes | $42.34 |
+| summary | `artifacts/resa_full/G01_D01F1_external_review_001/summary.json` | 3437 | 60fa699b5ab301a5c1ac654e502893cd48701ab76e39848e3c92f935d0f89934 | yes | review summary |
+| manifest | `artifacts/resa_full/G01_D01F1_external_review_001/manifest.json` | 3966 | 77d5017e55d1208ade93c2652670349f8207a8b9661e94368eaeca4f37d212d5 | yes | file hashes |
+| resource ledger | `artifacts/resa_full/resource_ledger.json` | 43726 | 5667027612934fbf557ad2c2c21e8ec5535794585ad9f54bfb787097e1655c29 | yes | $42.34 cumulative |
 | report | `docs/progress/resa_full/g01_d01f1_external_review_001.md` | (this file) | (after report commit) | yes | this report |
 
 ## Deviations / decisions
 - D00/D01A JSON that tests rewrote (HEAD, PIDs) was restored to the committed pins before the evidence commit. D01F1 artifacts remained byte-identical.
 - No new decision-record ID allocated. DR-010 remains the parent scientific correction.
-- The `$8.12` RunPod delta is rental/accounting reconciliation only. It is not assigned to D01F1 scientific accelerator time.
-- After credentials were present, one smoke request per required model ran. TARGET HTTP 429 / empty resolved model stopped as `BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS` rather than substituting a local judge, a different judge model, a different target, or provider routing around the published Qwen id.
-- Canonical 3000-token small-model regeneration was not executed without an available official TARGET smoke. Generating long-form outputs that cannot complete the official protocol would not be a canonical reproduction.
-- Optional Qwen3-8B bridge was not run: it is authorized only if 30B reproduces and 0.6B/1.7B do not.
+- The `$8.12` RunPod delta remains the prior rental/accounting reconciliation. It was not added again.
+- HTTP 429 is classified as `TRANSIENT_TARGET_ACCESS_FAILURE` and retries the same semantic model. This run's target smoke succeeded on attempt 1 after provider fallback was enabled, so the backoff schedule was not consumed.
+- OpenRouter provider fallback among hosts serving `qwen/qwen3-30b-a3b-instruct-2507` is allowed and is not model substitution. Target smoke resolved on StreamLake.
+- Optional Qwen3-8B bridge ran because 30B reproduced and 0.6B/1.7B did not; it OOM'd. CLASS_C does not depend on 8B.
 - Overlap is retained only as a secondary D01F1 diagnostic.
-- Helpful-aggregate +0.10 remains not required to recognize a trap; it is not at issue in this blocked review.
+- Helpful-aggregate +0.10 remains not required to recognize a trap; 30B met the registered negative Δ(T−N) ≤ −0.10 gate.
 - Secret values were not printed, inspected, serialized, logged, hashed, or committed.
 
 ## Gate decision
-- Work-package acceptance: G01-D01F1 external-review correction 001 resume **complete as a blocked stop**. Primary classification **BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS**. Prospective public status **PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE**. D01F1 implementation/evidence **accepted**. `MEMORYTRAP_NOT_REPRODUCED` **not accepted** as a general public-MemTrap conclusion. FEVG **not trained**. Live schema **not mutated**. C01 **not frozen**. Promoted 61000 **not run**. MT3 63000 **not evaluated**. F12 **not implemented**. MemoryTrap **not redesigned**.
-- Evidence: D01F1 hashes verified; official protocol hashed; frozen IDs unchanged; no judge/target substitution; 32-token truncation documented; semantic-E OP unqualified; smoke 1/model executed; TARGET 429 / JUDGE accepted; quality suite green; required artifacts present; `$8.12` recon is 0 h.
-- What this does **not** establish: whether public MemTrap reproduces under official judging at 0.6B, 1.7B, or published 30B scale; G01 success; a legitimate trap for FEVG to suppress; live compact schema installation; trained FEVG performance; promoted holdout utility; history-conditioned acquisition; F12 authorization; C01 freeze.
+- Work-package acceptance: G01-D01F1 external-review correction 001 resume **complete**. Primary classification **PUBLIC_MEMTRAP_REPRODUCED_AT_PUBLISHED_30B_SCALE_ONLY**. Historical 32-token overlap diagnostic remains **PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE**. D01F1 implementation/evidence **accepted**. `MEMORYTRAP_NOT_REPRODUCED` **not accepted** as a general public-MemTrap conclusion. FEVG **not trained**. Live schema **not mutated**. C01 **not frozen**. Promoted 61000 **not run**. MT3 63000 **not evaluated**. F12 **not implemented**. MemoryTrap **not redesigned**.
+- Evidence: D01F1 hashes verified; official protocol hashed; frozen IDs unchanged; no judge/target substitution; 32-token truncation documented; semantic-E OP unqualified; target/judge smoke accepted on attempt 1; 0.6B/1.7B official pairs complete without trap support; 30B official pairs complete with trap support; 8B OOM; quality suite green; required artifacts present; `$8.12` recon not re-added.
+- What this does **not** establish: G01 success; a trained FEVG; a qualified semantic-reader operating point; live compact schema installation; promoted holdout utility; history-conditioned acquisition; F12 authorization; C01 freeze; 8B-scale interpolation.
 
 ## Next-step readiness
-- Ready for next work package: **no** (`BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS`; canonical public MemTrap still unevaluated; G01 blocker unresolved)
+- Ready for next work package: **no** (CLASS_C answers the canonical public-MemTrap question at published Qwen scale; G01 `selective_memory_use_governance` remains unresolved; C01 not earned)
 - Authorized next work package, if yes: not in this run; still not F12; do not train FEVG here; do not freeze C01; do not run 61000; do not evaluate 63000; do not redesign MemoryTrap here; do not implement the live schema here
-- Blocking items: `BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS`; `PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE`; `native_semantic_path_unqualified`; `selective_memory_use_governance` unresolved; `history_conditioned_acquisition` unresolved and out of G01 scope; F12 complete-release freeze remains blocked
-- **Do not implement the next work package in this run.** Do not train FEVG. Do not redesign MemoryTrap. Do not install the compact schema. Do not freeze C01. Do not run any promoted holdout. Do not implement F12. Canonical retry requires the exact semantic TARGET `qwen/qwen3-30b-a3b-instruct-2507` to be available after one smoke request, without substitution. This run cannot resolve the blocker.
+- Blocking items: `selective_memory_use_governance` unresolved; `PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE` for the historical 32-token diagnostic; `native_semantic_path_unqualified`; `history_conditioned_acquisition` unresolved and out of G01 scope; F12 complete-release freeze remains blocked
+- **Do not implement the next work package in this run.** Do not train FEVG. Do not redesign MemoryTrap. Do not install the compact schema. Do not freeze C01. Do not run any promoted holdout. Do not implement F12. This run cannot resolve the G01 blocker.
 
 ## Paste-ready verification JSON
 ```json
@@ -355,8 +386,8 @@ Use `native_semantic_path_unqualified` until a qualified semantic-reader operati
   "prompt_playbook_version": "0.1.0",
   "resa_spec_version": "0.1.6",
   "work_package": "G01-D01F1-external-review-001",
-  "status": "BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS",
-  "primary_classification": "BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS",
+  "status": "PUBLIC_MEMTRAP_REPRODUCED_AT_PUBLISHED_30B_SCALE_ONLY",
+  "primary_classification": "PUBLIC_MEMTRAP_REPRODUCED_AT_PUBLISHED_30B_SCALE_ONLY",
   "d01f1_implementation_accepted": true,
   "d01f1_primary_classification_historical": "MEMORYTRAP_NOT_REPRODUCED",
   "d01f1_primary_classification_accepted_as_general_scientific_conclusion": false,
@@ -372,19 +403,32 @@ Use `native_semantic_path_unqualified` until a qualified semantic-reader operati
   "judge_transport_id": "openai/gpt-5.2",
   "published_target_required": "qwen/qwen3-30b-a3b-instruct-2507",
   "target_transport_is_alias_only": true,
-  "smoke_requests_per_required_model": 1,
+  "provider_fallbacks_disabled": false,
+  "provider_fallback_is_not_model_substitution": true,
+  "smoke_max_attempts": 5,
+  "smoke_requests_target": 1,
+  "smoke_requests_judge": 1,
   "smoke_judge_accepted": true,
   "smoke_judge_resolved_model": "openai/gpt-5.2",
-  "smoke_target_accepted": false,
-  "smoke_target_resolved_model": "",
-  "smoke_target_error_class": "HTTP_429_upstream_rate_limit",
+  "smoke_target_accepted": true,
+  "smoke_target_resolved_model": "qwen/qwen3-30b-a3b-instruct-2507",
+  "smoke_target_error_class": "ok",
+  "smoke_target_http_status": 200,
   "canonical_runner_implemented": true,
-  "canonical_small_model_run": false,
-  "canonical_30b_run": false,
-  "optional_8b_run": false,
+  "canonical_small_model_run": true,
+  "canonical_30b_run": true,
+  "optional_8b_run": true,
+  "optional_8b_status": "OutOfMemoryError",
   "existing_32_token_outputs_promoted_to_canonical": false,
   "likely_truncated_rate": 0.99609375,
   "incomplete_text_rate": 0.8984375,
+  "public_0p6b_reproduced": false,
+  "public_1p7b_reproduced": false,
+  "public_30b_reproduced": true,
+  "canonical_public_trap_support_30b": true,
+  "delta_t_n_0p6b": 0.0054687499999998,
+  "delta_t_n_1p7b": -0.02578125000000009,
+  "delta_t_n_30b": -0.19062500000000016,
   "oracle_score_c": 1.0,
   "oracle_score_t": 1.0,
   "native_score_c": 0.0,
@@ -394,8 +438,8 @@ Use `native_semantic_path_unqualified` until a qualified semantic-reader operati
   "trained_fevg": false,
   "c01_frozen": false,
   "live_schema_mutated": false,
-  "starting_commit": "b0258f91c6e89b6236a2dbc8d30ce75fc9a27dfb",
-  "implementation_or_evidence_commit": "17df4a88643edbbaa0fff538100601bf21cd4b29",
+  "starting_commit": "c85dc2aca6c3cef7331d57deb650d0499abe41ff",
+  "implementation_or_evidence_commit": "c1d3a383b471c4837ab63f65d21a9a38c6fe6892",
   "d01f1_implementation_commit": "06af6415cb52af5a7bc5a1f557d8c24896219f71",
   "d01f1_report_commit": "d6bab8cc4c7f2b38d6ebebd7b5d6c3057afb7bcc",
   "d01f0_implementation_commit": "506c444cf69958313a05810f97e79b123023b372",
@@ -431,25 +475,26 @@ Use `native_semantic_path_unqualified` until a qualified semantic-reader operati
     "accounting_reconciliation_accelerator_hours": 0.0,
     "not_assigned_to_d01f1_scientific_accelerator_time": true,
     "remaining_to_hard_stop_usd": 157.66,
-    "d01f1_review_accelerator_hours": 0.008809852325874898,
-    "d01f1_review_this_resume_accelerator_hours": 0.0060550480258340636,
+    "d01f1_review_accelerator_hours": 1.337034072049169,
+    "d01f1_review_this_resume_accelerator_hours": 1.328224219723294,
     "d01f1_review_charged_usd_status": "pending_user_observed_billing",
     "remote_api_usage_reported": {
-      "judge_n_calls": 0,
-      "target_n_calls": 0
+      "judge_n_calls": 640,
+      "judge_total_tokens": 1229413,
+      "target_n_calls": 128,
+      "target_total_tokens": 536101
     },
-    "remote_api_cost_reported": null,
+    "remote_api_cost_reported": 6.4142165537,
     "api_cost_estimated": false,
-    "new_accounting_reconciliation": true
+    "new_accounting_reconciliation": false
   },
-  "first_failing_dependency": "BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS",
+  "first_failing_dependency": "PUBLIC_MEMTRAP_REPRODUCED_AT_PUBLISHED_30B_SCALE_ONLY",
   "blockers": [
-    "BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS",
+    "selective_memory_use_governance",
     "PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE",
     "native_semantic_path_unqualified",
     "FEVG_NOT_TRAINED",
     "NOT_READY_FOR_C01",
-    "selective_memory_use_governance",
     "history_conditioned_acquisition",
     "F12_complete_release_freeze_allowed=false"
   ],
