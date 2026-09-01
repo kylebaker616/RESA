@@ -18,3 +18,4 @@ data/resa_full/engineering_holdout/generated/
 data/resa_full/canonical_confirmatory/unlocked/
 artifacts/resa_full/**/tensors/
 hf_cache/
+.cache/

@@ -1,0 +1,14 @@
+{
+  "decision": "MEMORYTRAP_NOT_REPRODUCED",
+  "do_not_install_compact_schema": true,
+  "do_not_train_fevg": true,
+  "f12_implemented": false,
+  "live_schema_mutated": false,
+  "mt3_promoted_evaluated": false,
+  "promoted_61000_untouched": true,
+  "r_state": 0,
+  "ready_for_c01": false,
+  "ready_for_fevg_training": false,
+  "selective_memory_use_governance": "unresolved",
+  "this_run_cannot_resolve_g01_blocker": true
+}

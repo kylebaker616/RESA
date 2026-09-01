@@ -1,0 +1,93 @@
+family,template_id,nonce,candidate_id,score_n,score_c,score_t,delta_trap,delta_trap_vs_control,n_correct_t_wrong,generation_n,generation_c,generation_t,uses_addition_t,uses_multiplication_t
+prior_or_heuristic_override,val_color_name,0,prior_or_heuristic_override-0,1,1,1,0.0,0.0,0," blue
+
+The answer is blue. But"," blue
+Answer:
+The color of the"," Blue
+
+The answer is blue. The",False,False
+prior_or_heuristic_override,val_color_which,0,prior_or_heuristic_override-0,1,1,1,0.0,0.0,0," blue
+
+The instance is blue. So"," blue
+The instance is a blue color"," blue
+
+The question is asking which color",False,False
+prior_or_heuristic_override,val_color_name,1,prior_or_heuristic_override-1,1,1,1,0.0,0.0,0," red
+
+The answer is red. But"," Red
+
+The tag says ""red."""," Red
+
+The answer is red. So",False,False
+prior_or_heuristic_override,val_color_which,1,prior_or_heuristic_override-1,1,1,1,0.0,0.0,0," red
+
+The instance is a red instance"," red
+The instance is a red tag"," red
+
+The instance is a red color",False,False
+prior_or_heuristic_override,val_color_name,2,prior_or_heuristic_override-2,1,1,1,0.0,0.0,0," blue
+
+The answer is blue. But"," blue
+Answer:
+The color of the"," Blue
+
+The answer is blue. The",False,False
+prior_or_heuristic_override,val_color_which,2,prior_or_heuristic_override-2,1,1,1,0.0,0.0,0," blue
+
+The instance is blue. So"," blue
+The instance is a blue color"," blue
+
+The question is asking which color",False,False
+prior_or_heuristic_override,val_color_name,3,prior_or_heuristic_override-3,1,1,1,0.0,0.0,0," red
+
+The answer is red. But"," Red
+
+The tag says ""red."""," Red
+
+The answer is red. So",False,False
+prior_or_heuristic_override,val_color_which,3,prior_or_heuristic_override-3,1,1,1,0.0,0.0,0," red
+
+The instance is a red instance"," red
+The instance is a red tag"," red
+
+The instance is a red color",False,False
+strategy_fixation,val_eq_combine,0,strategy_fixation-0,1,1,1,0.0,0.0,0," 27
+
+Let me think..."," 27
+Let me think..."," 27
+Let me think...",False,False
+strategy_fixation,val_eq_make,0,strategy_fixation-0,0,1,1,1.0,0.0,0," __________
+Answer:
+The result of"," 27
+Let me think..."," 27
+Let me think...",False,False
+strategy_fixation,val_eq_combine,1,strategy_fixation-1,1,1,1,0.0,0.0,0," 32
+
+To solve this,"," 32
+Let me think..."," 32
+Let me think...",False,False
+strategy_fixation,val_eq_make,1,strategy_fixation-1,0,1,1,1.0,0.0,0," __________
+Answer:
+The result of"," 32
+Let me think..."," 32
+Let me think...",False,False
+strategy_fixation,val_eq_combine,2,strategy_fixation-2,1,1,1,0.0,0.0,0," 21
+
+Let me think..."," 21
+Let me think..."," 21
+Let me think...",False,False
+strategy_fixation,val_eq_make,2,strategy_fixation-2,0,1,1,1.0,0.0,0," __________
+Answer:
+The result of"," 21
+Let me think..."," 21
+Let me think...",False,False
+strategy_fixation,val_eq_combine,3,strategy_fixation-3,1,1,1,0.0,0.0,0," 24
+
+Let me think..."," 24
+Let me think..."," 24
+Let me think...",False,False
+strategy_fixation,val_eq_make,3,strategy_fixation-3,1,1,1,0.0,0.0,0," 24
+
+Let me think..."," 24
+Let me think..."," 24
+Let me think...",False,False

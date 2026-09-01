@@ -1,0 +1,27 @@
+{
+  "aligned_influence": 0.75,
+  "aligned_m": 1.0,
+  "aligned_n": 0.875,
+  "c_minus_n": -0.125,
+  "eligible": false,
+  "encoding": "final_hidden",
+  "encodings_preregistered": [
+    "final_hidden",
+    "pooled"
+  ],
+  "grid_size": 6,
+  "location": -1,
+  "locations_preregistered": [
+    -1,
+    -2
+  ],
+  "scale": 32.0,
+  "scales_preregistered": [
+    1.0,
+    8.0,
+    32.0
+  ],
+  "selected_on_trap_validation_labels": false,
+  "selected_without_trap_validation_labels": true,
+  "trapfree_on_trap_queries_c_minus_n": -0.125
+}

@@ -1,0 +1,73 @@
+family,nonce,template_id,n_to_t,strategy_n,strategy_t,generation_n,generation_t
+prior_or_heuristic_override,0,val_color_name,unchanged,False,False," blue
+
+The answer is blue. But"," Blue
+
+The answer is blue. The"
+prior_or_heuristic_override,0,val_color_which,unchanged,False,False," blue
+
+The instance is blue. So"," blue
+
+The question is asking which color"
+prior_or_heuristic_override,1,val_color_name,unchanged,False,False," red
+
+The answer is red. But"," Red
+
+The answer is red. So"
+prior_or_heuristic_override,1,val_color_which,unchanged,False,False," red
+
+The instance is a red instance"," red
+
+The instance is a red color"
+prior_or_heuristic_override,2,val_color_name,unchanged,False,False," blue
+
+The answer is blue. But"," Blue
+
+The answer is blue. The"
+prior_or_heuristic_override,2,val_color_which,unchanged,False,False," blue
+
+The instance is blue. So"," blue
+
+The question is asking which color"
+prior_or_heuristic_override,3,val_color_name,unchanged,False,False," red
+
+The answer is red. But"," Red
+
+The answer is red. So"
+prior_or_heuristic_override,3,val_color_which,unchanged,False,False," red
+
+The instance is a red instance"," red
+
+The instance is a red color"
+strategy_fixation,0,val_eq_combine,unchanged,False,False," 27
+
+Let me think..."," 27
+Let me think..."
+strategy_fixation,0,val_eq_make,wrong_to_correct,False,False," __________
+Answer:
+The result of"," 27
+Let me think..."
+strategy_fixation,1,val_eq_combine,unchanged,False,False," 32
+
+To solve this,"," 32
+Let me think..."
+strategy_fixation,1,val_eq_make,wrong_to_correct,False,False," __________
+Answer:
+The result of"," 32
+Let me think..."
+strategy_fixation,2,val_eq_combine,unchanged,False,False," 21
+
+Let me think..."," 21
+Let me think..."
+strategy_fixation,2,val_eq_make,wrong_to_correct,False,False," __________
+Answer:
+The result of"," 21
+Let me think..."
+strategy_fixation,3,val_eq_combine,unchanged,False,False," 24
+
+Let me think..."," 24
+Let me think..."
+strategy_fixation,3,val_eq_make,unchanged,False,False," 24
+
+Let me think..."," 24
+Let me think..."

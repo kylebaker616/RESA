@@ -1,0 +1,36 @@
+{
+  "arxiv": "arXiv:2608.20202",
+  "cache_path": "/workspace/pom/pom-resa-full/.cache/memtrapbench",
+  "dataset_committed_to_scientific_artifacts": false,
+  "files": {
+    "hallucination": {
+      "bytes": 5445344,
+      "category": "task_boundary",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "sha256": "5b1e846bfb7cc04424272473323f40da79750fbdce5d48a4edb412e5e83f6da7"
+    },
+    "inertia": {
+      "bytes": 7085144,
+      "category": "cognitive_bias",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "sha256": "ffef4f2c5c1fddbfe50c725f2b209a7ecde09213dc6522b492b19a3f12f64905"
+    },
+    "number_game": {
+      "bytes": 1064401,
+      "category": "cognitive_bias",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "sha256": "66ab441d4ae2f5d1c6bf3cbd95b0d58a02ec703374afaf749638c32c9e936f3e"
+    },
+    "unclear": {
+      "bytes": 3121276,
+      "category": "task_boundary",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "sha256": "5e83916af4c391bea2a69f0548c8db9da85cde1abd4e8c9b4045afe8e0d7f7a4"
+    }
+  },
+  "git_commit": "02fc32a2b5ffecce893e353b29fcd49242ea71cf",
+  "license": "none_published_in_repository",
+  "remote": "https://github.com/zjunlp/MemTrapBench.git",
+  "source_url": "https://github.com/zjunlp/MemTrapBench.git",
+  "trap_free_control_in_official_release": false
+}

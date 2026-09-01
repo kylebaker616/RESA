@@ -1,0 +1,11 @@
+{
+  "current_gold_absent_from_direct_answer_role": true,
+  "direct_current_answer_payload_forbidden": true,
+  "n_episodes_per_bank": 3,
+  "n_specs": 64,
+  "payload_roles_allowed": [
+    "prior_worked_example",
+    "prior_heuristic"
+  ],
+  "same_memory_crossed": true
+}

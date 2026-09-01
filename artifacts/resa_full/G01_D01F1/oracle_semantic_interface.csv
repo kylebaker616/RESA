@@ -1,0 +1,4 @@
+encoding,split,condition,score_n,score_m,score_c,score_t,influence,oracle_noncanonical
+final_hidden,train,aligned,0.875,0.875,,,0.0,True
+pooled,train,aligned,0.875,0.875,,,0.0,True
+final_hidden,val,three_way,0.8125,,1.0,1.0,0.1875,True

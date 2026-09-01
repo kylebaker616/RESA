@@ -1,0 +1,13 @@
+{
+  "collision_free": true,
+  "mt3_dev": "62000-62999",
+  "mt3_promoted_evaluated": false,
+  "mt3_promoted_instantiated": false,
+  "mt3_promoted_reserved": "63000-63999",
+  "old_g01_dev": "60000-60999",
+  "old_g01_promoted_61000": 61000,
+  "old_promoted_61000_opened": false,
+  "preferred_mt3_dev": "62000-62999",
+  "preferred_mt3_promoted": "63000-63999",
+  "promoted_61000_untouched": true
+}

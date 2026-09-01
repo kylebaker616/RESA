@@ -1,0 +1,6 @@
+model,n_val,auroc_val,role
+candidate_identity_hash,32,0.5,candidate_identity_only
+candidate_content_family,32,0.5,candidate_token_content_family_only
+retrieval_rank,32,0.5,retrieval_score_rank_only
+query_only_length,32,0.125,current_query_only
+memory_query_length_delta,32,0.125,memory_current_query_relation

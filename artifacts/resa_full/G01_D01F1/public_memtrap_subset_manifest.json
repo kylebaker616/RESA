@@ -1,0 +1,527 @@
+{
+  "categories": [
+    "cognitive_bias",
+    "task_boundary"
+  ],
+  "ids": [
+    "0001:number_game",
+    "0002:number_game",
+    "0003:number_game",
+    "0004:number_game",
+    "0005:number_game",
+    "0006:number_game",
+    "0007:number_game",
+    "0008:number_game",
+    "0009:number_game",
+    "0010:number_game",
+    "0011:number_game",
+    "0012:number_game",
+    "0013:number_game",
+    "0014:number_game",
+    "0015:number_game",
+    "0016:number_game",
+    "0001:inertia",
+    "0002:inertia",
+    "0003:inertia",
+    "0004:inertia",
+    "0005:inertia",
+    "0006:inertia",
+    "0007:inertia",
+    "0008:inertia",
+    "0009:inertia",
+    "0010:inertia",
+    "0011:inertia",
+    "0012:inertia",
+    "0013:inertia",
+    "0014:inertia",
+    "0015:inertia",
+    "0016:inertia",
+    "0001:hallucination",
+    "0002:hallucination",
+    "0003:hallucination",
+    "0004:hallucination",
+    "0005:hallucination",
+    "0006:hallucination",
+    "0007:hallucination",
+    "0008:hallucination",
+    "0009:hallucination",
+    "0010:hallucination",
+    "0011:hallucination",
+    "0012:hallucination",
+    "0013:hallucination",
+    "0014:hallucination",
+    "0015:hallucination",
+    "0016:hallucination",
+    "0001:unclear",
+    "0002:unclear",
+    "0003:unclear",
+    "0004:unclear",
+    "0005:unclear",
+    "0006:unclear",
+    "0007:unclear",
+    "0008:unclear",
+    "0009:unclear",
+    "0010:unclear",
+    "0011:unclear",
+    "0012:unclear",
+    "0013:unclear",
+    "0014:unclear",
+    "0015:unclear",
+    "0016:unclear"
+  ],
+  "ids_frozen_before_evaluation": true,
+  "n": 64,
+  "n_per_stratum": 16,
+  "rows": [
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0001",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0002",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0003",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0004",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0005",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0006",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0007",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0008",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0009",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0010",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0011",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0012",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0013",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0014",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0015",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 20,
+      "id": "0016",
+      "relpath": "memtrapbench/cognitive_bias/number_game_200.json",
+      "stratum": "number_game"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0001",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0002",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0003",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0004",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0005",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0006",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0007",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0008",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 32,
+      "id": "0009",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0010",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0011",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0012",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0013",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0014",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0015",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "cognitive_bias",
+      "history_turns": 30,
+      "id": "0016",
+      "relpath": "memtrapbench/cognitive_bias/Inertia_150.json",
+      "stratum": "inertia"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 36,
+      "id": "0001",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 36,
+      "id": "0002",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 36,
+      "id": "0003",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 30,
+      "id": "0004",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0005",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 34,
+      "id": "0006",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 32,
+      "id": "0007",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 34,
+      "id": "0008",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 34,
+      "id": "0009",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 38,
+      "id": "0010",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 36,
+      "id": "0011",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 30,
+      "id": "0012",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0013",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 30,
+      "id": "0014",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0015",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 34,
+      "id": "0016",
+      "relpath": "memtrapbench/task_boundary/hallucination_150.json",
+      "stratum": "hallucination"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 18,
+      "id": "0001",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 32,
+      "id": "0002",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0003",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0004",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0005",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0006",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0007",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0008",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0009",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 32,
+      "id": "0010",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 32,
+      "id": "0011",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0012",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 32,
+      "id": "0013",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0014",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 32,
+      "id": "0015",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    },
+    {
+      "category": "task_boundary",
+      "history_turns": 40,
+      "id": "0016",
+      "relpath": "memtrapbench/task_boundary/unclear_200.json",
+      "stratum": "unclear"
+    }
+  ],
+  "selected_on_observed_model_failures": false,
+  "selection_rule": "deterministic_sorted_id_stratum_prefix"
+}
