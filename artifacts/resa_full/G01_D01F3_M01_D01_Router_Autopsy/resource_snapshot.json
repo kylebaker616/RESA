@@ -1,0 +1,16 @@
+{
+  "accelerator_hours": 0.05010306802966322,
+  "backbone_frozen_count": 8190735360,
+  "backbone_trainable_count": 0,
+  "charged_usd_not_estimated": true,
+  "charged_usd_status": "pending_user_observed_billing",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "hard_stop_usd": 200.0,
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "new_accounting_reconciliation": false,
+  "peak_vram_bytes": 16396675584,
+  "prior_8_12_reconciliation_already_recorded": true,
+  "remaining_authorization_usd": 157.66,
+  "subsequent_charged_usd_status": "pending_user_observed_billing",
+  "wall_time_s": 180.37104490678757
+}

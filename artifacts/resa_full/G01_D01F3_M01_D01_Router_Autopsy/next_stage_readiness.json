@@ -1,0 +1,15 @@
+{
+  "authorized_action": "stop and return for external review; do not repair in this package",
+  "authorizes_61000": false,
+  "authorizes_63000": false,
+  "authorizes_f12": false,
+  "authorizes_governance_training": false,
+  "authorizes_learned_router_restoration": false,
+  "authorizes_repair": false,
+  "authorizes_rerun_m01": false,
+  "authorizes_substrate_adoption": false,
+  "does_not_train_fevg": true,
+  "governance_training_authorized": false,
+  "primary": "READER_OR_BINDING_FULL_CAPACITY_ROBUSTNESS_FAILURE",
+  "return_for_external_review": true
+}

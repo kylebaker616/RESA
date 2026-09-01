@@ -855,6 +855,32 @@ def _cmd_g01_d01f2_c01_restore_worker(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_diagnose_g01_d01f3_m01_d01(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f3_m01_d01 import run_g01_d01f3_m01_d01
+
+    _ = args
+    summary = run_g01_d01f3_m01_d01()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F3-M01-D01",
+            "stage": "D01F3_M01_D01_ROUTER_AUTOPSY",
+            "primary": payload["primary"],
+            "trained_fevg": False,
+            "trained_governance": False,
+            "repaired": False,
+            "reran_m01": False,
+            "f12_implemented": False,
+            "opened_61000": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -1401,6 +1427,15 @@ def build_parser() -> argparse.ArgumentParser:
     m01_restore.add_argument("--s-static", required=True)
     m01_restore.add_argument("--out", required=True)
     m01_restore.set_defaults(func=_cmd_g01_d01f3_m01_restore_worker)
+
+    g01_d01f3_m01_d01 = sub.add_parser(
+        "diagnose-g01-d01f3-m01-d01",
+        help=(
+            "G01-D01F3-M01-D01 full-bank router/slot-intervention autopsy "
+            "(diagnostic only; no M01 rerun; no repair; no FEVG; no 61000; no F12)"
+        ),
+    )
+    g01_d01f3_m01_d01.set_defaults(func=_cmd_diagnose_g01_d01f3_m01_d01)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

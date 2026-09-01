@@ -1,0 +1,20 @@
+{
+  "accelerator_hours": 0.05010306802966322,
+  "f12_implemented": false,
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "learned_is_physical_permutation_of_first_empty": true,
+  "learned_router_utility_earned": false,
+  "m01_evidence_commit": "3ca720e26e579a55b2b81b08d0ab8a1479c83a6a",
+  "m01_report_commit": "a1df5d639c4da593d3bd7ccc91dd5a856e85fa0d",
+  "opened_61000": false,
+  "ordinary_and_targeted_same_binding": false,
+  "out_dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy",
+  "primary": "READER_OR_BINDING_FULL_CAPACITY_ROBUSTNESS_FAILURE",
+  "repaired": false,
+  "reran_m01": false,
+  "sealed_m01_primary": "8B_SUBSTRATE_MINIMALIZATION_ROUTER_REGRESSION",
+  "trained_fevg": false,
+  "trained_governance": false,
+  "wall_time_s": 180.37104490678757,
+  "work_package": "G01-D01F3-M01-D01"
+}

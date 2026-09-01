@@ -1,0 +1,86 @@
+{
+  "files": [
+    {
+      "bytes": 6172,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/registration.json",
+      "sha256": "93de7884d501c8c4660e214e2194922eb0be9e83d0f248ad82494e64244018c1"
+    },
+    {
+      "bytes": 20505,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/failing_binding_trace.json",
+      "sha256": "9d6fda6272f25f44f38f2d2c5df3b2fb1230953072ac892019b069d25bebc55d"
+    },
+    {
+      "bytes": 136137,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/donor_intervention_trace.json",
+      "sha256": "0de06bb085e3701a1477bd45d5c690de9a043b4fffc05f2a48e0e81d5e609630"
+    },
+    {
+      "bytes": 1551,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/permutation_equivariance.csv",
+      "sha256": "044697ac9072b832d39d8214abcc8d8b8e373ad281da715f0793dec3ba994983"
+    },
+    {
+      "bytes": 6757,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/learned_router_same_holdout.csv",
+      "sha256": "8a30884272a965618ee3c8fb13eda0a4327403020acf7e19d5796c110a12d895"
+    },
+    {
+      "bytes": 27133,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/router_state_semantic_comparison.json",
+      "sha256": "10edadd5beac0ee7fdecdef4d0851e5387bdf132136cc979314d22572fbde3a1"
+    },
+    {
+      "bytes": 6373,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/canonicalized_state_results.csv",
+      "sha256": "0c09522f7de031e18b159160ef9f63dce72591db43078624622b951076de8022"
+    },
+    {
+      "bytes": 1975,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/reader_margin_analysis.csv",
+      "sha256": "6d15a21a07d010db6190f1736c78e6312bb5c636ee1e8b2df6576d6197905d01"
+    },
+    {
+      "bytes": 877,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/intervention_semantics_audit.json",
+      "sha256": "b1dccb57c84b7e59391be2db8cc9ebf01beb99efc45ffafe7190033b63683dda"
+    },
+    {
+      "bytes": 2274,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/scientific_localization.json",
+      "sha256": "8c341ba9694d925d15e9fb66af16e381c4668f0217e4d27e10806ae089fdaeef"
+    },
+    {
+      "bytes": 558,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/next_stage_readiness.json",
+      "sha256": "529413a557a56ad3e418f8851cb52b69a0f9d32dc3404599c1ec39d5c49ffbe2"
+    },
+    {
+      "bytes": 609,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/resource_snapshot.json",
+      "sha256": "d1e6e1d94ba47edf711ee36f7f00a2b422893ee2d53a72ff0649ab331f5882b8"
+    },
+    {
+      "bytes": 849,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_D01_Router_Autopsy/summary.json",
+      "sha256": "159fab9de5c7e232a39722f4a29f5dd44c7ca630b4b87c1e5d46953cabcba4e2"
+    }
+  ],
+  "selective_pass_claimed": false,
+  "status": "READER_OR_BINDING_FULL_CAPACITY_ROBUSTNESS_FAILURE",
+  "trained_fevg": false,
+  "work_package": "G01-D01F3-M01-D01"
+}

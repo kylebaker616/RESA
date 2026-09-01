@@ -1,0 +1,18 @@
+{
+  "copies_donor_key_and_value_into_target_slot": true,
+  "correct_slot_means": "slot selected by current cosine retrieval of probes[0]",
+  "do_not_rewrite_historical_m01": true,
+  "donor_construction": "permute_values shift=1 over occupied slots in increasing physical index order",
+  "function": "pom_resa_full.g01_d01f2_e01.slot_interventions",
+  "historical_m01_not_rewritten": true,
+  "if_index_valid_for_one_router_only": "not_classified_as_index_confound",
+  "kind": "targeted_correct_slot_donor",
+  "retrieval_equals_provenance_first_empty": true,
+  "retrieval_equals_provenance_learned": true,
+  "source_excerpt_present": true,
+  "targets_cosine_retrieval_of_probe0": true,
+  "targets_physical_write_order_index": false,
+  "targets_registered_write_provenance": false,
+  "these_are_not_automatically_equivalent": true,
+  "unoccupied_fallback_physical_slot_0": true
+}
