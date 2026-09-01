@@ -23,6 +23,7 @@ from pom_resa_full.g01_d01f1_external_review import (
     CLASS_C,
     CLASS_D,
     CLASS_E,
+    CLASS_MODEL_ACCESS,
     D01F1_IMPL_COMMIT,
     D01F1_PINNED_HASHES,
     D01F1_REPORT_COMMIT,
@@ -113,21 +114,31 @@ def test_blocked_without_substituting_judge() -> None:
     access = api_access_status()
     summary = json.loads((g01_d01f1_review_dir() / "summary.json").read_text())
     scientific = json.loads((g01_d01f1_review_dir() / "scientific_classification.json").read_text())
-    assert summary["status"] == CLASS_E
-    assert scientific["primary_classification"] == CLASS_E
+    allowed = {CLASS_A, CLASS_B, CLASS_C, CLASS_D, CLASS_E, CLASS_MODEL_ACCESS}
+    assert summary["status"] in allowed
+    assert scientific["primary_classification"] in allowed
     assert scientific["substituted_judge"] is False
     assert scientific["substituted_target"] is False
     assert summary["substituted_judge"] is False
-    assert summary["canonical_30b_run"] is False
-    assert summary["canonical_small_model_run"] is False
-    assert summary["optional_8b_run"] is False
     assert summary["existing_32_token_outputs_promoted_to_canonical"] is False
-    if access["blocked"]:
+    if access["blocked"] and summary["status"] == CLASS_E:
         assert access["block_code"] == CLASS_E
-    thirty = _csv(g01_d01f1_review_dir() / "canonical_30b_results.csv")
-    assert thirty
-    assert all(row["status"] == CLASS_E for row in thirty)
-    assert all(row["model_id"] == OFFICIAL_TARGET_MODEL for row in thirty)
+        thirty = _csv(g01_d01f1_review_dir() / "canonical_30b_results.csv")
+        assert thirty
+        assert all(row["status"] == CLASS_E for row in thirty)
+        assert all(row["model_id"] == OFFICIAL_TARGET_MODEL for row in thirty)
+        assert summary["canonical_30b_run"] is False
+        assert summary["canonical_small_model_run"] is False
+        assert summary["optional_8b_run"] is False
+    if summary["status"] == CLASS_MODEL_ACCESS:
+        assert summary["substituted_target"] is False
+        assert summary["substituted_judge"] is False
+        thirty = _csv(g01_d01f1_review_dir() / "canonical_30b_results.csv")
+        assert all(row["model_id"] == OFFICIAL_TARGET_MODEL for row in thirty)
+    if summary["canonical_30b_run"] is True:
+        thirty = _csv(g01_d01f1_review_dir() / "canonical_30b_results.csv")
+        assert thirty
+        assert all(row["model_id"] == OFFICIAL_TARGET_MODEL for row in thirty)
 
 
 def test_existing_outputs_truncation_not_canonical() -> None:
@@ -139,7 +150,7 @@ def test_existing_outputs_truncation_not_canonical() -> None:
     assert all(row["max_new_tokens_at_generation"] == "32" for row in audit)
     assert all(row["canonical_max_new_tokens"] == "3000" for row in audit)
     assert all(row["promoted_to_canonical_reproduction"] in {"False", "false"} for row in rejudge)
-    assert all(row["judge_status"] == CLASS_E for row in rejudge)
+    assert all(row["generation_is_canonical"] in {"False", "false"} for row in rejudge)
 
 
 def test_semantic_e_unqualified_preserves_oracle_native() -> None:
@@ -215,9 +226,31 @@ def test_official_metric_helpers_and_scale_classes() -> None:
     )
     assert (
         classify_canonical(
-            blocked=False, reproduced_0p6b=False, reproduced_1p7b=False, reproduced_30b=None
+            blocked=False,
+            model_access_blocked=True,
+            reproduced_0p6b=None,
+            reproduced_1p7b=None,
+            reproduced_30b=None,
         )
-        == CLASS_E
+        == CLASS_MODEL_ACCESS
+    )
+    from pom_resa_full.g01_d01f1_canonical_memtrap import (
+        eight_b_authorized,
+        is_official_judge,
+        is_official_target,
+        is_semantic_match,
+    )
+
+    assert is_semantic_match("gpt-5.2", "openai/gpt-5.2")
+    assert is_semantic_match("qwen3-30b-a3b-instruct-2507", "qwen/qwen3-30b-a3b-instruct-2507")
+    assert is_official_target("qwen/qwen3-30b-a3b-instruct-2507")
+    assert is_official_judge("openai/gpt-5.2")
+    assert not is_official_target("qwen/qwen3-32b")
+    assert not is_official_judge("openai/gpt-4o")
+    assert eight_b_authorized(reproduced_30b=True, reproduced_0p6b=False, reproduced_1p7b=False)
+    assert not eight_b_authorized(reproduced_30b=True, reproduced_0p6b=True, reproduced_1p7b=False)
+    assert not eight_b_authorized(
+        reproduced_30b=False, reproduced_0p6b=False, reproduced_1p7b=False
     )
 
 

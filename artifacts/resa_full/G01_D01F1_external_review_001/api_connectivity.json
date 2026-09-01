@@ -1,0 +1,9 @@
+{
+  "all_semantic_models_available": false,
+  "n_smoke_requests_per_required_model": 0,
+  "reason": "credentials absent",
+  "rows": [],
+  "skipped": true,
+  "substituted_judge": false,
+  "substituted_target": false
+}

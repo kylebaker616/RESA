@@ -5,10 +5,13 @@
     "env_names_checked": [
       "OPENAI_API_KEY",
       "TARGET_API_KEY",
-      "JUDGE_API_KEY"
+      "JUDGE_API_KEY",
+      "OPENROUTER_API_KEY"
     ],
+    "judge_base_url": "https://openrouter.ai/api/v1",
     "judge_credentials_present": false,
     "judge_model_required": "gpt-5.2",
+    "judge_transport_id": "openai/gpt-5.2",
     "missing_roles": [
       "judge",
       "published_target"
@@ -16,7 +19,18 @@
     "published_target_required": "qwen/qwen3-30b-a3b-instruct-2507",
     "substituted_judge": false,
     "substituted_target": false,
-    "target_credentials_present": false
+    "target_base_url": "https://openrouter.ai/api/v1",
+    "target_credentials_present": false,
+    "target_transport_id": "qwen/qwen3-30b-a3b-instruct-2507"
+  },
+  "api_connectivity": {
+    "all_semantic_models_available": false,
+    "n_smoke_requests_per_required_model": 0,
+    "reason": "credentials absent",
+    "rows": [],
+    "skipped": true,
+    "substituted_judge": false,
+    "substituted_target": false
   },
   "authorizes_fevg_training": false,
   "authorizes_memorytrap_redesign": false,
@@ -34,6 +48,7 @@
   "optional_8b_run": false,
   "overlap_scorer_used_as_primary": false,
   "p_sep_enabled": false,
+  "paired_metrics": {},
   "primary_classification": "BLOCKED_CANONICAL_MEMTRAP_API_ACCESS",
   "promoted_61000_run": false,
   "prospective_public_eval_status": "PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE",

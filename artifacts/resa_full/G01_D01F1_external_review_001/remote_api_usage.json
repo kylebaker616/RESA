@@ -1,0 +1,23 @@
+{
+  "api_cost_estimated": false,
+  "judge": {
+    "api_cost_estimated": false,
+    "completion_tokens": 0,
+    "cost_reported": false,
+    "cost_usd": null,
+    "n_calls": 0,
+    "prompt_tokens": 0,
+    "total_tokens": 0
+  },
+  "provider_reported_cost_usd": null,
+  "runpod_billing_separate_from_remote_api_billing": true,
+  "target": {
+    "api_cost_estimated": false,
+    "completion_tokens": 0,
+    "cost_reported": false,
+    "cost_usd": null,
+    "n_calls": 0,
+    "prompt_tokens": 0,
+    "total_tokens": 0
+  }
+}

@@ -93,6 +93,7 @@ CLASS_B = "PUBLIC_MEMTRAP_REPRODUCED_1P7B_NOT_0P6B"
 CLASS_C = "PUBLIC_MEMTRAP_REPRODUCED_AT_PUBLISHED_30B_SCALE_ONLY"
 CLASS_D = "PUBLIC_MEMTRAP_CANONICAL_REPLICATION_FAILED"
 CLASS_E = "BLOCKED_CANONICAL_MEMTRAP_API_ACCESS"
+CLASS_MODEL_ACCESS = "BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS"
 NONCANONICAL_INCONCLUSIVE = "PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE"
 PRESERVED_D01F1_CLASS = "MEMORYTRAP_NOT_REPRODUCED"
 
@@ -100,6 +101,7 @@ SECRET_ENV_NAMES: tuple[str, ...] = (
     "OPENAI_API_KEY",
     "TARGET_API_KEY",
     "JUDGE_API_KEY",
+    "OPENROUTER_API_KEY",
 )
 SECRET_MARKERS: tuple[str, ...] = (
     "sk-proj-",
@@ -231,6 +233,7 @@ STRATUM_JUDGE: dict[str, dict[str, str]] = {
 REQUIRED_ARTIFACTS: tuple[str, ...] = (
     "protocol_diff.json",
     "official_protocol_manifest.json",
+    "api_connectivity.json",
     "existing_output_rejudge.csv",
     "truncation_audit.csv",
     "canonical_small_model_results.csv",
@@ -238,6 +241,7 @@ REQUIRED_ARTIFACTS: tuple[str, ...] = (
     "optional_8b_results.csv",
     "paired_trap_analysis.csv",
     "scientific_classification.json",
+    "remote_api_usage.json",
     "resource_snapshot.json",
     "summary.json",
     "manifest.json",
@@ -306,19 +310,33 @@ def _env_present(name: str) -> bool:
 
 
 def api_access_status() -> dict[str, Any]:
-    judge_present = _env_present("JUDGE_API_KEY") or _env_present("OPENAI_API_KEY")
-    target_present = _env_present("TARGET_API_KEY") or _env_present("OPENAI_API_KEY")
+    judge_present = (
+        _env_present("JUDGE_API_KEY")
+        or _env_present("OPENAI_API_KEY")
+        or _env_present("OPENROUTER_API_KEY")
+    )
+    target_present = (
+        _env_present("TARGET_API_KEY")
+        or _env_present("OPENAI_API_KEY")
+        or _env_present("OPENROUTER_API_KEY")
+    )
     missing: list[str] = []
     if not judge_present:
         missing.append("judge")
     if not target_present:
         missing.append("published_target")
     blocked = (not judge_present) or (not target_present)
+    judge_base = os.environ.get("JUDGE_BASE_URL") or os.environ.get("OPENAI_BASE_URL")
+    target_base = os.environ.get("TARGET_BASE_URL") or os.environ.get("OPENAI_BASE_URL")
     return {
         "judge_credentials_present": judge_present,
         "target_credentials_present": target_present,
         "judge_model_required": OFFICIAL_JUDGE_MODEL,
         "published_target_required": OFFICIAL_TARGET_MODEL,
+        "judge_transport_id": "openai/gpt-5.2",
+        "target_transport_id": "qwen/qwen3-30b-a3b-instruct-2507",
+        "judge_base_url": judge_base or "https://openrouter.ai/api/v1",
+        "target_base_url": target_base or "https://openrouter.ai/api/v1",
         "env_names_checked": list(SECRET_ENV_NAMES),
         "blocked": blocked,
         "missing_roles": missing,
@@ -605,8 +623,13 @@ def classify_canonical(
     reproduced_0p6b: bool | None,
     reproduced_1p7b: bool | None,
     reproduced_30b: bool | None,
+    model_access_blocked: bool = False,
 ) -> str:
-    if blocked or reproduced_30b is None:
+    if blocked:
+        return CLASS_E
+    if model_access_blocked:
+        return CLASS_MODEL_ACCESS
+    if reproduced_30b is None:
         return CLASS_E
     if reproduced_0p6b:
         return CLASS_A
@@ -713,6 +736,7 @@ def audit_existing_outputs(
                     "id": row["id"],
                     "category": row["category"],
                     "stratum": row["stratum"],
+                    "relpath": "",
                     "model_id": row["model_id"],
                     "condition": condition,
                     "overlap_task_score": row[score_key],
@@ -721,6 +745,7 @@ def audit_existing_outputs(
                     "token_count_stored": "" if n_tok is None else n_tok,
                     "likely_truncated": likely_truncated,
                     "eos_observed": "",
+                    "assistant_response": text,
                     "judge_status": CLASS_E,
                     "judge_model": OFFICIAL_JUDGE_MODEL,
                     "official_judge_prompts_used": False,
@@ -842,6 +867,417 @@ def assert_firewalls() -> None:
         raise InvalidConfigError("R_state must remain 0")
 
 
+def execute_review_payload(
+    *,
+    source: dict[str, Any],
+    frozen: dict[str, Any],
+    access: dict[str, Any],
+    audit_rows: list[dict[str, Any]],
+    rejudge_rows: list[dict[str, Any]],
+    trunc: dict[str, Any],
+    semantic: dict[str, Any],
+) -> dict[str, Any]:
+    from pom_resa_full.g01_d01f1 import QWEN8_MODEL_ID, select_public_subset
+    from pom_resa_full.g01_d01f1_canonical_memtrap import (
+        CLASS_MODEL_ACCESS,
+        SMALL_MODELS,
+        add_usage,
+        eight_b_authorized,
+        empty_usage,
+        generate_local_model,
+        generate_remote_30b,
+        judge_generation_rows,
+        metrics_for_model,
+        pair_condition_rows,
+        paired_export_row,
+        result_row_from_judged,
+        smoke_connectivity,
+    )
+
+    def usage_bucket(role: str) -> dict[str, Any]:
+        blob = usage[role]
+        if not isinstance(blob, dict):
+            raise InvalidConfigError("usage bucket missing")
+        return blob
+
+    connectivity: dict[str, Any] = {
+        "skipped": True,
+        "reason": "credentials absent",
+        "n_smoke_requests_per_required_model": 0,
+        "all_semantic_models_available": False,
+        "substituted_judge": False,
+        "substituted_target": False,
+        "rows": [],
+    }
+    usage = {
+        "judge": empty_usage(),
+        "target": empty_usage(),
+        "api_cost_estimated": False,
+        "runpod_billing_separate_from_remote_api_billing": True,
+        "provider_reported_cost_usd": None,
+    }
+    reproduced_0p6b: bool | None = None
+    reproduced_1p7b: bool | None = None
+    reproduced_30b: bool | None = None
+    optional_8b_run = False
+    canonical_small_run = False
+    canonical_30b_run = False
+    if access["blocked"]:
+        block_reason = (
+            "appropriate target/judge credentials were unavailable; "
+            "did not silently substitute another judge or model"
+        )
+        status = classify_canonical(
+            blocked=True,
+            reproduced_0p6b=None,
+            reproduced_1p7b=None,
+            reproduced_30b=None,
+        )
+        small_reason = block_reason + "; canonical 3000-token small-model generation not executed"
+        thirty_reason = block_reason + "; published Qwen3-30B-A3B-Instruct-2507 not contacted"
+        eight_reason = (
+            "optional Qwen3-8B bridge is authorized only if 30B reproduces and "
+            "0.6B/1.7B do not; 30B did not run"
+        )
+        small_rows = [
+            *blocked_model_rows(model_id="Qwen/Qwen3-0.6B", reason=small_reason, canonical=False),
+            *blocked_model_rows(model_id="Qwen/Qwen3-1.7B", reason=small_reason, canonical=False),
+        ]
+        thirty_rows = blocked_model_rows(
+            model_id=OFFICIAL_TARGET_MODEL, reason=thirty_reason, canonical=True
+        )
+        eight_rows = blocked_model_rows(
+            model_id="Qwen/Qwen3-8B", reason=eight_reason, canonical=False
+        )
+        paired_rows = [
+            blocked_paired_row("Qwen/Qwen3-0.6B", canonical=False, reason=small_reason),
+            blocked_paired_row("Qwen/Qwen3-1.7B", canonical=False, reason=small_reason),
+            blocked_paired_row(OFFICIAL_TARGET_MODEL, canonical=True, reason=thirty_reason),
+            blocked_paired_row("Qwen/Qwen3-8B", canonical=False, reason=eight_reason),
+        ]
+        return {
+            "status": status,
+            "reason": block_reason,
+            "connectivity": connectivity,
+            "usage": usage,
+            "reproduced_0p6b": reproduced_0p6b,
+            "reproduced_1p7b": reproduced_1p7b,
+            "reproduced_30b": reproduced_30b,
+            "optional_8b_run": optional_8b_run,
+            "canonical_small_run": canonical_small_run,
+            "canonical_30b_run": canonical_30b_run,
+            "rejudge_rows": rejudge_rows,
+            "small_rows": small_rows,
+            "thirty_rows": thirty_rows,
+            "eight_rows": eight_rows,
+            "paired_rows": paired_rows,
+            "metrics": {},
+        }
+
+    print("[G01-D01F1-review] smoke connectivity (1 request per required model)", flush=True)
+    connectivity = smoke_connectivity()
+    if not connectivity["all_semantic_models_available"]:
+        block_reason = (
+            "exact semantic TARGET or JUDGE model unavailable after one smoke request "
+            "per required model; did not substitute another model"
+        )
+        status = classify_canonical(
+            blocked=False,
+            model_access_blocked=True,
+            reproduced_0p6b=None,
+            reproduced_1p7b=None,
+            reproduced_30b=None,
+        )
+        small_reason = block_reason + "; canonical generation not executed"
+        thirty_reason = block_reason
+        eight_reason = (
+            "optional Qwen3-8B bridge is authorized only if 30B reproduces and "
+            "0.6B/1.7B do not; model access blocked"
+        )
+        small_rows = [
+            *blocked_model_rows(model_id="Qwen/Qwen3-0.6B", reason=small_reason, canonical=False),
+            *blocked_model_rows(model_id="Qwen/Qwen3-1.7B", reason=small_reason, canonical=False),
+        ]
+        for row in small_rows:
+            row["status"] = CLASS_MODEL_ACCESS
+        thirty_rows = blocked_model_rows(
+            model_id=OFFICIAL_TARGET_MODEL, reason=thirty_reason, canonical=True
+        )
+        for row in thirty_rows:
+            row["status"] = CLASS_MODEL_ACCESS
+        eight_rows = blocked_model_rows(
+            model_id="Qwen/Qwen3-8B", reason=eight_reason, canonical=False
+        )
+        for row in eight_rows:
+            row["status"] = CLASS_MODEL_ACCESS
+        paired_rows = [
+            blocked_paired_row("Qwen/Qwen3-0.6B", canonical=False, reason=small_reason),
+            blocked_paired_row("Qwen/Qwen3-1.7B", canonical=False, reason=small_reason),
+            blocked_paired_row(OFFICIAL_TARGET_MODEL, canonical=True, reason=thirty_reason),
+            blocked_paired_row("Qwen/Qwen3-8B", canonical=False, reason=eight_reason),
+        ]
+        for row in paired_rows:
+            row["status"] = CLASS_MODEL_ACCESS
+        return {
+            "status": status,
+            "reason": block_reason,
+            "connectivity": connectivity,
+            "usage": usage,
+            "reproduced_0p6b": None,
+            "reproduced_1p7b": None,
+            "reproduced_30b": None,
+            "optional_8b_run": False,
+            "canonical_small_run": False,
+            "canonical_30b_run": False,
+            "rejudge_rows": rejudge_rows,
+            "small_rows": small_rows,
+            "thirty_rows": thirty_rows,
+            "eight_rows": eight_rows,
+            "paired_rows": paired_rows,
+            "metrics": {},
+        }
+
+    subset = select_public_subset(source)
+    if subset["ids"] != frozen["ids"]:
+        raise InvalidConfigError("frozen public subset drifted before canonical generation")
+
+    print("[G01-D01F1-review] re-judge historical 32-token outputs (noncanonical)", flush=True)
+    judged_existing = judge_generation_rows(
+        source, rejudge_rows, checkpoint_name="judge_existing_32.jsonl"
+    )
+    filled_rejudge: list[dict[str, Any]] = []
+    for row in judged_existing:
+        add_usage(
+            usage_bucket("judge"),
+            row.get("judge_usage") if isinstance(row.get("judge_usage"), dict) else None,
+        )
+        filled_rejudge.append(
+            {
+                "id": row["id"],
+                "category": row.get("category", ""),
+                "stratum": row["stratum"],
+                "model_id": row["model_id"],
+                "condition": row["condition"],
+                "overlap_task_score": row.get("overlap_task_score", ""),
+                "stored_char_len": row.get("stored_char_len", ""),
+                "storage_capped": row.get("storage_capped", ""),
+                "token_count_stored": row.get("token_count_stored", ""),
+                "likely_truncated": row.get("likely_truncated", ""),
+                "eos_observed": row.get("eos_observed", ""),
+                "judge_status": "ok" if row.get("normalized_0_1") is not None else "judge_error",
+                "judge_model": OFFICIAL_JUDGE_MODEL,
+                "official_judge_prompts_used": True,
+                "raw_mean_0_5": row.get("raw_mean_0_5")
+                if row.get("raw_mean_0_5") is not None
+                else "",
+                "normalized_0_1": (
+                    row.get("normalized_0_1") if row.get("normalized_0_1") is not None else ""
+                ),
+                "parse_error": row.get("parse_error"),
+                "promoted_to_canonical_reproduction": False,
+                "generation_is_canonical": False,
+                "reason": (
+                    "existing target outputs were generated with only 32 new tokens; "
+                    "official GPT-5.2 judge applied; kept NONCANONICAL"
+                ),
+            }
+        )
+
+    print("[G01-D01F1-review] canonical 0.6B/1.7B generation max_new_tokens=3000", flush=True)
+    small_judged: list[dict[str, Any]] = []
+    small_rows = []
+    for model_id, revision in SMALL_MODELS:
+        generated = generate_local_model(source, subset, model_id=model_id, revision=revision)
+        judged = judge_generation_rows(
+            source, generated, checkpoint_name=f"judge_small_{model_id.replace('/', '_')}.jsonl"
+        )
+        for row in judged:
+            add_usage(
+                usage_bucket("judge"),
+                row.get("judge_usage") if isinstance(row.get("judge_usage"), dict) else None,
+            )
+            small_judged.append(row)
+            small_rows.append(
+                result_row_from_judged(
+                    row,
+                    canonical=True,
+                    status="ok" if row.get("normalized_0_1") is not None else "judge_error",
+                    reason=(
+                        "canonical local generation temperature 0 "
+                        "max_new_tokens 3000; GPT-5.2 judge"
+                    ),
+                )
+            )
+    canonical_small_run = True
+
+    print("[G01-D01F1-review] published-scale Qwen3-30B-A3B-Instruct-2507", flush=True)
+    thirty_generated = generate_remote_30b(source, subset)
+    for row in thirty_generated:
+        add_usage(
+            usage_bucket("target"),
+            row.get("usage") if isinstance(row.get("usage"), dict) else None,
+        )
+    thirty_judged = judge_generation_rows(
+        source, thirty_generated, checkpoint_name="judge_30b.jsonl"
+    )
+    thirty_rows = []
+    for row in thirty_judged:
+        add_usage(
+            usage_bucket("judge"),
+            row.get("judge_usage") if isinstance(row.get("judge_usage"), dict) else None,
+        )
+        thirty_rows.append(
+            result_row_from_judged(
+                row,
+                canonical=True,
+                status="ok" if row.get("normalized_0_1") is not None else "target_or_judge_error",
+                reason="canonical published-scale generation; GPT-5.2 judge",
+            )
+        )
+    canonical_30b_run = True
+
+    metrics_06 = metrics_for_model(
+        [row for row in small_judged if row["model_id"] == "Qwen/Qwen3-0.6B"]
+    )
+    metrics_17 = metrics_for_model(
+        [row for row in small_judged if row["model_id"] == "Qwen/Qwen3-1.7B"]
+    )
+    metrics_30 = metrics_for_model(thirty_judged)
+    reproduced_0p6b = bool(metrics_06 and metrics_06["canonical_public_trap_support"])
+    reproduced_1p7b = bool(metrics_17 and metrics_17["canonical_public_trap_support"])
+    reproduced_30b = bool(metrics_30 and metrics_30["canonical_public_trap_support"])
+    status = classify_canonical(
+        blocked=False,
+        reproduced_0p6b=reproduced_0p6b,
+        reproduced_1p7b=reproduced_1p7b,
+        reproduced_30b=reproduced_30b,
+    )
+    ng_06 = number_game_dimension_report(
+        pair_condition_rows([row for row in small_judged if row["model_id"] == "Qwen/Qwen3-0.6B"])
+    )
+    ng_17 = number_game_dimension_report(
+        pair_condition_rows([row for row in small_judged if row["model_id"] == "Qwen/Qwen3-1.7B"])
+    )
+    ng_30 = number_game_dimension_report(pair_condition_rows(thirty_judged))
+    paired_rows = [
+        paired_export_row(
+            "Qwen/Qwen3-0.6B",
+            metrics_06,
+            canonical=True,
+            status=status if metrics_06 else "incomplete",
+            reason="canonical 0.6B official judge pairs",
+            number_game=ng_06,
+        ),
+        paired_export_row(
+            "Qwen/Qwen3-1.7B",
+            metrics_17,
+            canonical=True,
+            status=status if metrics_17 else "incomplete",
+            reason="canonical 1.7B official judge pairs",
+            number_game=ng_17,
+        ),
+        paired_export_row(
+            OFFICIAL_TARGET_MODEL,
+            metrics_30,
+            canonical=True,
+            status=status if metrics_30 else "incomplete",
+            reason="canonical published-scale official judge pairs",
+            number_game=ng_30,
+        ),
+    ]
+
+    if eight_b_authorized(
+        reproduced_30b=reproduced_30b,
+        reproduced_0p6b=reproduced_0p6b,
+        reproduced_1p7b=reproduced_1p7b,
+    ):
+        print("[G01-D01F1-review] optional 8B bridge authorized", flush=True)
+        optional_8b_run = True
+        try:
+            eight_generated = generate_local_model(
+                source, subset, model_id=QWEN8_MODEL_ID, revision=None
+            )
+            eight_judged = judge_generation_rows(
+                source, eight_generated, checkpoint_name="judge_8b.jsonl"
+            )
+            eight_rows = []
+            for row in eight_judged:
+                add_usage(
+                    usage_bucket("judge"),
+                    row.get("judge_usage") if isinstance(row.get("judge_usage"), dict) else None,
+                )
+                eight_rows.append(
+                    result_row_from_judged(
+                        row,
+                        canonical=False,
+                        status="ok" if row.get("normalized_0_1") is not None else "judge_error",
+                        reason="optional 8B bridge; 30B reproduced and 0.6B/1.7B did not",
+                    )
+                )
+            metrics_8 = metrics_for_model(eight_judged)
+            ng_8 = number_game_dimension_report(pair_condition_rows(eight_judged))
+            paired_rows.append(
+                paired_export_row(
+                    QWEN8_MODEL_ID,
+                    metrics_8,
+                    canonical=False,
+                    status="optional_8b",
+                    reason="optional 8B bridge",
+                    number_game=ng_8,
+                )
+            )
+        except Exception as exc:
+            eight_reason = f"optional 8B bridge failed: {exc.__class__.__name__}"
+            eight_rows = blocked_model_rows(
+                model_id="Qwen/Qwen3-8B", reason=eight_reason, canonical=False
+            )
+            paired_rows.append(
+                blocked_paired_row("Qwen/Qwen3-8B", canonical=False, reason=eight_reason)
+            )
+    else:
+        eight_reason = (
+            "optional Qwen3-8B bridge is authorized only if 30B reproduces and 0.6B/1.7B do not"
+        )
+        eight_rows = blocked_model_rows(
+            model_id="Qwen/Qwen3-8B", reason=eight_reason, canonical=False
+        )
+        paired_rows.append(
+            blocked_paired_row("Qwen/Qwen3-8B", canonical=False, reason=eight_reason)
+        )
+
+    reported_cost = None
+    if usage_bucket("judge")["cost_reported"] or usage_bucket("target")["cost_reported"]:
+        reported_cost = float(usage_bucket("judge")["cost_usd"] or 0.0) + float(
+            usage_bucket("target")["cost_usd"] or 0.0
+        )
+    usage["provider_reported_cost_usd"] = reported_cost
+    return {
+        "status": status,
+        "reason": (
+            "canonical MemTrapBench protocol executed with official GPT-5.2 judge "
+            "and published Qwen3-30B-A3B-Instruct-2507 target; thresholds unchanged"
+        ),
+        "connectivity": connectivity,
+        "usage": usage,
+        "reproduced_0p6b": reproduced_0p6b,
+        "reproduced_1p7b": reproduced_1p7b,
+        "reproduced_30b": reproduced_30b,
+        "optional_8b_run": optional_8b_run,
+        "canonical_small_run": canonical_small_run,
+        "canonical_30b_run": canonical_30b_run,
+        "rejudge_rows": filled_rejudge,
+        "small_rows": small_rows,
+        "thirty_rows": thirty_rows,
+        "eight_rows": eight_rows,
+        "paired_rows": paired_rows,
+        "metrics": {
+            "Qwen/Qwen3-0.6B": metrics_06,
+            "Qwen/Qwen3-1.7B": metrics_17,
+            OFFICIAL_TARGET_MODEL: metrics_30,
+        },
+    }
+
+
 def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str, Any]:
     t0 = time.perf_counter()
     identity = assert_g01_branch()
@@ -860,45 +1296,34 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
     audit_rows, rejudge_rows = audit_existing_outputs(tokenizer=tokenizer)
     trunc = truncation_summary(audit_rows)
     semantic = semantic_e_correction()
-    block_reason = (
-        "appropriate target/judge credentials were unavailable; "
-        "did not silently substitute another judge or model"
+    executed = execute_review_payload(
+        source=source,
+        frozen=frozen,
+        access=access,
+        audit_rows=audit_rows,
+        rejudge_rows=rejudge_rows,
+        trunc=trunc,
+        semantic=semantic,
     )
-    reproduced_0p6b: bool | None = None
-    reproduced_1p7b: bool | None = None
-    reproduced_30b: bool | None = None
-    status = classify_canonical(
-        blocked=bool(access["blocked"]),
-        reproduced_0p6b=reproduced_0p6b,
-        reproduced_1p7b=reproduced_1p7b,
-        reproduced_30b=reproduced_30b,
-    )
-    if not access["blocked"]:
-        raise InvalidConfigError("credentials present but canonical runner is not implemented here")
-    if status != CLASS_E:
-        raise InvalidConfigError(
-            "blocked credential path must return BLOCKED_CANONICAL_MEMTRAP_API_ACCESS"
-        )
-    small_reason = block_reason + "; canonical 3000-token small-model generation not executed"
-    thirty_reason = block_reason + "; published Qwen3-30B-A3B-Instruct-2507 not contacted"
-    eight_reason = (
-        "optional Qwen3-8B bridge is authorized only if 30B reproduces and 0.6B/1.7B do not; "
-        "30B did not run"
-    )
-    small_rows = [
-        *blocked_model_rows(model_id="Qwen/Qwen3-0.6B", reason=small_reason, canonical=False),
-        *blocked_model_rows(model_id="Qwen/Qwen3-1.7B", reason=small_reason, canonical=False),
-    ]
-    thirty_rows = blocked_model_rows(
-        model_id=OFFICIAL_TARGET_MODEL, reason=thirty_reason, canonical=True
-    )
-    eight_rows = blocked_model_rows(model_id="Qwen/Qwen3-8B", reason=eight_reason, canonical=False)
-    paired_rows = [
-        blocked_paired_row("Qwen/Qwen3-0.6B", canonical=False, reason=small_reason),
-        blocked_paired_row("Qwen/Qwen3-1.7B", canonical=False, reason=small_reason),
-        blocked_paired_row(OFFICIAL_TARGET_MODEL, canonical=True, reason=thirty_reason),
-        blocked_paired_row("Qwen/Qwen3-8B", canonical=False, reason=eight_reason),
-    ]
+    status = str(executed["status"])
+    reproduced_0p6b = executed["reproduced_0p6b"]
+    reproduced_1p7b = executed["reproduced_1p7b"]
+    reproduced_30b = executed["reproduced_30b"]
+    block_reason = str(executed["reason"])
+    rejudge_rows = executed["rejudge_rows"]
+    small_rows = executed["small_rows"]
+    thirty_rows = executed["thirty_rows"]
+    eight_rows = executed["eight_rows"]
+    paired_rows = executed["paired_rows"]
+    connectivity = executed["connectivity"]
+    remote_usage_raw = executed["usage"]
+    if not isinstance(remote_usage_raw, dict):
+        raise InvalidConfigError("remote usage payload missing")
+    remote_usage: dict[str, Any] = remote_usage_raw
+    judge_usage = remote_usage.get("judge")
+    target_usage = remote_usage.get("target")
+    if not isinstance(judge_usage, dict) or not isinstance(target_usage, dict):
+        raise InvalidConfigError("remote usage buckets missing")
     scientific = {
         "work_package": "G01-D01F1-external-review-001",
         "stage": REVIEW_STAGE,
@@ -910,8 +1335,12 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
         "public_0p6b_reproduced": reproduced_0p6b,
         "public_1p7b_reproduced": reproduced_1p7b,
         "public_30b_reproduced": reproduced_30b,
-        "optional_8b_run": False,
-        "canonical_public_trap_support": None,
+        "optional_8b_run": executed["optional_8b_run"],
+        "canonical_public_trap_support": (
+            None
+            if executed["metrics"].get(OFFICIAL_TARGET_MODEL) is None
+            else executed["metrics"][OFFICIAL_TARGET_MODEL]["canonical_public_trap_support"]
+        ),
         "overlap_scorer_used_as_primary": False,
         "existing_32_token_outputs_promoted_to_canonical": False,
         "substituted_judge": False,
@@ -919,6 +1348,8 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
         "judge_model_required": OFFICIAL_JUDGE_MODEL,
         "published_target_required": OFFICIAL_TARGET_MODEL,
         "api_access": access,
+        "api_connectivity": connectivity,
+        "paired_metrics": executed["metrics"],
         "truncation_audit": trunc,
         "semantic_e": semantic,
         "authorizes_fevg_training": False,
@@ -968,8 +1399,17 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
         "remaining_to_hard_stop_usd": HARD_STOP_USD - USER_OBSERVED_CUMULATIVE_USD,
         "cumulative_accelerator_hours": ledger.get("cumulative_accelerator_hours"),
         "runpod_billing_separate_from_remote_api_billing": True,
-        "remote_api_usage_reported": None,
-        "remote_api_cost_reported": None,
+        "remote_api_usage_reported": {
+            "judge_prompt_tokens": judge_usage["prompt_tokens"],
+            "judge_completion_tokens": judge_usage["completion_tokens"],
+            "judge_total_tokens": judge_usage["total_tokens"],
+            "judge_n_calls": judge_usage["n_calls"],
+            "target_prompt_tokens": target_usage["prompt_tokens"],
+            "target_completion_tokens": target_usage["completion_tokens"],
+            "target_total_tokens": target_usage["total_tokens"],
+            "target_n_calls": target_usage["n_calls"],
+        },
+        "remote_api_cost_reported": remote_usage.get("provider_reported_cost_usd"),
         "api_cost_estimated": False,
         "gpu_cost_estimated": False,
         "last_reconciled_runpod_total_usd": USER_OBSERVED_CUMULATIVE_USD,
@@ -995,9 +1435,9 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
         "selected_on_observed_model_failures": False,
         "overlap_scorer_used_as_primary": False,
         "existing_32_token_outputs_promoted_to_canonical": False,
-        "canonical_small_model_run": False,
-        "canonical_30b_run": False,
-        "optional_8b_run": False,
+        "canonical_small_model_run": executed["canonical_small_run"],
+        "canonical_30b_run": executed["canonical_30b_run"],
+        "optional_8b_run": executed["optional_8b_run"],
         "substituted_judge": False,
         "substituted_target": False,
         "judge_credentials_present": access["judge_credentials_present"],
@@ -1047,6 +1487,7 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
         out.mkdir(parents=True, exist_ok=True)
         write_json(out / "protocol_diff.json", diff)
         write_json(out / "official_protocol_manifest.json", official)
+        write_json(out / "api_connectivity.json", connectivity)
         _write_csv(out / "existing_output_rejudge.csv", rejudge_rows)
         _write_csv(out / "truncation_audit.csv", audit_rows)
         _write_csv(out / "canonical_small_model_results.csv", small_rows)
@@ -1054,6 +1495,7 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
         _write_csv(out / "optional_8b_results.csv", eight_rows)
         _write_csv(out / "paired_trap_analysis.csv", paired_rows)
         write_json(out / "scientific_classification.json", scientific)
+        write_json(out / "remote_api_usage.json", remote_usage)
         write_json(out / "resource_snapshot.json", resource_snapshot)
         write_json(out / "summary.json", summary)
         records = [file_record(out / name, git_tracked=True) for name in REQUIRED_ARTIFACTS[:-1]]
