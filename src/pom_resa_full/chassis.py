@@ -35,6 +35,7 @@ from pom_resa_full.memory.admission import (
 )
 from pom_resa_full.memory.consolidator import (
     Consolidator,
+    DeterministicThresholdConsolidator,
     FixedRawCommit,
     LearnedBoundaryConsolidator,
     NoOpConsolidator,
@@ -69,6 +70,7 @@ from pom_resa_full.memory.retention import (
     stamp_strength,
 )
 from pom_resa_full.memory.sparse_router import (
+    FirstEmptyRouter,
     IndependentScoreTopKRouter,
     NoOpSparseRouter,
     SparseRouter,
@@ -130,6 +132,7 @@ class IntegratedChassis:
         pattern_sep: PatternSeparator | None = None,
         writer: MatchedKVWriter | NoOpKVWriter | None = None,
         router: SparseRouter | None = None,
+        consolidator: Consolidator | None = None,
         writer_spec: WriterSpec | None = None,
         consolidator_spec: ConsolidatorSpec | None = None,
         s_operator: SOperatorSpec | None = None,
@@ -148,25 +151,41 @@ class IntegratedChassis:
         if config.flags.enable_E:
             self.episodic: SparseEpisodicBank | NoOpEpisodicBank = SparseEpisodicBank()
             if router is None:
-                self.router: SparseRouter = IndependentScoreTopKRouter(
-                    hidden_dim=config.episodic.key_dim,
-                    n_slots=config.episodic.n_slots,
-                    top_k=self.writer_spec.top_k,
-                )
+                if self.writer_spec.router == "first_empty":
+                    self.router: SparseRouter = FirstEmptyRouter(
+                        n_slots=config.episodic.n_slots,
+                        top_k=self.writer_spec.top_k,
+                    )
+                else:
+                    self.router = IndependentScoreTopKRouter(
+                        hidden_dim=config.episodic.key_dim,
+                        n_slots=config.episodic.n_slots,
+                        top_k=self.writer_spec.top_k,
+                    )
             else:
                 self.router = router
             self.consolidator: Consolidator
-            if config.flags.enable_Cpsi:
-                self.consolidator = LearnedBoundaryConsolidator(
-                    match_scale=self.consolidator_spec.match_scale,
-                    match_bias=self.consolidator_spec.match_bias,
-                    residual_scale=self.consolidator_spec.residual_scale,
-                    gate_threshold=self.consolidator_spec.gate_threshold,
-                    match_min_cosine=self.consolidator_spec.match_min_cosine,
-                    allow_global_rewrite=self.consolidator_spec.allow_global_rewrite,
-                    research_provenance=self.consolidator_spec.research_provenance,
-                    max_touched=self.consolidator_spec.max_touched,
-                )
+            if consolidator is not None:
+                self.consolidator = consolidator
+            elif config.flags.enable_Cpsi:
+                if self.consolidator_spec.kind == "deterministic_threshold":
+                    self.consolidator = DeterministicThresholdConsolidator(
+                        match_min_cosine=self.consolidator_spec.match_min_cosine,
+                        allow_global_rewrite=self.consolidator_spec.allow_global_rewrite,
+                        research_provenance=self.consolidator_spec.research_provenance,
+                        max_touched=self.consolidator_spec.max_touched,
+                    )
+                else:
+                    self.consolidator = LearnedBoundaryConsolidator(
+                        match_scale=self.consolidator_spec.match_scale,
+                        match_bias=self.consolidator_spec.match_bias,
+                        residual_scale=self.consolidator_spec.residual_scale,
+                        gate_threshold=self.consolidator_spec.gate_threshold,
+                        match_min_cosine=self.consolidator_spec.match_min_cosine,
+                        allow_global_rewrite=self.consolidator_spec.allow_global_rewrite,
+                        research_provenance=self.consolidator_spec.research_provenance,
+                        max_touched=self.consolidator_spec.max_touched,
+                    )
             else:
                 self.consolidator = FixedRawCommit()
             self.admission: AdmissionPolicy = AlwaysWriteAdmission()

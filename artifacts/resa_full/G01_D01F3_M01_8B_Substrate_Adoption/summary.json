@@ -1,0 +1,17 @@
+{
+  "canary": "not_run",
+  "compact_bytes": 131584,
+  "cpsi_revision_accuracy": 0.0,
+  "e_plain_accuracy": 0.9841269841269841,
+  "opened_61000": false,
+  "out_dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption",
+  "primary": "8B_SUBSTRATE_MINIMALIZATION_ROUTER_REGRESSION",
+  "restore_ok": null,
+  "s01_report_commit": "6a4dd9ab7baab1e2e7ec2190469de6fdf77f2fc0",
+  "s_readout_accuracy": 0.0,
+  "schema_version": "0.3",
+  "trained_fevg": false,
+  "trained_governance": false,
+  "wall_time_s": 545.0136705264449,
+  "work_package": "G01-D01F3-M01"
+}

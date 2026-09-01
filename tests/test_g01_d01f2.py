@@ -16,6 +16,7 @@ from pom_resa_full.fixtures.g01_memorytrap_v3 import MT3_PROMOTED_NAMESPACE_STAR
 from pom_resa_full.g01_d00 import g01_config_path
 from pom_resa_full.g01_d01d0 import assert_promoted_61000_untouched
 from pom_resa_full.g01_d01f2 import (
+    ADOPTED_8B_BRANCH,
     CLASS_A,
     CLASS_A_UNRESOLVED,
     CLASS_B,
@@ -44,7 +45,7 @@ from pom_resa_full.telemetry.resource_ledger import STAGE_BY_WORK_PACKAGE
 
 def test_branch_isolation_and_immutable_g01_reference() -> None:
     pin = assert_feasibility_branch()
-    assert pin["branch"] == FEASIBILITY_BRANCH
+    assert pin["branch"] in {FEASIBILITY_BRANCH, ADOPTED_8B_BRANCH}
     assert pin["g01_reference_head"] == D01F1_002_REPORT_COMMIT
     assert pin["evidence_parent"] == D01F1_002_EVIDENCE_COMMIT
     g01 = load_g01_config(g01_config_path())

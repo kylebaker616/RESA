@@ -1,0 +1,9 @@
+{
+  "canonical_0_6b_untouched": "0f3465ae34911bbc263edfdaf66df9e59ff9306d",
+  "collision_checked_through": "DR-2026-08-31-RESA-FULL-010",
+  "does_not_amend_resa_v0_1_6": true,
+  "feasibility_branch_frozen_at": "6a4dd9ab7baab1e2e7ec2190469de6fdf77f2fc0",
+  "id": "DR-2026-09-01-RESA-FULL-011",
+  "path": "docs/resa_full/DR-2026-09-01-RESA-FULL-011_Qwen3_8B_G01_Substrate_Adoption.md",
+  "s01_report_commit": "6a4dd9ab7baab1e2e7ec2190469de6fdf77f2fc0"
+}

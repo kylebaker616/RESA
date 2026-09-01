@@ -1,0 +1,17 @@
+{
+  "authorizes_61000": false,
+  "authorizes_63000": false,
+  "authorizes_canonical_pom_confirmation": false,
+  "authorizes_f": false,
+  "authorizes_f12": false,
+  "authorizes_governance_training": false,
+  "authorizes_history_conditioned_acquisition": false,
+  "authorizes_learned_f07": false,
+  "authorizes_p_sep": false,
+  "authorizes_prospective_g01_8b_governance_package": false,
+  "authorizes_s_to_e_context_gate": false,
+  "does_not_convert_branch_to_canonical_confirmatory_pom": true,
+  "governance_training_authorized": false,
+  "next_dependency_if_pass": "NEXT separate governance-readiness package must qualify the harmful-memory / semantic MemoryTrap surface through the adopted 8B RESA interface",
+  "primary": "8B_SUBSTRATE_MINIMALIZATION_ROUTER_REGRESSION"
+}

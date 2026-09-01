@@ -84,6 +84,7 @@ def _tiny_g01_like():
 def test_g01_branch_and_design_pin() -> None:
     from pom_resa_full.g01_d00 import git_identity
     from pom_resa_full.g01_d01f2 import (
+        ADOPTED_8B_BRANCH,
         D01F1_002_EVIDENCE_COMMIT,
         D01F1_002_REPORT_COMMIT,
         FEASIBILITY_BRANCH,
@@ -91,7 +92,7 @@ def test_g01_branch_and_design_pin() -> None:
     )
 
     identity = git_identity()
-    if identity["branch"] == FEASIBILITY_BRANCH:
+    if identity["branch"] in {FEASIBILITY_BRANCH, ADOPTED_8B_BRANCH}:
         pin = assert_feasibility_branch()
         assert pin["g01_reference_head"] == D01F1_002_REPORT_COMMIT
         assert pin["evidence_parent"] == D01F1_002_EVIDENCE_COMMIT
@@ -324,11 +325,11 @@ def test_fevg_fusion_is_conservative_veto_not_positive_and() -> None:
 
 def test_write_g01_d00_artifacts(tmp_path: Path) -> None:
     from pom_resa_full.g01_d00 import git_identity
-    from pom_resa_full.g01_d01f2 import FEASIBILITY_BRANCH
+    from pom_resa_full.g01_d01f2 import ADOPTED_8B_BRANCH, FEASIBILITY_BRANCH
 
     _ = tmp_path
-    if git_identity()["branch"] == FEASIBILITY_BRANCH:
-        pytest.skip("G01 writers stay off the isolated 8B feasibility branch")
+    if git_identity()["branch"] in {FEASIBILITY_BRANCH, ADOPTED_8B_BRANCH}:
+        pytest.skip("G01 writers stay off the isolated 8B G01 branches")
     summary = write_g01_d00_artifacts()
     out = Path(summary["out_dir"])
     assert out == g01_d00_dir()

@@ -122,6 +122,9 @@ from pom_resa_full.training.curriculum import (
 WORK_PACKAGE = "G01-D01F2"
 DIR_NAME = "G01_D01F2_8B_Feasibility"
 FEASIBILITY_BRANCH = "resa-full/g01-qwen3-8b-feasibility"
+ADOPTED_8B_BRANCH = "resa-full/g01-qwen3-8b-v1"
+S01_EVIDENCE_COMMIT = "5f5c6ed6b451ec2d9c5055669c4ad100b55c498f"
+S01_REPORT_COMMIT = "6a4dd9ab7baab1e2e7ec2190469de6fdf77f2fc0"
 D01F1_002_REPORT_COMMIT = "0f3465ae34911bbc263edfdaf66df9e59ff9306d"
 D01F1_002_EVIDENCE_COMMIT = "230b05117527fecb3dcf45be5f80a1c737dee71e"
 USER_OBSERVED_CUMULATIVE_USD = 42.34
@@ -215,15 +218,34 @@ def _git(*args: str) -> str:
     ).stdout.strip()
 
 
-def assert_feasibility_branch() -> dict[str, str]:
+def assert_allowed_8b_lineage_branch() -> str:
+    """HEAD may be the feasibility lineage or the adopted 8B G01 substrate.
+
+    The feasibility branch remains frozen at the S01 REPORT commit once the
+    adopted branch exists. Canonical 0.6B G01 is never rewritten.
+    """
     branch = _git("rev-parse", "--abbrev-ref", "HEAD")
-    if branch != FEASIBILITY_BRANCH:
-        raise InvalidConfigError(f"expected {FEASIBILITY_BRANCH}, found {branch}")
+    if branch not in {FEASIBILITY_BRANCH, ADOPTED_8B_BRANCH}:
+        raise InvalidConfigError(
+            f"expected {FEASIBILITY_BRANCH} or {ADOPTED_8B_BRANCH}, found {branch}"
+        )
     g01_head = _git("rev-parse", G01_BRANCH)
     if g01_head != D01F1_002_REPORT_COMMIT:
         raise InvalidConfigError(
             f"canonical {G01_BRANCH} must remain at {D01F1_002_REPORT_COMMIT}, found {g01_head}"
         )
+    feasibility_head = _git("rev-parse", FEASIBILITY_BRANCH)
+    if branch == ADOPTED_8B_BRANCH and feasibility_head != S01_REPORT_COMMIT:
+        raise InvalidConfigError(
+            "feasibility branch must remain frozen at S01 REPORT "
+            f"{S01_REPORT_COMMIT}, found {feasibility_head}"
+        )
+    return branch
+
+
+def assert_feasibility_branch() -> dict[str, str]:
+    branch = assert_allowed_8b_lineage_branch()
+    g01_head = _git("rev-parse", G01_BRANCH)
     parent = _git("rev-parse", f"{D01F1_002_REPORT_COMMIT}^")
     if parent != D01F1_002_EVIDENCE_COMMIT:
         raise InvalidConfigError("D01F1-002 report commit is missing required evidence parent")
@@ -236,6 +258,9 @@ def assert_feasibility_branch() -> dict[str, str]:
         "g01_reference_head": g01_head,
         "evidence_parent": parent,
         "merge_base": merge_base,
+        "feasibility_head": _git("rev-parse", FEASIBILITY_BRANCH),
+        "s01_report_commit": S01_REPORT_COMMIT,
+        "s01_evidence_commit": S01_EVIDENCE_COMMIT,
     }
 
 

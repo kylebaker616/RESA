@@ -13,6 +13,7 @@ from pom_resa_full.errors import CanonicalStateError, UnknownStateFieldError
 from pom_resa_full.state.hashing import hash_state, hash_tensor
 from pom_resa_full.state.schema import (
     ALLOWED_JSON_KEYS,
+    G01_8B_SCHEMA_VERSION,
     LEGACY_SCHEMA_VERSION,
     SCHEMA_VERSION,
     SUPPORTED_SCHEMA_VERSIONS,
@@ -21,6 +22,7 @@ from pom_resa_full.state.schema import (
     EpisodicState,
     FastPlasticState,
     IntegratedMemoryState,
+    validate_g01_8b_schema,
     validate_metadata,
 )
 
@@ -137,7 +139,7 @@ def _build_components(tensors: dict[str, torch.Tensor], *, schema_version: str) 
     e_names = [n for n in tensors if n.startswith("E.")]
     if e_names:
         required = ["E.keys", "E.values", "E.occupancy", "E.strength"]
-        if schema_version == SCHEMA_VERSION:
+        if schema_version in {SCHEMA_VERSION, G01_8B_SCHEMA_VERSION}:
             required.append("E.slot_status")
         missing = [n for n in required if n not in tensors]
         if missing:
@@ -264,7 +266,7 @@ def load_state(directory: Path) -> IntegratedMemoryState:
     work_package = raw.get("work_package", "F01")
     if not isinstance(work_package, str):
         raise CanonicalStateError("work_package must be a string")
-    return IntegratedMemoryState(
+    state = IntegratedMemoryState(
         schema_version=str(schema_version),
         lineage_parent_hash=parent,
         transition_index=index,
@@ -275,6 +277,9 @@ def load_state(directory: Path) -> IntegratedMemoryState:
         metadata=metadata,
         work_package=work_package,
     )
+    if state.schema_version == G01_8B_SCHEMA_VERSION:
+        validate_g01_8b_schema(state)
+    return state
 
 
 def round_trip(state: IntegratedMemoryState, directory: Path) -> tuple[IntegratedMemoryState, str]:

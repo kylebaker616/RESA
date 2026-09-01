@@ -17,8 +17,18 @@ from pom_resa_full.errors import CanonicalStateError, UnknownStateFieldError
 
 LEGACY_SCHEMA_VERSION = "0.1"
 SCHEMA_VERSION = "0.2"
-SUPPORTED_SCHEMA_VERSIONS = frozenset({LEGACY_SCHEMA_VERSION, SCHEMA_VERSION})
+G01_8B_SCHEMA_VERSION = "0.3"
+SUPPORTED_SCHEMA_VERSIONS = frozenset(
+    {LEGACY_SCHEMA_VERSION, SCHEMA_VERSION, G01_8B_SCHEMA_VERSION}
+)
 GENESIS_PARENT_HASH = "0" * 64
+G01_8B_N_SLOTS = 32
+G01_8B_E_DIM = 1024
+G01_8B_S_DIM = 32
+G01_8B_KV_DTYPE = torch.bfloat16
+G01_8B_OCC_DTYPE = torch.float32
+G01_8B_S_DTYPE = torch.float32
+G01_8B_SLOT_STATUS_DTYPE = torch.int32
 
 STATE_CLASSES = ("E", "S", "F", "R_state")
 
@@ -259,12 +269,14 @@ class IntegratedMemoryState:
             raise CanonicalStateError("lineage_parent_hash must be a 64-char hex digest")
         self.metadata = validate_metadata(self.metadata)
         if self.E is not None:
-            if self.schema_version == SCHEMA_VERSION and (
+            if self.schema_version in {SCHEMA_VERSION, G01_8B_SCHEMA_VERSION} and (
                 self.E.slot_status is None or self.E._omit_slot_status
             ):
-                raise CanonicalStateError("schema 0.2 requires E.slot_status")
+                raise CanonicalStateError(f"schema {self.schema_version} requires E.slot_status")
             if self.schema_version == LEGACY_SCHEMA_VERSION and self.E.slot_status is not None:
                 raise CanonicalStateError("schema 0.1 must not include E.slot_status")
+        if self.schema_version == G01_8B_SCHEMA_VERSION:
+            validate_g01_8b_schema(self)
 
     def present(self) -> dict[str, bool]:
         return {
@@ -305,6 +317,64 @@ class IntegratedMemoryState:
         if increment:
             nxt.transition_index = self.transition_index + 1
         return nxt
+
+
+def _require_g01_8b_tensor(
+    tensor: torch.Tensor,
+    *,
+    name: str,
+    shape: tuple[int, ...],
+    dtype: torch.dtype,
+) -> None:
+    if tensor.dtype != dtype or tuple(tensor.shape) != shape:
+        raise CanonicalStateError(
+            f"schema 0.3 {name} must be {shape} {str(dtype).replace('torch.', '')}; "
+            f"got {tuple(tensor.shape)} {str(tensor.dtype).replace('torch.', '')}"
+        )
+
+
+def validate_g01_8b_schema(state: IntegratedMemoryState) -> None:
+    """Fail closed on dtype/shape drift for the adopted 8B compact schema."""
+    if state.schema_version != G01_8B_SCHEMA_VERSION:
+        return
+    if state.F is not None or state.R_state is not None:
+        raise CanonicalStateError("schema 0.3 forbids F and R_state")
+    if state.E is None:
+        raise CanonicalStateError("schema 0.3 requires E")
+    if state.S is None:
+        raise CanonicalStateError("schema 0.3 requires S.hidden")
+    extra_e = sorted(set(state.E.tensor_map()) - {f"E.{name}" for name in ALLOWED_E_TENSORS})
+    if extra_e:
+        raise UnknownStateFieldError(f"schema 0.3 undeclared E tensor(s): {extra_e}")
+    extra_s = sorted(set(state.S.tensor_map()) - {f"S.{name}" for name in ALLOWED_S_TENSORS})
+    if extra_s:
+        raise UnknownStateFieldError(f"schema 0.3 undeclared S tensor(s): {extra_s}")
+    _require_g01_8b_tensor(
+        state.E.keys, name="E.keys", shape=(G01_8B_N_SLOTS, G01_8B_E_DIM), dtype=G01_8B_KV_DTYPE
+    )
+    _require_g01_8b_tensor(
+        state.E.values,
+        name="E.values",
+        shape=(G01_8B_N_SLOTS, G01_8B_E_DIM),
+        dtype=G01_8B_KV_DTYPE,
+    )
+    _require_g01_8b_tensor(
+        state.E.occupancy, name="E.occupancy", shape=(G01_8B_N_SLOTS,), dtype=G01_8B_OCC_DTYPE
+    )
+    _require_g01_8b_tensor(
+        state.E.strength, name="E.strength", shape=(G01_8B_N_SLOTS,), dtype=G01_8B_OCC_DTYPE
+    )
+    if state.E.slot_status is None:
+        raise CanonicalStateError("schema 0.3 requires E.slot_status")
+    _require_g01_8b_tensor(
+        state.E.slot_status,
+        name="E.slot_status",
+        shape=(G01_8B_N_SLOTS,),
+        dtype=G01_8B_SLOT_STATUS_DTYPE,
+    )
+    _require_g01_8b_tensor(
+        state.S.hidden, name="S.hidden", shape=(G01_8B_S_DIM,), dtype=G01_8B_S_DTYPE
+    )
 
 
 def empty_episodic(
@@ -372,6 +442,27 @@ def empty_context(
 ) -> ContextState:
     """Zeroed compact S. No convolutional / SSM buffer beyond ``hidden``."""
     return ContextState(hidden=torch.zeros(hidden_dim, dtype=dtype))
+
+
+def empty_adopted_8b_state(
+    *, work_package: str, metadata: Mapping[str, str] | None = None
+) -> IntegratedMemoryState:
+    """Empty schema-0.3 {E,S} state for the adopted Qwen3-8B G01 substrate."""
+    return IntegratedMemoryState(
+        schema_version=G01_8B_SCHEMA_VERSION,
+        work_package=work_package,
+        metadata=dict(metadata or {}),
+        E=empty_episodic(
+            n_slots=G01_8B_N_SLOTS,
+            key_dim=G01_8B_E_DIM,
+            value_dim=G01_8B_E_DIM,
+            dtype=G01_8B_OCC_DTYPE,
+            kv_dtype=G01_8B_KV_DTYPE,
+        ),
+        S=empty_context(hidden_dim=G01_8B_S_DIM, dtype=G01_8B_S_DTYPE),
+        F=None,
+        R_state=None,
+    )
 
 
 def empty_fast_plastic(

@@ -1,0 +1,22 @@
+{
+  "compact_ok": true,
+  "e_keys": "[32,1024] bfloat16",
+  "e_logical_bytes": 131456,
+  "e_occupancy": "[32] float32",
+  "e_slot_status": "[32] int32",
+  "e_strength": "[32] float32",
+  "e_values": "[32,1024] bfloat16",
+  "expected_order_bytes": 131584,
+  "f_absent": true,
+  "fail_closed_on_dtype_shape_drift": true,
+  "hard_ceiling_bytes": 262144,
+  "logical_bytes": 131584,
+  "no_e_context_signature": true,
+  "no_longer_prospective_only": true,
+  "no_persistent_governance_field": true,
+  "r_state_absent": true,
+  "recomputed_from_actual_tensors": true,
+  "s_hidden": "[32] float32",
+  "s_logical_bytes": 128,
+  "schema_version": "0.3"
+}

@@ -100,8 +100,8 @@ from pom_resa_full.g01_d01f2 import (
 )
 from pom_resa_full.g01_d01f2 import (
     D01F1_002_REPORT_COMMIT,
-    FEASIBILITY_BRANCH,
     USER_OBSERVED_CUMULATIVE_USD,
+    assert_allowed_8b_lineage_branch,
     g01_d01f2_dir,
 )
 from pom_resa_full.g01_d01f2 import (
@@ -311,9 +311,7 @@ def discover_c01_report_commit() -> str:
 
 
 def assert_s01_provenance() -> dict[str, str]:
-    branch = _git("rev-parse", "--abbrev-ref", "HEAD")
-    if branch != FEASIBILITY_BRANCH:
-        raise InvalidConfigError(f"expected {FEASIBILITY_BRANCH}, found {branch}")
+    branch = assert_allowed_8b_lineage_branch()
     g01_head = _git("rev-parse", G01_BRANCH)
     if g01_head != D01F1_002_REPORT_COMMIT:
         raise InvalidConfigError(

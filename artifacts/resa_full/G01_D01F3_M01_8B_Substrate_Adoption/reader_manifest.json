@@ -1,0 +1,25 @@
+{
+  "active_cpsi": "DeterministicThresholdConsolidator",
+  "active_router": "FirstEmptyRouter",
+  "historical_learned_cpsi_artifact_sha256": "a2018bc51d8ade132b37511be89125d2d9c9c8a5347e7596a9a7c3d9259defec",
+  "historical_learned_router_artifact_sha256": "e1972ba30e78e28121beef77f17fb3915b4f028e764e89c2252da4af0cb2674a",
+  "injection": {
+    "encode_value_scale": 50.0,
+    "gate": 1,
+    "interface": "gated_residual",
+    "site": "after final RMSNorm, directly before lm_head"
+  },
+  "key": {
+    "address": "cosine_top1_v1",
+    "kind": "PCA 4096 -> 1024",
+    "w_down_sha256": "b0482fc3f86c068f94318fa55249aa50c0bb9b79b59078ab054bf5ddb730b342"
+  },
+  "no_new_projection": true,
+  "no_reader_search": true,
+  "no_scale_search": true,
+  "s_static_sha256": "aa4522120343086e5c35e92629082c55f5f880d4cd7ae84085fc02ebc5039e15",
+  "value": {
+    "kind": "ALT-B last-layer MLP down_proj SVD rank 1024",
+    "w_down_sha256": "325bc7f436589f01a883520f87cc1ec849198f3af8f2c6e91399dcf60393dc3a"
+  }
+}

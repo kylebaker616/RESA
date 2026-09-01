@@ -800,6 +800,47 @@ def _cmd_g01_d01f2_s01_restore_worker(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_qualify_g01_d01f3_m01(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f3_m01 import run_g01_d01f3_m01
+
+    _ = args
+    summary = run_g01_d01f3_m01()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F3-M01",
+            "stage": "D01F3_M01_8B_SUBSTRATE_ADOPTION",
+            "primary": payload["primary"],
+            "trained_fevg": False,
+            "trained_governance": False,
+            "migrated": False,
+            "schema_0_3_installed": True,
+            "f12_implemented": False,
+            "opened_61000": False,
+            "s_to_e_context_gate": False,
+            "governance_training_authorized": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_g01_d01f3_m01_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f3_m01 import run_restore_worker
+
+    run_restore_worker(
+        snapshot=Path(args.snapshot),
+        out_dir_path=Path(args.out),
+        alt_b_path=Path(args.alt_b),
+        pca_path=Path(args.pca),
+        s_static_path=Path(args.s_static),
+    )
+    return 0
+
+
 def _cmd_g01_d01f2_c01_restore_worker(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01f2_c01 import run_restore_worker
 
@@ -1340,6 +1381,26 @@ def build_parser() -> argparse.ArgumentParser:
     s01_restore.add_argument("--s-static", required=True)
     s01_restore.add_argument("--out", required=True)
     s01_restore.set_defaults(func=_cmd_g01_d01f2_s01_restore_worker)
+
+    g01_d01f3_m01 = sub.add_parser(
+        "qualify-g01-d01f3-m01",
+        help=(
+            "G01-D01F3-M01 adopt minimal Qwen3-8B G01 substrate "
+            "(no FEVG; no governance; no 61000; no F12)"
+        ),
+    )
+    g01_d01f3_m01.set_defaults(func=_cmd_qualify_g01_d01f3_m01)
+
+    m01_restore = sub.add_parser(
+        "g01-d01f3-m01-restore-worker",
+        help="Fresh-process adopted 8B compact {E,S} restore worker",
+    )
+    m01_restore.add_argument("--snapshot", required=True)
+    m01_restore.add_argument("--alt-b", required=True)
+    m01_restore.add_argument("--pca", required=True)
+    m01_restore.add_argument("--s-static", required=True)
+    m01_restore.add_argument("--out", required=True)
+    m01_restore.set_defaults(func=_cmd_g01_d01f3_m01_restore_worker)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

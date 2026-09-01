@@ -1,0 +1,17 @@
+{
+  "cpsi_ok": null,
+  "cpsi_revision_accuracy": 0.0,
+  "do_not_improve_metrics": true,
+  "e_plain_accuracy": 0.9841269841269841,
+  "e_variant_accuracy": 0.9722222222222222,
+  "reader": {
+    "classification": "not_run",
+    "selective_pass": false
+  },
+  "reader_ok": null,
+  "router_ok": false,
+  "s_donor_accuracy": 0.0,
+  "s_ok": null,
+  "s_readout_accuracy": 0.0,
+  "s_sham_accuracy": 1.0
+}

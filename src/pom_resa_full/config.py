@@ -103,6 +103,7 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "e01_checkpoint",
         "f04_checkpoint",
         "c01_checkpoint",
+        "s01_checkpoint",
         "s_operator",
         "context_curriculum",
         "f05_checkpoint",
@@ -124,7 +125,7 @@ PHASE_C_EXTRA_KEYS = PHASE_E_EXTRA_KEYS | frozenset(
     {"consolidator", "f03_checkpoint", "e01_checkpoint"}
 )
 PHASE_S_EXTRA_KEYS = PHASE_C_EXTRA_KEYS | frozenset(
-    {"f04_checkpoint", "c01_checkpoint", "s_operator", "context_curriculum"}
+    {"f04_checkpoint", "c01_checkpoint", "s01_checkpoint", "s_operator", "context_curriculum"}
 )
 PHASE_G_EXTRA_KEYS = PHASE_S_EXTRA_KEYS | frozenset(
     {
@@ -473,11 +474,13 @@ ALLOWED_CONSOLIDATOR_KEYS = frozenset(
 )
 CONSOLIDATOR_KIND_LEARNED = "learned_boundary"
 CONSOLIDATOR_KIND_RAW = "fixed_raw_commit"
+CONSOLIDATOR_KIND_DETERMINISTIC = "deterministic_threshold"
 CONSOLIDATOR_INIT_NEAR_RAW = "near_raw_commit"
 ALLOWED_DIRECT_EOPT_KEYS = frozenset({"enabled", "steps", "lr"})
 WRITER_KIND_SPARSE = "sparse_routed_kv"
 WRITER_KIND_GMEM = "gmem_matched"
 ROUTER_INDEPENDENT_TOPK = "independent_slot_scores"
+ROUTER_FIRST_EMPTY = "first_empty"
 KEY_FROM_CUE_LAST_HIDDEN = "cue_last_hidden"
 VALUE_FROM_UNIT_UNEMBED = "unit_unembed"
 
@@ -1583,8 +1586,13 @@ def parse_writer_spec(raw: dict[str, Any]) -> WriterSpec:
     if value_from != VALUE_FROM_UNIT_UNEMBED:
         raise InvalidConfigError("writer.value_from is sealed as unit_unembed")
     router = _require_str(raw.get("router", ROUTER_INDEPENDENT_TOPK), "writer.router")
-    if kind == WRITER_KIND_SPARSE and router != ROUTER_INDEPENDENT_TOPK:
-        raise InvalidConfigError("sparse writer requires independent_slot_scores router")
+    if kind == WRITER_KIND_SPARSE and router not in {
+        ROUTER_INDEPENDENT_TOPK,
+        ROUTER_FIRST_EMPTY,
+    }:
+        raise InvalidConfigError(
+            "sparse writer requires independent_slot_scores or first_empty router"
+        )
     return WriterSpec(
         kind=kind,
         top_k=_require_int(raw.get("top_k", 1), "writer.top_k"),
@@ -1716,7 +1724,11 @@ def parse_direct_eopt_spec(raw: dict[str, Any]) -> DirectEOptSpec:
 def parse_consolidator_spec(raw: dict[str, Any]) -> ConsolidatorSpec:
     _reject_unknown(raw, ALLOWED_CONSOLIDATOR_KEYS, where="consolidator")
     kind = _require_str(raw.get("kind", CONSOLIDATOR_KIND_LEARNED), "consolidator.kind")
-    if kind not in {CONSOLIDATOR_KIND_LEARNED, CONSOLIDATOR_KIND_RAW}:
+    if kind not in {
+        CONSOLIDATOR_KIND_LEARNED,
+        CONSOLIDATOR_KIND_RAW,
+        CONSOLIDATOR_KIND_DETERMINISTIC,
+    }:
         raise InvalidConfigError(f"unknown consolidator.kind {kind!r}")
     init = _require_str(raw.get("init", CONSOLIDATOR_INIT_NEAR_RAW), "consolidator.init")
     if init != CONSOLIDATOR_INIT_NEAR_RAW:
@@ -2512,6 +2524,98 @@ def load_g01_d01f2_s01_config(path: Path) -> PhaseSConfig:
     )
 
 
+def load_g01_d01f3_m01_config(path: Path) -> PhaseSConfig:
+    """Adopted 8B G01 substrate: deterministic first-empty + threshold Cpsi, S ON."""
+    loaded, chassis = _load_shared_phase_mapping(path)
+    label = "G01-D01F3-M01"
+    if chassis.work_package != "G01-D01F3-M01":
+        raise InvalidConfigError(f"{label} work_package must be G01-D01F3-M01")
+    if not chassis.flags.enable_E:
+        raise InvalidConfigError(f"{label} requires enable_E")
+    if not chassis.flags.enable_Cpsi:
+        raise InvalidConfigError(f"{label} requires deterministic Cpsi; enable_Cpsi must be true")
+    if not chassis.flags.enable_S:
+        raise InvalidConfigError(f"{label} requires enable_S")
+    if chassis.flags.enable_F:
+        raise InvalidConfigError(f"{label} forces F OFF")
+    if chassis.flags.enable_retention:
+        raise InvalidConfigError(f"{label} retention is no-op; enable_retention must be false")
+    if chassis.flags.enable_context_gate:
+        raise InvalidConfigError(f"{label} keeps context gate OFF")
+    if chassis.flags.enable_trust_gate:
+        raise InvalidConfigError(f"{label} keeps trust gate OFF")
+    if not chassis.flags.freeze_S:
+        raise InvalidConfigError(f"{label} freezes earned S; freeze_S must be true")
+    if chassis.reader.interface != "gated_residual":
+        raise InvalidConfigError(f"{label} reader is frozen as gated_residual")
+    if chassis.reader.address_mode != "cosine_top1_v1":
+        raise InvalidConfigError(f"{label} address_mode is frozen as cosine_top1_v1")
+    if chassis.reader.p_sep_enabled:
+        raise InvalidConfigError(f"{label} does not authorize P_sep")
+    oracle_raw = loaded.get("oracle", {})
+    thresh_raw = loaded.get("thresholds", {})
+    geom_raw = loaded.get("geometry", {})
+    writer_raw = loaded.get("writer", {})
+    training_raw = loaded.get("training", {})
+    curriculum_raw = loaded.get("curriculum", {})
+    comparator_raw = loaded.get("comparator", {})
+    direct_raw = loaded.get("direct_eopt", {})
+    consolidator_raw = loaded.get("consolidator", {})
+    s_op_raw = loaded.get("s_operator", {})
+    ctx_raw = loaded.get("context_curriculum", {})
+    ckpt = loaded.get(
+        "s01_checkpoint",
+        "artifacts/resa_full/G01_D01F2_S01_8B_S/s_static.safetensors",
+    )
+    for name, raw in (
+        ("oracle", oracle_raw),
+        ("thresholds", thresh_raw),
+        ("geometry", geom_raw),
+        ("writer", writer_raw),
+        ("training", training_raw),
+        ("curriculum", curriculum_raw),
+        ("comparator", comparator_raw),
+        ("direct_eopt", direct_raw),
+        ("consolidator", consolidator_raw),
+        ("s_operator", s_op_raw),
+        ("context_curriculum", ctx_raw),
+    ):
+        if not isinstance(raw, dict):
+            raise InvalidConfigError(f"{name} must be a mapping")
+    if not isinstance(ckpt, str) or not ckpt:
+        raise InvalidConfigError("s01_checkpoint must be a non-empty string")
+    writer = parse_writer_spec(writer_raw)
+    if writer.router != ROUTER_FIRST_EMPTY:
+        raise InvalidConfigError(f"{label} writer.router must be first_empty")
+    oracle = parse_oracle_spec(oracle_raw)
+    if abs(writer.value_scale - oracle.value_scale) > 0.0:
+        raise InvalidConfigError("writer.value_scale must match sealed oracle.value_scale")
+    consolidator = parse_consolidator_spec(consolidator_raw)
+    if consolidator.kind != CONSOLIDATOR_KIND_DETERMINISTIC:
+        raise InvalidConfigError(f"{label} consolidator.kind must be deterministic_threshold")
+    if abs(consolidator.match_min_cosine - 0.9995) > 0.0:
+        raise InvalidConfigError(f"{label} must not retune match_min_cosine from 0.9995")
+    if chassis.context.hidden_dim != 32:
+        raise InvalidConfigError(f"{label} context.hidden_dim is sealed at 32")
+    if chassis.context.dtype != "float32":
+        raise InvalidConfigError(f"{label} context.dtype is sealed as float32")
+    return PhaseSConfig(
+        chassis=chassis,
+        oracle=oracle,
+        thresholds=parse_threshold_spec(thresh_raw),
+        geometry=parse_geometry_spec(geom_raw),
+        writer=writer,
+        training=parse_training_spec(training_raw),
+        curriculum=parse_curriculum_spec(curriculum_raw),
+        comparator=parse_comparator_spec(comparator_raw),
+        direct_eopt=parse_direct_eopt_spec(direct_raw),
+        consolidator=consolidator,
+        f04_checkpoint=ckpt,
+        s_operator=parse_s_operator_spec(s_op_raw),
+        context_curriculum=parse_context_curriculum_spec(ctx_raw),
+    )
+
+
 def parse_fallback_handoff_spec(raw: dict[str, Any]) -> FallbackHandoffSpec:
     _reject_unknown(raw, ALLOWED_HANDOFF_KEYS, where="handoff")
     kind = _require_str(raw.get("kind", ""), "handoff.kind")
@@ -3216,6 +3320,8 @@ def load_work_config(path: Path) -> ChassisConfig:
         return load_f06_fallback_config(path).phase.chassis
     if loaded.get("work_package") == "F06" or "governance_operator" in loaded:
         return load_phase_g_config(path).chassis
+    if loaded.get("work_package") == "G01-D01F3-M01":
+        return load_g01_d01f3_m01_config(path).chassis
     if loaded.get("work_package") == "G01-D01F2-S01":
         return load_g01_d01f2_s01_config(path).chassis
     if loaded.get("work_package") == "F05" or "s_operator" in loaded:

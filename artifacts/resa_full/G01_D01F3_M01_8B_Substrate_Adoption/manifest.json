@@ -1,0 +1,128 @@
+{
+  "files": [
+    {
+      "bytes": 6642,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/registration.json",
+      "sha256": "1b017a23fbe1aa80adeab0411796927938a3d356bf46b05a1482050a9736c2e1"
+    },
+    {
+      "bytes": 452,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/decision_record_pin.json",
+      "sha256": "279d78533bfeff01376a70f3de48fe681e266baf1f54eb0ede03460fe19af6b6"
+    },
+    {
+      "bytes": 2124,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/backbone_manifest.json",
+      "sha256": "861f26d79eea39e6ae0d187802821eeab65a3a0248be021d6aa95bf150f4105a"
+    },
+    {
+      "bytes": 996,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/reader_manifest.json",
+      "sha256": "77087474196df1637131c43787862612eb03d196cdd4f9527c21ceea8a04b000"
+    },
+    {
+      "bytes": 1457,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/minimal_router_regression.csv",
+      "sha256": "80cab7488443b277a1436ceec8eab65243daa34f355b2b3ddaa82620b7c1c948"
+    },
+    {
+      "bytes": 0,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/deterministic_cpsi_regression.csv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3042,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/integration_holdout_manifest.json",
+      "sha256": "752c548be89322ec13dd6c61ff8a98de1fe4fa2c3b67f46fedd226b4e4643ee7"
+    },
+    {
+      "bytes": 396,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/integrated_capability_regression.json",
+      "sha256": "c67bd76118c611512a808b2fc14976f578d1f68bb1c4cad5d6b4b5075f04692f"
+    },
+    {
+      "bytes": 19,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/s_regression.json",
+      "sha256": "82ef1293456dd738df5b85ddf3dba448954c8dbe178dbec032a8b04a45dddecf"
+    },
+    {
+      "bytes": 644,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/compact_schema_manifest.json",
+      "sha256": "67215e8aaea5345056867573ed6f43325884c5cea8f69d13c1c2093fb497b58a"
+    },
+    {
+      "bytes": 1819,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/state_census.json",
+      "sha256": "ccf290a9b5f063c04a40f78d993f46a31beccc1bd03e8fb06def7119e6e2fa73"
+    },
+    {
+      "bytes": 19,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/restore_replay.json",
+      "sha256": "82ef1293456dd738df5b85ddf3dba448954c8dbe178dbec032a8b04a45dddecf"
+    },
+    {
+      "bytes": 302,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/hidden_carrier_audit.json",
+      "sha256": "a306398805dc12aebb87b11ed42f1b619511fbb72e3dda545f28623d33ef720d"
+    },
+    {
+      "bytes": 0,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/always_use_failure_canary.csv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1250,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/serving_semantics_status.json",
+      "sha256": "1cd4d4fac7eba402d52b9916e524882a98ef312837221217e6bf4a02a19420c1"
+    },
+    {
+      "bytes": 3455,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/substrate_freeze_manifest.json",
+      "sha256": "b64684fa5091f966ac3e5380a5e1921388737053cab7d23c10f0c01085def2dc"
+    },
+    {
+      "bytes": 585,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/resource_snapshot.json",
+      "sha256": "970ed8bc49237410575321ebf502556548449c2af44163bd9fd0f422be927b4e"
+    },
+    {
+      "bytes": 1630,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/scientific_classification.json",
+      "sha256": "bd1940d24b350b37a1863fda342ae47b9d81edf4f00ca4c09993fbf5d83c094b"
+    },
+    {
+      "bytes": 774,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/next_stage_readiness.json",
+      "sha256": "b4efbe6fc0c1d77abd76a9d4bfb626e5ae66e577bb34961f379b33854a5dccb9"
+    },
+    {
+      "bytes": 588,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_8B_Substrate_Adoption/summary.json",
+      "sha256": "b77d976e5da80e459a14d03ca7b88b94fcc94be2c356e5fe05427484d1e69f72"
+    }
+  ],
+  "selective_pass_claimed": false,
+  "status": "8B_SUBSTRATE_MINIMALIZATION_ROUTER_REGRESSION",
+  "trained_fevg": false,
+  "work_package": "G01-D01F3-M01"
+}

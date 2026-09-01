@@ -450,3 +450,164 @@ class LearnedBoundaryConsolidator(Consolidator):
                 "Cpsi global slot rewrite is not authorized "
                 f"(touched={unique}; max_touched={self.max_touched})"
             )
+
+
+class DeterministicThresholdConsolidator(Consolidator):
+    """Adopted 8B Cpsi: cosine >= 0.9995 overwrites one matched slot, else raw commit.
+
+    Learned three-scalar Cpsi parameter utility was NOT EARNED. This function is
+    the prospective deployment candidate. The historical LearnedBoundaryConsolidator
+    checkpoint remains an untouched artifact.
+    """
+
+    variant = "deterministic_threshold"
+
+    def __init__(
+        self,
+        *,
+        match_min_cosine: float = 0.9995,
+        allow_global_rewrite: bool = False,
+        research_provenance: bool = True,
+        max_touched: int = 1,
+    ) -> None:
+        super().__init__()
+        self.match_min_cosine = float(match_min_cosine)
+        self.allow_global_rewrite = bool(allow_global_rewrite)
+        self.max_touched = int(max_touched)
+        self.provenance = ResearchProvenanceStore() if research_provenance else None
+
+    def is_noop(self) -> bool:
+        return False
+
+    def parameters(self) -> list[nn.Parameter]:
+        return []
+
+    def commit(
+        self, state: IntegratedMemoryState, proposal: WriteProposal | None
+    ) -> IntegratedMemoryState:
+        if proposal is None or proposal.candidate_keys is None or proposal.candidate_values is None:
+            self.last_report = CommitReport(
+                touched_slots=(),
+                cpsi_delta=0.0,
+                revision=False,
+                matched_slot=None,
+                match_cosine=0.0,
+                gate=0.0,
+                provenance_appended=0,
+            )
+            return state.clone()
+        if state.E is None:
+            raise CanonicalStateError("deterministic Cpsi requires E")
+        keys = _as_rows(proposal.candidate_keys)
+        values = _as_rows(proposal.candidate_values)
+        assert keys is not None and values is not None
+        candidate_key = keys[0]
+        cosines = occupied_key_cosines(candidate_key, state.E)
+        match_cosine = float(cosines.max().item()) if int(cosines.numel()) else -1.0
+        matched_slot = int(cosines.argmax().item()) if match_cosine > -1.0 else None
+        revise = matched_slot is not None and match_cosine >= self.match_min_cosine
+        if revise and matched_slot is not None:
+            return self._revise(
+                state,
+                keys=keys,
+                values=values,
+                matched_slot=matched_slot,
+                match_cosine=match_cosine,
+            )
+        slots = tuple(int(s) for s in proposal.selected_slots)
+        if not slots:
+            self.last_report = CommitReport(
+                touched_slots=(),
+                cpsi_delta=0.0,
+                revision=False,
+                matched_slot=matched_slot,
+                match_cosine=match_cosine,
+                gate=0.0,
+                provenance_appended=0,
+            )
+            return state.clone()
+        self._reject_global(slots)
+        before = state.E.clone()
+        event = proposal.currentness_event or CURRENTNESS_EVENT_ORDINARY
+        superseded = proposal.superseded_slot
+        touched = touched_for_event(slots, event=event, superseded_slot=superseded)
+        out = apply_slot_writes(
+            state,
+            keys=keys,
+            values=values,
+            slots=slots,
+            touched=touched,
+            currentness_event=event,
+            superseded_slot=superseded,
+        )
+        assert out.E is not None
+        self.last_report = CommitReport(
+            touched_slots=tuple(sorted(touched)),
+            cpsi_delta=slot_l2_delta(before, out.E, slots),
+            revision=False,
+            matched_slot=matched_slot,
+            match_cosine=match_cosine,
+            gate=0.0,
+            provenance_appended=0,
+        )
+        return out
+
+    def _revise(
+        self,
+        state: IntegratedMemoryState,
+        *,
+        keys: torch.Tensor,
+        values: torch.Tensor,
+        matched_slot: int,
+        match_cosine: float,
+    ) -> IntegratedMemoryState:
+        assert state.E is not None
+        slots = (matched_slot,)
+        self._reject_global(slots)
+        before = state.E.clone()
+        appended = 0
+        if self.provenance is not None:
+            self.provenance.append(
+                {
+                    "event": "revision_overwrite",
+                    "slot": matched_slot,
+                    "old_key_sha256": tensor_sha("E.keys", before.keys[matched_slot]),
+                    "old_value_sha256": tensor_sha("E.values", before.values[matched_slot]),
+                    "new_key_sha256": tensor_sha("E.keys", keys[0]),
+                    "new_value_sha256": tensor_sha("E.values", values[0]),
+                    "transition_index": state.transition_index,
+                    "match_cosine": match_cosine,
+                    "gate": 0.0,
+                    "kind": "deterministic_threshold",
+                }
+            )
+            appended = 1
+        out = apply_slot_writes(
+            state,
+            keys=keys[:1],
+            values=values[:1],
+            slots=slots,
+            touched=set(slots),
+            currentness_event=CURRENTNESS_EVENT_REVISION_OVERWRITE,
+        )
+        assert out.E is not None
+        self.last_report = CommitReport(
+            touched_slots=slots,
+            cpsi_delta=slot_l2_delta(before, out.E, slots),
+            revision=True,
+            matched_slot=matched_slot,
+            match_cosine=match_cosine,
+            gate=1.0,
+            provenance_appended=appended,
+        )
+        return out
+
+    def _reject_global(self, slots: tuple[int, ...]) -> None:
+        unique = tuple(dict.fromkeys(slots))
+        if self.allow_global_rewrite:
+            return
+        if len(unique) > self.max_touched:
+            raise CanonicalStateError(
+                "Cpsi global slot rewrite is not authorized "
+                f"(touched={unique}; max_touched={self.max_touched})"
+            )

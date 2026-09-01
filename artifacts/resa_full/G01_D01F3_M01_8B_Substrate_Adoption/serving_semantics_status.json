@@ -1,0 +1,38 @@
+{
+  "chat_template_present": true,
+  "does_not_block_raw_logit_substrate_adoption": true,
+  "enable_thinking_in_chat_template": true,
+  "generation_config_pin": {
+    "bos_token_id": 151643,
+    "do_sample": true,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643,
+    "source": "generation_config.json of the pinned snapshot",
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "governance_training_authorized": false,
+  "not_solved_by_adopting_substrate": true,
+  "remote_full_context_not_automatically_compact_e": true,
+  "remote_memtrap_bridge": {
+    "max_tokens": 3000,
+    "provider_thinking_flag": "unknown",
+    "semantic_id": "qwen/qwen3-8b",
+    "temperature": 0.0
+  },
+  "remote_public_memtrap": "Qwen3-8B public MemTrap SUPPORTED",
+  "scientific_resa_path": {
+    "enable_thinking_setting_used": "not_applied_scientific_raw_forward",
+    "forward": "FrozenDecoder.forward raw input_ids, use_cache=false",
+    "uses_chat_template": false,
+    "uses_generation_config_sampling": false
+  },
+  "status": "LOCAL_8B_SERVING_SEMANTICS_UNRESOLVED",
+  "thinking_tokens_in_tokenizer": true,
+  "tokenizer_class": "Qwen2Tokenizer",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+}
