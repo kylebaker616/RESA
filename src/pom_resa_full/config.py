@@ -100,6 +100,7 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
         "direct_eopt",
         "consolidator",
         "f03_checkpoint",
+        "e01_checkpoint",
         "f04_checkpoint",
         "s_operator",
         "context_curriculum",
@@ -118,7 +119,9 @@ ALLOWED_TOP_LEVEL_KEYS = frozenset(
 )
 
 PHASE_E_EXTRA_KEYS = frozenset({"writer", "training", "curriculum", "comparator", "direct_eopt"})
-PHASE_C_EXTRA_KEYS = PHASE_E_EXTRA_KEYS | frozenset({"consolidator", "f03_checkpoint"})
+PHASE_C_EXTRA_KEYS = PHASE_E_EXTRA_KEYS | frozenset(
+    {"consolidator", "f03_checkpoint", "e01_checkpoint"}
+)
 PHASE_S_EXTRA_KEYS = PHASE_C_EXTRA_KEYS | frozenset(
     {"f04_checkpoint", "s_operator", "context_curriculum"}
 )
@@ -2301,24 +2304,31 @@ def _load_shared_phase_mapping(path: Path) -> tuple[dict[str, Any], ChassisConfi
     return loaded, chassis
 
 
-def load_phase_c_config(path: Path) -> PhaseCConfig:
+def _load_cpsi_phase_config(
+    path: Path,
+    *,
+    work_package: str,
+    checkpoint_key: str,
+    default_ckpt: str,
+) -> PhaseCConfig:
     loaded, chassis = _load_shared_phase_mapping(path)
-    if chassis.work_package != "F04":
-        raise InvalidConfigError("phase_c work_package must be F04")
+    label = "phase_c" if work_package == "F04" else work_package
+    if chassis.work_package != work_package:
+        raise InvalidConfigError(f"{label} work_package must be {work_package}")
     if not chassis.flags.enable_E:
-        raise InvalidConfigError("phase_c requires enable_E")
+        raise InvalidConfigError(f"{label} requires enable_E")
     if not chassis.flags.enable_Cpsi:
-        raise InvalidConfigError("phase_c requires enable_Cpsi")
+        raise InvalidConfigError(f"{label} requires enable_Cpsi")
     if chassis.flags.enable_S or chassis.flags.enable_F:
-        raise InvalidConfigError("phase_c forces S/F OFF")
+        raise InvalidConfigError(f"{label} forces S/F OFF")
     if chassis.flags.enable_retention:
-        raise InvalidConfigError("phase_c retention is no-op; enable_retention must be false")
+        raise InvalidConfigError(f"{label} retention is no-op; enable_retention must be false")
     if chassis.reader.interface != "gated_residual":
-        raise InvalidConfigError("phase_c reader is frozen as gated_residual")
+        raise InvalidConfigError(f"{label} reader is frozen as gated_residual")
     if chassis.reader.address_mode != "cosine_top1_v1":
-        raise InvalidConfigError("phase_c address_mode is frozen as cosine_top1_v1")
+        raise InvalidConfigError(f"{label} address_mode is frozen as cosine_top1_v1")
     if chassis.reader.p_sep_enabled:
-        raise InvalidConfigError("phase_c does not authorize P_sep")
+        raise InvalidConfigError(f"{label} does not authorize P_sep")
     oracle_raw = loaded.get("oracle", {})
     thresh_raw = loaded.get("thresholds", {})
     geom_raw = loaded.get("geometry", {})
@@ -2328,7 +2338,7 @@ def load_phase_c_config(path: Path) -> PhaseCConfig:
     comparator_raw = loaded.get("comparator", {})
     direct_raw = loaded.get("direct_eopt", {})
     consolidator_raw = loaded.get("consolidator", {})
-    ckpt = loaded.get("f03_checkpoint", "artifacts/resa_full/checkpoints/F03_E_only_v1")
+    ckpt = loaded.get(checkpoint_key, default_ckpt)
     for name, raw in (
         ("oracle", oracle_raw),
         ("thresholds", thresh_raw),
@@ -2343,16 +2353,16 @@ def load_phase_c_config(path: Path) -> PhaseCConfig:
         if not isinstance(raw, dict):
             raise InvalidConfigError(f"{name} must be a mapping")
     if not isinstance(ckpt, str) or not ckpt:
-        raise InvalidConfigError("f03_checkpoint must be a non-empty string")
+        raise InvalidConfigError(f"{checkpoint_key} must be a non-empty string")
     writer = parse_writer_spec(writer_raw)
     oracle = parse_oracle_spec(oracle_raw)
     if abs(writer.value_scale - oracle.value_scale) > 0.0:
         raise InvalidConfigError("writer.value_scale must match sealed oracle.value_scale")
     consolidator = parse_consolidator_spec(consolidator_raw)
     if consolidator.kind != CONSOLIDATOR_KIND_LEARNED:
-        raise InvalidConfigError("phase_c consolidator.kind must be learned_boundary")
+        raise InvalidConfigError(f"{label} consolidator.kind must be learned_boundary")
     if consolidator.allow_global_rewrite:
-        raise InvalidConfigError("phase_c does not authorize Cpsi global rewrite")
+        raise InvalidConfigError(f"{label} does not authorize Cpsi global rewrite")
     curriculum = parse_curriculum_spec(curriculum_raw)
     max_rev = max(curriculum.revision_n_bindings)
     extra = max_rev
@@ -2372,6 +2382,24 @@ def load_phase_c_config(path: Path) -> PhaseCConfig:
         direct_eopt=parse_direct_eopt_spec(direct_raw),
         consolidator=consolidator,
         f03_checkpoint=ckpt,
+    )
+
+
+def load_phase_c_config(path: Path) -> PhaseCConfig:
+    return _load_cpsi_phase_config(
+        path,
+        work_package="F04",
+        checkpoint_key="f03_checkpoint",
+        default_ckpt="artifacts/resa_full/checkpoints/F03_E_only_v1",
+    )
+
+
+def load_g01_d01f2_c01_config(path: Path) -> PhaseCConfig:
+    return _load_cpsi_phase_config(
+        path,
+        work_package="G01-D01F2-C01",
+        checkpoint_key="e01_checkpoint",
+        default_ckpt="artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/router_static.pt",
     )
 
 

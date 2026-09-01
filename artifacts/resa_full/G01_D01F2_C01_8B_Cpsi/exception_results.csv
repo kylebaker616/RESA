@@ -1,0 +1,5 @@
+n_bindings,variant,seed,partition,accuracy,n,unrelated_accuracy,unrelated_n,nll,n_revisions,max_touched
+1,exception,22800384,engineering_holdout,1.0,2,1.0,1,0.003414918139242218,0,1
+2,exception,4143115856,engineering_holdout,1.0,4,1.0,1,0.02171672275289893,0,1
+4,exception,654385896,engineering_holdout,1.0,8,1.0,1,0.0026338915026826726,0,1
+8,exception,2658861946,engineering_holdout,0.875,16,1.0,1,1.4330908454047062,0,1

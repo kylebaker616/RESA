@@ -1,0 +1,144 @@
+{
+  "batch": 1,
+  "checkpoint_selection_rule": "last_registered_training_step",
+  "cpsi_lr": 0.001,
+  "cpsi_trainable_parameter_count": 3,
+  "curriculum_loads": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "curriculum_variants": [
+    "revision",
+    "conflict",
+    "exception",
+    "delayed_correction",
+    "partial_cue_update"
+  ],
+  "detach_sites": [
+    "hard_boundary",
+    "workspace",
+    "write_proposal"
+  ],
+  "development_episodes": [
+    {
+      "accuracy": 1.0,
+      "episode": 0,
+      "n_bindings": 1,
+      "n_revisions": 1,
+      "nll": 0.004231784492731094,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "revision"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 1,
+      "n_bindings": 1,
+      "n_revisions": 1,
+      "nll": 1.7639565467834473,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "conflict"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 2,
+      "n_bindings": 2,
+      "n_revisions": 2,
+      "nll": 0.005644523538649082,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "revision"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 3,
+      "n_bindings": 2,
+      "n_revisions": 2,
+      "nll": 0.8839879720471799,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "conflict"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 4,
+      "n_bindings": 4,
+      "n_revisions": 4,
+      "nll": 0.0039915050958825304,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "revision"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 5,
+      "n_bindings": 4,
+      "n_revisions": 4,
+      "nll": 0.47394818068551103,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "conflict"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 6,
+      "n_bindings": 8,
+      "n_revisions": 8,
+      "nll": 0.007694912808233312,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "revision"
+    },
+    {
+      "accuracy": 1.0,
+      "episode": 7,
+      "n_bindings": 8,
+      "n_revisions": 8,
+      "nll": 0.008212529837692273,
+      "partition": "dev",
+      "tbptt_horizon": 1,
+      "unrelated_accuracy": 1.0,
+      "variant": "conflict"
+    }
+  ],
+  "does_not_train_against_future_probe_identity": true,
+  "early_stop_rule": "none",
+  "episodes_per_load": 2,
+  "frozen": [
+    "backbone",
+    "reader",
+    "key_pca",
+    "alt_b",
+    "e_writer",
+    "router"
+  ],
+  "frozen_before_inspection": true,
+  "gate_aux_weight": 1.0,
+  "historical_f04_policy": true,
+  "historical_init": {
+    "match_bias": -9994.94140625,
+    "match_min_cosine": 0.9995,
+    "match_scale": 10000.05859375,
+    "residual_scale": 0.0
+  },
+  "learned_router_utility_earned": false,
+  "lr": 0.001,
+  "max_steps": "one_pass_registered_dev_episodes",
+  "microbatch": 1,
+  "optimizer": "Adam",
+  "scheduler": "none",
+  "tbptt_horizon": 1,
+  "threshold_fixed_at": 0.9995,
+  "trainable": "LearnedBoundaryConsolidator.match_scale/match_bias/residual_scale only",
+  "training_seed": 0
+}

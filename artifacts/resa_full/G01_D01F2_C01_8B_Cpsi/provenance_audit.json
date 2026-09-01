@@ -1,0 +1,16 @@
+{
+  "canonical_trajectory_state": false,
+  "mode": "research_telemetry_only",
+  "n_appended_during_cpsi_eval": 60,
+  "preferred": "A_external_research_metadata",
+  "read_by_commit_write": false,
+  "read_by_cpsi_decision": false,
+  "read_by_probe": false,
+  "read_by_reader": false,
+  "read_by_router": false,
+  "read_by_write_binding": false,
+  "read_by_writer": false,
+  "restore_snapshot_contains_provenance": false,
+  "revise_appends_only": true,
+  "unit_tests": "tests/test_g01_d01f2_c01.py"
+}

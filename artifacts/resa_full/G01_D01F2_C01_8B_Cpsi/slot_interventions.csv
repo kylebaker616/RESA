@@ -1,0 +1,7 @@
+kind,revision,key_cosine,false_overwrite,ok,accuracy,target_slot,pred0
+similar_but_distinct_item,0,0.7777019739151001,0,1,,,
+unrelated_item,0,0.7422035932540894,0,1,,,
+targeted_revision,1,0.9999986886978149,,1,,,
+whole_e_wrong_donor,,,,1,0.0,,
+targeted_revised_slot_donor,,,,1,,21,28288
+sham_revision,,,,1,1.0,,

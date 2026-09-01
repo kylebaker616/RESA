@@ -732,6 +732,46 @@ def _cmd_g01_d01f2_e01_restore_worker(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_qualify_g01_d01f2_c01(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f2_c01 import run_g01_d01f2_c01
+
+    _ = args
+    summary = run_g01_d01f2_c01()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F2-C01",
+            "stage": "D01F2_C01_8B_CPSI",
+            "primary": payload["primary"],
+            "trained_fevg": False,
+            "migrated": False,
+            "schema_0_3_installed": False,
+            "f12_implemented": False,
+            "opened_61000": False,
+            "s_activated": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_g01_d01f2_c01_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f2_c01 import run_restore_worker
+
+    run_restore_worker(
+        snapshot=Path(args.snapshot),
+        out_dir_path=Path(args.out),
+        alt_b_path=Path(args.alt_b),
+        pca_path=Path(args.pca),
+        router_path=Path(args.router),
+        cpsi_path=Path(args.cpsi),
+    )
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -1215,6 +1255,27 @@ def build_parser() -> argparse.ArgumentParser:
     e01_restore.add_argument("--router", required=True)
     e01_restore.add_argument("--out", required=True)
     e01_restore.set_defaults(func=_cmd_g01_d01f2_e01_restore_worker)
+
+    g01_d01f2_c01 = sub.add_parser(
+        "qualify-g01-d01f2-c01",
+        help=(
+            "G01-D01F2-C01 Qwen3-8B Cpsi portability "
+            "(no FEVG; no migrate; no S/F; no 61000; no F12)"
+        ),
+    )
+    g01_d01f2_c01.set_defaults(func=_cmd_qualify_g01_d01f2_c01)
+
+    c01_restore = sub.add_parser(
+        "g01-d01f2-c01-restore-worker",
+        help="Fresh-process 8B compact-E Cpsi restore worker",
+    )
+    c01_restore.add_argument("--snapshot", required=True)
+    c01_restore.add_argument("--alt-b", required=True)
+    c01_restore.add_argument("--pca", required=True)
+    c01_restore.add_argument("--router", required=True)
+    c01_restore.add_argument("--cpsi", required=True)
+    c01_restore.add_argument("--out", required=True)
+    c01_restore.set_defaults(func=_cmd_g01_d01f2_c01_restore_worker)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

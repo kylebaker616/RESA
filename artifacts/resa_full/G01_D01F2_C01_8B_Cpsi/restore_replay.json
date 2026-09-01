@@ -1,0 +1,18 @@
+{
+  "hidden_carriers_worker": [],
+  "logits_max_abs": 0.0,
+  "native_4096_present": false,
+  "ok": true,
+  "parent_hash": "699bb6fda77f0bd772ecadc7e013874c30a49a49c451865b3b94c13332262a76",
+  "parent_pid": 408289,
+  "parent_pred": 21933,
+  "parent_unrelated_pred": 28288,
+  "ran": true,
+  "received_provenance": false,
+  "revised_answer_persists": true,
+  "unrelated_answer_persists": true,
+  "worker_hash": "699bb6fda77f0bd772ecadc7e013874c30a49a49c451865b3b94c13332262a76",
+  "worker_pid": 409673,
+  "worker_pred": 21933,
+  "worker_unrelated_pred": 28288
+}

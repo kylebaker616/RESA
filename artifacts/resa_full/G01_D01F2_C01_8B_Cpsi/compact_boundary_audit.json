@@ -1,0 +1,18 @@
+{
+  "compact_ok": true,
+  "cpsi_weights_are_static_parameters": true,
+  "f_off": true,
+  "hard_ceiling_bytes": 262144,
+  "inherited_logical_bytes": 131456,
+  "kv_dtype": "bfloat16",
+  "native_4096_present": false,
+  "no_hidden_float32_e_mirror": true,
+  "occupancy_dtype": "float32",
+  "prospective_e_only_bytes": 131456,
+  "prospective_total_no_s": 131456,
+  "r_state": 0,
+  "recomputed_from_actual_tensors": true,
+  "s_off": true,
+  "slot_status_dtype": "int32",
+  "strength_dtype": "float32"
+}

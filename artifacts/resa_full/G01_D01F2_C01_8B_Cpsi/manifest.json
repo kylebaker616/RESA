@@ -1,0 +1,147 @@
+{
+  "files": [
+    {
+      "bytes": 6307,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/registration.json",
+      "sha256": "1e0baba6dd895f2284f848ddfb4bf24e143eeb9d999cd75feeddbb0a5e46c111"
+    },
+    {
+      "bytes": 1286,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/e01_pin.json",
+      "sha256": "440018886e11de365e382c4fb948e70e222a5a3bc69000e3799720d8325e5534"
+    },
+    {
+      "bytes": 3253,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/cpsi_training_manifest.json",
+      "sha256": "c07d9ff10a033527e866af8cbc8fc3881d4b5029839b10d5e0fd937b52b4d78b"
+    },
+    {
+      "bytes": 15214,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/match_geometry.json",
+      "sha256": "2ae4af3a0359c87c0d3442d55320020b80f42659650d235e83018d85574b0e24"
+    },
+    {
+      "bytes": 1781,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/revision_results.csv",
+      "sha256": "39fb308ab5e9cec38ac08e51bb00855b425da001c754ce7c2329277758af1a21"
+    },
+    {
+      "bytes": 1764,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/cpsi_lesion.csv",
+      "sha256": "306af160c95bb98d2c37451c661a52daf98a4c72c02b63e67a895c2c52773e26"
+    },
+    {
+      "bytes": 1764,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/raw_commit_baseline.csv",
+      "sha256": "306af160c95bb98d2c37451c661a52daf98a4c72c02b63e67a895c2c52773e26"
+    },
+    {
+      "bytes": 427,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/exception_results.csv",
+      "sha256": "e81cf78ccff0a58fff945bc4b11bc966857ec23faae59a3fa5b67ea609c89ce2"
+    },
+    {
+      "bytes": 130149,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/locality_results.csv",
+      "sha256": "28c59642510f81825ef529049b81231498b3e4609f1c5d352a1db290113be4c4"
+    },
+    {
+      "bytes": 203,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/basic_e_regression.csv",
+      "sha256": "666eee7a6734bc106c5f7d98e43d27090fb3724676e88b1099da30558564c28a"
+    },
+    {
+      "bytes": 132,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/similar_key_regression.csv",
+      "sha256": "de43a30d1eba43837ac3c1da86f834d2397099042faaadc819590d1eb8426f95"
+    },
+    {
+      "bytes": 319,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/slot_interventions.csv",
+      "sha256": "53eaab91fdf1aeaf8efb9efbf80b65c85e332e2aac6b82bc083ba0ddb90e1df7"
+    },
+    {
+      "bytes": 498,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/provenance_audit.json",
+      "sha256": "e43f7bd03d9607c9758248778a272ef4090e79bfcf8bc62cb8ff8aa4b26d7b10"
+    },
+    {
+      "bytes": 497,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/compact_boundary_audit.json",
+      "sha256": "589040ddd319f17900454c3d8447c17a9dd3fdac55234e825a264347a6c2487b"
+    },
+    {
+      "bytes": 559,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/restore_replay.json",
+      "sha256": "2a00c1716725ecf6dfce7320d4e3536246ee0f40049a59dd474483f9e26a4de8"
+    },
+    {
+      "bytes": 309,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/oracle_reader_regression.json",
+      "sha256": "18659a4346525540849501504ed837b372b5dbb1c5736a4c2708ff259f9e014e"
+    },
+    {
+      "bytes": 1663,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/state_census.json",
+      "sha256": "e5e5ef210be84f7bfcfd42e62128b081221107aed9735493387c8129cec8b260"
+    },
+    {
+      "bytes": 338,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/hidden_carrier_audit.json",
+      "sha256": "38ae61109a044a6a47eb8d93d6076f6f570801a8e1576edd5bb214f06e0de89f"
+    },
+    {
+      "bytes": 489,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/resource_snapshot.json",
+      "sha256": "3a83481991bd0b67547a3d2bb090a5dd8356e6c4294f4c50d2fc94df17fa739e"
+    },
+    {
+      "bytes": 2001,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/scientific_classification.json",
+      "sha256": "d5a18ce8cc4b23afe759857280513a846183c9fa04b0f3ff57c94121bea96581"
+    },
+    {
+      "bytes": 480,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/next_stage_readiness.json",
+      "sha256": "8384c9900842adc9d0be6e6f5bffaf72f08e75f2ab12b5b5e2bf43827b9b6847"
+    },
+    {
+      "bytes": 525,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/summary.json",
+      "sha256": "4c7a3ef67a0da0610dd6009d7131c747aef3a66bec694717b659e1424241c2af"
+    },
+    {
+      "bytes": 2117,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_C01_8B_Cpsi/cpsi_static.pt",
+      "role": "static_cpsi_checkpoint",
+      "sha256": "a2018bc51d8ade132b37511be89125d2d9c9c8a5347e7596a9a7c3d9259defec"
+    }
+  ],
+  "selective_pass_claimed": true,
+  "status": "8B_CPSI_REVISION_PORTABILITY_PASS",
+  "trained_fevg": false,
+  "work_package": "G01-D01F2-C01"
+}

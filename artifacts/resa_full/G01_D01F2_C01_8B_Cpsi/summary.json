@@ -1,0 +1,16 @@
+{
+  "canary": "SELECTIVE_PASS",
+  "compact_bytes": 131456,
+  "e01_report_commit": "ae03b5636af3f48291b9b108d15ae8f979f3a3ac",
+  "learned_cpsi_parameter_utility": "NOT_EARNED",
+  "learned_router_utility_earned": false,
+  "lesion_accuracy": 0.5666666666666667,
+  "opened_61000": false,
+  "primary": "8B_CPSI_REVISION_PORTABILITY_PASS",
+  "raw_commit_accuracy": 0.5666666666666667,
+  "restore_ok": true,
+  "revision_accuracy": 1.0,
+  "trained_fevg": false,
+  "wall_time_s": 704.888835974969,
+  "work_package": "G01-D01F2-C01"
+}

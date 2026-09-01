@@ -1,0 +1,12 @@
+{
+  "authorizes_canonical_migration": false,
+  "authorizes_f12": false,
+  "authorizes_fevg_training": false,
+  "authorizes_memorytrap_training": false,
+  "authorizes_s_context_access_portability": true,
+  "authorizes_schema_0_3": false,
+  "does_not_mean_learned_cpsi_parameters_are_uniquely_necessary": true,
+  "next_dependency_if_pass": "S context/access portability, not governance/FEVG",
+  "primary": "8B_CPSI_REVISION_PORTABILITY_PASS",
+  "return_for_external_review": true
+}

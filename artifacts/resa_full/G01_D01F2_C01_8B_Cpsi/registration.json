@@ -1,0 +1,189 @@
+{
+  "allowed_classes": [
+    "8B_CPSI_REVISION_PORTABILITY_PASS",
+    "8B_CPSI_MATCH_GEOMETRY_BLOCKED",
+    "8B_CPSI_NO_LIFT_OVER_RAW",
+    "8B_CPSI_BASIC_BINDING_REGRESSION",
+    "8B_CPSI_NONLOCAL_OR_GLOBAL_REWRITE",
+    "8B_CPSI_COMPACT_RESTORE_FAILURE",
+    "INVALID_HIDDEN_CARRIER_OR_LEAKAGE"
+  ],
+  "does_not_activate_f": true,
+  "does_not_activate_learned_f07": true,
+  "does_not_activate_p_sep": true,
+  "does_not_activate_s": true,
+  "does_not_freeze_c01_release_candidate": true,
+  "does_not_implement_f12": true,
+  "does_not_install_schema_0_3": true,
+  "does_not_migrate": true,
+  "does_not_open_61000": true,
+  "does_not_run_memorytrap_training": true,
+  "does_not_train_fevg": true,
+  "does_not_use_62000_63999": true,
+  "e01_evidence_commit": "e56fb375dabcc73e628c05bec3f10e634d9db9f1",
+  "e01_report_commit": "ae03b5636af3f48291b9b108d15ae8f979f3a3ac",
+  "entry_gate": "8B_E_WRITER_PORTABILITY_PASS",
+  "generator": {
+    "basic_e_loads": [
+      1,
+      4,
+      8
+    ],
+    "correction_answer_stride": 3,
+    "delay_steps": 2,
+    "development_namespace": "resa-full-g01-d01f2-c01-development-v0.1",
+    "does_not_search_alt_b_reconstruction_quality": true,
+    "does_not_use_as_governing_cpsi_holdout": {
+      "61000": true,
+      "62000_63999": true,
+      "canonical_confirmatory": true,
+      "e01_65000": true,
+      "e01_65100": true,
+      "e01_65200": true,
+      "e01_65300": true,
+      "generic_holdout_namespace": "resa-full-engineering-holdout-v0.1",
+      "historical_f04_heldout": true,
+      "r01_64000": true,
+      "r01_64100": true,
+      "r01_64256": true
+    },
+    "geometry_dev_offset": 66200,
+    "geometry_dev_seed": "aaba577683cdefe42cec5371684e440613d5d457c56f7a76f5deaee14c87bdce",
+    "governing_seed": "035efee6ae5fd7d740cb58fc9d595621b3e0e1184e7442aa872a05a38ecd8acb",
+    "governing_seed_offset": 66000,
+    "holdout_namespace": "resa-full-g01-d01f2-c01-engineering-holdout-v0.1",
+    "intervention_seed": "89c5292c608dbb3dba43bc5b453bcba37bb76e92ff9bde90fdca3713bb5c0c3b",
+    "intervention_seed_offset": 66400,
+    "n_geometry": 8,
+    "n_pool": 1024,
+    "n_unrelated": 1,
+    "revision_loads": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "revision_variants": [
+      "revision",
+      "conflict",
+      "exception",
+      "delayed_correction",
+      "partial_cue_update"
+    ],
+    "selection_after_eligibility": "python_random.Random(int(seed_hex[:16], 16)).sample",
+    "training_dev_offset": 66300,
+    "training_dev_seed": "9a669d70d77b3ca25967e4a1ec046f8b0e7a73e2cd315ee06292dbc6c9dceacf",
+    "update_semantics": "same_cue_new_pool_answer_then_cpsi_match_overwrite_or_raw_commit",
+    "variant_seed": "ee632d17072af5f660a4d1f2465ddd3cb3b8c679fbfc9a6de8ef419ee5523369",
+    "variant_seed_offset": 66100
+  },
+  "learned_router_utility_earned": false,
+  "match_thresholds": {
+    "block_if_distinct_item_at_or_above_threshold": true,
+    "block_if_same_item_below_threshold": true,
+    "classes": [
+      "exact_repeat",
+      "paraphrase_equivalent_cue",
+      "legitimate_revision_same_item",
+      "similar_but_distinct",
+      "unrelated"
+    ],
+    "do_not_move_threshold": true,
+    "frozen_before_inspection": true,
+    "governing_path": "deployed_pca_1024",
+    "interpretation": "near-identical-key match-and-overwrite; not semantic abstraction",
+    "match_min_cosine": 0.9995,
+    "p_sep_enabled": false,
+    "paraphrase_mode": "repeat_token"
+  },
+  "pass_thresholds": {
+    "basic_e_regression_min_accuracy": 0.95,
+    "exception_non_degraded_vs_raw": true,
+    "frozen_before_holdout_inspection": true,
+    "hard_ceiling_bytes": 262144,
+    "lesion_min_drop": 0.25,
+    "match_min_cosine": 0.9995,
+    "max_touched": 1,
+    "revision_metric_variants": [
+      "revision",
+      "conflict",
+      "delayed_correction",
+      "partial_cue_update"
+    ],
+    "revision_min_accuracy": 0.75,
+    "revision_min_lift_vs_raw": 0.25,
+    "similar_key_n8_min_accuracy": 0.7,
+    "similar_key_n8_prior_floor": 0.75,
+    "unrelated_max_drop": 0.05
+  },
+  "provenance": {
+    "branch": "resa-full/g01-qwen3-8b-feasibility",
+    "d01f2_d01_evidence_commit": "5d0311d32e8482ceee369294347e919325048144",
+    "d01f2_d01_report_commit": "40694f7b3b383541dbd0fea5ed9cb95648097cb4",
+    "d01f2_evidence_commit": "edd1cb6719e91a9ac437afc1ebbe9822c3e66090",
+    "d01f2_report_commit": "d54774ef51f9dc18c3aaf9ff33942d72351b71d7",
+    "e01_evidence_commit": "e56fb375dabcc73e628c05bec3f10e634d9db9f1",
+    "e01_report_commit": "ae03b5636af3f48291b9b108d15ae8f979f3a3ac",
+    "g01_reference_head": "0f3465ae34911bbc263edfdaf66df9e59ff9306d",
+    "head": "ae03b5636af3f48291b9b108d15ae8f979f3a3ac",
+    "merge_base": "2f13b10544aa732e41300e39ddb2e4dc5896caf7",
+    "r01_evidence_commit": "8f446a3f3e9739f9e0f70b7b18bfe1298b16ac90",
+    "r01_report_commit": "0232772ae1147b0b34c0e63a9af70d31fcae82eb"
+  },
+  "purpose": "qualify Qwen3-8B Cpsi / selective revision portability",
+  "training_policy": {
+    "batch": 1,
+    "checkpoint_selection_rule": "last_registered_training_step",
+    "cpsi_lr": 0.001,
+    "cpsi_trainable_parameter_count": 3,
+    "curriculum_loads": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "curriculum_variants": [
+      "revision",
+      "conflict",
+      "exception",
+      "delayed_correction",
+      "partial_cue_update"
+    ],
+    "detach_sites": [
+      "hard_boundary",
+      "workspace",
+      "write_proposal"
+    ],
+    "does_not_train_against_future_probe_identity": true,
+    "early_stop_rule": "none",
+    "episodes_per_load": 2,
+    "frozen": [
+      "backbone",
+      "reader",
+      "key_pca",
+      "alt_b",
+      "e_writer",
+      "router"
+    ],
+    "frozen_before_inspection": true,
+    "gate_aux_weight": 1.0,
+    "historical_f04_policy": true,
+    "historical_init": {
+      "match_bias": -9994.94140625,
+      "match_min_cosine": 0.9995,
+      "match_scale": 10000.05859375,
+      "residual_scale": 0.0
+    },
+    "learned_router_utility_earned": false,
+    "lr": 0.001,
+    "max_steps": "one_pass_registered_dev_episodes",
+    "microbatch": 1,
+    "optimizer": "Adam",
+    "scheduler": "none",
+    "tbptt_horizon": 1,
+    "threshold_fixed_at": 0.9995,
+    "trainable": "LearnedBoundaryConsolidator.match_scale/match_bias/residual_scale only",
+    "training_seed": 0
+  },
+  "work_package": "G01-D01F2-C01"
+}
