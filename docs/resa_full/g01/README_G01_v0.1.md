@@ -109,6 +109,10 @@ G01-D01E0 external-review 001 (crossed MemoryTrap):
 
 `artifacts/resa_full/G01_D01E0_external_review_001/`
 
+G01-D01F0 semantic MemoryTrap-v2 capability audit:
+
+`artifacts/resa_full/G01_D01F0/`
+
 G01 implementation/qualification evidence:
 
 `artifacts/resa_full/G01/`
@@ -159,6 +163,11 @@ G01-D01E0
         v
 G01-D01E0 external-review 001
     crossed MemoryTrap deconfound
+    (no v1.3 training; 61000 untouched; live schema not mutated)
+        |
+        v
+G01-D01F0
+    semantic MemoryTrap-v2 capability / fixture audit
     (no v1.3 training; 61000 untouched; live schema not mutated)
         |
         v

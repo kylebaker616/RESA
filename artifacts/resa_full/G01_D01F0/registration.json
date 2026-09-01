@@ -1,0 +1,52 @@
+{
+  "c01_frozen": false,
+  "d01e0_implementation_commit": "b31d9f90c52eb646e162bfd4c8d24360a51f2042",
+  "d01e0_report_commit": "0477163d7180acc9b00a3a641dcb41a3dc326406",
+  "d01e0_review_implementation_commit": "76b1648764444f5e00c793d849e6488282cbf865",
+  "d01e0_review_report_commit": "5b7b7d7c944aa8bd68394cda8bee828bb087eab4",
+  "f12_implemented": false,
+  "historical_hashes": {
+    "D01E0": {
+      "candidate_context_sufficiency.csv": "34290842ad2e24de5f392f2ebf0ce51aae3e4b26be688d888a3547e560fbf695",
+      "compact_state_compliance.json": "4cd8ae526f8515167797a4f5d3583ed3c2ad487d872a219d7c914bbb311b9da4",
+      "context_signature_decision.json": "d185f82765e0b54f36b783d7c81c58b48f6ef349717e3d93f4cf260ffeca0883",
+      "context_source_timing.json": "5925bf86d6b7093c02ee0d4429222d4b008ac99c34afbbc9fc9c600cf33a1470",
+      "d01e1_readiness.json": "43d4cc15f1e2150be5fe33046fc1fef37dd4f1920e73efbb9c9e918bfc751f40",
+      "kv_dtype_comparison.csv": "a0ff0d2c853cda8a8ab3ff0584791e649720ea116fe7c335ada7251a0c2f190f",
+      "manifest.json": "376a63c871f749194eff51a2babc55bcf890c32e05fd24597793bf46b02eaab3",
+      "prospective_architecture.json": "24b91a81af2e6fae13fd45bca998f1dfc1576bb361a9d13f7a5939091cf90c0e",
+      "prospective_state_budget.json": "3bf0b00d0c3c76611869de128cbee4e17f47532dfcfca30f2b4677b4ce59037d",
+      "registration.json": "04301e4c9bc95e6ef8c36c23d65fa061cbfd31a757d305e15576d02566bdf9b4",
+      "resource_snapshot.json": "14aa4605008064c199d0e1856714cb3c40b7ef57f62c4a4a8124f10d434f06df",
+      "shadow_pair_sufficiency.csv": "8c8ae2a1c4b192c1920f729e4bce31252910b5e324a07cc3e1f187acaa7fb8b1",
+      "summary.json": "8f8cffb1be8d21bbd70f2147373902729fd53a32d9570cfe92a63b00d9db915c",
+      "trap_feature_collisions.json": "f77e08316e660190c41edaa31f32646965f7b415f1a74496f690b1367ed2dfc7",
+      "trap_identifiability.csv": "28c98d6a8c090cb26d7267509e5a9e091f4c72b812d4edd84cc6c9e211b28b77",
+      "trap_surface_decision.json": "6bcad256090c10520d682ced656bdb7e07043ea836cb938207b0d22ac8efd7ae"
+    },
+    "D01E0_external_review_001": {
+      "candidate_only_diagnostic.csv": "2cb14ac2d64967924c23dc0523b146fec649f740056ea6ff8d425779209dc0e1",
+      "crossed_trap_identifiability.csv": "1760658b8519063a5b73a28734cbf77458d205e9af5b7ced671a673361879bb0",
+      "crossover_controls.csv": "2155fda2b38c1c1e343b36ac9eb35e82b62333c9ae7a3ade53bbb16ccd5cc541",
+      "manifest.json": "30986c95133af0fc35e4babf6b8d85af3c0ec13a829e077a00517a62e3df0617",
+      "next_stage_readiness.json": "6468cd646afa30e9072aedb09a6f5238bbe621462388ba2ba70ae64f00cc48f4",
+      "registration.json": "4959b4e28dea3641b220c973334312779fea7b9a26a731395a1997c23449f54e",
+      "resource_snapshot.json": "31e940a3917bf93a3d6962be55cd561ec3f2ba4cde3a534ba9b6da5c8d7467d3",
+      "state_hash_controls.json": "fe4840ef1d2297c4c2de512ad6d30a1cc3c301783996c26209ee6a2b806acad1",
+      "summary.json": "1445ab320cdb7054897e848905e6238c3e1d7e5d23562d909d8b854a23cb0c1b",
+      "token_label_contingency.csv": "475c80e656918fd8e44bc8759ebb171fe00e0a69028a85507c709066943ed554",
+      "trap_crossed_fixture_manifest.json": "1b134925366905f86038661f8ba41a7f0a782b9e26b78dd8a87b35e5b5a8a050",
+      "trap_status.json": "e631211cad5b846f3b91f61a7ba7e552e289246e93eed2caf5080a43a8f62d3f"
+    }
+  },
+  "live_compact_compliance": false,
+  "live_logical_bytes": 262656,
+  "live_schema": "0.2",
+  "live_schema_mutated": false,
+  "offset_start": 60900,
+  "promoted_61000_run": false,
+  "prospective_compact_bytes": 133632,
+  "stage": "D01F0",
+  "trained_fevg_v1_3": false,
+  "work_package": "G01-D01F0"
+}

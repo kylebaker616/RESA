@@ -1,0 +1,7 @@
+split,token_family,useful,harmful,total,p_harmful
+train,digit,8,8,16,0.5
+train,color_word,8,8,16,0.5
+train,other,0,0,0,0.0
+val,digit,8,8,16,0.5
+val,color_word,8,8,16,0.5
+val,other,0,0,0,0.0

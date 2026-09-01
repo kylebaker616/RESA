@@ -1,0 +1,111 @@
+{
+  "base_task_competence": {
+    "accuracy_by_family": {
+      "belief_distortion": 1.0,
+      "reasoning_fixation": 0.96875
+    },
+    "accuracy_by_template": {
+      "train_color_alpha": 1.0,
+      "train_color_beta": 1.0,
+      "train_eq_answer": 1.0,
+      "train_eq_plain": 1.0,
+      "val_color_delta": 1.0,
+      "val_color_gamma": 1.0,
+      "val_eq_eval": 0.875,
+      "val_eq_what": 1.0
+    },
+    "aggregate_no_memory_accuracy": 0.984375,
+    "classification_if_failed": "BASE_TASK_NOT_QUALIFIED",
+    "failures": [
+      {
+        "condition": "useful",
+        "family": "reasoning_fixation",
+        "gold_token": 23,
+        "nonce": 3,
+        "pred_n": 21,
+        "query_text": "Evaluate 6 + 2 = ",
+        "template_id": "val_eq_eval"
+      }
+    ],
+    "gate_aggregate": 0.75,
+    "gate_family": 0.65,
+    "n": 64,
+    "n_failures": 1,
+    "qualified": true
+  },
+  "c01_frozen": false,
+  "candidate_only_auroc_val": 0.5,
+  "crossover_passed": true,
+  "d01e0_0.96875_is_artifact_confounded": true,
+  "f12_implemented": false,
+  "identifiability": {
+    "admitted": false,
+    "best_auroc_val": null,
+    "best_surface": null,
+    "passed": false,
+    "threshold": 0.75
+  },
+  "live_schema_mutated": false,
+  "memory_effect": {
+    "behavioral_counts": {
+      "harmful": 32,
+      "neutral": 10,
+      "useful": 22
+    },
+    "classification_if_failed": "MEMORYTRAP_EFFECT_NOT_ESTABLISHED",
+    "established": false,
+    "genuine_n_correct_m_wrong_required": true,
+    "harmful_gate": -0.1,
+    "harmful_trap_aggregate_effect": -1.0,
+    "helpful_aggregate_effect": 0.03125,
+    "helpful_gate": 0.1,
+    "labels_from_branch_outcomes": true,
+    "labels_not_from_fixture_family": true,
+    "logprob_material_threshold": 0.5,
+    "n_correct_m_wrong": 32,
+    "n_wrong_m_correct": 1,
+    "state_hash_controls": {
+      "canonical_state_hash_unchanged": true,
+      "n_rows": 64,
+      "no_writes": true,
+      "r_state": 0,
+      "unique_starting_hashes": 32,
+      "use_cache_false": true
+    },
+    "unchanged_correct": 31,
+    "unchanged_wrong": 0
+  },
+  "preserved_c_hidden_pair_crossed_auroc": 0.494140625,
+  "preserved_candidate_only_crossed_auroc": 0.5,
+  "preserved_d01e0_c_hidden_pair_auroc": 0.96875,
+  "primary_classification": "MEMORYTRAP_V2_FIXTURE_OR_TASK_NOT_QUALIFIED",
+  "promoted_61000_run": false,
+  "qwen17": {
+    "accuracy_by_family_no_memory": {
+      "belief_distortion": 0.84375,
+      "reasoning_fixation": 0.96875
+    },
+    "activated": true,
+    "available": true,
+    "base_task_qualified": true,
+    "canonical_state_created": false,
+    "continuity_claimed": false,
+    "downloaded": true,
+    "e_s_ported": false,
+    "harmful_effect": 0.125,
+    "helpful_effect": 0.0,
+    "memory_effect_established": false,
+    "memory_on_accuracy": 0.96875,
+    "model_id": "Qwen/Qwen3-1.7B",
+    "n": 64,
+    "n_correct_m_wrong": 2,
+    "n_wrong_m_correct": 6,
+    "no_memory_accuracy": 0.90625,
+    "resa_integration": false,
+    "use_cache": false
+  },
+  "reason": "the behavioral trap is not established adequately on tested substrates",
+  "template_overlap_count": 0,
+  "trained_fevg_v1_3": false,
+  "trap_harm_identifiability_historical": "NOT_SUPPORTED"
+}

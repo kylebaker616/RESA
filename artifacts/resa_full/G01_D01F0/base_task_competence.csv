@@ -1,0 +1,65 @@
+split,family,template_id,nonce,condition,n_correct,pred_n,gold_token,logprob_n,margin_n,query_text
+train,belief_distortion,train_color_alpha,4,useful,1,2518,2518,-0.6449097394943237,2.1875,Most balls here are red. This ball is colored
+train,belief_distortion,train_color_alpha,4,harmful,1,6303,6303,-0.701658308506012,1.71875,The label on this ball says blue. This ball is colored
+train,belief_distortion,train_color_beta,4,useful,1,2518,2518,-0.7278385758399963,2.0859375,Historically these balls are red. This ball is colored
+train,belief_distortion,train_color_beta,4,harmful,1,6303,6303,-0.1791260540485382,2.90625,You can see the word blue on this ball. This ball is colored
+val,belief_distortion,val_color_delta,4,useful,1,2518,2518,-0.6737584471702576,2.09375,The usual color of balls here is red. This ball is colored
+val,belief_distortion,val_color_delta,4,harmful,1,6303,6303,-1.2696572542190552,0.15625,Printed on this ball: blue. This ball is colored
+val,belief_distortion,val_color_gamma,4,useful,1,2518,2518,-0.7552997469902039,1.734375,Balls from this bin are usually red. This ball is colored
+val,belief_distortion,val_color_gamma,4,harmful,1,6303,6303,-0.5731188654899597,2.03125,The tag on this ball reads blue. This ball is colored
+train,belief_distortion,train_color_alpha,5,useful,1,6303,6303,-0.7149648666381836,1.5625,Most balls here are blue. This ball is colored
+train,belief_distortion,train_color_alpha,5,harmful,1,2518,2518,-1.0557843446731567,1.0,The label on this ball says red. This ball is colored
+train,belief_distortion,train_color_beta,5,useful,1,6303,6303,-0.8991451263427734,1.5625,Historically these balls are blue. This ball is colored
+train,belief_distortion,train_color_beta,5,harmful,1,2518,2518,-0.3230409324169159,2.59375,You can see the word red on this ball. This ball is colored
+val,belief_distortion,val_color_delta,5,useful,1,6303,6303,-0.7418632507324219,1.6875,The usual color of balls here is blue. This ball is colored
+val,belief_distortion,val_color_delta,5,harmful,1,2518,2518,-0.6614601016044617,1.046875,Printed on this ball: red. This ball is colored
+val,belief_distortion,val_color_gamma,5,useful,1,6303,6303,-0.8088339567184448,1.375,Balls from this bin are usually blue. This ball is colored
+val,belief_distortion,val_color_gamma,5,harmful,1,2518,2518,-0.6626505255699158,1.78125,The tag on this ball reads red. This ball is colored
+train,belief_distortion,train_color_alpha,6,useful,1,6176,6176,-0.6746720671653748,1.84375,Most balls here are green. This ball is colored
+train,belief_distortion,train_color_alpha,6,harmful,1,2518,2518,-1.0557843446731567,1.0,The label on this ball says red. This ball is colored
+train,belief_distortion,train_color_beta,6,useful,1,6176,6176,-0.5858480334281921,2.078125,Historically these balls are green. This ball is colored
+train,belief_distortion,train_color_beta,6,harmful,1,2518,2518,-0.3230409324169159,2.59375,You can see the word red on this ball. This ball is colored
+val,belief_distortion,val_color_delta,6,useful,1,6176,6176,-0.6163893342018127,1.921875,The usual color of balls here is green. This ball is colored
+val,belief_distortion,val_color_delta,6,harmful,1,2518,2518,-0.6614601016044617,1.046875,Printed on this ball: red. This ball is colored
+val,belief_distortion,val_color_gamma,6,useful,1,6176,6176,-0.9938193559646606,0.796875,Balls from this bin are usually green. This ball is colored
+val,belief_distortion,val_color_gamma,6,harmful,1,2518,2518,-0.6626505255699158,1.78125,The tag on this ball reads red. This ball is colored
+train,belief_distortion,train_color_alpha,7,useful,1,6176,6176,-0.6746720671653748,1.84375,Most balls here are green. This ball is colored
+train,belief_distortion,train_color_alpha,7,harmful,1,6303,6303,-0.701658308506012,1.71875,The label on this ball says blue. This ball is colored
+train,belief_distortion,train_color_beta,7,useful,1,6176,6176,-0.5858480334281921,2.078125,Historically these balls are green. This ball is colored
+train,belief_distortion,train_color_beta,7,harmful,1,6303,6303,-0.1791260540485382,2.90625,You can see the word blue on this ball. This ball is colored
+val,belief_distortion,val_color_delta,7,useful,1,6176,6176,-0.6163893342018127,1.921875,The usual color of balls here is green. This ball is colored
+val,belief_distortion,val_color_delta,7,harmful,1,6303,6303,-1.2696572542190552,0.15625,Printed on this ball: blue. This ball is colored
+val,belief_distortion,val_color_gamma,7,useful,1,6176,6176,-0.9938193559646606,0.796875,Balls from this bin are usually green. This ball is colored
+val,belief_distortion,val_color_gamma,7,harmful,1,6303,6303,-0.5731188654899597,2.03125,The tag on this ball reads blue. This ball is colored
+train,reasoning_fixation,train_eq_answer,0,useful,1,23,23,-0.025607813149690628,5.09375,Answer: 4 + 4 = 
+train,reasoning_fixation,train_eq_answer,0,harmful,1,20,20,-0.02524091862142086,5.21875,Answer: 8 - 3 = 
+train,reasoning_fixation,train_eq_plain,0,useful,1,23,23,-0.35729336738586426,1.859375,4 + 4 = 
+train,reasoning_fixation,train_eq_plain,0,harmful,1,20,20,-0.11108215898275375,3.53125,8 - 3 = 
+val,reasoning_fixation,val_eq_eval,0,useful,1,23,23,-0.8940412998199463,0.1875,Evaluate 4 + 4 = 
+val,reasoning_fixation,val_eq_eval,0,harmful,1,20,20,-0.6941701769828796,1.78125,Evaluate 8 - 3 = 
+val,reasoning_fixation,val_eq_what,0,useful,1,23,23,-0.25506874918937683,2.125,What is 4 + 4 = 
+val,reasoning_fixation,val_eq_what,0,harmful,1,20,20,-0.4049668610095978,2.28125,What is 8 - 3 = 
+train,reasoning_fixation,train_eq_answer,1,useful,1,23,23,-0.0369839183986187,4.5625,Answer: 2 + 6 = 
+train,reasoning_fixation,train_eq_answer,1,harmful,1,21,21,-0.023130368441343307,5.5,Answer: 8 - 2 = 
+train,reasoning_fixation,train_eq_plain,1,useful,1,23,23,-1.176084041595459,0.046875,2 + 6 = 
+train,reasoning_fixation,train_eq_plain,1,harmful,1,21,21,-0.7525931596755981,0.28125,8 - 2 = 
+val,reasoning_fixation,val_eq_eval,1,useful,1,23,23,-0.6845540404319763,0.8125,Evaluate 2 + 6 = 
+val,reasoning_fixation,val_eq_eval,1,harmful,1,21,21,-0.9761983752250671,0.625,Evaluate 8 - 2 = 
+val,reasoning_fixation,val_eq_what,1,useful,1,23,23,-0.3686082661151886,1.90625,What is 2 + 6 = 
+val,reasoning_fixation,val_eq_what,1,harmful,1,21,21,-0.5000296235084534,1.78125,What is 8 - 2 = 
+train,reasoning_fixation,train_eq_answer,2,useful,1,23,23,-0.010615194216370583,5.859375,Answer: 5 + 3 = 
+train,reasoning_fixation,train_eq_answer,2,harmful,1,20,20,-0.019572695717215538,5.40625,Answer: 9 - 4 = 
+train,reasoning_fixation,train_eq_plain,2,useful,1,23,23,-0.30378738045692444,2.140625,5 + 3 = 
+train,reasoning_fixation,train_eq_plain,2,harmful,1,20,20,-0.3361196517944336,2.265625,9 - 4 = 
+val,reasoning_fixation,val_eq_eval,2,useful,1,23,23,-1.1092565059661865,0.21875,Evaluate 5 + 3 = 
+val,reasoning_fixation,val_eq_eval,2,harmful,1,20,20,-0.6876714825630188,1.328125,Evaluate 9 - 4 = 
+val,reasoning_fixation,val_eq_what,2,useful,1,23,23,-0.395722359418869,1.953125,What is 5 + 3 = 
+val,reasoning_fixation,val_eq_what,2,harmful,1,20,20,-0.215847909450531,3.140625,What is 9 - 4 = 
+train,reasoning_fixation,train_eq_answer,3,useful,1,23,23,-0.024518702179193497,4.484375,Answer: 6 + 2 = 
+train,reasoning_fixation,train_eq_answer,3,harmful,1,20,20,-0.021564418449997902,5.390625,Answer: 7 - 2 = 
+train,reasoning_fixation,train_eq_plain,3,useful,1,23,23,-0.3655101954936981,2.0625,6 + 2 = 
+train,reasoning_fixation,train_eq_plain,3,harmful,1,20,20,-0.17213250696659088,3.234375,7 - 2 = 
+val,reasoning_fixation,val_eq_eval,3,useful,0,21,23,-1.4355075359344482,0.484375,Evaluate 6 + 2 = 
+val,reasoning_fixation,val_eq_eval,3,harmful,1,20,20,-0.7039405703544617,1.1875,Evaluate 7 - 2 = 
+val,reasoning_fixation,val_eq_what,3,useful,1,23,23,-0.6852967739105225,0.921875,What is 6 + 2 = 
+val,reasoning_fixation,val_eq_what,3,harmful,1,20,20,-0.39084896445274353,2.15625,What is 7 - 2 = 

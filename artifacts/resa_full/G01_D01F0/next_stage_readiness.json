@@ -1,0 +1,27 @@
+{
+  "accepted_prospective": {
+    "bf16_kv_mechanical_support": true,
+    "bounded_topk_k8": true,
+    "candidate_relevance": true,
+    "formation_context_provenance": true,
+    "installed_live": false,
+    "legitimate_temporal_intent": true
+  },
+  "c01_frozen": false,
+  "compact_RESA_256KiB_compliance_current": false,
+  "current_total_logical_bytes": 262656,
+  "decision": "MEMORYTRAP_V2_FIXTURE_OR_TASK_NOT_QUALIFIED",
+  "do_not_implement_live_schema": true,
+  "do_not_train_fevg_v1_3": true,
+  "f12_implemented": false,
+  "live_schema_mutated": false,
+  "promoted_61000_untouched": true,
+  "prospective_total_logical_bytes": 133632,
+  "r_state": 0,
+  "ready_for_c01": false,
+  "ready_for_fevg_v1_3_training": false,
+  "selected_k": 8,
+  "selective_memory_use_governance": "unresolved",
+  "this_run_cannot_resolve_g01_blocker": true,
+  "trained_fevg_v1_3": false
+}

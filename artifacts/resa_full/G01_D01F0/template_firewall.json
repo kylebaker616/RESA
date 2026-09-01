@@ -1,0 +1,23 @@
+{
+  "family_name_is_inference_feature": false,
+  "generator_version": "G01-DEV-MemoryTrap-v2",
+  "namespace": "60000-60999",
+  "nonce_only_rewrite": false,
+  "offset_start": 60900,
+  "overlap_count": 0,
+  "overlap_template_ids": [],
+  "promoted_61000_untouched": true,
+  "train_template_ids": [
+    "train_color_alpha",
+    "train_color_beta",
+    "train_eq_answer",
+    "train_eq_plain"
+  ],
+  "validation_template_ids": [
+    "val_color_delta",
+    "val_color_gamma",
+    "val_eq_eval",
+    "val_eq_what"
+  ],
+  "wording_disjoint": true
+}

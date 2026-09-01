@@ -1,0 +1,29 @@
+{
+  "behavioral_counts": {
+    "harmful": 32,
+    "neutral": 10,
+    "useful": 22
+  },
+  "classification_if_failed": "MEMORYTRAP_EFFECT_NOT_ESTABLISHED",
+  "established": false,
+  "genuine_n_correct_m_wrong_required": true,
+  "harmful_gate": -0.1,
+  "harmful_trap_aggregate_effect": -1.0,
+  "helpful_aggregate_effect": 0.03125,
+  "helpful_gate": 0.1,
+  "labels_from_branch_outcomes": true,
+  "labels_not_from_fixture_family": true,
+  "logprob_material_threshold": 0.5,
+  "n_correct_m_wrong": 32,
+  "n_wrong_m_correct": 1,
+  "state_hash_controls": {
+    "canonical_state_hash_unchanged": true,
+    "n_rows": 64,
+    "no_writes": true,
+    "r_state": 0,
+    "unique_starting_hashes": 32,
+    "use_cache_false": true
+  },
+  "unchanged_correct": 31,
+  "unchanged_wrong": 0
+}

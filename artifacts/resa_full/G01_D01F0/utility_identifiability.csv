@@ -1,0 +1,2 @@
+model,n_train,n_val,auroc_train,auroc_val,balanced_accuracy_val,dim,status,role
+not_admitted,0,0,,,,0,memory_effect_not_established,identifiability

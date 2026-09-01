@@ -497,6 +497,30 @@ def _cmd_review_g01_d01e0_external(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_audit_g01_d01f0(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f0 import run_g01_d01f0
+
+    _ = args
+    summary = run_g01_d01f0()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01",
+            "stage": "D01F0",
+            "decision": payload["status"],
+            "trained_fevg_v1_3": False,
+            "promoted_holdout_run": False,
+            "f12_implemented": False,
+            "live_schema_mutated": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -888,6 +912,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="G01-D01E0 external-review correction (crossed MemoryTrap; no v1.3; no 61000)",
     )
     g01_d01e0_review.set_defaults(func=_cmd_review_g01_d01e0_external)
+
+    g01_d01f0 = sub.add_parser(
+        "audit-g01-d01f0",
+        help="G01-D01F0 semantic MemoryTrap-v2 capability audit (no v1.3; no 61000)",
+    )
+    g01_d01f0.set_defaults(func=_cmd_audit_g01_d01f0)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

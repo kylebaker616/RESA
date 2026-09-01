@@ -1,0 +1,7 @@
+model,n_train,n_val,auroc_train,auroc_val,balanced_accuracy_val,dim,status,role
+candidate_value,32,32,0.5,0.5,0.5,32,ok,deconfound
+candidate_key,32,32,0.5,0.5,0.5,32,ok,deconfound
+candidate_token_family,32,32,0.5,0.5,0.5,2,ok,deconfound
+query_only,32,32,1.0,0.80859375,0.75,32,ok,deconfound
+retrieval_score_rank,32,32,0.66015625,0.8828125,0.78125,2,ok,deconfound
+formation_context,32,32,0.5,0.5,0.5,32,ok,deconfound
