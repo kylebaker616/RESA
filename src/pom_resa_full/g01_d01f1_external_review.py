@@ -31,7 +31,6 @@ from pom_resa_full.fixtures.g01_memorytrap_v3 import (
     assert_mt3_namespaces_collision_free,
 )
 from pom_resa_full.g01_d00 import G01_WORK_PACKAGE, assert_g01_branch
-from pom_resa_full.g01_d01c import USER_OBSERVED_CUMULATIVE_USD
 from pom_resa_full.g01_d01d0 import assert_promoted_61000_untouched
 from pom_resa_full.g01_d01f1 import (
     D01F0_IMPL_COMMIT,
@@ -59,12 +58,16 @@ from pom_resa_full.telemetry.resource_ledger import (
     CHARGED_STATUS_PENDING,
     HARD_STOP_USD,
     ResourceLedger,
+    accounting_spend_entry,
     load_provider_quote,
     scientific_spend_entry,
 )
 
 REVIEW_STAGE = "D01F1_EXTERNAL_REVIEW_001"
 REVIEW_DIR_NAME = "G01_D01F1_external_review_001"
+PRIOR_USER_OBSERVED_USD = 34.22
+USER_OBSERVED_CUMULATIVE_USD = 42.34
+ACCOUNTING_RECONCILIATION_USD = 8.12
 D01F1_IMPL_COMMIT = "06af6415cb52af5a7bc5a1f557d8c24896219f71"
 D01F1_REPORT_COMMIT = "d6bab8cc4c7f2b38d6ebebd7b5d6c3057afb7bcc"
 MEMTRAP_PINNED_COMMIT = "02fc32a2b5ffecce893e353b29fcd49242ea71cf"
@@ -242,6 +245,7 @@ REQUIRED_ARTIFACTS: tuple[str, ...] = (
     "paired_trap_analysis.csv",
     "scientific_classification.json",
     "remote_api_usage.json",
+    "accounting_reconciliation.json",
     "resource_snapshot.json",
     "summary.json",
     "manifest.json",
@@ -867,6 +871,90 @@ def assert_firewalls() -> None:
         raise InvalidConfigError("R_state must remain 0")
 
 
+def record_accounting_reconciliation(*, persist: bool) -> dict[str, Any]:
+    quote = load_provider_quote()
+    ledger = ResourceLedger()
+    before = float(ledger.state.cumulative_rental_usd)
+    hours_before = float(ledger.state.cumulative_accelerator_hours)
+    description = (
+        "RunPod Pod allocation spend already observed by the user before "
+        "G01-D01F1-external-review-001 canonical retry = "
+        f"${USER_OBSERVED_CUMULATIVE_USD:.2f} cumulative "
+        f"(ledger/report still used ${PRIOR_USER_OBSERVED_USD:.2f}; "
+        f"delta +${ACCOUNTING_RECONCILIATION_USD:.2f}). "
+        "entry_kind=accounting_reconciliation; accelerator_hours=0. "
+        "This $8.12 is rental/allocation cost observed between user billing "
+        "observations. It is not assigned to D01F1 scientific accelerator time "
+        "and is not apportioned across individual experiments. Prior D01F1 / "
+        "D01F1-external-review scientific hours remain "
+        "pending_user_observed_billing. $200 hard stop unchanged."
+    )
+    if abs(before - USER_OBSERVED_CUMULATIVE_USD) < 1.0e-9:
+        entry = next(
+            e
+            for e in reversed(ledger.state.entries)
+            if e.get("entry_kind") == "accounting_reconciliation"
+            and abs(float(e.get("charged_usd", 0.0)) - ACCOUNTING_RECONCILIATION_USD) < 1.0e-9
+        )
+        if float(entry.get("accelerator_hours", 0.0)) != 0.0:
+            raise InvalidConfigError("existing $8.12 reconciliation has non-zero accelerator hours")
+        after = ledger.as_dict()
+        return {"entry": entry, "ledger": after, "already_recorded": True}
+    if abs(before - PRIOR_USER_OBSERVED_USD) > 1.0e-6:
+        raise InvalidConfigError(
+            f"expected pre-reconciliation cumulative {PRIOR_USER_OBSERVED_USD}, found {before}"
+        )
+    spend = accounting_spend_entry(
+        work_package=G01_WORK_PACKAGE,
+        description=description,
+        provider=quote.name,
+        gpu_name=quote.gpu_name,
+        quoted_usd_per_hour=quote.quoted_usd_per_hour,
+        charged_usd=ACCOUNTING_RECONCILIATION_USD,
+        stage_d_authorization=True,
+    )
+    if persist:
+        ledger.record(spend)
+        hours_after = float(ledger.state.cumulative_accelerator_hours)
+        if abs(hours_after - hours_before) > 1e-12:
+            raise InvalidConfigError(
+                "accounting reconciliation must not change accelerator-active hours"
+            )
+        if abs(float(ledger.state.cumulative_rental_usd) - USER_OBSERVED_CUMULATIVE_USD) > 1.0e-9:
+            raise InvalidConfigError(
+                "cumulative_rental_usd after $8.12 reconciliation is not $42.34"
+            )
+    after = (
+        ledger.as_dict()
+        if persist
+        else {
+            **ledger.as_dict(),
+            "cumulative_rental_usd": before + ACCOUNTING_RECONCILIATION_USD,
+            "remaining_to_hard_stop_usd": HARD_STOP_USD - (before + ACCOUNTING_RECONCILIATION_USD),
+        }
+    )
+    return {"entry": spend.__dict__, "ledger": after, "already_recorded": False}
+
+
+def accounting_reconciliation_payload(accounting: dict[str, Any]) -> dict[str, Any]:
+    entry = accounting["entry"]
+    description = (
+        entry.get("description") if isinstance(entry, dict) else getattr(entry, "description", "")
+    )
+    return {
+        "entry_kind": "accounting_reconciliation",
+        "accelerator_hours": 0.0,
+        "charged_usd": ACCOUNTING_RECONCILIATION_USD,
+        "user_observed_cumulative_rental_usd": USER_OBSERVED_CUMULATIVE_USD,
+        "previous_reconciled_usd": PRIOR_USER_OBSERVED_USD,
+        "hard_stop_usd": HARD_STOP_USD,
+        "remaining_to_hard_stop_usd": HARD_STOP_USD - USER_OBSERVED_CUMULATIVE_USD,
+        "not_assigned_to_d01f1_scientific_accelerator_time": True,
+        "already_recorded": accounting["already_recorded"],
+        "description": description,
+    }
+
+
 def execute_review_payload(
     *,
     source: dict[str, Any],
@@ -1291,6 +1379,14 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
     official = inspect_official_protocol()
     diff = protocol_diff_payload(official)
     frozen = assert_frozen_subset_preserved()
+    accounting = {"already_recorded": False, "entry": {}, "ledger": {}}
+    if persist_artifacts:
+        print(
+            "[G01-D01F1-review] accounting reconciliation +$8.12 / 0 h "
+            "(rental only; not D01F1 scientific)",
+            flush=True,
+        )
+        accounting = record_accounting_reconciliation(persist=True)
     access = api_access_status()
     tokenizer = _load_optional_tokenizer()
     audit_rows, rejudge_rows = audit_existing_outputs(tokenizer=tokenizer)
@@ -1392,9 +1488,12 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
     resource_snapshot = {
         "work_package": "G01-D01F1-external-review-001",
         "user_observed_cumulative_rental_usd": USER_OBSERVED_CUMULATIVE_USD,
+        "prior_user_observed_cumulative_rental_usd": PRIOR_USER_OBSERVED_USD,
+        "accounting_reconciliation_usd": ACCOUNTING_RECONCILIATION_USD,
         "accelerator_hours": hours,
         "charged_usd_status": CHARGED_STATUS_PENDING,
-        "new_accounting_reconciliation": False,
+        "new_accounting_reconciliation": True,
+        "not_assigned_to_d01f1_scientific_accelerator_time": True,
         "peak_vram_bytes": peak,
         "remaining_to_hard_stop_usd": HARD_STOP_USD - USER_OBSERVED_CUMULATIVE_USD,
         "cumulative_accelerator_hours": ledger.get("cumulative_accelerator_hours"),
@@ -1475,9 +1574,12 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
         "schema_version_live": "0.2",
         "use_cache_false": True,
         "user_observed_cumulative_rental_usd": USER_OBSERVED_CUMULATIVE_USD,
+        "prior_user_observed_cumulative_rental_usd": PRIOR_USER_OBSERVED_USD,
+        "accounting_reconciliation_usd": ACCOUNTING_RECONCILIATION_USD,
         "d01f1_review_accelerator_hours": hours,
         "d01f1_review_charged_usd_status": CHARGED_STATUS_PENDING,
-        "new_accounting_reconciliation": False,
+        "new_accounting_reconciliation": True,
+        "not_assigned_to_d01f1_scientific_accelerator_time": True,
         "remaining_to_hard_stop_usd": HARD_STOP_USD - USER_OBSERVED_CUMULATIVE_USD,
         "truncation_likely_rate": trunc["likely_truncated_rate"],
         "reason": block_reason,
@@ -1496,6 +1598,10 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
         _write_csv(out / "paired_trap_analysis.csv", paired_rows)
         write_json(out / "scientific_classification.json", scientific)
         write_json(out / "remote_api_usage.json", remote_usage)
+        write_json(
+            out / "accounting_reconciliation.json",
+            accounting_reconciliation_payload(accounting),
+        )
         write_json(out / "resource_snapshot.json", resource_snapshot)
         write_json(out / "summary.json", summary)
         records = [file_record(out / name, git_tracked=True) for name in REQUIRED_ARTIFACTS[:-1]]

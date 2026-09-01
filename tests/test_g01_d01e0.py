@@ -12,7 +12,6 @@ from pom_resa_full.f11_correction import f12_complete_release_freeze_allowed, g0
 from pom_resa_full.fixtures.g01 import G01_DEV_OFFSET, G01_PROMOTED_OFFSET
 from pom_resa_full.fixtures.g01_v12 import assert_d01d0_dev_only
 from pom_resa_full.g01_d00 import g01_config_path
-from pom_resa_full.g01_d01c import USER_OBSERVED_CUMULATIVE_USD
 from pom_resa_full.g01_d01d0 import D00_PINNED_HASHES, D01A_PINNED_HASHES, g01_d01d0_dir
 from pom_resa_full.g01_d01e0 import (
     D01D0_IMPL_COMMIT,
@@ -23,6 +22,7 @@ from pom_resa_full.g01_d01e0 import (
     g01_d01e0_dir,
     inspect_ceiling_decision_records,
 )
+from pom_resa_full.g01_d01f1_external_review import USER_OBSERVED_CUMULATIVE_USD
 from pom_resa_full.memory.fevg_v1_2_design import R_STATE
 from pom_resa_full.memory.fevg_v1_3_design import (
     FORBIDDEN_SIGNATURE_INPUTS,

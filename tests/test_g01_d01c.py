@@ -43,6 +43,9 @@ from pom_resa_full.g01_d01c import (
     d01c_qualification_gates,
     g01_d01c_dir,
 )
+from pom_resa_full.g01_d01f1_external_review import (
+    USER_OBSERVED_CUMULATIVE_USD as LIVE_USER_OBSERVED_CUMULATIVE_USD,
+)
 from pom_resa_full.memory.admission import LearnedAdmission
 from pom_resa_full.memory.evidence import FORBIDDEN_EVIDENCE_FIELDS, build_evidence_packet
 from pom_resa_full.memory.fevg_v1_1_design import (
@@ -125,9 +128,9 @@ def test_billing_reconciliation_and_pending_d01b() -> None:
     assert recon["d01b_charged_usd_status"] == "pending_user_observed_billing"
     assert recon["d01b_scientific_accelerator_hours"] == D01B_ACCELERATOR_HOURS
     ledger = ResourceLedger().as_dict()
-    assert ledger["cumulative_rental_usd"] == pytest.approx(USER_OBSERVED_CUMULATIVE_USD)
+    assert ledger["cumulative_rental_usd"] == pytest.approx(LIVE_USER_OBSERVED_CUMULATIVE_USD)
     assert ledger["remaining_to_hard_stop_usd"] == pytest.approx(
-        HARD_STOP_USD - USER_OBSERVED_CUMULATIVE_USD
+        HARD_STOP_USD - LIVE_USER_OBSERVED_CUMULATIVE_USD
     )
     recon_entries = [
         e

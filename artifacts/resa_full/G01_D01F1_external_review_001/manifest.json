@@ -14,10 +14,10 @@
       "sha256": "778f999cc889536194eb28d5c3efb1dfe4c26c9e927c27ddcb0427939fd1f1c1"
     },
     {
-      "bytes": 217,
+      "bytes": 3056,
       "git_tracked": true,
       "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F1_external_review_001/api_connectivity.json",
-      "sha256": "ad7a8c296882aa185c10ff65e2a12f0f9ce2f65b609e2c073ba31cb492d60954"
+      "sha256": "61f5d3c714d99db2e2b43b8684b1eab8f5ffc09d76dc106531e4dd510b70297e"
     },
     {
       "bytes": 97661,
@@ -32,34 +32,34 @@
       "sha256": "9709bc67412ae2001275423d72b2b6a61e717d973b4a7124016ae868223cbce8"
     },
     {
-      "bytes": 67071,
+      "bytes": 66815,
       "git_tracked": true,
       "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F1_external_review_001/canonical_small_model_results.csv",
-      "sha256": "c6512e35a7c8a5092696b29a2d0aa465a1c64c215039c31db9f153f612408ecc"
+      "sha256": "ac2429617032976f9a01fbcb8bef4b62dfd8f156edbec7730da5e36dbfd8db49"
     },
     {
-      "bytes": 35007,
+      "bytes": 31039,
       "git_tracked": true,
       "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F1_external_review_001/canonical_30b_results.csv",
-      "sha256": "e3b49456ef9566e45e214b68e62fe5aa1df1acf91c2a69db1702d26f2b337abf"
+      "sha256": "01b9993ccc2eaa4b1bb42959bdaa4baaaff72fd5caac2a6b838df92ce91f99f1"
     },
     {
-      "bytes": 25151,
+      "bytes": 26047,
       "git_tracked": true,
       "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F1_external_review_001/optional_8b_results.csv",
-      "sha256": "7a5a4f2d12733ca243d384b671a593e91ad2461ee0187d4b9a06263cdd6a143e"
+      "sha256": "d8f6f7a02fb0d5e35f1437b3bf471aaeea687d0c7576a72d186cae2e719a4eec"
     },
     {
-      "bytes": 1305,
+      "bytes": 1279,
       "git_tracked": true,
       "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F1_external_review_001/paired_trap_analysis.csv",
-      "sha256": "3e8b14c2b448fa064a8ea4b21d94df76171917a411353e0b0c98fc474c8774b5"
+      "sha256": "03773a075176d35088e8241643c1aba88da67576b11888c15a7b3574aa6f75d7"
     },
     {
-      "bytes": 3253,
+      "bytes": 6140,
       "git_tracked": true,
       "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F1_external_review_001/scientific_classification.json",
-      "sha256": "d0c7b87033a401a151e6e4ebde5ace15ec8e3a45a6fbd305ab1fce171dbb2441"
+      "sha256": "c7514d20bb51e2741ae9217842ab560e78af68d5dd7ff790f284e428c41eb7ed"
     },
     {
       "bytes": 518,
@@ -68,21 +68,27 @@
       "sha256": "883dd28890ed039a3b8943a082e42fee68eed4aad3a9370bd204425bd1c1bae2"
     },
     {
-      "bytes": 840,
+      "bytes": 905,
       "git_tracked": true,
-      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F1_external_review_001/resource_snapshot.json",
-      "sha256": "70956fec3d4657fc655e14a8b0f04837381a7d7a4a6ee6b6e33e9fdf0e60cf16"
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F1_external_review_001/accounting_reconciliation.json",
+      "sha256": "2adc692ab1c7e347183795a71b3649176cd2f79aa2d5be9ba9ff8c2d292186fb"
     },
     {
-      "bytes": 3220,
+      "bytes": 997,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F1_external_review_001/resource_snapshot.json",
+      "sha256": "6bfb89bc0952bf78ec1dfda06d96ff1299dd2e3b66ebd57c0ec7cf1011fe84c3"
+    },
+    {
+      "bytes": 3399,
       "git_tracked": true,
       "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F1_external_review_001/summary.json",
-      "sha256": "e6d906157462a11e530f8c4a38e51bcd185385fee8960fd9f810ffc6559e6f7d"
+      "sha256": "3e4bff0ee93a9bf97d4c1bcd6abfddcc23d049e4ffd505b45100bcdadc4bebed"
     }
   ],
   "promoted_holdout_run": false,
   "stage": "D01F1_EXTERNAL_REVIEW_001",
-  "status": "BLOCKED_CANONICAL_MEMTRAP_API_ACCESS",
+  "status": "BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS",
   "trained_final_candidate": false,
   "work_package": "G01"
 }

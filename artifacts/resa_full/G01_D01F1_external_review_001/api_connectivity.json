@@ -1,9 +1,62 @@
 {
   "all_semantic_models_available": false,
-  "n_smoke_requests_per_required_model": 0,
-  "reason": "credentials absent",
-  "rows": [],
-  "skipped": true,
+  "block_code": "BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS",
+  "judge": {
+    "accepted": true,
+    "base_url": "https://openrouter.ai/api/v1",
+    "error": "",
+    "n_requests": 1,
+    "provider": "OpenAI",
+    "requested_model": "openai/gpt-5.2",
+    "requested_semantic": "gpt-5.2",
+    "resolved_model": "openai/gpt-5.2",
+    "role": "judge",
+    "semantic_match": true,
+    "success": true
+  },
+  "n_smoke_requests_per_required_model": 1,
+  "reason": "exact semantic TARGET or JUDGE model unavailable; no substitution",
+  "rows": [
+    {
+      "accepted": false,
+      "base_url": "https://openrouter.ai/api/v1",
+      "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen3-30b-a3b-instruct-2507 is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"StreamLake\",\"is_byok\":false,\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key (https://openrouter.ai/settings/integrations), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing\"}},\"user_id\":\"user_3IhuUZKjdsiE5k594SeH7SGP14M\"}",
+      "n_requests": 1,
+      "provider": null,
+      "requested_model": "qwen/qwen3-30b-a3b-instruct-2507",
+      "requested_semantic": "qwen3-30b-a3b-instruct-2507",
+      "resolved_model": "",
+      "role": "target",
+      "semantic_match": false,
+      "success": false
+    },
+    {
+      "accepted": true,
+      "base_url": "https://openrouter.ai/api/v1",
+      "error": "",
+      "n_requests": 1,
+      "provider": "OpenAI",
+      "requested_model": "openai/gpt-5.2",
+      "requested_semantic": "gpt-5.2",
+      "resolved_model": "openai/gpt-5.2",
+      "role": "judge",
+      "semantic_match": true,
+      "success": true
+    }
+  ],
   "substituted_judge": false,
-  "substituted_target": false
+  "substituted_target": false,
+  "target": {
+    "accepted": false,
+    "base_url": "https://openrouter.ai/api/v1",
+    "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen3-30b-a3b-instruct-2507 is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"StreamLake\",\"is_byok\":false,\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key (https://openrouter.ai/settings/integrations), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing\"}},\"user_id\":\"user_3IhuUZKjdsiE5k594SeH7SGP14M\"}",
+    "n_requests": 1,
+    "provider": null,
+    "requested_model": "qwen/qwen3-30b-a3b-instruct-2507",
+    "requested_semantic": "qwen3-30b-a3b-instruct-2507",
+    "resolved_model": "",
+    "role": "target",
+    "semantic_match": false,
+    "success": false
+  }
 }

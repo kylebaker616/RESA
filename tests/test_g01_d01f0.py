@@ -27,7 +27,6 @@ from pom_resa_full.fixtures.g01_memorytrap_v2 import (
     tokenize_natural_language,
 )
 from pom_resa_full.g01_d00 import g01_config_path
-from pom_resa_full.g01_d01c import USER_OBSERVED_CUMULATIVE_USD
 from pom_resa_full.g01_d01d0 import assert_promoted_61000_untouched
 from pom_resa_full.g01_d01e0 import g01_d01e0_dir
 from pom_resa_full.g01_d01e0_external_review import D01E0_PINNED_HASHES, g01_d01e0_review_dir
@@ -44,6 +43,7 @@ from pom_resa_full.g01_d01f0 import (
     query_only_features,
     utility_critic_hidden_pair,
 )
+from pom_resa_full.g01_d01f1_external_review import USER_OBSERVED_CUMULATIVE_USD
 from pom_resa_full.memory.fevg_v1_2_design import R_STATE
 from pom_resa_full.memory.fevg_v1_3_design import counterfactual_shadow_pair
 from pom_resa_full.state.hashing import hash_state

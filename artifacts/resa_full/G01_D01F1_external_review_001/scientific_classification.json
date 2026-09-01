@@ -1,7 +1,7 @@
 {
   "api_access": {
-    "block_code": "BLOCKED_CANONICAL_MEMTRAP_API_ACCESS",
-    "blocked": true,
+    "block_code": null,
+    "blocked": false,
     "env_names_checked": [
       "OPENAI_API_KEY",
       "TARGET_API_KEY",
@@ -9,28 +9,78 @@
       "OPENROUTER_API_KEY"
     ],
     "judge_base_url": "https://openrouter.ai/api/v1",
-    "judge_credentials_present": false,
+    "judge_credentials_present": true,
     "judge_model_required": "gpt-5.2",
     "judge_transport_id": "openai/gpt-5.2",
-    "missing_roles": [
-      "judge",
-      "published_target"
-    ],
+    "missing_roles": [],
     "published_target_required": "qwen/qwen3-30b-a3b-instruct-2507",
     "substituted_judge": false,
     "substituted_target": false,
     "target_base_url": "https://openrouter.ai/api/v1",
-    "target_credentials_present": false,
+    "target_credentials_present": true,
     "target_transport_id": "qwen/qwen3-30b-a3b-instruct-2507"
   },
   "api_connectivity": {
     "all_semantic_models_available": false,
-    "n_smoke_requests_per_required_model": 0,
-    "reason": "credentials absent",
-    "rows": [],
-    "skipped": true,
+    "block_code": "BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS",
+    "judge": {
+      "accepted": true,
+      "base_url": "https://openrouter.ai/api/v1",
+      "error": "",
+      "n_requests": 1,
+      "provider": "OpenAI",
+      "requested_model": "openai/gpt-5.2",
+      "requested_semantic": "gpt-5.2",
+      "resolved_model": "openai/gpt-5.2",
+      "role": "judge",
+      "semantic_match": true,
+      "success": true
+    },
+    "n_smoke_requests_per_required_model": 1,
+    "reason": "exact semantic TARGET or JUDGE model unavailable; no substitution",
+    "rows": [
+      {
+        "accepted": false,
+        "base_url": "https://openrouter.ai/api/v1",
+        "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen3-30b-a3b-instruct-2507 is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"StreamLake\",\"is_byok\":false,\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key (https://openrouter.ai/settings/integrations), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing\"}},\"user_id\":\"user_3IhuUZKjdsiE5k594SeH7SGP14M\"}",
+        "n_requests": 1,
+        "provider": null,
+        "requested_model": "qwen/qwen3-30b-a3b-instruct-2507",
+        "requested_semantic": "qwen3-30b-a3b-instruct-2507",
+        "resolved_model": "",
+        "role": "target",
+        "semantic_match": false,
+        "success": false
+      },
+      {
+        "accepted": true,
+        "base_url": "https://openrouter.ai/api/v1",
+        "error": "",
+        "n_requests": 1,
+        "provider": "OpenAI",
+        "requested_model": "openai/gpt-5.2",
+        "requested_semantic": "gpt-5.2",
+        "resolved_model": "openai/gpt-5.2",
+        "role": "judge",
+        "semantic_match": true,
+        "success": true
+      }
+    ],
     "substituted_judge": false,
-    "substituted_target": false
+    "substituted_target": false,
+    "target": {
+      "accepted": false,
+      "base_url": "https://openrouter.ai/api/v1",
+      "error": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"qwen/qwen3-30b-a3b-instruct-2507 is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations\",\"provider_name\":\"StreamLake\",\"is_byok\":false,\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key (https://openrouter.ai/settings/integrations), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing\"}},\"user_id\":\"user_3IhuUZKjdsiE5k594SeH7SGP14M\"}",
+      "n_requests": 1,
+      "provider": null,
+      "requested_model": "qwen/qwen3-30b-a3b-instruct-2507",
+      "requested_semantic": "qwen3-30b-a3b-instruct-2507",
+      "resolved_model": "",
+      "role": "target",
+      "semantic_match": false,
+      "success": false
+    }
   },
   "authorizes_fevg_training": false,
   "authorizes_memorytrap_redesign": false,
@@ -49,7 +99,7 @@
   "overlap_scorer_used_as_primary": false,
   "p_sep_enabled": false,
   "paired_metrics": {},
-  "primary_classification": "BLOCKED_CANONICAL_MEMTRAP_API_ACCESS",
+  "primary_classification": "BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS",
   "promoted_61000_run": false,
   "prospective_public_eval_status": "PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE",
   "public_0p6b_reproduced": null,
@@ -57,7 +107,7 @@
   "public_30b_reproduced": null,
   "published_target_required": "qwen/qwen3-30b-a3b-instruct-2507",
   "r_state": 0,
-  "reason": "appropriate target/judge credentials were unavailable; did not silently substitute another judge or model",
+  "reason": "exact semantic TARGET or JUDGE model unavailable after one smoke request per required model; did not substitute another model",
   "schema_version_live": "0.2",
   "semantic_e": {
     "native_score_c": 0.0,

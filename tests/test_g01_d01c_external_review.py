@@ -23,7 +23,6 @@ from pom_resa_full.g01_d01b import _form_s, prepare_episode
 from pom_resa_full.g01_d01c import (
     D01B_IMPLEMENTATION_COMMIT,
     D01B_REPORT_COMMIT,
-    USER_OBSERVED_CUMULATIVE_USD,
     g01_d01c_dir,
 )
 from pom_resa_full.g01_d01c_external_review import (
@@ -46,6 +45,7 @@ from pom_resa_full.g01_d01c_external_review import (
     s_governance_feature_vector,
     temporal_intent_from_query_tokens,
 )
+from pom_resa_full.g01_d01f1_external_review import USER_OBSERVED_CUMULATIVE_USD
 from pom_resa_full.memory.fevg_v1_1_design import (
     INTENT_CURRENT,
     INTENT_HISTORICAL,

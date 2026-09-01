@@ -114,9 +114,9 @@ def test_f11_c01_reconciliation_adds_zero_hours_and_usd_15_60(tmp_path: Path) ->
 
 def test_live_ledger_observed_spend_and_f11_scientific_pending() -> None:
     ledger = json.loads((artifacts_dir() / "resource_ledger.json").read_text(encoding="utf-8"))
-    assert ledger["cumulative_rental_usd"] == pytest.approx(34.22)
+    assert ledger["cumulative_rental_usd"] == pytest.approx(42.34)
     assert ledger["active_hard_ceiling_usd"] == 200.0
-    assert ledger["remaining_to_hard_stop_usd"] == pytest.approx(165.78)
+    assert ledger["remaining_to_hard_stop_usd"] == pytest.approx(157.66)
     recon = [
         e
         for e in ledger["entries"]

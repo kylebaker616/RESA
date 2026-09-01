@@ -29,7 +29,6 @@ from pom_resa_full.g01_d01c import (
     D01B_IMPLEMENTATION_COMMIT,
     D01B_PINNED_HASHES,
     D01B_REPORT_COMMIT,
-    USER_OBSERVED_CUMULATIVE_USD,
     g01_d01c_dir,
 )
 from pom_resa_full.g01_d01c_external_review import (
@@ -48,6 +47,7 @@ from pom_resa_full.g01_d01d0 import (
     assert_promoted_61000_untouched,
     g01_d01d0_dir,
 )
+from pom_resa_full.g01_d01f1_external_review import USER_OBSERVED_CUMULATIVE_USD
 from pom_resa_full.memory.fevg_v1_1_design import (
     INTENT_CURRENT,
     INTENT_HISTORICAL,

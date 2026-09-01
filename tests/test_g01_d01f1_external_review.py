@@ -14,10 +14,10 @@ from pom_resa_full.fixtures.g01_memorytrap_v3 import (
     assert_d01f1_dev_only,
 )
 from pom_resa_full.g01_d00 import g01_config_path
-from pom_resa_full.g01_d01c import USER_OBSERVED_CUMULATIVE_USD
 from pom_resa_full.g01_d01d0 import assert_promoted_61000_untouched
 from pom_resa_full.g01_d01f1 import g01_d01f1_dir
 from pom_resa_full.g01_d01f1_external_review import (
+    ACCOUNTING_RECONCILIATION_USD,
     CLASS_A,
     CLASS_B,
     CLASS_C,
@@ -35,7 +35,9 @@ from pom_resa_full.g01_d01f1_external_review import (
     OFFICIAL_TARGET_MAX_TOKENS,
     OFFICIAL_TARGET_MODEL,
     PRESERVED_D01F1_CLASS,
+    PRIOR_USER_OBSERVED_USD,
     REQUIRED_ARTIFACTS,
+    USER_OBSERVED_CUMULATIVE_USD,
     api_access_status,
     assert_d01f1_artifacts_unchanged,
     classify_canonical,
@@ -267,9 +269,32 @@ def test_r_state_f_f12_remain_off_and_required_artifacts() -> None:
     assert summary["p_sep_enabled"] is False
     assert summary["schema_version_live"] == "0.2"
     assert summary["use_cache_false"] is True
+    assert summary["new_accounting_reconciliation"] is True
+    assert summary["user_observed_cumulative_rental_usd"] == pytest.approx(
+        USER_OBSERVED_CUMULATIVE_USD
+    )
+    assert summary["accounting_reconciliation_usd"] == pytest.approx(ACCOUNTING_RECONCILIATION_USD)
+    assert summary["prior_user_observed_cumulative_rental_usd"] == pytest.approx(
+        PRIOR_USER_OBSERVED_USD
+    )
+    assert summary["not_assigned_to_d01f1_scientific_accelerator_time"] is True
     ledger = ResourceLedger().as_dict()
     assert ledger["cumulative_rental_usd"] == pytest.approx(USER_OBSERVED_CUMULATIVE_USD)
+    assert ledger["remaining_to_hard_stop_usd"] == pytest.approx(157.66)
     out = g01_d01f1_review_dir()
+    recon = json.loads((out / "accounting_reconciliation.json").read_text())
+    assert recon["entry_kind"] == "accounting_reconciliation"
+    assert recon["accelerator_hours"] == 0.0
+    assert recon["charged_usd"] == pytest.approx(ACCOUNTING_RECONCILIATION_USD)
+    assert recon["not_assigned_to_d01f1_scientific_accelerator_time"] is True
+    recon_entries = [
+        e
+        for e in ledger["entries"]
+        if e.get("entry_kind") == "accounting_reconciliation"
+        and abs(float(e.get("charged_usd", 0.0)) - ACCOUNTING_RECONCILIATION_USD) < 1.0e-9
+    ]
+    assert len(recon_entries) == 1
+    assert recon_entries[0]["accelerator_hours"] == 0.0
     for name in REQUIRED_ARTIFACTS:
         assert (out / name).is_file()
     for path in out.iterdir():
@@ -278,6 +303,7 @@ def test_r_state_f_f12_remain_off_and_required_artifacts() -> None:
         assert "OPENAI_API_KEY=" not in text
         assert "JUDGE_API_KEY=" not in text
         assert "TARGET_API_KEY=" not in text
+        assert "OPENROUTER_API_KEY=" not in text
 
 
 def _csv(path: object) -> list[dict[str, str]]:
