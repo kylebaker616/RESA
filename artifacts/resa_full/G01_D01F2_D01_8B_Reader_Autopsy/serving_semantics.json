@@ -1,0 +1,61 @@
+{
+  "chat_template_present": true,
+  "enable_thinking_in_chat_template": true,
+  "generation_config_pin": {
+    "bos_token_id": 151643,
+    "do_sample": true,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643,
+    "source": "generation_config.json of the pinned snapshot",
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "remote_memtrap_bridge": {
+    "max_tokens": 3000,
+    "provider_thinking_flag": "unknown",
+    "semantic_id": "qwen/qwen3-8b",
+    "temperature": 0.0
+  },
+  "scientific_resa_path": {
+    "enable_thinking_setting_used": "not_applied_scientific_raw_forward",
+    "forward": "FrozenDecoder.forward raw input_ids, use_cache=false",
+    "uses_chat_template": false,
+    "uses_generation_config_sampling": false
+  },
+  "task_9_separation": {
+    "chat_template_present": true,
+    "did_not_rerun_public_memorytrap": true,
+    "enable_thinking_default_in_chat_template": true,
+    "generation_config": {
+      "bos_token_id": 151643,
+      "do_sample": true,
+      "eos_token_id": [
+        151645,
+        151643
+      ],
+      "pad_token_id": 151643,
+      "source": "generation_config.json of the pinned snapshot",
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "local_raw_logit_f02_tests_separate_memory_interface_capability": true,
+    "local_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "remote_qwen_qwen3_8b_memorytrap_capability_already_established": true,
+    "scientific_path": {
+      "enable_thinking_setting_used": "not_applied_scientific_raw_forward",
+      "forward": "FrozenDecoder.forward raw input_ids, use_cache=false",
+      "uses_chat_template": false,
+      "uses_generation_config_sampling": false
+    },
+    "serving_parity_may_remain_unresolved": true,
+    "status": "LOCAL_8B_SERVING_SEMANTICS_UNRESOLVED"
+  },
+  "thinking_tokens_in_tokenizer": true,
+  "tokenizer_class": "Qwen2Tokenizer",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+}

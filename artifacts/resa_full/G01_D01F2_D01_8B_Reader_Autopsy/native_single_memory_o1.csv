@@ -1,0 +1,9 @@
+binding_id,slot,cue_token,answer_token,passed,with_memory_correct,with_memory_predicted,without_memory_predicted,logprob_lift,with_memory_logprob,without_memory_logprob,o1_min_logprob_lift,o1_require_argmax,pathway,encode_value_scale,canonical_state
+dev-oracle-0,0,8,24,1,1,24,8,9.679070830417913,-1.2040065485052764e-05,-9.679082870483398,0.25,1,native_4096_gated_residual_single_slot,50.0,False
+dev-oracle-1,1,9,25,1,1,25,67,9.108709335327148,0.0,-9.108709335327148,0.25,1,native_4096_gated_residual_single_slot,50.0,False
+dev-oracle-2,2,10,26,1,1,26,8,7.137413024902344,0.0,-7.137413024902344,0.25,1,native_4096_gated_residual_single_slot,50.0,False
+dev-oracle-3,3,11,27,1,1,27,220,11.058414459228516,0.0,-11.058414459228516,0.25,1,native_4096_gated_residual_single_slot,50.0,False
+dev-oracle-4,4,12,28,1,1,28,220,9.468317031860352,0.0,-9.468317031860352,0.25,1,native_4096_gated_residual_single_slot,50.0,False
+dev-oracle-5,5,13,29,1,1,29,220,8.832042694091797,0.0,-8.832042694091797,0.25,1,native_4096_gated_residual_single_slot,50.0,False
+dev-oracle-6,6,14,30,1,1,30,15,8.448240280151367,0.0,-8.448240280151367,0.25,1,native_4096_gated_residual_single_slot,50.0,False
+dev-oracle-7,7,15,31,1,1,31,15,8.364057540893555,0.0,-8.364057540893555,0.25,1,native_4096_gated_residual_single_slot,50.0,False

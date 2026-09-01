@@ -1,0 +1,13 @@
+{
+  "authorized_action": "later prospective compact projection repair may be proposed",
+  "authorizes_e_training": false,
+  "authorizes_f02_selective_pass": false,
+  "authorizes_fevg": false,
+  "authorizes_migration": false,
+  "earliest_causal_dependency": "PCA_PROJECTION_FUNCTIONALLY_DESTRUCTIVE",
+  "implement_repair_in_this_run": false,
+  "install_schema_0_3": false,
+  "later_prospective_repair": "compact projection repair (not in this run)",
+  "primary": "PCA_PROJECTION_FUNCTIONALLY_DESTRUCTIVE",
+  "ready_for_next_work_package": false
+}

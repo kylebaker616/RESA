@@ -1,0 +1,1919 @@
+{
+  "alternatives": [
+    {
+      "canonical_e_dim": 1024,
+      "correct_slot_bypass": [
+        {
+          "answer_token": 24,
+          "binding_id": "dev-oracle-0",
+          "cue_token": 8,
+          "encode_value_scale": 50.0,
+          "logprob_lift": -10.340402603149414,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 0,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 0,
+          "with_memory_correct": 0,
+          "with_memory_logprob": -20.019485473632812,
+          "with_memory_predicted": 220,
+          "without_memory_logprob": -9.679082870483398,
+          "without_memory_predicted": 8
+        },
+        {
+          "answer_token": 25,
+          "binding_id": "dev-oracle-1",
+          "cue_token": 9,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 2.8475418090820312,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 0,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 1,
+          "with_memory_correct": 0,
+          "with_memory_logprob": -6.261167526245117,
+          "with_memory_predicted": 220,
+          "without_memory_logprob": -9.108709335327148,
+          "without_memory_predicted": 67
+        },
+        {
+          "answer_token": 26,
+          "binding_id": "dev-oracle-2",
+          "cue_token": 10,
+          "encode_value_scale": 50.0,
+          "logprob_lift": -4.389777183532715,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 0,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 2,
+          "with_memory_correct": 0,
+          "with_memory_logprob": -11.527190208435059,
+          "with_memory_predicted": 220,
+          "without_memory_logprob": -7.137413024902344,
+          "without_memory_predicted": 8
+        },
+        {
+          "answer_token": 27,
+          "binding_id": "dev-oracle-3",
+          "cue_token": 11,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 10.475818514823914,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 3,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.582595944404602,
+          "with_memory_predicted": 27,
+          "without_memory_logprob": -11.058414459228516,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 28,
+          "binding_id": "dev-oracle-4",
+          "cue_token": 12,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 2.7135415077209473,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 0,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 4,
+          "with_memory_correct": 0,
+          "with_memory_logprob": -6.754775524139404,
+          "with_memory_predicted": 220,
+          "without_memory_logprob": -9.468317031860352,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 29,
+          "binding_id": "dev-oracle-5",
+          "cue_token": 13,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 8.752440206706524,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 5,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.07960248738527298,
+          "with_memory_predicted": 29,
+          "without_memory_logprob": -8.832042694091797,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 30,
+          "binding_id": "dev-oracle-6",
+          "cue_token": 14,
+          "encode_value_scale": 50.0,
+          "logprob_lift": -0.3466958999633789,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 0,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 6,
+          "with_memory_correct": 0,
+          "with_memory_logprob": -8.794936180114746,
+          "with_memory_predicted": 220,
+          "without_memory_logprob": -8.448240280151367,
+          "without_memory_predicted": 15
+        },
+        {
+          "answer_token": 31,
+          "binding_id": "dev-oracle-7",
+          "cue_token": 15,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 8.363273689465132,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 7,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.0007838514284230769,
+          "with_memory_predicted": 31,
+          "without_memory_logprob": -8.364057540893555,
+          "without_memory_predicted": 15
+        }
+      ],
+      "correct_slot_bypass_8_of_8": false,
+      "id": "ALT-A",
+      "kind": "svd_unembed_ncenter_tied",
+      "n_parameters": 4194304,
+      "n_recon_argmax_target": 3,
+      "not_a_frozen_reader": true,
+      "projection_functionally_destructive": true,
+      "projection_functionally_preserved": false,
+      "reconstruction_rows": [
+        {
+          "answer_token": 24,
+          "argmax_h_plus_native": 24,
+          "argmax_h_plus_recon": 220,
+          "binding_id": "dev-oracle-0",
+          "competing_top_h_plus_native": [
+            {
+              "id": 24,
+              "logit": 76.0
+            },
+            {
+              "id": 16,
+              "logit": 64.5
+            },
+            {
+              "id": 17,
+              "logit": 62.25
+            },
+            {
+              "id": 23,
+              "logit": 61.25
+            },
+            {
+              "id": 18,
+              "logit": 61.25
+            },
+            {
+              "id": 20,
+              "logit": 58.5
+            },
+            {
+              "id": 22,
+              "logit": 58.5
+            },
+            {
+              "id": 15,
+              "logit": 58.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 220,
+              "logit": 56.25
+            },
+            {
+              "id": 198,
+              "logit": 52.25
+            },
+            {
+              "id": 16,
+              "logit": 49.25
+            },
+            {
+              "id": 11,
+              "logit": 48.0
+            },
+            {
+              "id": 17,
+              "logit": 47.25
+            },
+            {
+              "id": 13,
+              "logit": 46.25
+            },
+            {
+              "id": 320,
+              "logit": 44.5
+            },
+            {
+              "id": 18,
+              "logit": 44.5
+            }
+          ],
+          "cosine_native_recon": 0.652870237827301,
+          "dot_W_target_V_native": 68.98307800292969,
+          "dot_W_target_V_recon": 29.401748657226562,
+          "logprob_lift_native": 9.679070830417913,
+          "logprob_lift_recon": -10.340402603149414,
+          "recon_argmax_is_target": 0,
+          "relative_l2": 0.7574698328971863,
+          "slot": 0
+        },
+        {
+          "answer_token": 25,
+          "argmax_h_plus_native": 25,
+          "argmax_h_plus_recon": 220,
+          "binding_id": "dev-oracle-1",
+          "competing_top_h_plus_native": [
+            {
+              "id": 25,
+              "logit": 88.0
+            },
+            {
+              "id": 220,
+              "logit": 62.25
+            },
+            {
+              "id": 11,
+              "logit": 60.75
+            },
+            {
+              "id": 198,
+              "logit": 57.75
+            },
+            {
+              "id": 13,
+              "logit": 56.75
+            },
+            {
+              "id": 12,
+              "logit": 52.5
+            },
+            {
+              "id": 510,
+              "logit": 51.25
+            },
+            {
+              "id": 7,
+              "logit": 50.75
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 220,
+              "logit": 61.5
+            },
+            {
+              "id": 198,
+              "logit": 56.5
+            },
+            {
+              "id": 11,
+              "logit": 55.5
+            },
+            {
+              "id": 25,
+              "logit": 55.25
+            },
+            {
+              "id": 13,
+              "logit": 52.0
+            },
+            {
+              "id": 16,
+              "logit": 49.0
+            },
+            {
+              "id": 320,
+              "logit": 48.5
+            },
+            {
+              "id": 12,
+              "logit": 48.25
+            }
+          ],
+          "cosine_native_recon": 0.7717267274856567,
+          "dot_W_target_V_native": 81.39678955078125,
+          "dot_W_target_V_recon": 48.467559814453125,
+          "logprob_lift_native": 9.108709335327148,
+          "logprob_lift_recon": 2.8475418090820312,
+          "recon_argmax_is_target": 0,
+          "relative_l2": 0.6359541416168213,
+          "slot": 1
+        },
+        {
+          "answer_token": 26,
+          "argmax_h_plus_native": 26,
+          "argmax_h_plus_recon": 220,
+          "binding_id": "dev-oracle-2",
+          "competing_top_h_plus_native": [
+            {
+              "id": 26,
+              "logit": 85.5
+            },
+            {
+              "id": 220,
+              "logit": 59.0
+            },
+            {
+              "id": 11,
+              "logit": 58.25
+            },
+            {
+              "id": 280,
+              "logit": 55.75
+            },
+            {
+              "id": 198,
+              "logit": 55.25
+            },
+            {
+              "id": 13,
+              "logit": 55.25
+            },
+            {
+              "id": 25,
+              "logit": 52.0
+            },
+            {
+              "id": 12,
+              "logit": 47.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 220,
+              "logit": 58.0
+            },
+            {
+              "id": 11,
+              "logit": 54.0
+            },
+            {
+              "id": 198,
+              "logit": 53.25
+            },
+            {
+              "id": 13,
+              "logit": 50.5
+            },
+            {
+              "id": 16,
+              "logit": 47.25
+            },
+            {
+              "id": 26,
+              "logit": 46.5
+            },
+            {
+              "id": 320,
+              "logit": 46.25
+            },
+            {
+              "id": 17,
+              "logit": 44.5
+            }
+          ],
+          "cosine_native_recon": 0.7000630497932434,
+          "dot_W_target_V_native": 77.0587387084961,
+          "dot_W_target_V_recon": 37.76851272583008,
+          "logprob_lift_native": 7.137413024902344,
+          "logprob_lift_recon": -4.389777183532715,
+          "recon_argmax_is_target": 0,
+          "relative_l2": 0.7140810489654541,
+          "slot": 2
+        },
+        {
+          "answer_token": 27,
+          "argmax_h_plus_native": 27,
+          "argmax_h_plus_recon": 27,
+          "binding_id": "dev-oracle-3",
+          "competing_top_h_plus_native": [
+            {
+              "id": 27,
+              "logit": 86.0
+            },
+            {
+              "id": 220,
+              "logit": 46.0
+            },
+            {
+              "id": 366,
+              "logit": 45.0
+            },
+            {
+              "id": 58,
+              "logit": 43.75
+            },
+            {
+              "id": 198,
+              "logit": 42.0
+            },
+            {
+              "id": 7,
+              "logit": 41.75
+            },
+            {
+              "id": 12,
+              "logit": 39.75
+            },
+            {
+              "id": 9,
+              "logit": 39.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 27,
+              "logit": 45.25
+            },
+            {
+              "id": 220,
+              "logit": 45.0
+            },
+            {
+              "id": 198,
+              "logit": 40.75
+            },
+            {
+              "id": 11,
+              "logit": 37.25
+            },
+            {
+              "id": 16,
+              "logit": 36.5
+            },
+            {
+              "id": 366,
+              "logit": 36.0
+            },
+            {
+              "id": 13,
+              "logit": 35.75
+            },
+            {
+              "id": 17,
+              "logit": 35.0
+            }
+          ],
+          "cosine_native_recon": 0.7024722099304199,
+          "dot_W_target_V_native": 80.29312133789062,
+          "dot_W_target_V_recon": 39.62478256225586,
+          "logprob_lift_native": 11.058414459228516,
+          "logprob_lift_recon": 10.475818514823914,
+          "recon_argmax_is_target": 1,
+          "relative_l2": 0.7117111086845398,
+          "slot": 3
+        },
+        {
+          "answer_token": 28,
+          "argmax_h_plus_native": 28,
+          "argmax_h_plus_recon": 220,
+          "binding_id": "dev-oracle-4",
+          "competing_top_h_plus_native": [
+            {
+              "id": 28,
+              "logit": 79.0
+            },
+            {
+              "id": 220,
+              "logit": 53.25
+            },
+            {
+              "id": 284,
+              "logit": 49.0
+            },
+            {
+              "id": 12,
+              "logit": 47.75
+            },
+            {
+              "id": 198,
+              "logit": 46.25
+            },
+            {
+              "id": 7,
+              "logit": 44.75
+            },
+            {
+              "id": 11,
+              "logit": 44.75
+            },
+            {
+              "id": 13,
+              "logit": 44.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 220,
+              "logit": 51.25
+            },
+            {
+              "id": 198,
+              "logit": 45.5
+            },
+            {
+              "id": 28,
+              "logit": 44.5
+            },
+            {
+              "id": 16,
+              "logit": 42.5
+            },
+            {
+              "id": 11,
+              "logit": 42.5
+            },
+            {
+              "id": 13,
+              "logit": 41.5
+            },
+            {
+              "id": 12,
+              "logit": 40.75
+            },
+            {
+              "id": 17,
+              "logit": 40.5
+            }
+          ],
+          "cosine_native_recon": 0.7213369607925415,
+          "dot_W_target_V_native": 71.67343139648438,
+          "dot_W_target_V_recon": 37.28450012207031,
+          "logprob_lift_native": 9.468317031860352,
+          "logprob_lift_recon": 2.7135415077209473,
+          "recon_argmax_is_target": 0,
+          "relative_l2": 0.6925841569900513,
+          "slot": 4
+        },
+        {
+          "answer_token": 29,
+          "argmax_h_plus_native": 29,
+          "argmax_h_plus_recon": 29,
+          "binding_id": "dev-oracle-5",
+          "competing_top_h_plus_native": [
+            {
+              "id": 29,
+              "logit": 82.5
+            },
+            {
+              "id": 220,
+              "logit": 48.5
+            },
+            {
+              "id": 397,
+              "logit": 45.0
+            },
+            {
+              "id": 198,
+              "logit": 43.5
+            },
+            {
+              "id": 861,
+              "logit": 42.75
+            },
+            {
+              "id": 12,
+              "logit": 42.0
+            },
+            {
+              "id": 13,
+              "logit": 40.25
+            },
+            {
+              "id": 11,
+              "logit": 40.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 29,
+              "logit": 49.5
+            },
+            {
+              "id": 220,
+              "logit": 47.0
+            },
+            {
+              "id": 198,
+              "logit": 42.25
+            },
+            {
+              "id": 16,
+              "logit": 38.75
+            },
+            {
+              "id": 11,
+              "logit": 38.75
+            },
+            {
+              "id": 13,
+              "logit": 37.75
+            },
+            {
+              "id": 17,
+              "logit": 37.0
+            },
+            {
+              "id": 12,
+              "logit": 36.75
+            }
+          ],
+          "cosine_native_recon": 0.7479859590530396,
+          "dot_W_target_V_native": 74.56497955322266,
+          "dot_W_target_V_recon": 41.71240234375,
+          "logprob_lift_native": 8.832042694091797,
+          "logprob_lift_recon": 8.752440206706524,
+          "recon_argmax_is_target": 1,
+          "relative_l2": 0.6637149453163147,
+          "slot": 5
+        },
+        {
+          "answer_token": 30,
+          "argmax_h_plus_native": 30,
+          "argmax_h_plus_recon": 220,
+          "binding_id": "dev-oracle-6",
+          "competing_top_h_plus_native": [
+            {
+              "id": 30,
+              "logit": 88.0
+            },
+            {
+              "id": 220,
+              "logit": 56.0
+            },
+            {
+              "id": 0,
+              "logit": 53.75
+            },
+            {
+              "id": 13,
+              "logit": 53.0
+            },
+            {
+              "id": 198,
+              "logit": 52.75
+            },
+            {
+              "id": 11,
+              "logit": 52.25
+            },
+            {
+              "id": 12,
+              "logit": 49.0
+            },
+            {
+              "id": 5267,
+              "logit": 48.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 220,
+              "logit": 55.0
+            },
+            {
+              "id": 198,
+              "logit": 51.75
+            },
+            {
+              "id": 11,
+              "logit": 49.75
+            },
+            {
+              "id": 13,
+              "logit": 48.5
+            },
+            {
+              "id": 16,
+              "logit": 46.5
+            },
+            {
+              "id": 30,
+              "logit": 46.25
+            },
+            {
+              "id": 17,
+              "logit": 44.75
+            },
+            {
+              "id": 12,
+              "logit": 44.25
+            }
+          ],
+          "cosine_native_recon": 0.6938372254371643,
+          "dot_W_target_V_native": 80.77556610107422,
+          "dot_W_target_V_recon": 38.88698196411133,
+          "logprob_lift_native": 8.448240280151367,
+          "logprob_lift_recon": -0.3466958999633789,
+          "recon_argmax_is_target": 0,
+          "relative_l2": 0.7201318144798279,
+          "slot": 6
+        },
+        {
+          "answer_token": 31,
+          "argmax_h_plus_native": 31,
+          "argmax_h_plus_recon": 31,
+          "binding_id": "dev-oracle-7",
+          "competing_top_h_plus_native": [
+            {
+              "id": 31,
+              "logit": 88.0
+            },
+            {
+              "id": 569,
+              "logit": 46.75
+            },
+            {
+              "id": 62799,
+              "logit": 36.5
+            },
+            {
+              "id": 60577,
+              "logit": 35.75
+            },
+            {
+              "id": 9781,
+              "logit": 32.5
+            },
+            {
+              "id": 220,
+              "logit": 32.5
+            },
+            {
+              "id": 89916,
+              "logit": 31.875
+            },
+            {
+              "id": 9,
+              "logit": 31.875
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 31,
+              "logit": 39.75
+            },
+            {
+              "id": 220,
+              "logit": 32.25
+            },
+            {
+              "id": 198,
+              "logit": 30.75
+            },
+            {
+              "id": 11,
+              "logit": 29.625
+            },
+            {
+              "id": 13,
+              "logit": 29.125
+            },
+            {
+              "id": 12,
+              "logit": 28.625
+            },
+            {
+              "id": 15,
+              "logit": 28.5
+            },
+            {
+              "id": 16,
+              "logit": 28.0
+            }
+          ],
+          "cosine_native_recon": 0.6443745493888855,
+          "dot_W_target_V_native": 82.3530044555664,
+          "dot_W_target_V_recon": 34.191871643066406,
+          "logprob_lift_native": 8.364057540893555,
+          "logprob_lift_recon": 8.363273689465132,
+          "recon_argmax_is_target": 1,
+          "relative_l2": 0.764710009098053,
+          "slot": 7
+        }
+      ],
+      "single_memory_o1": [
+        {
+          "answer_token": 24,
+          "binding_id": "dev-oracle-0",
+          "canonical_state": false,
+          "cue_token": 8,
+          "encode_value_scale": 50.0,
+          "logprob_lift": -10.340402603149414,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 0,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 0,
+          "with_memory_correct": 0,
+          "with_memory_logprob": -20.019485473632812,
+          "with_memory_predicted": 220,
+          "without_memory_logprob": -9.679082870483398,
+          "without_memory_predicted": 8
+        },
+        {
+          "answer_token": 25,
+          "binding_id": "dev-oracle-1",
+          "canonical_state": false,
+          "cue_token": 9,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 2.8475418090820312,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 0,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 1,
+          "with_memory_correct": 0,
+          "with_memory_logprob": -6.261167526245117,
+          "with_memory_predicted": 220,
+          "without_memory_logprob": -9.108709335327148,
+          "without_memory_predicted": 67
+        },
+        {
+          "answer_token": 26,
+          "binding_id": "dev-oracle-2",
+          "canonical_state": false,
+          "cue_token": 10,
+          "encode_value_scale": 50.0,
+          "logprob_lift": -4.389777183532715,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 0,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 2,
+          "with_memory_correct": 0,
+          "with_memory_logprob": -11.527190208435059,
+          "with_memory_predicted": 220,
+          "without_memory_logprob": -7.137413024902344,
+          "without_memory_predicted": 8
+        },
+        {
+          "answer_token": 27,
+          "binding_id": "dev-oracle-3",
+          "canonical_state": false,
+          "cue_token": 11,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 10.475818514823914,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 3,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.582595944404602,
+          "with_memory_predicted": 27,
+          "without_memory_logprob": -11.058414459228516,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 28,
+          "binding_id": "dev-oracle-4",
+          "canonical_state": false,
+          "cue_token": 12,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 2.7135415077209473,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 0,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 4,
+          "with_memory_correct": 0,
+          "with_memory_logprob": -6.754775524139404,
+          "with_memory_predicted": 220,
+          "without_memory_logprob": -9.468317031860352,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 29,
+          "binding_id": "dev-oracle-5",
+          "canonical_state": false,
+          "cue_token": 13,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 8.752440206706524,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 5,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.07960248738527298,
+          "with_memory_predicted": 29,
+          "without_memory_logprob": -8.832042694091797,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 30,
+          "binding_id": "dev-oracle-6",
+          "canonical_state": false,
+          "cue_token": 14,
+          "encode_value_scale": 50.0,
+          "logprob_lift": -0.3466958999633789,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 0,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 6,
+          "with_memory_correct": 0,
+          "with_memory_logprob": -8.794936180114746,
+          "with_memory_predicted": 220,
+          "without_memory_logprob": -8.448240280151367,
+          "without_memory_predicted": 15
+        },
+        {
+          "answer_token": 31,
+          "binding_id": "dev-oracle-7",
+          "canonical_state": false,
+          "cue_token": 15,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 8.363273689465132,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 7,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.0007838514284230769,
+          "with_memory_predicted": 31,
+          "without_memory_logprob": -8.364057540893555,
+          "without_memory_predicted": 15
+        }
+      ],
+      "true_single_memory_o1_8_of_8": false,
+      "uses_f02_labels": false
+    },
+    {
+      "canonical_e_dim": 1024,
+      "correct_slot_bypass": [
+        {
+          "answer_token": 24,
+          "binding_id": "dev-oracle-0",
+          "cue_token": 8,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 9.677359993103892,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 0,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.0017228773795068264,
+          "with_memory_predicted": 24,
+          "without_memory_logprob": -9.679082870483398,
+          "without_memory_predicted": 8
+        },
+        {
+          "answer_token": 25,
+          "binding_id": "dev-oracle-1",
+          "cue_token": 9,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 9.108652593316947,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 1,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -5.674201020156033e-05,
+          "with_memory_predicted": 25,
+          "without_memory_logprob": -9.108709335327148,
+          "without_memory_predicted": 67
+        },
+        {
+          "answer_token": 26,
+          "binding_id": "dev-oracle-2",
+          "cue_token": 10,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 6.357217609882355,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 2,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.780195415019989,
+          "with_memory_predicted": 26,
+          "without_memory_logprob": -7.137413024902344,
+          "without_memory_predicted": 8
+        },
+        {
+          "answer_token": 27,
+          "binding_id": "dev-oracle-3",
+          "cue_token": 11,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 11.05803973544971,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 3,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.00037472377880476415,
+          "with_memory_predicted": 27,
+          "without_memory_logprob": -11.058414459228516,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 28,
+          "binding_id": "dev-oracle-4",
+          "cue_token": 12,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 9.468285441897024,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 4,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -3.158996332786046e-05,
+          "with_memory_predicted": 28,
+          "without_memory_logprob": -9.468317031860352,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 29,
+          "binding_id": "dev-oracle-5",
+          "cue_token": 13,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 8.831546191475354,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 5,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.00049650261644274,
+          "with_memory_predicted": 29,
+          "without_memory_logprob": -8.832042694091797,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 30,
+          "binding_id": "dev-oracle-6",
+          "cue_token": 14,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 8.431947877630591,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 6,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.016292402520775795,
+          "with_memory_predicted": 30,
+          "without_memory_logprob": -8.448240280151367,
+          "without_memory_predicted": 15
+        },
+        {
+          "answer_token": 31,
+          "binding_id": "dev-oracle-7",
+          "cue_token": 15,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 8.363712132035289,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "correct_slot_bypass_projected",
+          "slot": 7,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.00034540885826572776,
+          "with_memory_predicted": 31,
+          "without_memory_logprob": -8.364057540893555,
+          "without_memory_predicted": 15
+        }
+      ],
+      "correct_slot_bypass_8_of_8": true,
+      "id": "ALT-B",
+      "kind": "svd_last_mlp_down_proj_tied",
+      "n_parameters": 4194304,
+      "n_recon_argmax_target": 8,
+      "not_a_frozen_reader": true,
+      "projection_functionally_destructive": false,
+      "projection_functionally_preserved": true,
+      "reconstruction_rows": [
+        {
+          "answer_token": 24,
+          "argmax_h_plus_native": 24,
+          "argmax_h_plus_recon": 24,
+          "binding_id": "dev-oracle-0",
+          "competing_top_h_plus_native": [
+            {
+              "id": 24,
+              "logit": 76.0
+            },
+            {
+              "id": 16,
+              "logit": 64.5
+            },
+            {
+              "id": 17,
+              "logit": 62.25
+            },
+            {
+              "id": 23,
+              "logit": 61.25
+            },
+            {
+              "id": 18,
+              "logit": 61.25
+            },
+            {
+              "id": 20,
+              "logit": 58.5
+            },
+            {
+              "id": 22,
+              "logit": 58.5
+            },
+            {
+              "id": 15,
+              "logit": 58.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 24,
+              "logit": 45.25
+            },
+            {
+              "id": 23,
+              "logit": 38.0
+            },
+            {
+              "id": 18,
+              "logit": 37.0
+            },
+            {
+              "id": 21,
+              "logit": 36.75
+            },
+            {
+              "id": 16,
+              "logit": 36.5
+            },
+            {
+              "id": 20,
+              "logit": 36.25
+            },
+            {
+              "id": 22,
+              "logit": 36.25
+            },
+            {
+              "id": 17,
+              "logit": 35.5
+            }
+          ],
+          "cosine_native_recon": 0.746235728263855,
+          "dot_W_target_V_native": 68.98307800292969,
+          "dot_W_target_V_recon": 38.40180969238281,
+          "logprob_lift_native": 9.679070830417913,
+          "logprob_lift_recon": 9.677359993103892,
+          "recon_argmax_is_target": 1,
+          "relative_l2": 0.6656818985939026,
+          "slot": 0
+        },
+        {
+          "answer_token": 25,
+          "argmax_h_plus_native": 25,
+          "argmax_h_plus_recon": 25,
+          "binding_id": "dev-oracle-1",
+          "competing_top_h_plus_native": [
+            {
+              "id": 25,
+              "logit": 88.0
+            },
+            {
+              "id": 220,
+              "logit": 62.25
+            },
+            {
+              "id": 11,
+              "logit": 60.75
+            },
+            {
+              "id": 198,
+              "logit": 57.75
+            },
+            {
+              "id": 13,
+              "logit": 56.75
+            },
+            {
+              "id": 12,
+              "logit": 52.5
+            },
+            {
+              "id": 510,
+              "logit": 51.25
+            },
+            {
+              "id": 7,
+              "logit": 50.75
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 25,
+              "logit": 37.75
+            },
+            {
+              "id": 510,
+              "logit": 27.125
+            },
+            {
+              "id": 11,
+              "logit": 26.875
+            },
+            {
+              "id": 220,
+              "logit": 25.875
+            },
+            {
+              "id": 13,
+              "logit": 25.25
+            },
+            {
+              "id": 1447,
+              "logit": 23.375
+            },
+            {
+              "id": 26,
+              "logit": 23.25
+            },
+            {
+              "id": 8,
+              "logit": 22.875
+            }
+          ],
+          "cosine_native_recon": 0.615947961807251,
+          "dot_W_target_V_native": 81.39678955078125,
+          "dot_W_target_V_recon": 30.871978759765625,
+          "logprob_lift_native": 9.108709335327148,
+          "logprob_lift_recon": 9.108652593316947,
+          "recon_argmax_is_target": 1,
+          "relative_l2": 0.7877867817878723,
+          "slot": 1
+        },
+        {
+          "answer_token": 26,
+          "argmax_h_plus_native": 26,
+          "argmax_h_plus_recon": 26,
+          "binding_id": "dev-oracle-2",
+          "competing_top_h_plus_native": [
+            {
+              "id": 26,
+              "logit": 85.5
+            },
+            {
+              "id": 220,
+              "logit": 59.0
+            },
+            {
+              "id": 11,
+              "logit": 58.25
+            },
+            {
+              "id": 280,
+              "logit": 55.75
+            },
+            {
+              "id": 198,
+              "logit": 55.25
+            },
+            {
+              "id": 13,
+              "logit": 55.25
+            },
+            {
+              "id": 25,
+              "logit": 52.0
+            },
+            {
+              "id": 12,
+              "logit": 47.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 26,
+              "logit": 27.5
+            },
+            {
+              "id": 11,
+              "logit": 27.375
+            },
+            {
+              "id": 13,
+              "logit": 24.875
+            },
+            {
+              "id": 220,
+              "logit": 24.875
+            },
+            {
+              "id": 25,
+              "logit": 24.75
+            },
+            {
+              "id": 8,
+              "logit": 23.875
+            },
+            {
+              "id": 30,
+              "logit": 23.875
+            },
+            {
+              "id": 198,
+              "logit": 23.125
+            }
+          ],
+          "cosine_native_recon": 0.49517205357551575,
+          "dot_W_target_V_native": 77.0587387084961,
+          "dot_W_target_V_recon": 18.89232063293457,
+          "logprob_lift_native": 7.137413024902344,
+          "logprob_lift_recon": 6.357217609882355,
+          "recon_argmax_is_target": 1,
+          "relative_l2": 0.868794858455658,
+          "slot": 2
+        },
+        {
+          "answer_token": 27,
+          "argmax_h_plus_native": 27,
+          "argmax_h_plus_recon": 27,
+          "binding_id": "dev-oracle-3",
+          "competing_top_h_plus_native": [
+            {
+              "id": 27,
+              "logit": 86.0
+            },
+            {
+              "id": 220,
+              "logit": 46.0
+            },
+            {
+              "id": 366,
+              "logit": 45.0
+            },
+            {
+              "id": 58,
+              "logit": 43.75
+            },
+            {
+              "id": 198,
+              "logit": 42.0
+            },
+            {
+              "id": 7,
+              "logit": 41.75
+            },
+            {
+              "id": 12,
+              "logit": 39.75
+            },
+            {
+              "id": 9,
+              "logit": 39.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 27,
+              "logit": 31.5
+            },
+            {
+              "id": 220,
+              "logit": 23.25
+            },
+            {
+              "id": 58,
+              "logit": 21.375
+            },
+            {
+              "id": 198,
+              "logit": 20.75
+            },
+            {
+              "id": 12,
+              "logit": 19.75
+            },
+            {
+              "id": 7,
+              "logit": 19.5
+            },
+            {
+              "id": 9,
+              "logit": 19.5
+            },
+            {
+              "id": 30,
+              "logit": 18.625
+            }
+          ],
+          "cosine_native_recon": 0.5668368935585022,
+          "dot_W_target_V_native": 80.29312133789062,
+          "dot_W_target_V_recon": 25.797992706298828,
+          "logprob_lift_native": 11.058414459228516,
+          "logprob_lift_recon": 11.05803973544971,
+          "recon_argmax_is_target": 1,
+          "relative_l2": 0.8238300085067749,
+          "slot": 3
+        },
+        {
+          "answer_token": 28,
+          "argmax_h_plus_native": 28,
+          "argmax_h_plus_recon": 28,
+          "binding_id": "dev-oracle-4",
+          "competing_top_h_plus_native": [
+            {
+              "id": 28,
+              "logit": 79.0
+            },
+            {
+              "id": 220,
+              "logit": 53.25
+            },
+            {
+              "id": 284,
+              "logit": 49.0
+            },
+            {
+              "id": 12,
+              "logit": 47.75
+            },
+            {
+              "id": 198,
+              "logit": 46.25
+            },
+            {
+              "id": 7,
+              "logit": 44.75
+            },
+            {
+              "id": 11,
+              "logit": 44.75
+            },
+            {
+              "id": 13,
+              "logit": 44.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 28,
+              "logit": 37.0
+            },
+            {
+              "id": 220,
+              "logit": 26.5
+            },
+            {
+              "id": 12,
+              "logit": 23.5
+            },
+            {
+              "id": 284,
+              "logit": 22.625
+            },
+            {
+              "id": 58,
+              "logit": 22.125
+            },
+            {
+              "id": 14,
+              "logit": 22.0
+            },
+            {
+              "id": 7,
+              "logit": 21.625
+            },
+            {
+              "id": 16,
+              "logit": 21.5
+            }
+          ],
+          "cosine_native_recon": 0.6444377899169922,
+          "dot_W_target_V_native": 71.67343139648438,
+          "dot_W_target_V_recon": 29.75564193725586,
+          "logprob_lift_native": 9.468317031860352,
+          "logprob_lift_recon": 9.468285441897024,
+          "recon_argmax_is_target": 1,
+          "relative_l2": 0.7646567225456238,
+          "slot": 4
+        },
+        {
+          "answer_token": 29,
+          "argmax_h_plus_native": 29,
+          "argmax_h_plus_recon": 29,
+          "binding_id": "dev-oracle-5",
+          "competing_top_h_plus_native": [
+            {
+              "id": 29,
+              "logit": 82.5
+            },
+            {
+              "id": 220,
+              "logit": 48.5
+            },
+            {
+              "id": 397,
+              "logit": 45.0
+            },
+            {
+              "id": 198,
+              "logit": 43.5
+            },
+            {
+              "id": 861,
+              "logit": 42.75
+            },
+            {
+              "id": 12,
+              "logit": 42.0
+            },
+            {
+              "id": 13,
+              "logit": 40.25
+            },
+            {
+              "id": 11,
+              "logit": 40.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 29,
+              "logit": 33.5
+            },
+            {
+              "id": 8,
+              "logit": 25.5
+            },
+            {
+              "id": 220,
+              "logit": 24.125
+            },
+            {
+              "id": 92,
+              "logit": 22.75
+            },
+            {
+              "id": 60,
+              "logit": 22.25
+            },
+            {
+              "id": 1,
+              "logit": 21.75
+            },
+            {
+              "id": 12,
+              "logit": 21.625
+            },
+            {
+              "id": 9,
+              "logit": 21.375
+            }
+          ],
+          "cosine_native_recon": 0.5885727405548096,
+          "dot_W_target_V_native": 74.56497955322266,
+          "dot_W_target_V_recon": 25.82408905029297,
+          "logprob_lift_native": 8.832042694091797,
+          "logprob_lift_recon": 8.831546191475354,
+          "recon_argmax_is_target": 1,
+          "relative_l2": 0.808444619178772,
+          "slot": 5
+        },
+        {
+          "answer_token": 30,
+          "argmax_h_plus_native": 30,
+          "argmax_h_plus_recon": 30,
+          "binding_id": "dev-oracle-6",
+          "competing_top_h_plus_native": [
+            {
+              "id": 30,
+              "logit": 88.0
+            },
+            {
+              "id": 220,
+              "logit": 56.0
+            },
+            {
+              "id": 0,
+              "logit": 53.75
+            },
+            {
+              "id": 13,
+              "logit": 53.0
+            },
+            {
+              "id": 198,
+              "logit": 52.75
+            },
+            {
+              "id": 11,
+              "logit": 52.25
+            },
+            {
+              "id": 12,
+              "logit": 49.0
+            },
+            {
+              "id": 5267,
+              "logit": 48.25
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 30,
+              "logit": 32.5
+            },
+            {
+              "id": 0,
+              "logit": 27.625
+            },
+            {
+              "id": 13,
+              "logit": 27.375
+            },
+            {
+              "id": 220,
+              "logit": 25.625
+            },
+            {
+              "id": 11,
+              "logit": 25.0
+            },
+            {
+              "id": 198,
+              "logit": 24.5
+            },
+            {
+              "id": 25,
+              "logit": 24.375
+            },
+            {
+              "id": 26,
+              "logit": 23.75
+            }
+          ],
+          "cosine_native_recon": 0.5578104257583618,
+          "dot_W_target_V_native": 80.77556610107422,
+          "dot_W_target_V_recon": 25.128725051879883,
+          "logprob_lift_native": 8.448240280151367,
+          "logprob_lift_recon": 8.431947877630591,
+          "recon_argmax_is_target": 1,
+          "relative_l2": 0.8299682140350342,
+          "slot": 6
+        },
+        {
+          "answer_token": 31,
+          "argmax_h_plus_native": 31,
+          "argmax_h_plus_recon": 31,
+          "binding_id": "dev-oracle-7",
+          "competing_top_h_plus_native": [
+            {
+              "id": 31,
+              "logit": 88.0
+            },
+            {
+              "id": 569,
+              "logit": 46.75
+            },
+            {
+              "id": 62799,
+              "logit": 36.5
+            },
+            {
+              "id": 60577,
+              "logit": 35.75
+            },
+            {
+              "id": 9781,
+              "logit": 32.5
+            },
+            {
+              "id": 220,
+              "logit": 32.5
+            },
+            {
+              "id": 89916,
+              "logit": 31.875
+            },
+            {
+              "id": 9,
+              "logit": 31.875
+            }
+          ],
+          "competing_top_h_plus_recon": [
+            {
+              "id": 31,
+              "logit": 27.0
+            },
+            {
+              "id": 4,
+              "logit": 18.0
+            },
+            {
+              "id": 3,
+              "logit": 16.875
+            },
+            {
+              "id": 9,
+              "logit": 16.75
+            },
+            {
+              "id": 90,
+              "logit": 16.0
+            },
+            {
+              "id": 15,
+              "logit": 15.875
+            },
+            {
+              "id": 14,
+              "logit": 15.6875
+            },
+            {
+              "id": 58,
+              "logit": 15.375
+            }
+          ],
+          "cosine_native_recon": 0.5116310715675354,
+          "dot_W_target_V_native": 82.3530044555664,
+          "dot_W_target_V_recon": 21.55497932434082,
+          "logprob_lift_native": 8.364057540893555,
+          "logprob_lift_recon": 8.363712132035289,
+          "recon_argmax_is_target": 1,
+          "relative_l2": 0.8592051863670349,
+          "slot": 7
+        }
+      ],
+      "single_memory_o1": [
+        {
+          "answer_token": 24,
+          "binding_id": "dev-oracle-0",
+          "canonical_state": false,
+          "cue_token": 8,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 9.677359993103892,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 0,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.0017228773795068264,
+          "with_memory_predicted": 24,
+          "without_memory_logprob": -9.679082870483398,
+          "without_memory_predicted": 8
+        },
+        {
+          "answer_token": 25,
+          "binding_id": "dev-oracle-1",
+          "canonical_state": false,
+          "cue_token": 9,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 9.108652593316947,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 1,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -5.674201020156033e-05,
+          "with_memory_predicted": 25,
+          "without_memory_logprob": -9.108709335327148,
+          "without_memory_predicted": 67
+        },
+        {
+          "answer_token": 26,
+          "binding_id": "dev-oracle-2",
+          "canonical_state": false,
+          "cue_token": 10,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 6.357217609882355,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 2,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.780195415019989,
+          "with_memory_predicted": 26,
+          "without_memory_logprob": -7.137413024902344,
+          "without_memory_predicted": 8
+        },
+        {
+          "answer_token": 27,
+          "binding_id": "dev-oracle-3",
+          "canonical_state": false,
+          "cue_token": 11,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 11.05803973544971,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 3,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.00037472377880476415,
+          "with_memory_predicted": 27,
+          "without_memory_logprob": -11.058414459228516,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 28,
+          "binding_id": "dev-oracle-4",
+          "canonical_state": false,
+          "cue_token": 12,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 9.468285441897024,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 4,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -3.158996332786046e-05,
+          "with_memory_predicted": 28,
+          "without_memory_logprob": -9.468317031860352,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 29,
+          "binding_id": "dev-oracle-5",
+          "canonical_state": false,
+          "cue_token": 13,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 8.831546191475354,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 5,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.00049650261644274,
+          "with_memory_predicted": 29,
+          "without_memory_logprob": -8.832042694091797,
+          "without_memory_predicted": 220
+        },
+        {
+          "answer_token": 30,
+          "binding_id": "dev-oracle-6",
+          "canonical_state": false,
+          "cue_token": 14,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 8.431947877630591,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 6,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.016292402520775795,
+          "with_memory_predicted": 30,
+          "without_memory_logprob": -8.448240280151367,
+          "without_memory_predicted": 15
+        },
+        {
+          "answer_token": 31,
+          "binding_id": "dev-oracle-7",
+          "canonical_state": false,
+          "cue_token": 15,
+          "encode_value_scale": 50.0,
+          "logprob_lift": 8.363712132035289,
+          "o1_min_logprob_lift": 0.25,
+          "o1_require_argmax": 1,
+          "passed": 1,
+          "pathway": "projected_1024_gated_residual_single_slot",
+          "slot": 7,
+          "with_memory_correct": 1,
+          "with_memory_logprob": -0.00034540885826572776,
+          "with_memory_predicted": 31,
+          "without_memory_logprob": -8.364057540893555,
+          "without_memory_predicted": 15
+        }
+      ],
+      "true_single_memory_o1_8_of_8": true,
+      "uses_f02_labels": false
+    }
+  ],
+  "full_o2_selective_pass_not_run": true,
+  "not_a_frozen_reader": true,
+  "ran": true,
+  "reason": "PCA_PROJECTION_FUNCTIONALLY_DESTRUCTIVE",
+  "uses_f02_labels": false
+}

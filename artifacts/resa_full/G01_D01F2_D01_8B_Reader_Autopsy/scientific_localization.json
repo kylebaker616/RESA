@@ -1,0 +1,36 @@
+{
+  "allowed_classes": [
+    "NATIVE_OUTPUT_DIRECTION_FAILURE",
+    "INJECTION_LOCATION_OR_IMPLEMENTATION_FAILURE",
+    "PCA_PROJECTION_FUNCTIONALLY_DESTRUCTIVE",
+    "ADDRESSABILITY_FAILURE",
+    "MULTIPLE",
+    "DIAGNOSTIC_INCONCLUSIVE"
+  ],
+  "authorizes_e_training": false,
+  "correct_slot_bypass_8_of_8": null,
+  "cosine_top1_address_8_of_8": null,
+  "d01f2_evidence_commit": "edd1cb6719e91a9ac437afc1ebbe9822c3e66090",
+  "d01f2_primary_result": "8B_READER_INTERFACE_NOT_QUALIFIED",
+  "d01f2_report_commit": "d54774ef51f9dc18c3aaf9ff33942d72351b71d7",
+  "does_not_migrate": true,
+  "does_not_repair_reader": true,
+  "does_not_train_fevg": true,
+  "earliest_causal_dependency": "PCA_PROJECTION_FUNCTIONALLY_DESTRUCTIVE",
+  "evaluated_63000": false,
+  "hits": [
+    "PCA_PROJECTION_FUNCTIONALLY_DESTRUCTIVE"
+  ],
+  "native_4096_not_inherited_e": true,
+  "native_output_direction_valid": true,
+  "native_single_memory_o1_8_of_8": true,
+  "opened_61000": false,
+  "p_sep_enabled": false,
+  "pca_projection_functionally_preserved": false,
+  "primary": "PCA_PROJECTION_FUNCTIONALLY_DESTRUCTIVE",
+  "reconstructed_single_memory_o1_any_preregistered_scale": false,
+  "schema_0_3_installed": false,
+  "selective_pass_claimed": false,
+  "work_package": "G01-D01F2-D01",
+  "working_bypass_scale": null
+}

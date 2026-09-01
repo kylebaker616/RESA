@@ -107,3 +107,54 @@ def pca_tied_projection(
         proj.w_down.copy_(v.transpose(0, 1).detach().contiguous().cpu())
     proj.w_down.requires_grad_(False)
     return proj
+
+
+def svd_unembed_ncenter_tied(
+    unembed: torch.Tensor,
+    *,
+    e_dim: int = CANONICAL_E_DIM,
+    niter: int = 4,
+) -> StaticSharedProjection:
+    """Rank-``e_dim`` SVD of ALL frozen unembedding rows. No centering.
+
+    Output-aware reconstruction of the lm_head geometry. Does not subsample
+    rows, does not use F02 cue/answer labels, and is not a reader.
+    """
+    if unembed.ndim != 2:
+        raise InvalidConfigError("unembedding must be [vocab, hidden]")
+    hidden_dim = int(unembed.shape[1])
+    weight = unembed.detach().float()
+    _u, _s, v = torch.pca_lowrank(weight, q=int(e_dim), center=False, niter=int(niter))
+    proj = StaticSharedProjection(hidden_dim=hidden_dim, e_dim=e_dim)
+    with torch.no_grad():
+        proj.w_down.copy_(v.transpose(0, 1).detach().contiguous().cpu())
+    proj.w_down.requires_grad_(False)
+    return proj
+
+
+def svd_last_mlp_tied(
+    down_proj_weight: torch.Tensor,
+    *,
+    hidden_dim: int,
+    e_dim: int = CANONICAL_E_DIM,
+    niter: int = 4,
+) -> StaticSharedProjection:
+    """Orthogonal hidden-space basis from frozen last-layer MLP ``down_proj``.
+
+    ``down_proj.weight`` is ``[hidden, intermediate]``. Columns live in hidden
+    space. Not trained on F02 labels. Not a reader.
+    """
+    if down_proj_weight.ndim != 2:
+        raise InvalidConfigError("last MLP down_proj weight must be rank-2")
+    weight = down_proj_weight.detach().float()
+    if int(weight.shape[0]) != int(hidden_dim):
+        raise InvalidConfigError(
+            f"last MLP down_proj out_features {int(weight.shape[0])} != hidden_dim {hidden_dim}"
+        )
+    samples = weight.transpose(0, 1).contiguous()
+    _u, _s, v = torch.pca_lowrank(samples, q=int(e_dim), center=False, niter=int(niter))
+    proj = StaticSharedProjection(hidden_dim=hidden_dim, e_dim=e_dim)
+    with torch.no_grad():
+        proj.w_down.copy_(v.transpose(0, 1).detach().contiguous().cpu())
+    proj.w_down.requires_grad_(False)
+    return proj

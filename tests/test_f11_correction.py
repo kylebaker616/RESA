@@ -199,6 +199,7 @@ def test_g01_decision_exists_unresolved_and_forbids_inspected_holdouts() -> None
     assert g01_may_use_as_promoted_holdout(G01_HOLDOUT_SEED_NAMESPACE_OFFSET) is True
     assert STAGE_BY_WORK_PACKAGE["G01"] == "E"
     assert STAGE_BY_WORK_PACKAGE["G01-D01F2"] == "E"
+    assert STAGE_BY_WORK_PACKAGE["G01-D01F2-D01"] == "E"
 
 
 def test_f12_complete_release_freeze_blocked() -> None:

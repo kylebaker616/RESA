@@ -1,0 +1,484 @@
+{
+  "backbone": "Qwen3ForCausalLM",
+  "backbone_frozen": true,
+  "decode_logits_on_last_hidden_equals_forward_logits": true,
+  "events": [
+    {
+      "dtype": "bfloat16",
+      "name": "token_embeddings",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506274829328
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_0",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506221235520
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_1",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506195020320
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_2",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506195019520
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_3",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506195018720
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_4",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506195014720
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_5",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506195014000
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_6",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506195013200
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_7",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506195008320
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_8",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506195006000
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_9",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506195013440
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_10",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506195020400
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_11",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194988432
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_12",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194981232
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_13",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194985312
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_14",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194978832
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_15",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194984512
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_16",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194982032
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_17",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194978912
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_18",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194973072
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_19",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194973872
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_20",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194974672
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_21",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194979632
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_22",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194986912
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_23",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194974032
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_24",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194976352
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_25",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194988112
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_26",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194982352
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_27",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194980192
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_28",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194982752
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_29",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194988992
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_30",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194976272
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_31",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194974112
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_32",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194972992
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_33",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194975232
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_34",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194974432
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "decoder_block_35",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194986352
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "final_rmsnorm_input",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194986352
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "final_rmsnorm_output",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506194986992
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "lm_head_input",
+      "shape": [
+        1,
+        1,
+        4096
+      ],
+      "storage_id": 131506221232080
+    },
+    {
+      "dtype": "bfloat16",
+      "name": "lm_head_output",
+      "shape": [
+        1,
+        1,
+        151936
+      ],
+      "storage_id": 131506221225360
+    }
+  ],
+  "final_rmsnorm_input": {
+    "dtype": "bfloat16",
+    "name": "final_rmsnorm_input",
+    "shape": [
+      1,
+      1,
+      4096
+    ],
+    "storage_id": 131506194986352
+  },
+  "final_rmsnorm_output": {
+    "dtype": "bfloat16",
+    "name": "final_rmsnorm_output",
+    "shape": [
+      1,
+      1,
+      4096
+    ],
+    "storage_id": 131506194986992
+  },
+  "last_hidden_matches_final_rmsnorm_output_shape": true,
+  "last_hidden_matches_lm_head_input_shape": true,
+  "last_hidden_state_returned_by_HF": {
+    "dtype": "bfloat16",
+    "name": "last_hidden_state_returned_by_HF",
+    "shape": [
+      1,
+      1,
+      4096
+    ],
+    "storage_id": 131506194986992
+  },
+  "lm_head": {
+    "bias": false,
+    "module": "lm_head",
+    "tied_to_embed": false
+  },
+  "lm_head_input": {
+    "dtype": "bfloat16",
+    "name": "lm_head_input",
+    "shape": [
+      1,
+      1,
+      4096
+    ],
+    "storage_id": 131506221232080
+  },
+  "model_eval": true,
+  "n_decoder_blocks": 36,
+  "projected_reader_injection": {
+    "between_additional_transform_and_lm_head": false,
+    "directly_into_lm_head_input": true,
+    "hook_ordering": [
+      "token_embeddings",
+      "decoder_block_0 .. decoder_block_{n-1}",
+      "final_rmsnorm_input",
+      "final_rmsnorm_output == last_hidden_state",
+      "lm_head_input (scientific decode_logits after optional residual add)",
+      "lm_head_output"
+    ],
+    "injection_layer_config": -1,
+    "norm_after_injection": false,
+    "relative_to_final_rmsnorm": "after",
+    "tensor_object_modified": "clone of FrozenDecoder.forward last_hidden_state; last-token residual h <- h + g * project_up(retrieved_E); then FrozenDecoder.decode_logits",
+    "transformer_block_after_injection": false
+  },
+  "use_cache": false
+}

@@ -617,6 +617,33 @@ def _cmd_qualify_g01_d01f2(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_diagnose_g01_d01f2_d01(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f2_d01 import run_g01_d01f2_d01
+
+    _ = args
+    summary = run_g01_d01f2_d01()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F2-D01",
+            "stage": "D01F2_D01_8B_READER_AUTOPSY",
+            "primary": payload["primary"],
+            "selective_pass_claimed": False,
+            "trained_e": False,
+            "trained_fevg": False,
+            "migrated": False,
+            "repaired_reader": False,
+            "f12_implemented": False,
+            "live_schema_mutated": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -1041,6 +1068,15 @@ def build_parser() -> argparse.ArgumentParser:
         help=("G01-D01F2 Qwen3-8B migration feasibility (no FEVG; no migrate; no 61000; no F12)"),
     )
     g01_d01f2.set_defaults(func=_cmd_qualify_g01_d01f2)
+
+    g01_d01f2_d01 = sub.add_parser(
+        "diagnose-g01-d01f2-d01",
+        help=(
+            "G01-D01F2-D01 Qwen3-8B reader/projection autopsy "
+            "(no F02 pass; no E; no FEVG; no migrate; no F12)"
+        ),
+    )
+    g01_d01f2_d01.set_defaults(func=_cmd_diagnose_g01_d01f2_d01)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

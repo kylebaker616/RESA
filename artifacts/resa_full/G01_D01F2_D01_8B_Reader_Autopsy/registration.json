@@ -1,0 +1,192 @@
+{
+  "allowed_classes": [
+    "NATIVE_OUTPUT_DIRECTION_FAILURE",
+    "INJECTION_LOCATION_OR_IMPLEMENTATION_FAILURE",
+    "PCA_PROJECTION_FUNCTIONALLY_DESTRUCTIVE",
+    "ADDRESSABILITY_FAILURE",
+    "MULTIPLE",
+    "DIAGNOSTIC_INCONCLUSIVE"
+  ],
+  "branch": {
+    "branch": "resa-full/g01-qwen3-8b-feasibility",
+    "d01f2_evidence_commit": "edd1cb6719e91a9ac437afc1ebbe9822c3e66090",
+    "d01f2_report_commit": "d54774ef51f9dc18c3aaf9ff33942d72351b71d7",
+    "g01_reference_head": "0f3465ae34911bbc263edfdaf66df9e59ff9306d",
+    "head": "d54774ef51f9dc18c3aaf9ff33942d72351b71d7",
+    "merge_base": "2f13b10544aa732e41300e39ddb2e4dc5896caf7"
+  },
+  "canonical_topology": {
+    "E_kv_dim": 1024,
+    "E_slots": 32,
+    "F": 0,
+    "R_state": 0,
+    "S_dim": 32,
+    "hard_ceiling_bytes": 262144,
+    "native_4096_diagnostic_is_not_inherited_e": true
+  },
+  "classification_order": [
+    "NATIVE_OUTPUT_DIRECTION_FAILURE",
+    "INJECTION_LOCATION_OR_IMPLEMENTATION_FAILURE",
+    "PCA_PROJECTION_FUNCTIONALLY_DESTRUCTIVE",
+    "ADDRESSABILITY_FAILURE",
+    "MULTIPLE",
+    "DIAGNOSTIC_INCONCLUSIVE"
+  ],
+  "d01f2_evidence_commit": "edd1cb6719e91a9ac437afc1ebbe9822c3e66090",
+  "d01f2_primary_result": "8B_READER_INTERFACE_NOT_QUALIFIED",
+  "d01f2_report_commit": "d54774ef51f9dc18c3aaf9ff33942d72351b71d7",
+  "does_not_activate_f": true,
+  "does_not_activate_p_sep": true,
+  "does_not_attempt_f02_selective_pass": true,
+  "does_not_evaluate_63000": true,
+  "does_not_freeze_c01": true,
+  "does_not_implement_f12": true,
+  "does_not_install_schema_0_3": true,
+  "does_not_migrate": true,
+  "does_not_open_61000": true,
+  "does_not_repair_reader": true,
+  "does_not_train_e": true,
+  "does_not_train_fevg": true,
+  "existing_pca": {
+    "center": true,
+    "kind": "pca_unembed_tied",
+    "sample_rows": 8192,
+    "seed": 0
+  },
+  "o1_min_logprob_lift": 0.25,
+  "o1_require_argmax": true,
+  "preserved_d01f2_artifacts": {
+    "dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility",
+    "files": [
+      {
+        "bytes": 2589,
+        "name": "registration.json",
+        "sha256": "95480b88f8e263a042135807ddc2fce91cb7b8615ae9158ba5ad63d440252132"
+      },
+      {
+        "bytes": 734,
+        "name": "model_pin.json",
+        "sha256": "eb2265865ea678d62507453e3d96ef1ff5d78852448110e25a85483a6166dab8"
+      },
+      {
+        "bytes": 1575,
+        "name": "serving_semantics.json",
+        "sha256": "886341dc860e79ffd1daa8618039b2edb4167cab51a89b3abe8cab491a86581b"
+      },
+      {
+        "bytes": 1009,
+        "name": "local_memory_fit.csv",
+        "sha256": "8597dda828d5dfb87fbdfcfcc03bf61fd04a539a63f5255c11516d3006a214e3"
+      },
+      {
+        "bytes": 710,
+        "name": "sidecar_backprop_fit.csv",
+        "sha256": "fd2fe0e62c6001c127da7aa7dc73e1bad2db02c50ec69a40c0b5767bfa34e3ec"
+      },
+      {
+        "bytes": 44663,
+        "name": "f02_oracle_qualification.json",
+        "sha256": "ce6ae7a1047d4546404a848dfa118604ef4c7832ddaf3b7c13242bd22d3d99da"
+      },
+      {
+        "bytes": 68,
+        "name": "e_portability.json",
+        "sha256": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d"
+      },
+      {
+        "bytes": 68,
+        "name": "cpsi_portability.json",
+        "sha256": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d"
+      },
+      {
+        "bytes": 68,
+        "name": "s_portability.json",
+        "sha256": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d"
+      },
+      {
+        "bytes": 3092,
+        "name": "state_census.json",
+        "sha256": "34cecadeabf1672c4e90f0c65be2a21d75a00b7983be9dc05b39b93b07c17237"
+      },
+      {
+        "bytes": 329,
+        "name": "hidden_carrier_audit.json",
+        "sha256": "d2b12b72887c6b11a6aa9fbd8cf6156f16ff3466562cd0df5fb3aae38e3e39e0"
+      },
+      {
+        "bytes": 453,
+        "name": "resource_profile.json",
+        "sha256": "1bb9fb894a275a7f8d9b035547c8f18b54d44e9d48927d920ae8fd313d17201d"
+      },
+      {
+        "bytes": 1401,
+        "name": "scientific_classification.json",
+        "sha256": "f259e3c909ef10cd0def82b830264cdbc3e30b8450f7ccac6ba25efee38f28da"
+      },
+      {
+        "bytes": 307,
+        "name": "next_stage_readiness.json",
+        "sha256": "b5ff7cdb6e191d4ac9d19257a6dbb1f588841e60704ed8acd9e67db31d248a31"
+      },
+      {
+        "bytes": 784,
+        "name": "summary.json",
+        "sha256": "68bc7e3ab28415d89f0c3c46890ca475f90f701c7d8ba790acf196400473dc36"
+      },
+      {
+        "bytes": 3967,
+        "name": "manifest.json",
+        "sha256": "5a00c4b2b49472e3cd272735c1d9104f1663f726e5f5137524624a52dd29a09f"
+      }
+    ],
+    "primary_result": "8B_READER_INTERFACE_NOT_QUALIFIED",
+    "sha256_by_name": {
+      "cpsi_portability.json": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d",
+      "e_portability.json": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d",
+      "f02_oracle_qualification.json": "ce6ae7a1047d4546404a848dfa118604ef4c7832ddaf3b7c13242bd22d3d99da",
+      "hidden_carrier_audit.json": "d2b12b72887c6b11a6aa9fbd8cf6156f16ff3466562cd0df5fb3aae38e3e39e0",
+      "local_memory_fit.csv": "8597dda828d5dfb87fbdfcfcc03bf61fd04a539a63f5255c11516d3006a214e3",
+      "manifest.json": "5a00c4b2b49472e3cd272735c1d9104f1663f726e5f5137524624a52dd29a09f",
+      "model_pin.json": "eb2265865ea678d62507453e3d96ef1ff5d78852448110e25a85483a6166dab8",
+      "next_stage_readiness.json": "b5ff7cdb6e191d4ac9d19257a6dbb1f588841e60704ed8acd9e67db31d248a31",
+      "registration.json": "95480b88f8e263a042135807ddc2fce91cb7b8615ae9158ba5ad63d440252132",
+      "resource_profile.json": "1bb9fb894a275a7f8d9b035547c8f18b54d44e9d48927d920ae8fd313d17201d",
+      "s_portability.json": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d",
+      "scientific_classification.json": "f259e3c909ef10cd0def82b830264cdbc3e30b8450f7ccac6ba25efee38f28da",
+      "serving_semantics.json": "886341dc860e79ffd1daa8618039b2edb4167cab51a89b3abe8cab491a86581b",
+      "sidecar_backprop_fit.csv": "fd2fe0e62c6001c127da7aa7dc73e1bad2db02c50ec69a40c0b5767bfa34e3ec",
+      "state_census.json": "34cecadeabf1672c4e90f0c65be2a21d75a00b7983be9dc05b39b93b07c17237",
+      "summary.json": "68bc7e3ab28415d89f0c3c46890ca475f90f701c7d8ba790acf196400473dc36"
+    }
+  },
+  "projection_alternatives_preregistered": [
+    {
+      "canonical_e_dim": 1024,
+      "id": "ALT-A",
+      "kind": "svd_unembed_ncenter_tied",
+      "principle": "output-aware rank-1024 SVD of ALL frozen lm_head/unembedding rows; no centering; no cue/answer subset",
+      "uses_f02_labels": false
+    },
+    {
+      "canonical_e_dim": 1024,
+      "id": "ALT-B",
+      "kind": "svd_last_mlp_down_proj_tied",
+      "principle": "deterministic SVD of frozen last-layer MLP down_proj columns in hidden space",
+      "uses_f02_labels": false
+    }
+  ],
+  "purpose": "causal decomposition of sealed 8B_READER_INTERFACE_NOT_QUALIFIED",
+  "scale_convention": "encode_value_absolute_l2_unit_unembed_multiplier",
+  "scale_grid": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    25.0,
+    50.0
+  ],
+  "sealed_encode_value_scale": 50.0,
+  "work_package": "G01-D01F2-D01"
+}

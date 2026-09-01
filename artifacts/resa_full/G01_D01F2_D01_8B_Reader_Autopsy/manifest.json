@@ -1,0 +1,92 @@
+{
+  "files": [
+    {
+      "bytes": 7204,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/registration.json",
+      "sha256": "a93e1eb6ecea2829c59ad6fb8af78f65d2547d4a1342f117876944ce7f45b67e"
+    },
+    {
+      "bytes": 8895,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/injection_path.json",
+      "sha256": "ca10da2ec4ee41e1ae304ad44331e4d354120b8a1a650db5353743882cf17590"
+    },
+    {
+      "bytes": 2109,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/native_output_algebra.csv",
+      "sha256": "a342f875ff8bd16148fe5862ec8839789e45d4e7905ba9a505797fbe79dc0176"
+    },
+    {
+      "bytes": 1312,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/native_single_memory_o1.csv",
+      "sha256": "21a59bfb41eeed519baeba45c8a57d776635cb53f50e885f6ce69d1b12987dc7"
+    },
+    {
+      "bytes": 5644,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/projection_reconstruction.csv",
+      "sha256": "a8f9d78aec8f7180bb22e1aa5c0616ba3e320c0cafe6aff7c89e95ecb5fb0763"
+    },
+    {
+      "bytes": 45867,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/scale_response.csv",
+      "sha256": "093b8c049d9dc34e5f6e629b6eeea23c10d67fa0f09d96acc708ec886ab8a28d"
+    },
+    {
+      "bytes": 79,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/correct_slot_bypass.csv",
+      "sha256": "bcac5af253d54dbf3b95c253a63450e5eec3855b89b40523aae79ee1dc28773d"
+    },
+    {
+      "bytes": 6773,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/key_geometry.json",
+      "sha256": "8f342353705dbddd0c3db70975fe219a1db731dfa8be0cc5ad53fada2efe56ce"
+    },
+    {
+      "bytes": 52523,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/projection_alternative_diagnostics.json",
+      "sha256": "425723e94c51f2135db20eb170d3cafddfa36e10bbe31d18f9973f1db46bbadb"
+    },
+    {
+      "bytes": 1994,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/serving_semantics.json",
+      "sha256": "b2c03ca0e7cbbdef0690e256b629eb405f6c9b3e8603475b9640ea0520fb5ec2"
+    },
+    {
+      "bytes": 1298,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/scientific_localization.json",
+      "sha256": "81ca42272e438fc6cf0c9db0d44d107bd2cb022bbffcff7c428e396f398da9ca"
+    },
+    {
+      "bytes": 546,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/next_stage_readiness.json",
+      "sha256": "1ff479f5b85fb8f9735c6286260d4961a4d03b71bee786affe1c23ebe428afe4"
+    },
+    {
+      "bytes": 524,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/resource_snapshot.json",
+      "sha256": "75d880d918d1bedab36aea0793be1c62538e69ddf2d6aaedd49d4249748a40b0"
+    },
+    {
+      "bytes": 868,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_D01_8B_Reader_Autopsy/summary.json",
+      "sha256": "930b005407594c0dbee944ff2a447c5d96ede0b63dd9a27d94dee7321e1bcab4"
+    }
+  ],
+  "selective_pass_claimed": false,
+  "status": "PCA_PROJECTION_FUNCTIONALLY_DESTRUCTIVE",
+  "trained_fevg": false,
+  "work_package": "G01-D01F2-D01"
+}
