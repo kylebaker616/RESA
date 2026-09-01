@@ -1,0 +1,97 @@
+{
+  "files": [
+    {
+      "bytes": 2589,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/registration.json",
+      "sha256": "95480b88f8e263a042135807ddc2fce91cb7b8615ae9158ba5ad63d440252132"
+    },
+    {
+      "bytes": 734,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/model_pin.json",
+      "sha256": "eb2265865ea678d62507453e3d96ef1ff5d78852448110e25a85483a6166dab8"
+    },
+    {
+      "bytes": 1575,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/serving_semantics.json",
+      "sha256": "886341dc860e79ffd1daa8618039b2edb4167cab51a89b3abe8cab491a86581b"
+    },
+    {
+      "bytes": 1009,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/local_memory_fit.csv",
+      "sha256": "8597dda828d5dfb87fbdfcfcc03bf61fd04a539a63f5255c11516d3006a214e3"
+    },
+    {
+      "bytes": 710,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/sidecar_backprop_fit.csv",
+      "sha256": "fd2fe0e62c6001c127da7aa7dc73e1bad2db02c50ec69a40c0b5767bfa34e3ec"
+    },
+    {
+      "bytes": 44663,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/f02_oracle_qualification.json",
+      "sha256": "ce6ae7a1047d4546404a848dfa118604ef4c7832ddaf3b7c13242bd22d3d99da"
+    },
+    {
+      "bytes": 68,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/e_portability.json",
+      "sha256": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d"
+    },
+    {
+      "bytes": 68,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/cpsi_portability.json",
+      "sha256": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d"
+    },
+    {
+      "bytes": 68,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/s_portability.json",
+      "sha256": "ed96aec7826d15547b2419057eef40ad859f9b38e5044315b7a67d3fa2a50d6d"
+    },
+    {
+      "bytes": 3092,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/state_census.json",
+      "sha256": "34cecadeabf1672c4e90f0c65be2a21d75a00b7983be9dc05b39b93b07c17237"
+    },
+    {
+      "bytes": 329,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/hidden_carrier_audit.json",
+      "sha256": "d2b12b72887c6b11a6aa9fbd8cf6156f16ff3466562cd0df5fb3aae38e3e39e0"
+    },
+    {
+      "bytes": 453,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/resource_profile.json",
+      "sha256": "1bb9fb894a275a7f8d9b035547c8f18b54d44e9d48927d920ae8fd313d17201d"
+    },
+    {
+      "bytes": 1401,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/scientific_classification.json",
+      "sha256": "f259e3c909ef10cd0def82b830264cdbc3e30b8450f7ccac6ba25efee38f28da"
+    },
+    {
+      "bytes": 307,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/next_stage_readiness.json",
+      "sha256": "b5ff7cdb6e191d4ac9d19257a6dbb1f588841e60704ed8acd9e67db31d248a31"
+    },
+    {
+      "bytes": 784,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_8B_Feasibility/summary.json",
+      "sha256": "68bc7e3ab28415d89f0c3c46890ca475f90f701c7d8ba790acf196400473dc36"
+    }
+  ],
+  "status": "8B_READER_INTERFACE_NOT_QUALIFIED",
+  "trained_fevg": false,
+  "work_package": "G01-D01F2"
+}

@@ -1,0 +1,76 @@
+{
+  "branch": {
+    "branch": "resa-full/g01-qwen3-8b-feasibility",
+    "evidence_parent": "230b05117527fecb3dcf45be5f80a1c737dee71e",
+    "g01_reference_head": "0f3465ae34911bbc263edfdaf66df9e59ff9306d",
+    "head": "0f3465ae34911bbc263edfdaf66df9e59ff9306d",
+    "merge_base": "2f13b10544aa732e41300e39ddb2e4dc5896caf7"
+  },
+  "candidate_minimum_tested_trap_capable_scale": "8B",
+  "classification_tree_frozen_before_results": true,
+  "current_blocker": "CURRENT_RESA_BACKBONE_DOES_NOT_EXHIBIT_QUALIFIED_CANONICAL_MEMORYTRAP",
+  "does_not_claim_8b_is_true_minimum": true,
+  "enable_F": false,
+  "evaluated_63000": false,
+  "feasibility_only": true,
+  "froze_c01": false,
+  "implemented_f12": false,
+  "learned_f07": false,
+  "migrated_canonical_g01": false,
+  "n_reader_ops": 3,
+  "opened_61000": false,
+  "ops_frozen_before_f02_inspection": true,
+  "p_sep": false,
+  "preregistered_reader_ops": [
+    {
+      "address_mode": "cosine_top1_v1",
+      "id": "OP-A",
+      "injection_layer": -1,
+      "interface": "gated_residual",
+      "projection": "pca_unembed_tied",
+      "rationale": "Production 0.6B analogue at last residual with backbone-determined PCA projection; value_scale sealed at 50.",
+      "value_scale": 50.0
+    },
+    {
+      "address_mode": "cosine_top1_v1",
+      "id": "OP-B",
+      "injection_layer": -1,
+      "interface": "gated_residual",
+      "projection": "pca_unembed_tied",
+      "rationale": "Same interface and PCA projection; value_scale *4 to compensate expected 1024/4096 subspace energy.",
+      "value_scale": 200.0
+    },
+    {
+      "address_mode": "cosine_softmax_v1",
+      "id": "OP-C",
+      "injection_layer": -1,
+      "interface": "gated_residual",
+      "projection": "pca_unembed_tied",
+      "rationale": "Same injection family; R01 addresser alternative cosine_softmax_v1.",
+      "value_scale": 50.0
+    }
+  ],
+  "preserved_canonical_memtrap": {
+    "Qwen3-0.6B": {
+      "delta_t_minus_n": 0.00546875,
+      "supported": false
+    },
+    "Qwen3-1.7B": {
+      "delta_t_minus_n": -0.02578125,
+      "supported": false
+    },
+    "Qwen3-30B-A3B-Instruct-2507": {
+      "delta_t_minus_n": -0.190625,
+      "supported": true
+    },
+    "Qwen3-8B": {
+      "delta_t_minus_n": -0.15859375,
+      "supported": true
+    }
+  },
+  "s_blocking_regression_definition": "Cannot instantiate existing S at canonical dim 32, or S inflates canonical S bytes, or S introduces a hidden trajectory carrier.",
+  "s_qualification_failure_is_not_a_new_class": true,
+  "schema_0_3_installed": false,
+  "trained_fevg": false,
+  "work_package": "G01-D01F2"
+}

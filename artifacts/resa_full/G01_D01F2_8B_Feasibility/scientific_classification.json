@@ -1,0 +1,46 @@
+{
+  "allowed_classes": [
+    "RESA_8B_MIGRATION_FEASIBLE",
+    "RESA_8B_MIGRATION_FEASIBLE_WITH_SERVING_PARITY_UNRESOLVED",
+    "COMPUTE_LIMITED_8B_SIDECAR_TRAINING",
+    "8B_READER_INTERFACE_NOT_QUALIFIED",
+    "8B_E_WRITER_PORTABILITY_LIMITATION",
+    "8B_CPSI_PORTABILITY_LIMITATION",
+    "8B_STATE_BUDGET_INCOMPATIBLE",
+    "INVALID_DUE_TO_HIDDEN_CARRIER_OR_LEAKAGE"
+  ],
+  "candidate_minimum_tested_trap_capable_scale": "8B",
+  "cpsi_ok": null,
+  "current_scientific_blocker": "CURRENT_RESA_BACKBONE_DOES_NOT_EXHIBIT_QUALIFIED_CANONICAL_MEMORYTRAP",
+  "does_not_install_live_compact_schema": true,
+  "does_not_migrate": true,
+  "does_not_train_fevg": true,
+  "e_ok": null,
+  "f02_selective_pass": false,
+  "hidden_carrier": false,
+  "inference_ok": true,
+  "preserved_memtrap": {
+    "Qwen3-0.6B": {
+      "delta_t_minus_n": 0.00546875,
+      "supported": false
+    },
+    "Qwen3-1.7B": {
+      "delta_t_minus_n": -0.02578125,
+      "supported": false
+    },
+    "Qwen3-30B-A3B-Instruct-2507": {
+      "delta_t_minus_n": -0.190625,
+      "supported": true
+    },
+    "Qwen3-8B": {
+      "delta_t_minus_n": -0.15859375,
+      "supported": true
+    }
+  },
+  "primary_result": "8B_READER_INTERFACE_NOT_QUALIFIED",
+  "projected_compact_bytes": 133632,
+  "s_blocking_regression": false,
+  "s_qualification": null,
+  "serving_semantics": "LOCAL_8B_SERVING_SEMANTICS_UNRESOLVED",
+  "sidecar_ok": true
+}

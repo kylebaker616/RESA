@@ -256,6 +256,11 @@ def test_legacy_schema_01_checkpoint_hash_unchanged() -> None:
 
 
 def test_write_g01_d01a_artifacts() -> None:
+    from pom_resa_full.g01_d00 import git_identity
+    from pom_resa_full.g01_d01f2 import FEASIBILITY_BRANCH
+
+    if git_identity()["branch"] == FEASIBILITY_BRANCH:
+        pytest.skip("G01 writers stay off the isolated 8B feasibility branch")
     summary = write_g01_d01a_artifacts()
     out = Path(summary["out_dir"])
     for name in (

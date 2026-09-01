@@ -87,8 +87,16 @@ def _packet(
 
 
 def test_d00_d01a_entry_and_branch() -> None:
-    identity = assert_entry_requirements()
-    assert identity["branch"] == "resa-full/g01-fevg-v1"
+    from pom_resa_full.g01_d00 import git_identity
+    from pom_resa_full.g01_d01f2 import FEASIBILITY_BRANCH, assert_feasibility_branch
+
+    identity = git_identity()
+    if identity["branch"] == FEASIBILITY_BRANCH:
+        pin = assert_feasibility_branch()
+        assert pin["branch"] == FEASIBILITY_BRANCH
+    else:
+        identity = assert_entry_requirements()
+        assert identity["branch"] == "resa-full/g01-fevg-v1"
 
 
 def test_d01b_fail_closed_against_promoted_seeds() -> None:

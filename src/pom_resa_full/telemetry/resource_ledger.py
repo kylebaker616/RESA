@@ -44,6 +44,7 @@ STAGE_BY_WORK_PACKAGE = {
     "F10": "E",
     "F11": "E",
     "G01": "E",
+    "G01-D01F2": "E",
     "F12": "E",
     "F13": "optional",
 }

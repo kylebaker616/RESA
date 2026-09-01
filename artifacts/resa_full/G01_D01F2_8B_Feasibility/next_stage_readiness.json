@@ -1,0 +1,8 @@
+{
+  "no_06b_evidence_relabeled_as_8b": true,
+  "pass_authorizes": "external review to consider a SEPARATE RESA-8B migration / requalification branch",
+  "pass_does_not_migrate": true,
+  "pass_does_not_train_fevg": true,
+  "primary_result": "8B_READER_INTERFACE_NOT_QUALIFIED",
+  "ready_to_migrate": false
+}

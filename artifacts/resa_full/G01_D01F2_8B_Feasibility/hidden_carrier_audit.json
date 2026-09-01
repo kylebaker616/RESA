@@ -1,0 +1,13 @@
+{
+  "decoder_kv_transient": true,
+  "f": 0,
+  "hidden_carrier_found": false,
+  "hidden_carrier_scan": "PASS_declared_only",
+  "no_61000": true,
+  "no_63000": true,
+  "optimizer_excluded_from_canonical": true,
+  "p_w_transient": true,
+  "r_state": 0,
+  "static_projection_not_canonical": true,
+  "token_history_transient": true
+}

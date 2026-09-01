@@ -1,0 +1,4 @@
+context_length,use_cache,backbone_requires_grad,checkpoint_used,forward_success,backward_success,cuda_oom,cuda_oom_details,forward_vram,backward_peak_vram,peak_allocated_vram,peak_reserved_vram,step_wall_time_s,tokens_per_sec,optimizer_state_footprint_bytes,optimizer_state_is_canonical
+128,False,False,False,True,True,False,,16932260864,16932260864,16932260864,17632854016,0.38874996080994606,329.260483353662,33554436,False
+256,False,False,False,True,True,False,,17448194048,17448194048,17448194048,17626562560,0.04237079154700041,6041.897983331945,33554436,False
+512,False,False,False,True,True,False,,18460563456,18460563456,18460563456,18561892352,0.07247504312545061,7064.500798071332,33554436,False

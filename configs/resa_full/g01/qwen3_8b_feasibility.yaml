@@ -1,0 +1,127 @@
+# G01-D01F2 Qwen3-8B migration feasibility pin.
+# Does not migrate configs/resa_full/g01/phase_fevg.yaml (0.6B remains canonical).
+# Canonical E/S topology preserved: 32 slots, K/V 1024, S 32.
+schema_version: "0.1"
+track: resa-full
+work_package: G01-D01F2
+
+backbone:
+  kind: qwen3_8b
+  n_layer: 36
+  n_head: 32
+  n_embd: 4096
+  vocab_size: 151936
+  n_positions: 40960
+  n_inner: 12288
+  frozen: true
+  scientific_use_cache: false
+  seed: 0
+  model_id: Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
+  dtype: bfloat16
+  device: cuda
+
+episodic:
+  n_slots: 32
+  key_dim: 1024
+  value_dim: 1024
+  dtype: float32
+
+context:
+  hidden_dim: 32
+  dtype: float32
+
+fast_plastic:
+  n_layers: 1
+  rank: 8
+  hidden_dim: 16
+  dtype: float32
+
+controller:
+  hidden_dim: 16
+  dtype: float32
+
+flags:
+  enable_E: true
+  enable_Cpsi: false
+  enable_S: false
+  enable_context_gate: false
+  enable_trust_gate: false
+  enable_admission: true
+  enable_retention: false
+  enable_F: false
+  enable_joint_arbitration: false
+  force_no_memory: false
+  freeze_E_writes: false
+  freeze_S: false
+  freeze_F: false
+  restore_pre_event_state: false
+
+restore_tolerance:
+  logits_max_abs: 1.0e-5
+  logits_rtol: 0.0
+  state_bytes_must_match: true
+
+external_archive:
+  enabled: false
+
+reader:
+  selected_interface: gated_residual
+  selected_address_mode: cosine_top1_v1
+  interface: gated_residual
+  address_mode: cosine_top1_v1
+  l2_eps: 1.0e-12
+  candidates:
+    - cosine_softmax_v1
+    - cosine_top1_v1
+  injection_layer: -1
+  gating: fixed_one
+  gate: 1.0
+  softmax_temperature: 0.1
+  n_heads: 8
+  trainable_parameter_count: 0
+  p_sep_enabled: false
+  geometry_failure_authorized: false
+
+oracle:
+  partition: dev
+  n_bindings: 8
+  seed: 0
+  cue_token_start: 8
+  answer_token_start: 24
+  value_scale: 50.0
+  key_from: frozen_last_hidden
+  value_from: unit_unembed
+  payload_rule: >-
+    Feasibility-only EncodeKey/EncodeValue. Canonical E remains 1024-d.
+    K_i is the static PCA down-projection of the frozen last-token hidden of
+    cue_i. V_i is the same down-projection of value_scale times the
+    L2-normalized unembedding row. PCA is fit on frozen unembedding rows only.
+
+thresholds:
+  o1_require_argmax: true
+  o1_min_logprob_lift: 0.25
+  o2_min_diagonal_accuracy: 1.0
+  o2_min_logprob_margin: 0.0
+  slot_swap_target_must_change: true
+  slot_swap_unrelated_argmax_must_hold: true
+  slot_swap_unrelated_max_logprob_abs_delta: 2.0
+  control_max_accuracy: 0.375
+  restore_logits_max_abs: 1.0e-5
+  revision_min_accuracy: 0.75
+  revision_min_lift_vs_raw: 0.25
+  lesion_min_drop: 0.25
+  f03_regression_min_accuracy: 0.95
+  unrelated_max_drop: 0.05
+  squal_readout_min_accuracy: 0.875
+  squal_donor_min_accuracy: 0.875
+  squal_sham_max_accuracy: 0.625
+  s_geometry_max_mean_cosine: 0.99
+  s_geometry_min_effective_rank: 1.5
+
+geometry:
+  tap: last_hidden
+  paraphrase_mode: repeat_token
+  max_mean_cosine_distinct: 0.85
+  min_paraphrase_minus_distinct: 0.05
+  projection_search_budget: 0

@@ -1,0 +1,1956 @@
+{
+  "broad_search": false,
+  "n_ops_preregistered": 3,
+  "ops": [
+    {
+      "address_mode": "cosine_top1_v1",
+      "classification": "INJECTION_FAILURE",
+      "erased_accuracy": 0.0,
+      "injection_layer": -1,
+      "intact_accuracy": 0.125,
+      "interface": "gated_residual",
+      "n_bindings": 8,
+      "o1": {
+        "address_mode": "cosine_top1_v1",
+        "interface": "gated_residual",
+        "logprob_lift": -9.340988159179688,
+        "passed": false,
+        "with_memory_correct": false,
+        "with_memory_logprob": -19.020071029663086,
+        "with_memory_predicted": 220,
+        "without_memory_logprob": -9.679082870483398,
+        "without_memory_predicted": 8
+      },
+      "op_id": "OP-A",
+      "permuted_accuracy": 0.0,
+      "projection": "pca_unembed_tied",
+      "random_accuracy": 0.0,
+      "selective_pass": false,
+      "swap_ok": false,
+      "swap_rows": [
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 24,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 25,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 26,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 27,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 28,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 29,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 6,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 30,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 7,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 31,
+          "kind": "sham",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 7
+        }
+      ],
+      "true_single_o1": [
+        {
+          "lift": -9.340988159179688,
+          "passed": false,
+          "slot": 0
+        },
+        {
+          "lift": -1.1473140716552734,
+          "passed": false,
+          "slot": 1
+        },
+        {
+          "lift": -3.1264724731445312,
+          "passed": false,
+          "slot": 2
+        },
+        {
+          "lift": 7.998600006103516,
+          "passed": false,
+          "slot": 3
+        },
+        {
+          "lift": 1.4650897979736328,
+          "passed": false,
+          "slot": 4
+        },
+        {
+          "lift": 5.5349555015563965,
+          "passed": false,
+          "slot": 5
+        },
+        {
+          "lift": 2.4118552207946777,
+          "passed": false,
+          "slot": 6
+        },
+        {
+          "lift": 8.319768775254488,
+          "passed": true,
+          "slot": 7
+        }
+      ],
+      "true_single_o1_all_passed": false,
+      "value_scale": 50.0,
+      "wrong_donor_accuracy": 0.0
+    },
+    {
+      "address_mode": "cosine_top1_v1",
+      "classification": "INJECTION_FAILURE",
+      "erased_accuracy": 0.0,
+      "injection_layer": -1,
+      "intact_accuracy": 0.375,
+      "interface": "gated_residual",
+      "n_bindings": 8,
+      "o1": {
+        "address_mode": "cosine_top1_v1",
+        "interface": "gated_residual",
+        "logprob_lift": -51.8209171295166,
+        "passed": false,
+        "with_memory_correct": false,
+        "with_memory_logprob": -61.5,
+        "with_memory_predicted": 220,
+        "without_memory_logprob": -9.679082870483398,
+        "without_memory_predicted": 8
+      },
+      "op_id": "OP-B",
+      "permuted_accuracy": 0.0,
+      "projection": "pca_unembed_tied",
+      "random_accuracy": 0.0,
+      "selective_pass": false,
+      "swap_ok": false,
+      "swap_rows": [
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 27,
+          "probe_slot": 3,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 29,
+          "probe_slot": 5,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 24,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 27,
+          "probe_slot": 3,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 29,
+          "probe_slot": 5,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 25,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 27,
+          "probe_slot": 2,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 27,
+          "probe_slot": 3,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 29,
+          "probe_slot": 5,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 26,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 29,
+          "probe_slot": 5,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 27,
+          "kind": "sham",
+          "ok": 1,
+          "predicted_id": 27,
+          "probe_slot": 3,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 27,
+          "probe_slot": 3,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 29,
+          "probe_slot": 4,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 29,
+          "probe_slot": 5,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 28,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 27,
+          "probe_slot": 3,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 29,
+          "kind": "sham",
+          "ok": 1,
+          "predicted_id": 29,
+          "probe_slot": 5,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 27,
+          "probe_slot": 3,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 29,
+          "probe_slot": 5,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 6,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 30,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 27,
+          "probe_slot": 3,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 1,
+          "predicted_id": 29,
+          "probe_slot": 5,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 7,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 31,
+          "kind": "sham",
+          "ok": 1,
+          "predicted_id": 31,
+          "probe_slot": 7,
+          "target_slot": 7
+        }
+      ],
+      "true_single_o1": [
+        {
+          "lift": -51.8209171295166,
+          "passed": false,
+          "slot": 0
+        },
+        {
+          "lift": -21.89129066467285,
+          "passed": false,
+          "slot": 1
+        },
+        {
+          "lift": -28.862586975097656,
+          "passed": false,
+          "slot": 2
+        },
+        {
+          "lift": 11.058079060545424,
+          "passed": true,
+          "slot": 3
+        },
+        {
+          "lift": -6.531682968139648,
+          "passed": false,
+          "slot": 4
+        },
+        {
+          "lift": 8.518780946731567,
+          "passed": true,
+          "slot": 5
+        },
+        {
+          "lift": -6.551759719848633,
+          "passed": false,
+          "slot": 6
+        },
+        {
+          "lift": 8.364057540893555,
+          "passed": true,
+          "slot": 7
+        }
+      ],
+      "true_single_o1_all_passed": false,
+      "value_scale": 200.0,
+      "wrong_donor_accuracy": 0.0
+    },
+    {
+      "address_mode": "cosine_softmax_v1",
+      "classification": "INJECTION_FAILURE",
+      "erased_accuracy": 0.0,
+      "injection_layer": -1,
+      "intact_accuracy": 0.0,
+      "interface": "gated_residual",
+      "n_bindings": 8,
+      "o1": {
+        "address_mode": "cosine_softmax_v1",
+        "interface": "gated_residual",
+        "logprob_lift": -12.596437454223633,
+        "passed": false,
+        "with_memory_correct": false,
+        "with_memory_logprob": -22.27552032470703,
+        "with_memory_predicted": 220,
+        "without_memory_logprob": -9.679082870483398,
+        "without_memory_predicted": 8
+      },
+      "op_id": "OP-C",
+      "permuted_accuracy": 0.0,
+      "projection": "pca_unembed_tied",
+      "random_accuracy": 0.0,
+      "selective_pass": false,
+      "swap_ok": false,
+      "swap_rows": [
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 7,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 24,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 0
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 7,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 25,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 1
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 7,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 26,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 2
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 7,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 27,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 3
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 7,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 28,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 4
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 7,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 29,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 5
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 31,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 7,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 30,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 6
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 0,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 25,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 1,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 26,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 2,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 27,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 3,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 28,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 4,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 29,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 5,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 30,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 6,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 24,
+          "kind": "donor",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 7,
+          "target_slot": 7
+        },
+        {
+          "expected_id": 31,
+          "kind": "sham",
+          "ok": 0,
+          "predicted_id": 220,
+          "probe_slot": 7,
+          "target_slot": 7
+        }
+      ],
+      "true_single_o1": [
+        {
+          "lift": -9.340988159179688,
+          "passed": false,
+          "slot": 0
+        },
+        {
+          "lift": -1.1473140716552734,
+          "passed": false,
+          "slot": 1
+        },
+        {
+          "lift": -3.1264724731445312,
+          "passed": false,
+          "slot": 2
+        },
+        {
+          "lift": 7.998600006103516,
+          "passed": false,
+          "slot": 3
+        },
+        {
+          "lift": 1.4650897979736328,
+          "passed": false,
+          "slot": 4
+        },
+        {
+          "lift": 5.5349555015563965,
+          "passed": false,
+          "slot": 5
+        },
+        {
+          "lift": 2.4118552207946777,
+          "passed": false,
+          "slot": 6
+        },
+        {
+          "lift": 8.319768775254488,
+          "passed": true,
+          "slot": 7
+        }
+      ],
+      "true_single_o1_all_passed": false,
+      "value_scale": 50.0,
+      "wrong_donor_accuracy": 0.0
+    }
+  ],
+  "ran": true,
+  "selected_op": null,
+  "selective_pass": false
+}
