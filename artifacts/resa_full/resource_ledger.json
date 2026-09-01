@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 1.6164679110980364,
+  "cumulative_accelerator_hours": 2.9446921308213305,
   "cumulative_rental_usd": 42.339999999999996,
   "entries": [
     {
@@ -941,6 +941,25 @@
       "provider": "RunPod",
       "quoted_usd_per_hour": 0.74,
       "recorded_at": "2026-09-01T03:17:41.039909+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "stage_d_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "G01"
+    },
+    {
+      "accelerator_hours": 1.328224219723294,
+      "charged_usd": 0.0,
+      "charged_usd_status": "pending_user_observed_billing",
+      "description": "G01-D01F1 external-review 001 canonical MemTrapBench audit (no FEVG; no 61000; no live schema; no judge substitution)",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 22842539008,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-09-01T05:11:54.085678+00:00",
       "review_authorization": false,
       "stage_c_authorization": false,
       "stage_d_authorization": false,

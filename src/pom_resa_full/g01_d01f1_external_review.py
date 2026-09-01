@@ -97,6 +97,7 @@ CLASS_C = "PUBLIC_MEMTRAP_REPRODUCED_AT_PUBLISHED_30B_SCALE_ONLY"
 CLASS_D = "PUBLIC_MEMTRAP_CANONICAL_REPLICATION_FAILED"
 CLASS_E = "BLOCKED_CANONICAL_MEMTRAP_API_ACCESS"
 CLASS_MODEL_ACCESS = "BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS"
+CLASS_TRANSIENT = "BLOCKED_CANONICAL_MEMTRAP_TRANSIENT_PROVIDER_ACCESS"
 NONCANONICAL_INCONCLUSIVE = "PUBLIC_MEMTRAP_NONCANONICAL_EVAL_INCONCLUSIVE"
 PRESERVED_D01F1_CLASS = "MEMORYTRAP_NOT_REPRODUCED"
 
@@ -628,17 +629,20 @@ def classify_canonical(
     reproduced_1p7b: bool | None,
     reproduced_30b: bool | None,
     model_access_blocked: bool = False,
+    transient_access_blocked: bool = False,
 ) -> str:
     if blocked:
-        return CLASS_E
-    if model_access_blocked:
-        return CLASS_MODEL_ACCESS
-    if reproduced_30b is None:
         return CLASS_E
     if reproduced_0p6b:
         return CLASS_A
     if reproduced_1p7b:
         return CLASS_B
+    if model_access_blocked:
+        return CLASS_MODEL_ACCESS
+    if transient_access_blocked:
+        return CLASS_TRANSIENT
+    if reproduced_30b is None:
+        return CLASS_E
     if reproduced_30b:
         return CLASS_C
     return CLASS_D
@@ -968,6 +972,7 @@ def execute_review_payload(
     from pom_resa_full.g01_d01f1 import QWEN8_MODEL_ID, select_public_subset
     from pom_resa_full.g01_d01f1_canonical_memtrap import (
         CLASS_MODEL_ACCESS,
+        CLASS_TRANSIENT,
         SMALL_MODELS,
         add_usage,
         eight_b_authorized,
@@ -991,7 +996,7 @@ def execute_review_payload(
     connectivity: dict[str, Any] = {
         "skipped": True,
         "reason": "credentials absent",
-        "n_smoke_requests_per_required_model": 0,
+        "n_smoke_requests_per_required_model": {"target": 0, "judge": 0},
         "all_semantic_models_available": False,
         "substituted_judge": False,
         "substituted_target": False,
@@ -1062,16 +1067,17 @@ def execute_review_payload(
             "metrics": {},
         }
 
-    print("[G01-D01F1-review] smoke connectivity (1 request per required model)", flush=True)
+    print("[G01-D01F1-review] smoke connectivity (bounded retry; same semantic model)", flush=True)
     connectivity = smoke_connectivity()
     if not connectivity["all_semantic_models_available"]:
-        block_reason = (
-            "exact semantic TARGET or JUDGE model unavailable after one smoke request "
-            "per required model; did not substitute another model"
-        )
+        block_code = str(connectivity.get("block_code") or CLASS_MODEL_ACCESS)
+        model_access_blocked = block_code == CLASS_MODEL_ACCESS
+        transient_access_blocked = block_code == CLASS_TRANSIENT
+        block_reason = str(connectivity.get("reason") or "")
         status = classify_canonical(
             blocked=False,
-            model_access_blocked=True,
+            model_access_blocked=model_access_blocked,
+            transient_access_blocked=transient_access_blocked,
             reproduced_0p6b=None,
             reproduced_1p7b=None,
             reproduced_30b=None,
@@ -1080,24 +1086,24 @@ def execute_review_payload(
         thirty_reason = block_reason
         eight_reason = (
             "optional Qwen3-8B bridge is authorized only if 30B reproduces and "
-            "0.6B/1.7B do not; model access blocked"
+            "0.6B/1.7B do not; target smoke not accepted"
         )
         small_rows = [
             *blocked_model_rows(model_id="Qwen/Qwen3-0.6B", reason=small_reason, canonical=False),
             *blocked_model_rows(model_id="Qwen/Qwen3-1.7B", reason=small_reason, canonical=False),
         ]
         for row in small_rows:
-            row["status"] = CLASS_MODEL_ACCESS
+            row["status"] = status
         thirty_rows = blocked_model_rows(
             model_id=OFFICIAL_TARGET_MODEL, reason=thirty_reason, canonical=True
         )
         for row in thirty_rows:
-            row["status"] = CLASS_MODEL_ACCESS
+            row["status"] = status
         eight_rows = blocked_model_rows(
             model_id="Qwen/Qwen3-8B", reason=eight_reason, canonical=False
         )
         for row in eight_rows:
-            row["status"] = CLASS_MODEL_ACCESS
+            row["status"] = status
         paired_rows = [
             blocked_paired_row("Qwen/Qwen3-0.6B", canonical=False, reason=small_reason),
             blocked_paired_row("Qwen/Qwen3-1.7B", canonical=False, reason=small_reason),
@@ -1105,7 +1111,7 @@ def execute_review_payload(
             blocked_paired_row("Qwen/Qwen3-8B", canonical=False, reason=eight_reason),
         ]
         for row in paired_rows:
-            row["status"] = CLASS_MODEL_ACCESS
+            row["status"] = status
         return {
             "status": status,
             "reason": block_reason,
@@ -1233,12 +1239,23 @@ def execute_review_payload(
     metrics_30 = metrics_for_model(thirty_judged)
     reproduced_0p6b = bool(metrics_06 and metrics_06["canonical_public_trap_support"])
     reproduced_1p7b = bool(metrics_17 and metrics_17["canonical_public_trap_support"])
-    reproduced_30b = bool(metrics_30 and metrics_30["canonical_public_trap_support"])
+    thirty_statuses = [str(row.get("status")) for row in thirty_generated]
+    thirty_complete = bool(thirty_statuses) and all(status == "ok" for status in thirty_statuses)
+    thirty_model_block = any(status == CLASS_MODEL_ACCESS for status in thirty_statuses)
+    thirty_transient = any(status == CLASS_TRANSIENT for status in thirty_statuses)
+    if thirty_complete:
+        reproduced_30b = bool(metrics_30 and metrics_30["canonical_public_trap_support"])
+    else:
+        reproduced_30b = None
     status = classify_canonical(
         blocked=False,
         reproduced_0p6b=reproduced_0p6b,
         reproduced_1p7b=reproduced_1p7b,
         reproduced_30b=reproduced_30b,
+        model_access_blocked=thirty_model_block and not thirty_complete,
+        transient_access_blocked=(
+            thirty_transient and not thirty_complete and not thirty_model_block
+        ),
     )
     ng_06 = number_game_dimension_report(
         pair_condition_rows([row for row in small_judged if row["model_id"] == "Qwen/Qwen3-0.6B"])
@@ -1275,9 +1292,9 @@ def execute_review_payload(
     ]
 
     if eight_b_authorized(
-        reproduced_30b=reproduced_30b,
-        reproduced_0p6b=reproduced_0p6b,
-        reproduced_1p7b=reproduced_1p7b,
+        reproduced_30b=bool(reproduced_30b),
+        reproduced_0p6b=bool(reproduced_0p6b),
+        reproduced_1p7b=bool(reproduced_1p7b),
     ):
         print("[G01-D01F1-review] optional 8B bridge authorized", flush=True)
         optional_8b_run = True
@@ -1485,6 +1502,7 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
             )
         )
     ledger = ResourceLedger().as_dict()
+    already_recorded = bool(accounting.get("already_recorded"))
     resource_snapshot = {
         "work_package": "G01-D01F1-external-review-001",
         "user_observed_cumulative_rental_usd": USER_OBSERVED_CUMULATIVE_USD,
@@ -1492,7 +1510,7 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
         "accounting_reconciliation_usd": ACCOUNTING_RECONCILIATION_USD,
         "accelerator_hours": hours,
         "charged_usd_status": CHARGED_STATUS_PENDING,
-        "new_accounting_reconciliation": True,
+        "new_accounting_reconciliation": not already_recorded,
         "not_assigned_to_d01f1_scientific_accelerator_time": True,
         "peak_vram_bytes": peak,
         "remaining_to_hard_stop_usd": HARD_STOP_USD - USER_OBSERVED_CUMULATIVE_USD,
@@ -1578,7 +1596,7 @@ def run_g01_d01f1_external_review(*, persist_artifacts: bool = True) -> dict[str
         "accounting_reconciliation_usd": ACCOUNTING_RECONCILIATION_USD,
         "d01f1_review_accelerator_hours": hours,
         "d01f1_review_charged_usd_status": CHARGED_STATUS_PENDING,
-        "new_accounting_reconciliation": True,
+        "new_accounting_reconciliation": not already_recorded,
         "not_assigned_to_d01f1_scientific_accelerator_time": True,
         "remaining_to_hard_stop_usd": HARD_STOP_USD - USER_OBSERVED_CUMULATIVE_USD,
         "truncation_likely_rate": trunc["likely_truncated_rate"],

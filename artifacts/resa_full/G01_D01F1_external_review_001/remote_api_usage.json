@@ -2,22 +2,22 @@
   "api_cost_estimated": false,
   "judge": {
     "api_cost_estimated": false,
-    "completion_tokens": 0,
-    "cost_reported": false,
-    "cost_usd": null,
-    "n_calls": 0,
-    "prompt_tokens": 0,
-    "total_tokens": 0
+    "completion_tokens": 341940,
+    "cost_reported": true,
+    "cost_usd": 6.34023775,
+    "n_calls": 640,
+    "prompt_tokens": 887473,
+    "total_tokens": 1229413
   },
-  "provider_reported_cost_usd": null,
+  "provider_reported_cost_usd": 6.4142165537,
   "runpod_billing_separate_from_remote_api_billing": true,
   "target": {
     "api_cost_estimated": false,
-    "completion_tokens": 0,
-    "cost_reported": false,
-    "cost_usd": null,
-    "n_calls": 0,
-    "prompt_tokens": 0,
-    "total_tokens": 0
+    "completion_tokens": 125718,
+    "cost_reported": true,
+    "cost_usd": 0.07397880370000003,
+    "n_calls": 128,
+    "prompt_tokens": 410383,
+    "total_tokens": 536101
   }
 }

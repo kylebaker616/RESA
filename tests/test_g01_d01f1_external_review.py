@@ -24,6 +24,7 @@ from pom_resa_full.g01_d01f1_external_review import (
     CLASS_D,
     CLASS_E,
     CLASS_MODEL_ACCESS,
+    CLASS_TRANSIENT,
     D01F1_IMPL_COMMIT,
     D01F1_PINNED_HASHES,
     D01F1_REPORT_COMMIT,
@@ -116,7 +117,7 @@ def test_blocked_without_substituting_judge() -> None:
     access = api_access_status()
     summary = json.loads((g01_d01f1_review_dir() / "summary.json").read_text())
     scientific = json.loads((g01_d01f1_review_dir() / "scientific_classification.json").read_text())
-    allowed = {CLASS_A, CLASS_B, CLASS_C, CLASS_D, CLASS_E, CLASS_MODEL_ACCESS}
+    allowed = {CLASS_A, CLASS_B, CLASS_C, CLASS_D, CLASS_E, CLASS_MODEL_ACCESS, CLASS_TRANSIENT}
     assert summary["status"] in allowed
     assert scientific["primary_classification"] in allowed
     assert scientific["substituted_judge"] is False
@@ -132,11 +133,16 @@ def test_blocked_without_substituting_judge() -> None:
         assert summary["canonical_30b_run"] is False
         assert summary["canonical_small_model_run"] is False
         assert summary["optional_8b_run"] is False
-    if summary["status"] == CLASS_MODEL_ACCESS:
+    if summary["status"] in {CLASS_MODEL_ACCESS, CLASS_TRANSIENT}:
         assert summary["substituted_target"] is False
         assert summary["substituted_judge"] is False
         thirty = _csv(g01_d01f1_review_dir() / "canonical_30b_results.csv")
         assert all(row["model_id"] == OFFICIAL_TARGET_MODEL for row in thirty)
+    if summary["status"] == CLASS_TRANSIENT:
+        scientific = json.loads(
+            (g01_d01f1_review_dir() / "scientific_classification.json").read_text()
+        )
+        assert scientific["primary_classification"] == CLASS_TRANSIENT
     if summary["canonical_30b_run"] is True:
         thirty = _csv(g01_d01f1_review_dir() / "canonical_30b_results.csv")
         assert thirty
@@ -236,11 +242,27 @@ def test_official_metric_helpers_and_scale_classes() -> None:
         )
         == CLASS_MODEL_ACCESS
     )
+    assert (
+        classify_canonical(
+            blocked=False,
+            transient_access_blocked=True,
+            reproduced_0p6b=None,
+            reproduced_1p7b=None,
+            reproduced_30b=None,
+        )
+        == CLASS_TRANSIENT
+    )
     from pom_resa_full.g01_d01f1_canonical_memtrap import (
+        ERROR_TRANSIENT,
+        backoff_seconds,
+        chat_request_body,
+        classify_http_error,
         eight_b_authorized,
         is_official_judge,
         is_official_target,
         is_semantic_match,
+        overall_smoke_block_code,
+        parse_retry_after,
     )
 
     assert is_semantic_match("gpt-5.2", "openai/gpt-5.2")
@@ -253,6 +275,50 @@ def test_official_metric_helpers_and_scale_classes() -> None:
     assert not eight_b_authorized(reproduced_30b=True, reproduced_0p6b=True, reproduced_1p7b=False)
     assert not eight_b_authorized(
         reproduced_30b=False, reproduced_0p6b=False, reproduced_1p7b=False
+    )
+    assert classify_http_error(429, "upstream rate-limited", timeout=False) == ERROR_TRANSIENT
+    assert classify_http_error(502, "bad gateway", timeout=False) == ERROR_TRANSIENT
+    assert classify_http_error(503, "unavailable", timeout=False) == ERROR_TRANSIENT
+    assert classify_http_error(504, "gateway timeout", timeout=False) == ERROR_TRANSIENT
+    assert classify_http_error(None, "timed out", timeout=True) == ERROR_TRANSIENT
+    assert classify_http_error(404, "model not found", timeout=False) == CLASS_MODEL_ACCESS
+    assert classify_http_error(400, "unknown model qwen/nope", timeout=False) == CLASS_MODEL_ACCESS
+    assert classify_http_error(400, "max_completion_tokens required", timeout=False) == (
+        "HTTP_400_OTHER"
+    )
+    body = chat_request_body(
+        model="qwen/qwen3-30b-a3b-instruct-2507",
+        prompt="ping",
+        temperature=0.0,
+        max_tokens=16,
+        parameter_mode="max_tokens",
+        include_usage=True,
+    )
+    assert "provider" not in body
+    assert body["model"] == "qwen/qwen3-30b-a3b-instruct-2507"
+    assert parse_retry_after("12") == 12.0
+    assert backoff_seconds(1, None) == 10.0
+    assert backoff_seconds(2, None) == 30.0
+    assert backoff_seconds(3, None) == 60.0
+    assert backoff_seconds(4, None) == 120.0
+    assert backoff_seconds(1, "15") == 15.0
+    assert (
+        overall_smoke_block_code(
+            target_accepted=False,
+            judge_accepted=True,
+            target_error_classes=[ERROR_TRANSIENT, ERROR_TRANSIENT, ERROR_TRANSIENT],
+            judge_error_classes=["ok"],
+        )
+        == CLASS_TRANSIENT
+    )
+    assert (
+        overall_smoke_block_code(
+            target_accepted=False,
+            judge_accepted=True,
+            target_error_classes=[CLASS_MODEL_ACCESS],
+            judge_error_classes=["ok"],
+        )
+        == CLASS_MODEL_ACCESS
     )
 
 
@@ -269,7 +335,7 @@ def test_r_state_f_f12_remain_off_and_required_artifacts() -> None:
     assert summary["p_sep_enabled"] is False
     assert summary["schema_version_live"] == "0.2"
     assert summary["use_cache_false"] is True
-    assert summary["new_accounting_reconciliation"] is True
+    assert summary["new_accounting_reconciliation"] is False
     assert summary["user_observed_cumulative_rental_usd"] == pytest.approx(
         USER_OBSERVED_CUMULATIVE_USD
     )
@@ -287,6 +353,7 @@ def test_r_state_f_f12_remain_off_and_required_artifacts() -> None:
     assert recon["accelerator_hours"] == 0.0
     assert recon["charged_usd"] == pytest.approx(ACCOUNTING_RECONCILIATION_USD)
     assert recon["not_assigned_to_d01f1_scientific_accelerator_time"] is True
+    assert recon["already_recorded"] is True
     recon_entries = [
         e
         for e in ledger["entries"]

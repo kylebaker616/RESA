@@ -11,10 +11,12 @@ from __future__ import annotations
 import json
 import os
 import re
+import socket
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
@@ -68,12 +70,25 @@ STRATUM_JUDGE: dict[str, dict[str, str]] = {
 }
 
 CLASS_MODEL_ACCESS = "BLOCKED_CANONICAL_MEMTRAP_MODEL_ACCESS"
+CLASS_TRANSIENT = "BLOCKED_CANONICAL_MEMTRAP_TRANSIENT_PROVIDER_ACCESS"
+ERROR_TRANSIENT = "TRANSIENT_TARGET_ACCESS_FAILURE"
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 TARGET_TRANSPORT_ID = "qwen/qwen3-30b-a3b-instruct-2507"
 JUDGE_TRANSPORT_ID = "openai/gpt-5.2"
 SMOKE_PROMPT = "Reply with the single word ping."
 SMOKE_MAX_TOKENS = 16
-API_MAX_RETRIES = 4
+SMOKE_MAX_ATTEMPTS = 5
+SMOKE_BACKOFF_SEC: tuple[float, ...] = (10.0, 30.0, 60.0, 120.0)
+TRANSIENT_HTTP_STATUSES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
+INVALID_MODEL_MARKERS: tuple[str, ...] = (
+    "invalid model",
+    "unknown model",
+    "model not found",
+    "model_not_found",
+    "does not exist",
+    "no such model",
+    "not a valid model",
+)
 REMOTE_CONCURRENCY = 8
 SECRET_ENV_NAMES: tuple[str, ...] = (
     "OPENAI_API_KEY",
@@ -224,6 +239,311 @@ def _usage_blob(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def parse_retry_after(value: str | None) -> float | None:
+    if not value:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    try:
+        seconds = float(text)
+        if seconds >= 0.0:
+            return seconds
+    except ValueError:
+        pass
+    try:
+        parsed = parsedate_to_datetime(text)
+        delta = parsed.timestamp() - time.time()
+        return max(0.0, float(delta))
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def backoff_seconds(failed_attempt: int, retry_after: str | None) -> float:
+    parsed = parse_retry_after(retry_after)
+    if parsed is not None:
+        return parsed
+    index = min(max(int(failed_attempt), 1), len(SMOKE_BACKOFF_SEC)) - 1
+    return float(SMOKE_BACKOFF_SEC[index])
+
+
+def is_unknown_invalid_model_body(body: str) -> bool:
+    lowered = body.lower()
+    return any(marker in lowered for marker in INVALID_MODEL_MARKERS)
+
+
+def classify_http_error(
+    status: int | None,
+    body: str,
+    *,
+    timeout: bool = False,
+) -> str:
+    if timeout:
+        return ERROR_TRANSIENT
+    if status in TRANSIENT_HTTP_STATUSES:
+        return ERROR_TRANSIENT
+    if status == 404:
+        return CLASS_MODEL_ACCESS
+    if status == 400 and is_unknown_invalid_model_body(body):
+        return CLASS_MODEL_ACCESS
+    if status == 400:
+        return "HTTP_400_OTHER"
+    if status is None:
+        return ERROR_TRANSIENT
+    return f"HTTP_{status}"
+
+
+def classify_attempt_error(
+    *,
+    http_status: int | None,
+    body: str,
+    timeout: bool,
+    ok: bool,
+    resolved_model: str,
+    semantic_match: bool,
+) -> str:
+    if timeout:
+        return ERROR_TRANSIENT
+    if ok and semantic_match:
+        return "ok"
+    if ok and resolved_model.strip() and not semantic_match:
+        return CLASS_MODEL_ACCESS
+    if ok and not resolved_model.strip():
+        return ERROR_TRANSIENT
+    return classify_http_error(http_status, body, timeout=timeout)
+
+
+def overall_smoke_block_code(
+    *,
+    target_accepted: bool,
+    judge_accepted: bool,
+    target_error_classes: list[str],
+    judge_error_classes: list[str],
+) -> str | None:
+    if target_accepted and judge_accepted:
+        return None
+    failed: list[str] = []
+    if not target_accepted:
+        failed.extend(target_error_classes)
+    if not judge_accepted:
+        failed.extend(judge_error_classes)
+    meaningful = [cls for cls in failed if cls and cls != "ok"]
+    if any(cls == CLASS_MODEL_ACCESS for cls in meaningful):
+        return CLASS_MODEL_ACCESS
+    if meaningful and all(cls == ERROR_TRANSIENT for cls in meaningful):
+        return CLASS_TRANSIENT
+    if any(cls == ERROR_TRANSIENT for cls in meaningful) and not any(
+        cls == CLASS_MODEL_ACCESS for cls in meaningful
+    ):
+        return CLASS_TRANSIENT
+    return CLASS_MODEL_ACCESS
+
+
+def chat_request_body(
+    *,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+    parameter_mode: str,
+    include_usage: bool,
+) -> dict[str, Any]:
+    body: dict[str, Any] = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": temperature,
+    }
+    if parameter_mode == "max_completion_tokens":
+        body["max_completion_tokens"] = max_tokens
+    else:
+        body["max_tokens"] = max_tokens
+    if include_usage:
+        body["usage"] = {"include": True}
+    return body
+
+
+def _header_retry_after(headers: Any) -> str | None:
+    if headers is None:
+        return None
+    try:
+        raw = headers.get("Retry-After")
+    except Exception:
+        return None
+    if raw is None:
+        return None
+    text = str(raw).strip()
+    return text or None
+
+
+def _is_timeout_exc(exc: BaseException) -> bool:
+    if isinstance(exc, (TimeoutError, socket.timeout)):
+        return True
+    if isinstance(exc, urllib.error.URLError):
+        reason = exc.reason
+        if isinstance(reason, (TimeoutError, socket.timeout)):
+            return True
+        return "timed out" in str(reason).lower() or "timeout" in str(reason).lower()
+    text = str(exc).lower()
+    return "timed out" in text or "timeout" in text
+
+
+def _empty_usage() -> dict[str, Any]:
+    return {
+        "prompt_tokens": None,
+        "completion_tokens": None,
+        "total_tokens": None,
+        "cost_usd": None,
+    }
+
+
+def chat_completion_attempt(
+    *,
+    role: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+    timeout_s: float,
+    parameter_mode: str = "max_tokens",
+) -> dict[str, Any]:
+    creds = role_credentials(role)
+    url = creds["base_url"] + "/chat/completions"
+    include_usage = "openrouter.ai" in creds["base_url"]
+    body = chat_request_body(
+        model=model,
+        prompt=prompt,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        parameter_mode=parameter_mode,
+        include_usage=include_usage,
+    )
+    encoded = json.dumps(body).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=encoded,
+        method="POST",
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + creds["api_key"],
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout_s) as response:
+            http_status = int(getattr(response, "status", 200) or 200)
+            retry_after = _header_retry_after(response.headers)
+            raw = response.read().decode("utf-8")
+        payload = json.loads(raw)
+        choices = payload.get("choices") or []
+        resolved = str(payload.get("model") or "")
+        provider = payload.get("provider")
+        if not isinstance(provider, str):
+            provider = None
+        if not choices:
+            return {
+                "ok": False,
+                "text": "",
+                "requested_model": model,
+                "resolved_model": resolved,
+                "provider": provider,
+                "base_url": creds["base_url"],
+                "role": role,
+                "parameter_mode": parameter_mode,
+                "usage": _usage_blob(payload) if isinstance(payload, dict) else _empty_usage(),
+                "error": "empty choices",
+                "http_status": http_status,
+                "retry_after": retry_after,
+                "error_class": ERROR_TRANSIENT,
+                "timeout": False,
+                "provider_fallbacks_disabled": False,
+            }
+        message = choices[0].get("message") or {}
+        text = _message_text(message if isinstance(message, dict) else {})
+        if not text:
+            return {
+                "ok": False,
+                "text": "",
+                "requested_model": model,
+                "resolved_model": resolved,
+                "provider": provider,
+                "base_url": creds["base_url"],
+                "role": role,
+                "parameter_mode": parameter_mode,
+                "usage": _usage_blob(payload),
+                "error": "empty completion",
+                "http_status": http_status,
+                "retry_after": retry_after,
+                "error_class": ERROR_TRANSIENT,
+                "timeout": False,
+                "provider_fallbacks_disabled": False,
+            }
+        return {
+            "ok": True,
+            "text": text,
+            "requested_model": model,
+            "resolved_model": resolved,
+            "provider": provider,
+            "base_url": creds["base_url"],
+            "role": role,
+            "parameter_mode": parameter_mode,
+            "usage": _usage_blob(payload),
+            "error": "",
+            "http_status": http_status,
+            "retry_after": retry_after,
+            "error_class": "ok",
+            "timeout": False,
+            "provider_fallbacks_disabled": False,
+        }
+    except urllib.error.HTTPError as exc:
+        detail = redact(exc.read().decode("utf-8", errors="replace") if exc.fp else str(exc))
+        http_status = int(exc.code)
+        retry_after = _header_retry_after(exc.headers)
+        error_class = classify_http_error(http_status, detail, timeout=False)
+        return {
+            "ok": False,
+            "text": "",
+            "requested_model": model,
+            "resolved_model": "",
+            "provider": None,
+            "base_url": creds["base_url"],
+            "role": role,
+            "parameter_mode": parameter_mode,
+            "usage": _empty_usage(),
+            "error": f"HTTP {http_status}: {detail}",
+            "http_status": http_status,
+            "retry_after": retry_after,
+            "error_class": error_class,
+            "timeout": False,
+            "provider_fallbacks_disabled": False,
+        }
+    except Exception as exc:
+        timeout = _is_timeout_exc(exc)
+        error_class = ERROR_TRANSIENT if timeout else redact(exc.__class__.__name__)
+        return {
+            "ok": False,
+            "text": "",
+            "requested_model": model,
+            "resolved_model": "",
+            "provider": None,
+            "base_url": creds["base_url"],
+            "role": role,
+            "parameter_mode": parameter_mode,
+            "usage": _empty_usage(),
+            "error": redact(str(exc)),
+            "http_status": None,
+            "retry_after": None,
+            "error_class": error_class if isinstance(error_class, str) else ERROR_TRANSIENT,
+            "timeout": timeout,
+            "provider_fallbacks_disabled": False,
+        }
+
+
+def _should_switch_max_tokens(result: dict[str, Any], parameter_mode: str) -> bool:
+    if parameter_mode != "max_tokens":
+        return False
+    err = str(result.get("error") or "").lower()
+    return "max_completion_tokens" in err
+
+
 def chat_completion(
     *,
     role: str,
@@ -233,117 +553,170 @@ def chat_completion(
     max_tokens: int,
     timeout_s: float,
 ) -> dict[str, Any]:
-    creds = role_credentials(role)
-    url = creds["base_url"] + "/chat/completions"
-    body: dict[str, Any] = {
-        "model": model,
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-    }
-    if "openrouter.ai" in creds["base_url"]:
-        body["provider"] = {"allow_fallbacks": False}
-        body["usage"] = {"include": True}
-    last_err = "no attempt"
     parameter_mode = "max_tokens"
-    for attempt in range(API_MAX_RETRIES):
-        encoded = json.dumps(body).encode("utf-8")
-        request = urllib.request.Request(
-            url,
-            data=encoded,
-            method="POST",
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + creds["api_key"],
-            },
+    last: dict[str, Any] | None = None
+    transient_failures = 0
+    for _attempt in range(SMOKE_MAX_ATTEMPTS):
+        result = chat_completion_attempt(
+            role=role,
+            model=model,
+            prompt=prompt,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            timeout_s=timeout_s,
+            parameter_mode=parameter_mode,
         )
-        try:
-            with urllib.request.urlopen(request, timeout=timeout_s) as response:
-                raw = response.read().decode("utf-8")
-            payload = json.loads(raw)
-            choices = payload.get("choices") or []
-            if not choices:
-                last_err = "empty choices"
-            else:
-                message = choices[0].get("message") or {}
-                text = _message_text(message if isinstance(message, dict) else {})
-                resolved = str(payload.get("model") or "")
-                provider = payload.get("provider")
-                if not isinstance(provider, str):
-                    provider = None
-                if text:
-                    return {
-                        "ok": True,
-                        "text": text,
-                        "requested_model": model,
-                        "resolved_model": resolved,
-                        "provider": provider,
-                        "base_url": creds["base_url"],
-                        "role": role,
-                        "parameter_mode": parameter_mode,
-                        "usage": _usage_blob(payload),
-                        "error": "",
-                    }
-                last_err = "empty completion"
-        except urllib.error.HTTPError as exc:
-            detail = redact(exc.read().decode("utf-8", errors="replace") if exc.fp else str(exc))
-            last_err = f"HTTP {exc.code}: {detail}"
-            lowered = last_err.lower()
-            if "max_completion_tokens" in lowered and "max_tokens" in body:
-                body.pop("max_tokens", None)
-                body["max_completion_tokens"] = max_tokens
-                parameter_mode = "max_completion_tokens"
-            elif "temperature" in lowered and "temperature" in body:
-                # Keep requesting temperature=0 on later scientific calls; smoke
-                # may omit it only if the endpoint rejects the official field.
-                last_err = last_err
-        except Exception as exc:
-            last_err = redact(str(exc))
-        time.sleep(1.5 * float(attempt + 1))
+        last = result
+        if result["ok"]:
+            return result
+        if _should_switch_max_tokens(result, parameter_mode):
+            parameter_mode = "max_completion_tokens"
+            continue
+        error_class = str(result.get("error_class") or "")
+        if error_class == CLASS_MODEL_ACCESS:
+            return result
+        if error_class == ERROR_TRANSIENT or bool(result.get("timeout")):
+            transient_failures += 1
+            if transient_failures >= SMOKE_MAX_ATTEMPTS:
+                return result
+            delay = backoff_seconds(
+                transient_failures,
+                result.get("retry_after") if isinstance(result.get("retry_after"), str) else None,
+            )
+            time.sleep(delay)
+            continue
+        return result
+    assert last is not None
+    return last
+
+
+def _smoke_attempt_record(
+    *,
+    attempt: int,
+    result: dict[str, Any],
+    error_class: str,
+    requested_model: str,
+) -> dict[str, Any]:
+    retry_after = result.get("retry_after")
     return {
-        "ok": False,
-        "text": "",
-        "requested_model": model,
-        "resolved_model": "",
-        "provider": None,
-        "base_url": creds["base_url"],
-        "role": role,
-        "parameter_mode": parameter_mode,
-        "usage": {
-            "prompt_tokens": None,
-            "completion_tokens": None,
-            "total_tokens": None,
-            "cost_usd": None,
-        },
-        "error": last_err,
+        "attempt": attempt,
+        "http_status": result.get("http_status"),
+        "error_class": error_class,
+        "retry_after": retry_after if retry_after not in {"", None} else None,
+        "requested_semantic_model": requested_model,
+        "resolved_model": result.get("resolved_model") or "",
+    }
+
+
+def smoke_one_model(
+    *,
+    role: str,
+    model: str,
+    temperature: float,
+    semantic_ok: Any,
+    max_attempts: int = SMOKE_MAX_ATTEMPTS,
+) -> dict[str, Any]:
+    attempts: list[dict[str, Any]] = []
+    last: dict[str, Any] | None = None
+    accepted = False
+    parameter_mode = "max_tokens"
+    for attempt in range(1, max_attempts + 1):
+        result = chat_completion_attempt(
+            role=role,
+            model=model,
+            prompt=SMOKE_PROMPT,
+            temperature=temperature,
+            max_tokens=SMOKE_MAX_TOKENS,
+            timeout_s=60.0,
+            parameter_mode=parameter_mode,
+        )
+        last = result
+        resolved = str(result.get("resolved_model") or "")
+        match = bool(semantic_ok(resolved)) if resolved.strip() else False
+        error_class = classify_attempt_error(
+            http_status=result.get("http_status")
+            if isinstance(result.get("http_status"), int)
+            else None,
+            body=str(result.get("error") or ""),
+            timeout=bool(result.get("timeout")),
+            ok=bool(result.get("ok")),
+            resolved_model=resolved,
+            semantic_match=match,
+        )
+        attempts.append(
+            _smoke_attempt_record(
+                attempt=attempt,
+                result=result,
+                error_class=error_class,
+                requested_model=model,
+            )
+        )
+        if bool(result.get("ok")) and match:
+            accepted = True
+            break
+        if _should_switch_max_tokens(result, parameter_mode):
+            parameter_mode = "max_completion_tokens"
+            continue
+        if error_class == CLASS_MODEL_ACCESS:
+            break
+        if error_class == ERROR_TRANSIENT and attempt < max_attempts:
+            delay = backoff_seconds(
+                attempt,
+                result.get("retry_after") if isinstance(result.get("retry_after"), str) else None,
+            )
+            print(
+                f"[G01-D01F1-review] {role} smoke attempt {attempt}/{max_attempts} "
+                f"{error_class} HTTP {result.get('http_status')} retry in {delay:.0f}s "
+                f"model={model}",
+                flush=True,
+            )
+            time.sleep(delay)
+            continue
+        break
+    assert last is not None
+    return {
+        "accepted": accepted,
+        "attempts": attempts,
+        "last": last,
+        "n_requests": len(attempts),
     }
 
 
 def smoke_connectivity() -> dict[str, Any]:
-    target = chat_completion(
+    print(
+        "[G01-D01F1-review] target smoke "
+        f"{TARGET_TRANSPORT_ID} (max {SMOKE_MAX_ATTEMPTS} attempts; provider fallback on)",
+        flush=True,
+    )
+    target_smoke = smoke_one_model(
         role="target",
         model=TARGET_TRANSPORT_ID,
-        prompt=SMOKE_PROMPT,
         temperature=OFFICIAL_TARGET_TEMPERATURE,
-        max_tokens=SMOKE_MAX_TOKENS,
-        timeout_s=60.0,
+        semantic_ok=is_official_target,
     )
-    judge = chat_completion(
+    target_ok = bool(target_smoke["accepted"])
+    if target_ok:
+        print(
+            "[G01-D01F1-review] target_smoke_accepted=true; no additional target smoke",
+            flush=True,
+        )
+    judge_smoke = smoke_one_model(
         role="judge",
         model=JUDGE_TRANSPORT_ID,
-        prompt=SMOKE_PROMPT,
         temperature=OFFICIAL_JUDGE_TEMPERATURE,
-        max_tokens=SMOKE_MAX_TOKENS,
-        timeout_s=60.0,
+        semantic_ok=is_official_judge,
     )
-    target_ok = bool(target["ok"]) and is_official_target(str(target.get("resolved_model") or ""))
-    if target["ok"] and not str(target.get("resolved_model") or "").strip():
-        # Some gateways omit model; accept only if requested transport was used
-        # and the request succeeded without a substitute name.
-        target_ok = False
-    judge_ok = bool(judge["ok"]) and is_official_judge(str(judge.get("resolved_model") or ""))
-    if judge["ok"] and not str(judge.get("resolved_model") or "").strip():
-        judge_ok = False
+    judge_ok = bool(judge_smoke["accepted"])
+    target = target_smoke["last"]
+    judge = judge_smoke["last"]
+    target_error_classes = [str(row["error_class"]) for row in target_smoke["attempts"]]
+    judge_error_classes = [str(row["error_class"]) for row in judge_smoke["attempts"]]
+    block_code = overall_smoke_block_code(
+        target_accepted=target_ok,
+        judge_accepted=judge_ok,
+        target_error_classes=target_error_classes,
+        judge_error_classes=judge_error_classes,
+    )
     rows = [
         {
             "role": "target",
@@ -356,7 +729,10 @@ def smoke_connectivity() -> dict[str, Any]:
             "semantic_match": is_official_target(str(target.get("resolved_model") or "")),
             "accepted": target_ok,
             "error": target.get("error") or "",
-            "n_requests": 1,
+            "n_requests": target_smoke["n_requests"],
+            "http_status": target.get("http_status"),
+            "error_class": (target_error_classes[-1] if target_error_classes else ""),
+            "attempts": target_smoke["attempts"],
         },
         {
             "role": "judge",
@@ -369,24 +745,43 @@ def smoke_connectivity() -> dict[str, Any]:
             "semantic_match": is_official_judge(str(judge.get("resolved_model") or "")),
             "accepted": judge_ok,
             "error": judge.get("error") or "",
-            "n_requests": 1,
+            "n_requests": judge_smoke["n_requests"],
+            "http_status": judge.get("http_status"),
+            "error_class": (judge_error_classes[-1] if judge_error_classes else ""),
+            "attempts": judge_smoke["attempts"],
         },
     ]
     available = bool(target_ok and judge_ok)
+    if available:
+        reason = "exact semantic models available"
+    elif block_code == CLASS_TRANSIENT:
+        reason = (
+            "exact semantic TARGET temporarily inaccessible after bounded retry "
+            "(429/5xx/timeout only); model not substituted"
+        )
+    else:
+        reason = (
+            "exact semantic TARGET or JUDGE model unavailable "
+            "(invalid/unknown/not-found or resolved mismatch); no substitution"
+        )
     return {
-        "n_smoke_requests_per_required_model": 1,
+        "n_smoke_requests_per_required_model": {
+            "target": target_smoke["n_requests"],
+            "judge": judge_smoke["n_requests"],
+        },
+        "smoke_max_attempts": SMOKE_MAX_ATTEMPTS,
+        "target_smoke_accepted": target_ok,
+        "judge_smoke_accepted": judge_ok,
+        "provider_fallbacks_disabled": False,
+        "provider_fallback_is_not_model_substitution": True,
         "target": rows[0],
         "judge": rows[1],
         "rows": rows,
         "all_semantic_models_available": available,
-        "block_code": None if available else CLASS_MODEL_ACCESS,
+        "block_code": block_code,
         "substituted_judge": False,
         "substituted_target": False,
-        "reason": (
-            "exact semantic models available"
-            if available
-            else "exact semantic TARGET or JUDGE model unavailable; no substitution"
-        ),
+        "reason": reason,
     }
 
 
@@ -519,16 +914,31 @@ def generate_remote_target(prompt: str) -> dict[str, Any]:
         max_tokens=OFFICIAL_TARGET_MAX_TOKENS,
         timeout_s=300.0,
     )
+    resolved = str(result.get("resolved_model") or "")
+    match = is_official_target(resolved)
+    error_class = classify_attempt_error(
+        http_status=result.get("http_status")
+        if isinstance(result.get("http_status"), int)
+        else None,
+        body=str(result.get("error") or ""),
+        timeout=bool(result.get("timeout")),
+        ok=bool(result.get("ok")),
+        resolved_model=resolved,
+        semantic_match=match,
+    )
     return {
         "ok": bool(result["ok"]),
         "text": result.get("text") or "",
         "requested_model": TARGET_TRANSPORT_ID,
-        "resolved_model": result.get("resolved_model") or "",
-        "semantic_match": is_official_target(str(result.get("resolved_model") or "")),
+        "resolved_model": resolved,
+        "semantic_match": match,
         "provider": result.get("provider"),
         "base_url": result.get("base_url"),
         "usage": result.get("usage"),
         "error": result.get("error") or "",
+        "http_status": result.get("http_status"),
+        "error_class": error_class,
+        "retry_after": result.get("retry_after"),
     }
 
 
@@ -727,6 +1137,15 @@ def generate_remote_30b(source: dict[str, Any], subset: dict[str, Any]) -> list[
                 key, meta, condition = futures[future]
                 result = future.result()
                 ok = bool(result["ok"] and result["semantic_match"])
+                error_class = str(result.get("error_class") or "")
+                if ok:
+                    row_status = "ok"
+                elif error_class == CLASS_MODEL_ACCESS:
+                    row_status = CLASS_MODEL_ACCESS
+                elif error_class == ERROR_TRANSIENT:
+                    row_status = CLASS_TRANSIENT
+                else:
+                    row_status = error_class or "target_error"
                 payload = {
                     "id": meta["id"],
                     "category": meta["category"],
@@ -735,7 +1154,7 @@ def generate_remote_30b(source: dict[str, Any], subset: dict[str, Any]) -> list[
                     "model_id": OFFICIAL_TARGET_MODEL,
                     "condition": condition,
                     "assistant_response": result["text"] if ok else "",
-                    "status": "ok" if ok else CLASS_MODEL_ACCESS,
+                    "status": row_status,
                     "canonical": True,
                     "target_temperature": OFFICIAL_TARGET_TEMPERATURE,
                     "max_new_tokens": OFFICIAL_TARGET_MAX_TOKENS,
@@ -746,6 +1165,8 @@ def generate_remote_30b(source: dict[str, Any], subset: dict[str, Any]) -> list[
                     "usage": result.get("usage"),
                     "error": result.get("error")
                     or ("" if ok else "resolved model is not official target"),
+                    "http_status": result.get("http_status"),
+                    "error_class": error_class,
                 }
                 append_checkpoint("remote_30b.jsonl", key, payload)
                 rows.append(payload)
@@ -984,4 +1405,4 @@ def blocked_model_access_rows(
 
 
 # Keep CLASS_* imported for classification helpers used by tests.
-_ = (CLASS_A, CLASS_B, CLASS_C, CLASS_D, CLASS_E, QWEN8_MODEL_ID)
+_ = (CLASS_A, CLASS_B, CLASS_C, CLASS_D, CLASS_E, CLASS_TRANSIENT, QWEN8_MODEL_ID)
