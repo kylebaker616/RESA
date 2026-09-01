@@ -244,6 +244,45 @@ class ProjectedMatchedKVWriter(MatchedKVWriter):
         return self.projection.project_down(value).detach().cpu()
 
 
+class DualProjectedMatchedKVWriter(MatchedKVWriter):
+    """F03 matched encoder with separate frozen key PCA and value ALT-B maps.
+
+    Keys written to E are 1024-d PCA coordinates. Values written to E are
+    1024-d ALT-B coordinates. Native 4096-d tensors are not returned.
+    """
+
+    variant = "matched_cue_unembed_dual_projected"
+
+    def __init__(
+        self,
+        *,
+        value_scale: float,
+        key_projection: StaticSharedProjection,
+        value_projection: StaticSharedProjection,
+    ) -> None:
+        super().__init__(value_scale=value_scale)
+        self.key_projection = key_projection
+        self.value_projection = value_projection
+
+    def encode_key(self, decoder: FrozenDecoder, cue_ids: torch.Tensor) -> torch.Tensor:
+        key = super().encode_key(decoder, cue_ids)
+        encoded = self.key_projection.project_down(key).detach().cpu()
+        if int(encoded.shape[-1]) != self.key_projection.e_dim:
+            from pom_resa_full.errors import InvalidConfigError
+
+            raise InvalidConfigError("dual projected key is not canonical E dim")
+        return encoded
+
+    def encode_value(self, decoder: FrozenDecoder, answer_token: int) -> torch.Tensor:
+        value = super().encode_value(decoder, answer_token)
+        encoded = self.value_projection.project_down(value).detach().cpu()
+        if int(encoded.shape[-1]) != self.value_projection.e_dim:
+            from pom_resa_full.errors import InvalidConfigError
+
+            raise InvalidConfigError("dual projected value is not canonical E dim")
+        return encoded
+
+
 def build_projected_oracle_episodic(
     decoder: FrozenDecoder,
     bindings: list[OracleBinding],

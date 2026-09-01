@@ -1,0 +1,54 @@
+{
+  "auxiliary_router_entropy_weight": 0.05,
+  "batch": 1,
+  "checkpoint_selection_rule": "last_registered_training_step",
+  "comparator_exposure": "holdout_only_not_used_for_checkpoint_selection",
+  "curriculum_loads": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "curriculum_variants_cycle": [
+    "plain",
+    "distractor",
+    "partial_cue",
+    "delayed_probe",
+    "similar_key"
+  ],
+  "detach_sites": [
+    "hard_boundary",
+    "workspace",
+    "write_proposal"
+  ],
+  "does_not_train_against_future_probe_identity": true,
+  "early_stop_rule": "none",
+  "eight_b_deviations": [
+    "router_input_is_frozen_pca_1024_not_raw_4096_hidden",
+    "encode_value_is_frozen_alt_b_1024_not_native_unembed",
+    "inherited_E_kv_is_bfloat16_at_persistence_boundary",
+    "eligible_round_trip_token_pools_replace_sequential_1000_3000",
+    "new_engineering_holdout_namespace_65000"
+  ],
+  "episodes_per_load": 2,
+  "frozen": [
+    "backbone",
+    "reader",
+    "key_pca",
+    "alt_b"
+  ],
+  "frozen_before_inspection": true,
+  "historical_f03_policy": true,
+  "load_distribution": "equal_episodes_per_load",
+  "lr": 0.001,
+  "max_steps": "one_pass_registered_dev_episodes",
+  "microbatch": 1,
+  "optimizer": "Adam",
+  "scheduler": "none",
+  "tbptt_horizon": 1,
+  "teacher_information_firewall": true,
+  "trainable": "IndependentScoreTopKRouter.Linear(1024, 32) only",
+  "training_seed": 0
+}

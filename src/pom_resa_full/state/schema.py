@@ -314,11 +314,18 @@ def empty_episodic(
     value_dim: int,
     dtype: torch.dtype = torch.float32,
     include_slot_status: bool = True,
+    kv_dtype: torch.dtype | None = None,
 ) -> EpisodicState:
-    """Zeroed E bank: unoccupied slots, byte-identical empty keys/values."""
+    """Zeroed E bank: unoccupied slots, byte-identical empty keys/values.
+
+    ``kv_dtype`` may differ from occupancy/strength. Compact 8B persistence uses
+    BF16 keys/values with float32 occupancy/strength; occupancy dtype stays
+    ``dtype`` (float32) so census bytes match the declared compact form.
+    """
+    keys_dtype = dtype if kv_dtype is None else kv_dtype
     return EpisodicState(
-        keys=torch.zeros(n_slots, key_dim, dtype=dtype),
-        values=torch.zeros(n_slots, value_dim, dtype=dtype),
+        keys=torch.zeros(n_slots, key_dim, dtype=keys_dtype),
+        values=torch.zeros(n_slots, value_dim, dtype=keys_dtype),
         occupancy=torch.zeros(n_slots, dtype=dtype),
         strength=torch.zeros(n_slots, dtype=dtype),
         slot_status=empty_slot_status(n_slots) if include_slot_status else None,

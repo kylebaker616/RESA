@@ -1,0 +1,10 @@
+{
+  "authorizes_canonical_migration": false,
+  "authorizes_cpsi_portability": true,
+  "authorizes_f12": false,
+  "authorizes_fevg_training": false,
+  "authorizes_schema_0_3": false,
+  "next_dependency_if_pass": "Cpsi/revision portability, not full-system training",
+  "primary": "8B_E_WRITER_PORTABILITY_PASS",
+  "return_for_external_review": true
+}

@@ -1,0 +1,12 @@
+{
+  "compact_ok": true,
+  "did_not_copy_r01_131584": true,
+  "hard_ceiling_bytes": 262144,
+  "inherited_logical_bytes": 131456,
+  "kv_dtype": "bfloat16",
+  "native_4096_present": false,
+  "prospective_e_only_bytes": 131456,
+  "prospective_total_no_s": 131456,
+  "recomputed_from_actual_tensors": true,
+  "s_off": true
+}

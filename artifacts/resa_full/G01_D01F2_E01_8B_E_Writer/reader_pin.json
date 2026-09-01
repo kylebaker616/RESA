@@ -1,0 +1,29 @@
+{
+  "address": "cosine_top1_v1",
+  "alt_b_npy": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/alt_b_w_down.npy",
+  "alt_b_w_down_sha256": "325bc7f436589f01a883520f87cc1ec849198f3af8f2c6e91399dcf60393dc3a",
+  "backbone": {
+    "attention_implementation": "sdpa",
+    "backbone_frozen": true,
+    "dtype": "bfloat16",
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "kind": "qwen3_8b",
+    "max_position_embeddings": 40960,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8,
+    "remote_openrouter_semantic_id": "qwen/qwen3-8b",
+    "repository_model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "scientific_use_cache": false,
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "vocab_size": 151936
+  },
+  "encode_value_scale": 50.0,
+  "gate": 1.0,
+  "injection": "gated_residual_after_final_rmsnorm_lm_head_input",
+  "key_pca_w_down_sha256": "b0482fc3f86c068f94318fa55249aa50c0bb9b79b59078ab054bf5ddb730b342",
+  "pca_npy": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_R01_8B_Projection_Repair/pca_key_w_down.npy",
+  "source_tensor": "model.layers.35.mlp.down_proj.weight"
+}

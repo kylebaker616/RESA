@@ -1,0 +1,12 @@
+{
+  "collapsed": false,
+  "first_empty_holdout_plain": 1.0,
+  "learned_router_holdout_plain": 1.0,
+  "learned_router_utility_earned": false,
+  "n_parameters": 32800,
+  "parameter_class": "Linear(1024, 32)",
+  "router_checkpoint_git_tracked": false,
+  "router_checkpoint_sha256": "e1972ba30e78e28121beef77f17fb3915b4f028e764e89c2252da4af0cb2674a",
+  "unique_frac": 1.0,
+  "unique_slots": 32
+}

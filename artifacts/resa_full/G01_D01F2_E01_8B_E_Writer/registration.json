@@ -1,0 +1,176 @@
+{
+  "allowed_classes": [
+    "8B_E_WRITER_PORTABILITY_PASS",
+    "8B_E_KEY_GEOMETRY_BLOCKED",
+    "8B_E_FORWARD_WRITER_OPTIMIZATION_FAILURE_DIRECTEOPT_PASS",
+    "8B_E_STATE_EXISTENCE_OR_CAPACITY_FAILURE_DIRECTEOPT_FAIL",
+    "8B_E_INTERFERENCE_OR_CAPACITY_FAILURE",
+    "8B_E_NONSELECTIVE_OR_NONLOCAL_WRITES",
+    "8B_E_COMPACT_RESTORE_FAILURE",
+    "INVALID_HIDDEN_CARRIER_OR_LEAKAGE"
+  ],
+  "does_not_activate_cpsi_beyond_fixed_raw_commit": true,
+  "does_not_activate_f": true,
+  "does_not_activate_learned_f07": true,
+  "does_not_activate_p_sep": true,
+  "does_not_activate_s": true,
+  "does_not_freeze_c01": true,
+  "does_not_implement_f12": true,
+  "does_not_install_schema_0_3": true,
+  "does_not_migrate": true,
+  "does_not_open_61000": true,
+  "does_not_retune_scale": true,
+  "does_not_run_memorytrap_training": true,
+  "does_not_train_fevg": true,
+  "does_not_train_or_select_on_r01_64000": true,
+  "does_not_use_62000_63999": true,
+  "entry_gate": "8B_READER_SELECTIVE_PASS_ALT_B",
+  "generator": {
+    "delay_steps": 2,
+    "development_namespace": "resa-full-g01-d01f2-e01-development-v0.1",
+    "does_not_search_alt_b_reconstruction_quality": true,
+    "does_not_train_or_select_on_r01_64000": true,
+    "forbidden_namespaces": {
+      "61000": true,
+      "62000_63999": true,
+      "canonical_confirmatory": true,
+      "generic_holdout_namespace": "resa-full-engineering-holdout-v0.1",
+      "r01_64000": true,
+      "r01_64100": true,
+      "r01_64256": true
+    },
+    "geometry_dev_offset": 65200,
+    "geometry_dev_seed": "dd26d96f1cbe12bfc46323fb4ad241a21caa6ac4e97a07480428acd74aa7ece5",
+    "governing_seed": "f8e5ed7a6037499fd008dee7150b36cff8111d72493fdc6d1f8b772147bda3ec",
+    "governing_seed_offset": 65000,
+    "holdout_namespace": "resa-full-g01-d01f2-e01-engineering-holdout-v0.1",
+    "intervention_seed": "2cdfbe7ade089baef0edcf234a9a79eb5208d3624800bb1d11ad548979ea9c27",
+    "intervention_seed_offset": 65400,
+    "loads": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "n_distractors": 2,
+    "n_geometry": 8,
+    "n_pool": 1024,
+    "selection_after_eligibility": "python_random.Random(int(seed_hex[:16], 16)).sample",
+    "training_dev_offset": 65300,
+    "training_dev_seed": "ddfc2b3910fd17d871a59a3f7c3240acd24c4eae9fdef9c63d9c1573d5fe1fef",
+    "variant_seed": "28e79c1c254ca19b356bafdc490ee19752f5c3bc03f222cc9ad5c93fb71c4cf3",
+    "variant_seed_offset": 65100,
+    "variants": [
+      "plain",
+      "distractor",
+      "partial_cue",
+      "delayed_probe",
+      "similar_key"
+    ]
+  },
+  "geometry_thresholds": {
+    "deployed": {
+      "block_if_not_selective": true,
+      "max_mean_distinct_cosine": 0.99,
+      "min_nearest_other_margin": 0.0,
+      "require_correct_slot_rank_1": true
+    },
+    "fixture_family": "development_nonce_geometry_v0.1",
+    "frozen_before_inspection": true,
+    "governing_path": "deployed_pca_1024",
+    "p_sep_enabled": false,
+    "paraphrase_mode": "repeat_token",
+    "raw_4096": {
+      "failure_blocks_writer": false,
+      "max_mean_cosine_distinct": 0.85,
+      "min_paraphrase_minus_distinct": 0.05
+    },
+    "raw_anisotropy_is_warning_only": true,
+    "tap": "last_hidden"
+  },
+  "pass_thresholds": {
+    "directeopt_useful_accuracy": 0.75,
+    "frozen_before_holdout_inspection": true,
+    "hard_ceiling_bytes": 262144,
+    "historical_f03_control_max_accuracy": 0.375,
+    "historical_f03_oracle_o2_min_diagonal_accuracy": 1.0,
+    "historical_f03_writer_min_accuracy": 0.75,
+    "historical_f03_writer_must_exceed_null": true,
+    "learned_router_need_not_beat_first_empty": true,
+    "variant_min_accuracy": 0.75,
+    "variant_threshold_replacement_reason": "Historical F03 holdout episodes were plain-only, so distractor/partial-cue/delay/similar-key had no separate numerical gate. The F03 writer_min_accuracy=0.75 and must-exceed-null rule is applied to those registered conditions before holdout scores."
+  },
+  "provenance": {
+    "branch": "resa-full/g01-qwen3-8b-feasibility",
+    "d01f2_d01_evidence_commit": "5d0311d32e8482ceee369294347e919325048144",
+    "d01f2_d01_report_commit": "40694f7b3b383541dbd0fea5ed9cb95648097cb4",
+    "d01f2_evidence_commit": "edd1cb6719e91a9ac437afc1ebbe9822c3e66090",
+    "d01f2_report_commit": "d54774ef51f9dc18c3aaf9ff33942d72351b71d7",
+    "g01_reference_head": "0f3465ae34911bbc263edfdaf66df9e59ff9306d",
+    "head": "0232772ae1147b0b34c0e63a9af70d31fcae82eb",
+    "merge_base": "2f13b10544aa732e41300e39ddb2e4dc5896caf7",
+    "r01_evidence_commit": "8f446a3f3e9739f9e0f70b7b18bfe1298b16ac90",
+    "r01_report_commit": "0232772ae1147b0b34c0e63a9af70d31fcae82eb"
+  },
+  "purpose": "qualify Qwen3-8B episodic writer portability from frozen R01 reader",
+  "r01_evidence_commit": "8f446a3f3e9739f9e0f70b7b18bfe1298b16ac90",
+  "r01_report_commit": "0232772ae1147b0b34c0e63a9af70d31fcae82eb",
+  "sealed_encode_value_scale": 50.0,
+  "training_policy": {
+    "auxiliary_router_entropy_weight": 0.05,
+    "batch": 1,
+    "checkpoint_selection_rule": "last_registered_training_step",
+    "comparator_exposure": "holdout_only_not_used_for_checkpoint_selection",
+    "curriculum_loads": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "curriculum_variants_cycle": [
+      "plain",
+      "distractor",
+      "partial_cue",
+      "delayed_probe",
+      "similar_key"
+    ],
+    "detach_sites": [
+      "hard_boundary",
+      "workspace",
+      "write_proposal"
+    ],
+    "does_not_train_against_future_probe_identity": true,
+    "early_stop_rule": "none",
+    "eight_b_deviations": [
+      "router_input_is_frozen_pca_1024_not_raw_4096_hidden",
+      "encode_value_is_frozen_alt_b_1024_not_native_unembed",
+      "inherited_E_kv_is_bfloat16_at_persistence_boundary",
+      "eligible_round_trip_token_pools_replace_sequential_1000_3000",
+      "new_engineering_holdout_namespace_65000"
+    ],
+    "episodes_per_load": 2,
+    "frozen": [
+      "backbone",
+      "reader",
+      "key_pca",
+      "alt_b"
+    ],
+    "frozen_before_inspection": true,
+    "historical_f03_policy": true,
+    "load_distribution": "equal_episodes_per_load",
+    "lr": 0.001,
+    "max_steps": "one_pass_registered_dev_episodes",
+    "microbatch": 1,
+    "optimizer": "Adam",
+    "scheduler": "none",
+    "tbptt_horizon": 1,
+    "teacher_information_firewall": true,
+    "trainable": "IndependentScoreTopKRouter.Linear(1024, 32) only",
+    "training_seed": 0
+  },
+  "work_package": "G01-D01F2-E01"
+}

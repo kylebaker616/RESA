@@ -1,0 +1,13 @@
+{
+  "hidden_carriers_worker": [],
+  "logits_max_abs": 0.0,
+  "native_4096_present": false,
+  "ok": true,
+  "parent_hash": "828b65e8a882f6d2709a399ebb88948518aa9a5dcb7ea2f7b08d89ec93275e09",
+  "parent_pid": 397262,
+  "parent_pred": 23591,
+  "ran": true,
+  "worker_hash": "828b65e8a882f6d2709a399ebb88948518aa9a5dcb7ea2f7b08d89ec93275e09",
+  "worker_pid": 400463,
+  "worker_pred": 23591
+}

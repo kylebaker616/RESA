@@ -1,0 +1,6 @@
+kind,accuracy,ok,target_slot,pred0,pred1,target_still_correct_when_only_slot_kept
+wrong_valid_whole_e_donor,0.0,1,,,,
+targeted_correct_slot_donor,,1,9,12250,144580,
+sham_substitution,1.0,1,,,,
+slot_erase_others,,1,,,,1
+untouched_slot_identity,,1,,,,

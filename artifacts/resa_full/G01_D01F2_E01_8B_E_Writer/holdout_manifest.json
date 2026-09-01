@@ -1,0 +1,204 @@
+{
+  "episodes": [
+    {
+      "n_bindings": 1,
+      "partition": "engineering_holdout",
+      "seed": 1614236063,
+      "variant": "plain"
+    },
+    {
+      "n_bindings": 1,
+      "partition": "engineering_holdout",
+      "seed": 2981954569,
+      "variant": "distractor"
+    },
+    {
+      "n_bindings": 1,
+      "partition": "engineering_holdout",
+      "seed": 3248780296,
+      "variant": "partial_cue"
+    },
+    {
+      "n_bindings": 1,
+      "partition": "engineering_holdout",
+      "seed": 1331762808,
+      "variant": "delayed_probe"
+    },
+    {
+      "n_bindings": 1,
+      "partition": "engineering_holdout",
+      "seed": 2682220042,
+      "variant": "similar_key"
+    },
+    {
+      "n_bindings": 2,
+      "partition": "engineering_holdout",
+      "seed": 3253250456,
+      "variant": "plain"
+    },
+    {
+      "n_bindings": 2,
+      "partition": "engineering_holdout",
+      "seed": 3310850809,
+      "variant": "distractor"
+    },
+    {
+      "n_bindings": 2,
+      "partition": "engineering_holdout",
+      "seed": 3767712255,
+      "variant": "partial_cue"
+    },
+    {
+      "n_bindings": 2,
+      "partition": "engineering_holdout",
+      "seed": 789550426,
+      "variant": "delayed_probe"
+    },
+    {
+      "n_bindings": 2,
+      "partition": "engineering_holdout",
+      "seed": 2476090139,
+      "variant": "similar_key"
+    },
+    {
+      "n_bindings": 4,
+      "partition": "engineering_holdout",
+      "seed": 454010768,
+      "variant": "plain"
+    },
+    {
+      "n_bindings": 4,
+      "partition": "engineering_holdout",
+      "seed": 2258798762,
+      "variant": "distractor"
+    },
+    {
+      "n_bindings": 4,
+      "partition": "engineering_holdout",
+      "seed": 107074902,
+      "variant": "partial_cue"
+    },
+    {
+      "n_bindings": 4,
+      "partition": "engineering_holdout",
+      "seed": 3356913,
+      "variant": "delayed_probe"
+    },
+    {
+      "n_bindings": 4,
+      "partition": "engineering_holdout",
+      "seed": 2714515306,
+      "variant": "similar_key"
+    },
+    {
+      "n_bindings": 8,
+      "partition": "engineering_holdout",
+      "seed": 2083478722,
+      "variant": "plain"
+    },
+    {
+      "n_bindings": 8,
+      "partition": "engineering_holdout",
+      "seed": 3211763921,
+      "variant": "distractor"
+    },
+    {
+      "n_bindings": 8,
+      "partition": "engineering_holdout",
+      "seed": 2521557591,
+      "variant": "partial_cue"
+    },
+    {
+      "n_bindings": 8,
+      "partition": "engineering_holdout",
+      "seed": 3348787817,
+      "variant": "delayed_probe"
+    },
+    {
+      "n_bindings": 8,
+      "partition": "engineering_holdout",
+      "seed": 4023086104,
+      "variant": "similar_key"
+    },
+    {
+      "n_bindings": 16,
+      "partition": "engineering_holdout",
+      "seed": 1067965667,
+      "variant": "plain"
+    },
+    {
+      "n_bindings": 16,
+      "partition": "engineering_holdout",
+      "seed": 3333214542,
+      "variant": "distractor"
+    },
+    {
+      "n_bindings": 16,
+      "partition": "engineering_holdout",
+      "seed": 2845948574,
+      "variant": "partial_cue"
+    },
+    {
+      "n_bindings": 16,
+      "partition": "engineering_holdout",
+      "seed": 467194373,
+      "variant": "delayed_probe"
+    },
+    {
+      "n_bindings": 16,
+      "partition": "engineering_holdout",
+      "seed": 3049682695,
+      "variant": "similar_key"
+    },
+    {
+      "n_bindings": 32,
+      "partition": "engineering_holdout",
+      "seed": 3977770957,
+      "variant": "plain"
+    },
+    {
+      "n_bindings": 32,
+      "partition": "engineering_holdout",
+      "seed": 3003016502,
+      "variant": "distractor"
+    },
+    {
+      "n_bindings": 32,
+      "partition": "engineering_holdout",
+      "seed": 4003761157,
+      "variant": "partial_cue"
+    },
+    {
+      "n_bindings": 32,
+      "partition": "engineering_holdout",
+      "seed": 100791588,
+      "variant": "delayed_probe"
+    },
+    {
+      "n_bindings": 32,
+      "partition": "engineering_holdout",
+      "seed": 189117546,
+      "variant": "similar_key"
+    }
+  ],
+  "frozen_before_inspection": true,
+  "loads": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "n_episodes": 30,
+  "namespace": "resa-full-g01-d01f2-e01-engineering-holdout-v0.1",
+  "seed_offset": 65000,
+  "variant_seed_offset": 65100,
+  "variants": [
+    "plain",
+    "distractor",
+    "partial_cue",
+    "delayed_probe",
+    "similar_key"
+  ]
+}

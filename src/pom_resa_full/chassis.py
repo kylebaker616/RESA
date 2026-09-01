@@ -88,6 +88,7 @@ from pom_resa_full.state.sanitation import (
 from pom_resa_full.state.schema import (
     ContextState,
     IntegratedMemoryState,
+    copy_episodic,
     empty_context,
     empty_episodic,
     empty_fast_plastic,
@@ -148,7 +149,7 @@ class IntegratedChassis:
             self.episodic: SparseEpisodicBank | NoOpEpisodicBank = SparseEpisodicBank()
             if router is None:
                 self.router: SparseRouter = IndependentScoreTopKRouter(
-                    hidden_dim=decoder.hidden_dim(),
+                    hidden_dim=config.episodic.key_dim,
                     n_slots=config.episodic.n_slots,
                     top_k=self.writer_spec.top_k,
                 )
@@ -225,12 +226,12 @@ class IntegratedChassis:
         if state is None:
             state = empty_state(work_package=config.work_package)
         if config.flags.enable_E and state.E is None:
-            dtype = torch.float32 if config.episodic.dtype == "float32" else torch.float32
             state.E = empty_episodic(
                 n_slots=config.episodic.n_slots,
                 key_dim=config.episodic.key_dim,
                 value_dim=config.episodic.value_dim,
-                dtype=dtype,
+                dtype=torch.float32,
+                kv_dtype=_episodic_kv_dtype(config.episodic.dtype),
             )
         if config.flags.enable_S and state.S is None:
             state.S = empty_context(
@@ -299,12 +300,12 @@ class IntegratedChassis:
 
     def reset_episodic(self) -> None:
         """Fresh empty E. Used at episode start; not a hidden carrier."""
-        dtype = torch.float32
         self.state.E = empty_episodic(
             n_slots=self.config.episodic.n_slots,
             key_dim=self.config.episodic.key_dim,
             value_dim=self.config.episodic.value_dim,
-            dtype=dtype,
+            dtype=torch.float32,
+            kv_dtype=_episodic_kv_dtype(self.config.episodic.dtype),
         )
         self.slots_written = []
 
@@ -369,6 +370,7 @@ class IntegratedChassis:
 
     def hard_boundary(self) -> None:
         """Logical hard reset: destroy W/P/KV/tokens; keep only canonical state."""
+        self._materialize_compact_e()
         parent_hash = hash_state(self.state)
         child = self.state.with_parent(parent_hash, increment=True)
         self._boundary_sanitize(child)
@@ -393,6 +395,28 @@ class IntegratedChassis:
             other = other / other.norm().clamp_min(1e-12)
             best = max(best, float((key * other).sum().item()))
         return {"max_cosine_occupied": best, "n_occupied": float(len(occ))}
+
+    def _materialize_compact_e(self) -> None:
+        """Cast inherited K/V to the declared persistent dtype; destroy float32 mirrors.
+
+        Occupancy/strength remain float32. Training may use higher-precision
+        candidate K/V in WriteProposal P, which sanitation destroys at the
+        boundary. Native 4096-d values are refused.
+        """
+        if self.state.E is None:
+            return
+        kv = _episodic_kv_dtype(self.config.episodic.dtype)
+        e = self.state.E
+        if int(e.keys.shape[-1]) != int(self.config.episodic.key_dim):
+            raise InvalidConfigError("inherited E.keys are not canonical key_dim")
+        if int(e.values.shape[-1]) != int(self.config.episodic.value_dim):
+            raise InvalidConfigError("inherited E.values are not canonical value_dim")
+        if e.keys.dtype != kv or e.values.dtype != kv:
+            self.state.E = copy_episodic(
+                e,
+                keys=e.keys.detach().to(dtype=kv),
+                values=e.values.detach().to(dtype=kv),
+            )
 
     def freeze_router(self) -> None:
         """Preserve F03 router weights: no router gradient/update."""
@@ -448,7 +472,6 @@ class IntegratedChassis:
             return WriteProposal(), {"max_cosine_occupied": 0.0, "n_occupied": 0.0}, "", (), 0.0
         before = self.state.E.clone()
         checksums = self.episodic.untouched_checksum(before)
-        h_cue = self.decoder.forward(cue_ids).hidden
         key = self.writer.encode_key(self.decoder, cue_ids)
         value = self.writer.encode_value(self.decoder, int(answer_token))
         inter = self._interference(key)
@@ -475,12 +498,11 @@ class IntegratedChassis:
         assert self.state.E is not None
         occupancy_for_stamp = self.state.E.occupancy.clone()
         seq_source = self.state.E.clone()
-        proposal = self.router.route(
-            h_cue, self.state.E, candidate_keys=key, candidate_values=value
-        )
+        proposal = self.router.route(key, self.state.E, candidate_keys=key, candidate_values=value)
         admitted = self.admission.admit(proposal)
         committed = self.consolidator.commit(self.state, admitted)
         self.state = committed
+        self._materialize_compact_e()
         self.write_proposal = admitted
         touched = self.consolidator.last_touched or tuple(int(s) for s in admitted.selected_slots)
         if flags.enable_retention and touched and self.state.E is not None:
@@ -953,6 +975,14 @@ def _state_trace(state: IntegratedMemoryState) -> StateTrace:
         r_after_hash=_component_hash("R_state", state.R_state),
         r_after_norm=_component_norm(state.R_state),
     )
+
+
+def _episodic_kv_dtype(name: str) -> torch.dtype:
+    if name == "bfloat16":
+        return torch.bfloat16
+    if name == "float16":
+        return torch.float16
+    return torch.float32
 
 
 def build_chassis(

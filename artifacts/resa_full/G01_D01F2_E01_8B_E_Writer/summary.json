@@ -1,0 +1,14 @@
+{
+  "canary": "SELECTIVE_PASS",
+  "compact_bytes": 131456,
+  "gmem_accuracy": 1.0,
+  "learned_router_utility_earned": false,
+  "opened_61000": false,
+  "primary": "8B_E_WRITER_PORTABILITY_PASS",
+  "r01_report_commit": "0232772ae1147b0b34c0e63a9af70d31fcae82eb",
+  "restore_ok": true,
+  "trained_fevg": false,
+  "wall_time_s": 1634.446343274787,
+  "work_package": "G01-D01F2-E01",
+  "writer_plain_accuracy": 1.0
+}

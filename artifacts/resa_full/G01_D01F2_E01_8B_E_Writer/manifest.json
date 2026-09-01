@@ -1,0 +1,147 @@
+{
+  "files": [
+    {
+      "bytes": 6444,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/registration.json",
+      "sha256": "25fc5a5af3411d95020ba06ad4a9045e0b7cb2edfddb492e9daa93a1483cc52e"
+    },
+    {
+      "bytes": 1243,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/reader_pin.json",
+      "sha256": "fd661c5a0d9b1da45cac696ed5c6f8aa07019b7a7b4d65d63de98452c4111283"
+    },
+    {
+      "bytes": 1392,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/writer_training_manifest.json",
+      "sha256": "d962c7b3b9fb9a88f8fa9f3a17ef88bab33c93976753b0f9791860a8d437ef0f"
+    },
+    {
+      "bytes": 5903,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/deployed_key_geometry.json",
+      "sha256": "0ebcf4fdbe4f2b0090bd722273244d93d2b4182c45699ce64e01cb57d081d23e"
+    },
+    {
+      "bytes": 2741,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/development_training_curves.json",
+      "sha256": "805e67d415b1ba1913201e854935c665ed2a2a8840ca624882f868a973b4f7f9"
+    },
+    {
+      "bytes": 4394,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/holdout_manifest.json",
+      "sha256": "83cf1fbe768cacb43e55b7ab326e3ae91fa36936fce8c7ed79e3a769e732cbe7"
+    },
+    {
+      "bytes": 2102,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/heldout_binding.csv",
+      "sha256": "864ea186a6213a83515c6b3bd7ffe8a0c3c4d28ac88f7651f5d7b58f45b241c0"
+    },
+    {
+      "bytes": 500,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/load_ladder.csv",
+      "sha256": "c1e74e930e1ba480c6263b0b2cb438fa47702275986f86c20e39c4a50113d8b6"
+    },
+    {
+      "bytes": 2027678,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/interference_per_write.csv",
+      "sha256": "d676de1669431f41779ef677c5ff14b220de0bf2e4e2d0b010b7b4f53f15d9b7"
+    },
+    {
+      "bytes": 392,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/routing_diagnostics.json",
+      "sha256": "221f71f336cb5b2dbf474903de903397ef75a4847511e32bd125325cde36da5f"
+    },
+    {
+      "bytes": 3245,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/comparator_summary.md",
+      "sha256": "b0e3a9f30b15137c5c2d83a25b6ba0b0ed1b2bc40547c7ae3cac2e8f762723f7"
+    },
+    {
+      "bytes": 256,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/slot_interventions.csv",
+      "sha256": "5897a30cd1ab0abea99381250766270dfa659795b6562424afd0695785d16254"
+    },
+    {
+      "bytes": 320,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/compact_boundary_audit.json",
+      "sha256": "e42eb3a8ed336a1dbbdaa7e3681608bcbdda54aa68a376250e89d3220a640453"
+    },
+    {
+      "bytes": 387,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/restore_replay.json",
+      "sha256": "c7dc049dc9ea8214f157789d1767e97dbac62122eb85211ccf819f614ff0c604"
+    },
+    {
+      "bytes": 309,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/oracle_reader_regression.json",
+      "sha256": "18659a4346525540849501504ed837b372b5dbb1c5736a4c2708ff259f9e014e"
+    },
+    {
+      "bytes": 57,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/optional_direct_eopt.json",
+      "sha256": "46eb2c6fe9da57ee4cdec6dd7db349aca7cbe709b1630d631f8d251491473cea"
+    },
+    {
+      "bytes": 1662,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/state_census.json",
+      "sha256": "51fd1ea80947a0c402ea57d36c9fa04f07c0813ac57553ece78c7636d8f55eba"
+    },
+    {
+      "bytes": 302,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/hidden_carrier_audit.json",
+      "sha256": "a306398805dc12aebb87b11ed42f1b619511fbb72e3dda545f28623d33ef720d"
+    },
+    {
+      "bytes": 490,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/resource_snapshot.json",
+      "sha256": "ef2473e603a1818872ce28d71ac2ea78e0cde91d222c97b5a54589702003bac1"
+    },
+    {
+      "bytes": 1470,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/scientific_classification.json",
+      "sha256": "48cbaa4ecb5da477fca55bd96b410ed71b48ff3453ef59b58e0ec94db9c425fb"
+    },
+    {
+      "bytes": 350,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/next_stage_readiness.json",
+      "sha256": "22a61b9af643a6baed9a7628b5e104ca340d1f7cf9a387a9f0d342b0b3a418ff"
+    },
+    {
+      "bytes": 413,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/summary.json",
+      "sha256": "b53cbb326c3d0267b75cbabb4bd5c20ef13d5a43f7ccb03a796a45923ef4aeac"
+    },
+    {
+      "bytes": 133077,
+      "git_tracked": false,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F2_E01_8B_E_Writer/router_static.pt",
+      "role": "static_writer_router_checkpoint",
+      "sha256": "e1972ba30e78e28121beef77f17fb3915b4f028e764e89c2252da4af0cb2674a"
+    }
+  ],
+  "selective_pass_claimed": true,
+  "status": "8B_E_WRITER_PORTABILITY_PASS",
+  "trained_fevg": false,
+  "work_package": "G01-D01F2-E01"
+}
