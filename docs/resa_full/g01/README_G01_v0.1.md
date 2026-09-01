@@ -117,6 +117,10 @@ G01-D01F1 MemoryTrap-v3 prior-art / semantic-E qualification:
 
 `artifacts/resa_full/G01_D01F1/`
 
+G01-D01F1 external-review 001 (canonical MemTrapBench reproduction audit):
+
+`artifacts/resa_full/G01_D01F1_external_review_001/`
+
 G01 implementation/qualification evidence:
 
 `artifacts/resa_full/G01/`
@@ -177,6 +181,11 @@ G01-D01F0
         v
 G01-D01F1
     MemoryTrap-v3 prior-art fidelity and semantic-E qualification
+    (no FEVG training; 61000 untouched; live schema not mutated)
+        |
+        v
+G01-D01F1 external-review 001
+    canonical MemTrapBench reproduction audit
     (no FEVG training; 61000 untouched; live schema not mutated)
         |
         v

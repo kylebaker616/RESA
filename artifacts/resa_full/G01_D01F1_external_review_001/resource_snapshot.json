@@ -1,0 +1,16 @@
+{
+  "accelerator_hours": 0.0008520040774924887,
+  "api_cost_estimated": false,
+  "charged_usd_status": "pending_user_observed_billing",
+  "cumulative_accelerator_hours": 1.6094251702455677,
+  "gpu_cost_estimated": false,
+  "last_reconciled_runpod_total_usd": 34.22,
+  "new_accounting_reconciliation": false,
+  "peak_vram_bytes": 0,
+  "remaining_to_hard_stop_usd": 165.78,
+  "remote_api_cost_reported": null,
+  "remote_api_usage_reported": null,
+  "runpod_billing_separate_from_remote_api_billing": true,
+  "user_observed_cumulative_rental_usd": 34.22,
+  "work_package": "G01-D01F1-external-review-001"
+}
