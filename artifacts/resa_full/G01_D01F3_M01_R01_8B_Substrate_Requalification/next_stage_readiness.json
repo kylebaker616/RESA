@@ -1,0 +1,19 @@
+{
+  "authorizes_61000": false,
+  "authorizes_63000": false,
+  "authorizes_canonical_pom_confirmation": false,
+  "authorizes_f": false,
+  "authorizes_f12": false,
+  "authorizes_governance_training": false,
+  "authorizes_history_conditioned_acquisition": false,
+  "authorizes_learned_f07": false,
+  "authorizes_learned_router_restoration": false,
+  "authorizes_p_sep": false,
+  "authorizes_prospective_g01_8b_governance_package": true,
+  "authorizes_s_to_e_context_gate": false,
+  "does_not_convert_branch_to_canonical_confirmatory_pom": true,
+  "governance_training_authorized": false,
+  "next_dependency_if_pass": "NEXT separate governance-readiness package must first bridge public semantic MemoryTrap to the actual compact-E interface, demonstrate a legitimate useful-vs-harmful selective-memory surface, and prospectively freeze the governance architecture/training gate",
+  "primary": "8B_G01_SUBSTRATE_ADOPTION_PASS_CORRECTED",
+  "sealed_m01_not_rewritten": true
+}

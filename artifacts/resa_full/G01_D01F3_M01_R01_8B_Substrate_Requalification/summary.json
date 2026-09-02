@@ -1,0 +1,20 @@
+{
+  "canary": "SELECTIVE_PASS",
+  "compact_bytes": 131584,
+  "cpsi_revision_accuracy": 0.9333333333333333,
+  "d01_evidence_commit": "2585f584520ccb7857e8fbfc6c9383bef082df39",
+  "e_plain_accuracy": 1.0,
+  "e_variant_accuracy": 0.9841269841269841,
+  "m01_evidence_commit": "3ca720e26e579a55b2b81b08d0ab8a1479c83a6a",
+  "n32_plain_accuracy": 1.0,
+  "opened_61000": false,
+  "out_dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification",
+  "primary": "8B_G01_SUBSTRATE_ADOPTION_PASS_CORRECTED",
+  "restore_ok": true,
+  "s_readout_accuracy": 1.0,
+  "schema_version": "0.3",
+  "trained_fevg": false,
+  "trained_governance": false,
+  "wall_time_s": 879.4635870503262,
+  "work_package": "G01-D01F3-M01-R01"
+}

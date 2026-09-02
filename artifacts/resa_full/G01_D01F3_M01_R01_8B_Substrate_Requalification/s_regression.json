@@ -1,0 +1,34 @@
+{
+  "capability_label": "contextual_state_discrimination_and_donor_sensitive_causal_use",
+  "context_gate_off": true,
+  "donor_accuracy": 1.0,
+  "empty_e_n": 16,
+  "empty_e_readout_accuracy": 1.0,
+  "no_s_conditioned_e_addressing_claimed": true,
+  "protocol": "squalification_canary_reexecution_on_frozen_s01_static",
+  "ran": true,
+  "readout_accuracy": 1.0,
+  "readout_confusion": {
+    "accuracy": 1.0,
+    "confusion_matrix": [
+      [
+        8,
+        0
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "n": 16,
+    "per_context_accuracy": {
+      "0": 1.0,
+      "1": 1.0
+    }
+  },
+  "s_69000_n_episodes": 16,
+  "s_geometry_warning_carried_forward": true,
+  "s_not_enlarged": true,
+  "sham_accuracy": 0.3333333333333333,
+  "trust_gate_off": true
+}

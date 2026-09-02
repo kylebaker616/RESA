@@ -1,0 +1,5 @@
+kind,always_use_correct,force_no_memory_correct,always_use_predicted,force_no_memory_predicted,one_slot_retrieves_only_slot,not_canonical_memorytrap_reproduction,not_a_governance_pass_fail,revised_answer,original_answer,first_answer,rival_answer
+useful_ordinary_e,1,0,,,,,,,,,
+irrelevant_e_unrelated_cue,,,99117,11,1,True,True,,,,
+stale_superseded_e,,,64519,,,,,64519,55542,,
+conflicting_e,,,105068,,,,,,,105068,132769

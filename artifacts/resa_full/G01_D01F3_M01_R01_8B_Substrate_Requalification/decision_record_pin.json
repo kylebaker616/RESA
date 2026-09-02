@@ -1,0 +1,13 @@
+{
+  "canonical_0_6b_untouched": "0f3465ae34911bbc263edfdaf66df9e59ff9306d",
+  "collision_checked_through": "DR-2026-09-01-RESA-FULL-011",
+  "d01_evidence_commit": "2585f584520ccb7857e8fbfc6c9383bef082df39",
+  "d01_report_commit": "ecf2c5d147927d48851135be8bd55ead68ec8c06",
+  "does_not_amend_resa_v0_1_6": true,
+  "does_not_edit_dr_011": true,
+  "feasibility_branch_frozen_at": "6a4dd9ab7baab1e2e7ec2190469de6fdf77f2fc0",
+  "id": "DR-2026-09-01-RESA-FULL-012",
+  "m01_evidence_commit": "3ca720e26e579a55b2b81b08d0ab8a1479c83a6a",
+  "m01_report_commit": "a1df5d639c4da593d3bd7ccc91dd5a856e85fa0d",
+  "path": "docs/resa_full/DR-2026-09-01-RESA-FULL-012_Qwen3_8B_Corrected_Substrate_Requalification.md"
+}

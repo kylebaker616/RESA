@@ -1,0 +1,152 @@
+{
+  "files": [
+    {
+      "bytes": 10578,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/registration.json",
+      "sha256": "106743ee228b7a4cd5c1d26961981a47318fc20c0f98df0cdd763f1804fd1916"
+    },
+    {
+      "bytes": 702,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/decision_record_pin.json",
+      "sha256": "7bbc2cfd92253d45b725c56a296cf2ae5cee6d0e800a7abc13b9f512b082fc48"
+    },
+    {
+      "bytes": 4893,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/integration_holdout_manifest.json",
+      "sha256": "c10f854aeac1d7ecc7e8f6a612007b6aa98d01869008b36389cd968fd1c5b0c9"
+    },
+    {
+      "bytes": 48298,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/e_baseline.csv",
+      "sha256": "933926da7b3bd974277cae8af5c6d6d08eba1b925156db75212ceb30aef19e96"
+    },
+    {
+      "bytes": 0,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/full_capacity_failure_analysis.csv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1534,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/corrected_intervention_registration.json",
+      "sha256": "9f560669607e618fcd578cdc8703f62ec9ec3b0ffabc2de722d89bd4bac3e0ac"
+    },
+    {
+      "bytes": 3729,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/targeted_slot_interventions.csv",
+      "sha256": "6d4d1610c1417797178eb19bced845fc8d415baed9955d0410165ff43da62d1b"
+    },
+    {
+      "bytes": 538,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/permutation_canary.csv",
+      "sha256": "fde91a73cac0135d8be394d79b20eba7f308e93b20f22896e78bc1489c8af2a0"
+    },
+    {
+      "bytes": 993,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/deterministic_cpsi_regression.csv",
+      "sha256": "5271933da848ff20b51af546f16d7e47e95060502fa3e75dc61df9177c1e5562"
+    },
+    {
+      "bytes": 309,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/reader_regression.json",
+      "sha256": "18659a4346525540849501504ed837b372b5dbb1c5736a4c2708ff259f9e014e"
+    },
+    {
+      "bytes": 765,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/s_regression.json",
+      "sha256": "1802601e0adb111c0b9193c37bbcce5a70cb8de98d742a96c9cecb817f4dd69f"
+    },
+    {
+      "bytes": 789,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/integrated_capability_regression.json",
+      "sha256": "7c8964569e4fb72fcd553aae01cd28b1496fd563de6bdc81acb1bf4c93ea18e7"
+    },
+    {
+      "bytes": 596,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/compact_schema_manifest.json",
+      "sha256": "8bbc6f4f835ca5d0c26fbf00413f34e6ce10061657675c031b5cbab4999732b0"
+    },
+    {
+      "bytes": 1842,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/state_census.json",
+      "sha256": "ddd0bdf95d6ded001df34013db626f043fa52eb1b57cde18a3cd4d9a700db7a5"
+    },
+    {
+      "bytes": 1065,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/restore_replay.json",
+      "sha256": "cdc397ba5028dc5697c110d69d4c5f9424ecbd0e3af06d76c86fc792951db23f"
+    },
+    {
+      "bytes": 520,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/hidden_carrier_audit.json",
+      "sha256": "adc0668905e7eb0a620e91548d7cbbc56d61ef11932beb14f8e1f25d27df7a68"
+    },
+    {
+      "bytes": 424,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/always_use_failure_canary.csv",
+      "sha256": "5f091bed44b2fb5ca391e306525531636db0cde1f613e5f30cf4bc56bafdccf9"
+    },
+    {
+      "bytes": 1267,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/serving_semantics_status.json",
+      "sha256": "874c5855babb588b2560bfb2248ed25504b98b76caf10e413d3ad4d4869d8cdf"
+    },
+    {
+      "bytes": 3612,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/substrate_freeze_manifest.json",
+      "sha256": "a6df999f96635897c95c1999dc554ce22ba7b8c8d04fc790ad79ff433523f76b"
+    },
+    {
+      "bytes": 2067,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/scientific_classification.json",
+      "sha256": "c5159269cb04dd0639d5a8672bc80567098fe2f3c39e42b62a729b945caf2e1d"
+    },
+    {
+      "bytes": 970,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/next_stage_readiness.json",
+      "sha256": "e6e2f0f5bd4b3f0e3e08ee80e0ffc9a11f37e17f7a96cd6fcf4861b76d6b69e7"
+    },
+    {
+      "bytes": 741,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/resource_snapshot.json",
+      "sha256": "fc056fcda14915b0be08b1c91d8da125de27ccde205334a3bb8529dd7d72a7ea"
+    },
+    {
+      "bytes": 749,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/summary.json",
+      "sha256": "0ca5866d22f3e54791f8b2612e1dc0ace27d5b063688f2c7440283c2d3ba6092"
+    },
+    {
+      "bytes": 6680,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F3_M01_R01_8B_Substrate_Requalification/manifest.json",
+      "sha256": "91b01c9a8a9abd14c3b762f0fbc96dc31ae7a4500322356494064cbd1cde70cf"
+    }
+  ],
+  "selective_pass_claimed": true,
+  "status": "8B_G01_SUBSTRATE_ADOPTION_PASS_CORRECTED",
+  "trained_fevg": false,
+  "work_package": "G01-D01F3-M01-R01"
+}

@@ -1,0 +1,42 @@
+{
+  "does_not_rotate_values_by_physical_occupancy_order": true,
+  "does_not_use_margins_logits_cosine_or_desired_outcome": true,
+  "donor": "next eligible write index != target",
+  "donor_construction": "target_key_unchanged_target_value_replaced_by_donor_value",
+  "eligible": "bindings whose untouched baseline prediction equals the registered answer",
+  "frozen_before_execution": true,
+  "if_fewer_than_three": "NOT_EVALUABLE_BASELINE_CAPACITY",
+  "min_baseline_correct_distinct_bindings": 3,
+  "not_evaluable_is_not_nonlocal_surgery_evidence": true,
+  "ordering": "registered write identity (write_index ascending)",
+  "permutation_canary": {
+    "identity_excluded": true,
+    "master_seed": 69001,
+    "n_permutations": 3,
+    "n_slots": 32,
+    "not_architecture_search": true,
+    "regression_canary_only": true
+  },
+  "physical_adjacency_not_used": true,
+  "physical_slot_number_not_used_for_donor_identity": true,
+  "registered_intervention_episodes": {
+    "loads": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "variant": "plain"
+  },
+  "sibling_interventions": [
+    "sham_substitution",
+    "slot_erase_others",
+    "wrong_valid_whole_e_donor",
+    "untouched_slot_identity"
+  ],
+  "stability_tolerance": "unrelated prediction after equals prediction before equals registered answer",
+  "target": "lowest eligible write index",
+  "unconditional_baseline_reported_separately": true,
+  "unrelated": "next eligible write index distinct from both",
+  "wrong_valid_whole_e_donor_keeps_historical_permute_values": true
+}

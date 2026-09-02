@@ -1,0 +1,21 @@
+{
+  "compact_ok": true,
+  "e_context_signature_absent": true,
+  "e_keys": "[32,1024] BF16",
+  "e_logical_bytes": 131456,
+  "e_values": "[32,1024] BF16",
+  "expected_order_bytes": 131584,
+  "f_absent": true,
+  "fail_closed_on_dtype_shape_drift": true,
+  "hard_ceiling_bytes": 262144,
+  "logical_bytes": 131584,
+  "no_persistent_governance_field": true,
+  "occupancy": "[32] float32",
+  "r_state_absent": true,
+  "recomputed_from_actual_tensors": true,
+  "s_hidden": "[32] float32",
+  "s_logical_bytes": 128,
+  "schema_version": "0.3",
+  "slot_status": "[32] int32",
+  "strength": "[32] float32"
+}

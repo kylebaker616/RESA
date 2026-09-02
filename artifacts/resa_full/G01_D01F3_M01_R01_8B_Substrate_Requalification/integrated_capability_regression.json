@@ -1,0 +1,29 @@
+{
+  "baseline_ok": true,
+  "cpsi_ok": true,
+  "cpsi_revision_accuracy": 0.9333333333333333,
+  "do_not_improve_metrics": true,
+  "e_plain_accuracy": 1.0,
+  "e_variant_accuracy": 0.9841269841269841,
+  "learned_router_disabled": true,
+  "locality_ok": true,
+  "n32_plain_accuracy": 1.0,
+  "permutation_ok": true,
+  "reader": {
+    "classification": "SELECTIVE_PASS",
+    "erased_accuracy": 0.0,
+    "force_no_memory_accuracy": 0.0,
+    "intact_accuracy": 1.0,
+    "n": 8,
+    "namespace": "r01_engineering_holdout_64000_canary_only",
+    "permuted_accuracy": 0.0,
+    "random_accuracy": 0.0,
+    "selective_pass": true,
+    "wrong_donor_accuracy": 0.0
+  },
+  "reader_ok": true,
+  "s_donor_accuracy": 1.0,
+  "s_ok": true,
+  "s_readout_accuracy": 1.0,
+  "s_sham_accuracy": 0.3333333333333333
+}

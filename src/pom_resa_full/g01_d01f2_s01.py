@@ -191,9 +191,10 @@ from pom_resa_full.memory.fevg_v1_3_design import HARD_CEILING_BYTES, prospectiv
 from pom_resa_full.memory.sparse_router import IndependentScoreTopKRouter
 from pom_resa_full.paths import artifacts_dir, repo_root
 from pom_resa_full.state.census import census_state, logical_bytes
-from pom_resa_full.state.hashing import hash_state, hash_tensor
+from pom_resa_full.state.hashing import domain_hash, hash_state, hash_tensor, hash_tensor_map
 from pom_resa_full.state.schema import (
     ALLOWED_S_TENSORS,
+    G01_8B_SCHEMA_VERSION,
     ContextState,
     IntegratedMemoryState,
     replace_component,
@@ -542,6 +543,17 @@ def compact_es_bytes(state: IntegratedMemoryState) -> int:
 
 
 def e_hash(state: IntegratedMemoryState) -> str:
+    """Hash of E only.
+
+    Schema 0.3 forbids constructing an IntegratedMemoryState with S absent, so the
+    historical replace_component(S=None) path is used only for schema 0.2.
+    """
+    if state.schema_version == G01_8B_SCHEMA_VERSION:
+        if state.E is None:
+            return domain_hash("absent.E", b"")
+        field_hashes = hash_tensor_map(state.E.tensor_map())
+        blob = json.dumps(field_hashes, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return domain_hash("class.E", blob)
     return hash_state(replace_component(state, S=None))
 
 
