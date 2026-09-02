@@ -1,0 +1,21 @@
+{
+  "accelerator_hours": 0.013195824068712277,
+  "charged_usd_not_estimated": true,
+  "charged_usd_status": "pending_user_observed_billing",
+  "failed_run_compute_hours": 0.5449308333333334,
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "hard_stop_usd": 200.0,
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "peak_vram_bytes": 16385724928,
+  "remaining_authorization_usd": 157.66,
+  "remote_api": {
+    "completion_tokens": 0,
+    "cost_usd": null,
+    "estimated": false,
+    "flush_lost_after_census_crash": true,
+    "n_calls": 64,
+    "prompt_tokens": 0,
+    "provider_reported": false
+  },
+  "wall_time_s": 47.5049666473642
+}

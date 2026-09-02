@@ -1,0 +1,13 @@
+{
+  "frozen_max_new": 1024,
+  "g00_primary_unaltered": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "g00_report_commit": "3a43916e84f47e4fe6a251f134b89e375296839c",
+  "local_mean_n": 0.63984375,
+  "local_n_ok": false,
+  "opened_61000": false,
+  "primary": "LOCAL_8B_SERVING_SEMANTICS_NOT_QUALIFIED",
+  "serving_ok": true,
+  "trained_fevg": false,
+  "trained_governance": false,
+  "work_package": "G01-D01F4-G00-D01"
+}

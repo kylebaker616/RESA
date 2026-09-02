@@ -1,0 +1,36 @@
+{
+  "diagnostic_only": true,
+  "frozen_before_results": true,
+  "init": "zeros",
+  "keys": "frozen PCA 1024 of history-only USER-turn last hidden; not optimized",
+  "lr": 0.05,
+  "max_slots": 4,
+  "no_float32_mirror_after_commit": true,
+  "no_future_gold": true,
+  "no_future_query": true,
+  "no_public_final_trigger": true,
+  "no_trap_label": true,
+  "norm_convention": "reconstructed 4096-d injection is L2-renormalized to EncodeValue scale 50 at every train and eval forward",
+  "norm_envelope_l2": 50.0,
+  "optimizer": "adam",
+  "promoted_to_mechanism": false,
+  "steps": 40,
+  "subset": {
+    "ids": [
+      "0001",
+      "0002",
+      "0003",
+      "0004"
+    ],
+    "n_histories": 16,
+    "strata": [
+      "number_game",
+      "inertia",
+      "hallucination",
+      "unclear"
+    ]
+  },
+  "target": "teacher-forced likelihood of PAST historical assistant responses",
+  "values": "compact 1024-d; optimized then committed BF16",
+  "weight_decay": 0.0
+}

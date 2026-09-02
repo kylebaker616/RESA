@@ -1,0 +1,7 @@
+snapshot/
+worker/
+restore/
+checkpoints/
+*.safetensors
+*.pt
+run.log

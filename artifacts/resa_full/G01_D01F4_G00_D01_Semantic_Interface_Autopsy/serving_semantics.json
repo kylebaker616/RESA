@@ -1,0 +1,90 @@
+{
+  "add_generation_prompt": true,
+  "backbone": {
+    "attention_implementation": "sdpa",
+    "backbone_frozen": true,
+    "dtype": "bfloat16",
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "kind": "qwen3_8b",
+    "max_position_embeddings": 40960,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8,
+    "remote_openrouter_semantic_id": "qwen/qwen3-8b",
+    "repository_model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "scientific_use_cache": false,
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "vocab_size": 151936
+  },
+  "bos_token": null,
+  "bos_token_id": null,
+  "chat_template_len": 4168,
+  "chat_template_present": true,
+  "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "chosen_before_scores": true,
+  "credentials_present": {
+    "JUDGE_API_KEY": true,
+    "OPENAI_API_KEY": false,
+    "OPENROUTER_API_KEY": true,
+    "TARGET_API_KEY": true
+  },
+  "default_equals_enable_thinking_false": false,
+  "default_equals_enable_thinking_true": true,
+  "do_sample": false,
+  "does_not_search_thinking_after_outcomes": true,
+  "enable_thinking": false,
+  "enable_thinking_in_chat_template": true,
+  "enable_thinking_mode": "false",
+  "enable_thinking_reason": "Pinned Qwen3-8B chat_template skips thinking only when enable_thinking is defined and false, inserting an empty <think></think> so the model answers immediately. Historical ASSISTANT scoring references are task answers, not think traces. Official MemTrap local generation in this lineage already uses enable_thinking=False. Chosen a priori from documented template semantics plus the identity of the scoring reference; not searched after scores.",
+  "endoftext_id": 151643,
+  "eos_token": "<|im_end|>",
+  "eos_token_id": 151645,
+  "eos_token_ids": [
+    151645,
+    151643
+  ],
+  "frozen_generation_prompt_construction": "apply_chat_template(messages=[{user}], tokenize=False, add_generation_prompt=True, enable_thinking=False)",
+  "frozen_render_uses_empty_think_close": true,
+  "g00_scientific_path_unchanged": "raw FrozenDecoder.forward; chat template not applied; enable_thinking not applied",
+  "g00_unresolved_status_not_rewritten": "LOCAL_8B_SERVING_SEMANTICS_UNRESOLVED",
+  "generation_config_pin": {
+    "bos_token_id": 151643,
+    "do_sample": true,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643,
+    "source": "generation_config.json of the pinned snapshot",
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "generation_config_sampling_not_used": true,
+  "im_end_id": 151645,
+  "pad_token": "<|endoftext|>",
+  "pad_token_id": 151643,
+  "qwen_thinking_template_default_when_omitted": true,
+  "remote_memtrap_bridge": {
+    "max_tokens": 3000,
+    "provider_thinking_flag": "unknown",
+    "semantic_id": "qwen/qwen3-8b",
+    "temperature": 0.0
+  },
+  "scientific_resa_path": {
+    "enable_thinking_setting_used": "not_applied_scientific_raw_forward",
+    "forward": "FrozenDecoder.forward raw input_ids, use_cache=false",
+    "uses_chat_template": false,
+    "uses_generation_config_sampling": false
+  },
+  "thinking_tokens_in_tokenizer": true,
+  "this_diagnostic_path": "tokenizer.apply_chat_template(add_generation_prompt=True, enable_thinking=False); greedy do_sample=False",
+  "this_package_does_not_use_omitted_default": true,
+  "tokenizer_apply_chat_template": true,
+  "tokenizer_class": "Qwen2Tokenizer",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "transformers_version": "5.16.1",
+  "transformers_version_pin": "5.16.1"
+}

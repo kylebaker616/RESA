@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 5.233267142517997,
+  "cumulative_accelerator_hours": 5.2464629665867095,
   "cumulative_rental_usd": 42.339999999999996,
   "entries": [
     {
@@ -1193,6 +1193,25 @@
       "stage_d_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "G01-D01F4-G00"
+    },
+    {
+      "accelerator_hours": 0.013195824068712277,
+      "charged_usd": 0.0,
+      "charged_usd_status": "pending_user_observed_billing",
+      "description": "G01-D01F4-G00-D01 local Qwen3-8B semantic compact-E autopsy; USD not estimated",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 16385724928,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-09-02T14:53:28.722489+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "stage_d_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "G01-D01F4-G00-D01"
     }
   ],
   "failed_run_usd": 0.0,

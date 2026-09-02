@@ -1,0 +1,14 @@
+{
+  "authorizes_61000": false,
+  "authorizes_compact_projection_architecture_review": false,
+  "authorizes_f12": false,
+  "authorizes_fevg_training": false,
+  "authorizes_g00_requalification": false,
+  "authorizes_governance_training": false,
+  "authorizes_read_interface_architecture_review": false,
+  "authorizes_semantic_writer_external_review": false,
+  "direct_eopt_promoted": false,
+  "g00_classification_unaltered": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "next": "solve serving semantics before making semantic-memory conclusions",
+  "primary": "LOCAL_8B_SERVING_SEMANTICS_NOT_QUALIFIED"
+}

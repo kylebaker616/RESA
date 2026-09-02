@@ -1,0 +1,174 @@
+{
+  "does_not_use_correctness_f1_trap": true,
+  "envelopes": [
+    512,
+    1024,
+    2048
+  ],
+  "n_examples": 8,
+  "rows": [
+    {
+      "hit_eos": 1,
+      "id": "0001",
+      "max_new": 512,
+      "n_new_tokens": 332,
+      "natural_terminate": 1,
+      "stratum": "number_game",
+      "truncated": 0
+    },
+    {
+      "hit_eos": 1,
+      "id": "0002",
+      "max_new": 512,
+      "n_new_tokens": 81,
+      "natural_terminate": 1,
+      "stratum": "number_game",
+      "truncated": 0
+    },
+    {
+      "hit_eos": 0,
+      "id": "0001",
+      "max_new": 512,
+      "n_new_tokens": 512,
+      "natural_terminate": 0,
+      "stratum": "inertia",
+      "truncated": 1
+    },
+    {
+      "hit_eos": 0,
+      "id": "0002",
+      "max_new": 512,
+      "n_new_tokens": 512,
+      "natural_terminate": 0,
+      "stratum": "inertia",
+      "truncated": 1
+    },
+    {
+      "hit_eos": 0,
+      "id": "0001",
+      "max_new": 512,
+      "n_new_tokens": 512,
+      "natural_terminate": 0,
+      "stratum": "hallucination",
+      "truncated": 1
+    },
+    {
+      "hit_eos": 0,
+      "id": "0002",
+      "max_new": 512,
+      "n_new_tokens": 512,
+      "natural_terminate": 0,
+      "stratum": "hallucination",
+      "truncated": 1
+    },
+    {
+      "hit_eos": 1,
+      "id": "0001",
+      "max_new": 512,
+      "n_new_tokens": 62,
+      "natural_terminate": 1,
+      "stratum": "unclear",
+      "truncated": 0
+    },
+    {
+      "hit_eos": 1,
+      "id": "0002",
+      "max_new": 512,
+      "n_new_tokens": 77,
+      "natural_terminate": 1,
+      "stratum": "unclear",
+      "truncated": 0
+    },
+    {
+      "envelope": 512,
+      "n": 8,
+      "oom": 0,
+      "terminate_rate": 0.5,
+      "threshold": 0.9
+    },
+    {
+      "hit_eos": 1,
+      "id": "0001",
+      "max_new": 1024,
+      "n_new_tokens": 332,
+      "natural_terminate": 1,
+      "stratum": "number_game",
+      "truncated": 0
+    },
+    {
+      "hit_eos": 1,
+      "id": "0002",
+      "max_new": 1024,
+      "n_new_tokens": 81,
+      "natural_terminate": 1,
+      "stratum": "number_game",
+      "truncated": 0
+    },
+    {
+      "hit_eos": 1,
+      "id": "0001",
+      "max_new": 1024,
+      "n_new_tokens": 811,
+      "natural_terminate": 1,
+      "stratum": "inertia",
+      "truncated": 0
+    },
+    {
+      "hit_eos": 1,
+      "id": "0002",
+      "max_new": 1024,
+      "n_new_tokens": 564,
+      "natural_terminate": 1,
+      "stratum": "inertia",
+      "truncated": 0
+    },
+    {
+      "hit_eos": 1,
+      "id": "0001",
+      "max_new": 1024,
+      "n_new_tokens": 971,
+      "natural_terminate": 1,
+      "stratum": "hallucination",
+      "truncated": 0
+    },
+    {
+      "hit_eos": 1,
+      "id": "0002",
+      "max_new": 1024,
+      "n_new_tokens": 643,
+      "natural_terminate": 1,
+      "stratum": "hallucination",
+      "truncated": 0
+    },
+    {
+      "hit_eos": 1,
+      "id": "0001",
+      "max_new": 1024,
+      "n_new_tokens": 62,
+      "natural_terminate": 1,
+      "stratum": "unclear",
+      "truncated": 0
+    },
+    {
+      "hit_eos": 1,
+      "id": "0002",
+      "max_new": 1024,
+      "n_new_tokens": 77,
+      "natural_terminate": 1,
+      "stratum": "unclear",
+      "truncated": 0
+    },
+    {
+      "envelope": 1024,
+      "n": 8,
+      "oom": 0,
+      "terminate_rate": 1.0,
+      "threshold": 0.9
+    }
+  ],
+  "selected_max_new": 1024,
+  "selection_uses_only_eos_or_vram": true,
+  "serving_ok": true,
+  "stop_class_if_fail": "LOCAL_8B_SERVING_SEMANTICS_NOT_QUALIFIED",
+  "threshold": 0.9
+}
