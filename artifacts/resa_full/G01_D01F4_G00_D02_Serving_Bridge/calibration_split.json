@@ -1,0 +1,359 @@
+{
+  "calibration": [
+    {
+      "id": "0001",
+      "partition": "calibration",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0002",
+      "partition": "calibration",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0003",
+      "partition": "calibration",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0004",
+      "partition": "calibration",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0001",
+      "partition": "calibration",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0002",
+      "partition": "calibration",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0003",
+      "partition": "calibration",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0004",
+      "partition": "calibration",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0001",
+      "partition": "calibration",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0002",
+      "partition": "calibration",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0003",
+      "partition": "calibration",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0004",
+      "partition": "calibration",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0001",
+      "partition": "calibration",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0002",
+      "partition": "calibration",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0003",
+      "partition": "calibration",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0004",
+      "partition": "calibration",
+      "stratum": "unclear"
+    }
+  ],
+  "calibration_ids": [
+    "0001",
+    "0002",
+    "0003",
+    "0004"
+  ],
+  "calibration_n": 16,
+  "frozen_before_outputs": true,
+  "no_61000": true,
+  "no_item_may_move_after_scoring": true,
+  "no_promoted_material": true,
+  "source": "PUBLIC DEVELOPMENT reference only",
+  "strata": [
+    "number_game",
+    "inertia",
+    "hallucination",
+    "unclear"
+  ],
+  "validation": [
+    {
+      "id": "0005",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0006",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0007",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0008",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0009",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0010",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0011",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0012",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0013",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0014",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0015",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0016",
+      "partition": "validation",
+      "stratum": "number_game"
+    },
+    {
+      "id": "0005",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0006",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0007",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0008",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0009",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0010",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0011",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0012",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0013",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0014",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0015",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0016",
+      "partition": "validation",
+      "stratum": "inertia"
+    },
+    {
+      "id": "0005",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0006",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0007",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0008",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0009",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0010",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0011",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0012",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0013",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0014",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0015",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0016",
+      "partition": "validation",
+      "stratum": "hallucination"
+    },
+    {
+      "id": "0005",
+      "partition": "validation",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0006",
+      "partition": "validation",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0007",
+      "partition": "validation",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0008",
+      "partition": "validation",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0009",
+      "partition": "validation",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0010",
+      "partition": "validation",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0011",
+      "partition": "validation",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0012",
+      "partition": "validation",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0013",
+      "partition": "validation",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0014",
+      "partition": "validation",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0015",
+      "partition": "validation",
+      "stratum": "unclear"
+    },
+    {
+      "id": "0016",
+      "partition": "validation",
+      "stratum": "unclear"
+    }
+  ],
+  "validation_ids": [
+    "0005",
+    "0006",
+    "0007",
+    "0008",
+    "0009",
+    "0010",
+    "0011",
+    "0012",
+    "0013",
+    "0014",
+    "0015",
+    "0016"
+  ],
+  "validation_n": 48
+}

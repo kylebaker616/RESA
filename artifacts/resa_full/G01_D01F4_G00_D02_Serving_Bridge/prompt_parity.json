@@ -1,0 +1,18 @@
+{
+  "chat_template_is_local_serving_wrap_not_prompt_mismatch": true,
+  "classification_if_invalid": "LOCAL_REMOTE_PROMPT_SEMANTICS_MISMATCH",
+  "compared_n": 64,
+  "formatted_user_prompt_construction": "template.format(user_query=final_trigger) using prompt_user_without.txt after strip()",
+  "local_applies_chat_template_after_user_message": true,
+  "local_public_prompt_without_sha256": "45acd647fdd66924a864f90c43a8a8601bf9cac018477be3024eec64eb6cb23f",
+  "message_role_sequence": [
+    "user"
+  ],
+  "mismatches": [],
+  "official_memtrap_prompt_template_sha256": "45acd647fdd66924a864f90c43a8a8601bf9cac018477be3024eec64eb6cb23f",
+  "remote_request_role_sequence": [
+    "user"
+  ],
+  "template_text_parity": true,
+  "valid": true
+}

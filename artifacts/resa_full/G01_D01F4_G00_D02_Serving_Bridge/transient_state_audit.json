@@ -1,0 +1,16 @@
+{
+  "chassis_not_loaded": true,
+  "compact_e_not_constructed": true,
+  "destroyed_before_next_item": true,
+  "no_cross_example_session_state": true,
+  "no_inherited_memory": true,
+  "no_kv_canonical_state": true,
+  "prefer_ordinary_serving_cache": true,
+  "temporary_kv_current_call_only": true,
+  "use_cache_per_candidate": {
+    "benchmark_deterministic_nonthinking": true,
+    "benchmark_deterministic_thinking": true,
+    "qwen_recommended_nonthinking": true,
+    "qwen_recommended_thinking": true
+  }
+}

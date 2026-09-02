@@ -986,6 +986,32 @@ def _cmd_qualify_g01_d01f4_g00_d01(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_qualify_g01_d01f4_g00_d02(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_g00_d02 import run_g01_d01f4_g00_d02
+
+    _ = args
+    summary = run_g01_d01f4_g00_d02()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-G00-D02",
+            "stage": "D01F4_G00_D02_SERVING_BRIDGE",
+            "primary": payload["primary"],
+            "trained_fevg": False,
+            "trained_governance": False,
+            "f12_implemented": False,
+            "opened_61000": False,
+            "ran_directeopt": False,
+            "scored_compact_e_memorytrap": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_g01_d01f4_g00_d01_restore_worker(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01f4_g00_d01 import run_restore_worker
 
@@ -1604,6 +1630,15 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     g01_d01f4_g00_d01.set_defaults(func=_cmd_qualify_g01_d01f4_g00_d01)
+
+    g01_d01f4_g00_d02 = sub.add_parser(
+        "qualify-g01-d01f4-g00-d02",
+        help=(
+            "G01-D01F4-G00-D02 Qwen3-8B local/remote serving-semantics bridge "
+            "(no compact-E; no DirectEOpt; no governance/FEVG; no 61000; no F12)"
+        ),
+    )
+    g01_d01f4_g00_d02.set_defaults(func=_cmd_qualify_g01_d01f4_g00_d02)
 
     g00_d01_restore = sub.add_parser(
         "g01-d01f4-g00-d01-restore-worker",

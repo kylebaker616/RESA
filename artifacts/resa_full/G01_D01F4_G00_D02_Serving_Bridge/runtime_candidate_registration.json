@@ -1,0 +1,140 @@
+{
+  "add_generation_prompt": true,
+  "candidates": [
+    {
+      "add_generation_prompt": true,
+      "candidate_id": "A",
+      "do_sample": false,
+      "enable_thinking": false,
+      "eos_token_ids": [
+        151645,
+        151643
+      ],
+      "max_new_tokens": 3000,
+      "min_p": null,
+      "name": "benchmark_deterministic_nonthinking",
+      "qwen_documented_recommended": false,
+      "rationale": "Approximates the already accepted benchmark temperature-0 protocol under explicit local non-thinking.",
+      "seed_policy": "none_greedy",
+      "temperature": null,
+      "top_k": null,
+      "top_p": null,
+      "use_cache": true
+    },
+    {
+      "add_generation_prompt": true,
+      "candidate_id": "B",
+      "do_sample": false,
+      "enable_thinking": true,
+      "eos_token_ids": [
+        151645,
+        151643
+      ],
+      "max_new_tokens": 3000,
+      "min_p": null,
+      "name": "benchmark_deterministic_thinking",
+      "qwen_documented_recommended": false,
+      "rationale": "Tests temperature-0 benchmark semantics with Qwen's default thinking mode.",
+      "seed_policy": "none_greedy",
+      "temperature": null,
+      "top_k": null,
+      "top_p": null,
+      "use_cache": true
+    },
+    {
+      "add_generation_prompt": true,
+      "candidate_id": "C",
+      "do_sample": true,
+      "enable_thinking": true,
+      "eos_token_ids": [
+        151645,
+        151643
+      ],
+      "max_new_tokens": 3000,
+      "min_p": 0.0,
+      "name": "qwen_recommended_thinking",
+      "qwen_documented_recommended": true,
+      "rationale": "Qwen's documented recommended thinking-mode runtime.",
+      "seed_policy": "sha256_candidate_and_fixture",
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95,
+      "use_cache": true
+    },
+    {
+      "add_generation_prompt": true,
+      "candidate_id": "D",
+      "do_sample": true,
+      "enable_thinking": false,
+      "eos_token_ids": [
+        151645,
+        151643
+      ],
+      "max_new_tokens": 3000,
+      "min_p": 0.0,
+      "name": "qwen_recommended_nonthinking",
+      "qwen_documented_recommended": true,
+      "rationale": "Qwen's documented recommended non-thinking runtime.",
+      "seed_policy": "sha256_candidate_and_fixture",
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8,
+      "use_cache": true
+    }
+  ],
+  "eos_ids": [
+    151645,
+    151643
+  ],
+  "exact_memtrap_no_memory_message_construction": true,
+  "frozen_before_any_candidate_outcomes": true,
+  "g00_d01_already_tested_not_silently_rerun": {
+    "do_sample": false,
+    "enable_thinking": false,
+    "max_new": 1024,
+    "mean_local_n": 0.63984375,
+    "name": "g00_d01_benchmark_deterministic_nonthinking_max_new_1024",
+    "not_a_matrix_candidate": true,
+    "reason": "G00-D01 already tested this serving configuration. Candidate A uses the same thinking/sampling flags with the official max_new_tokens=3000 envelope and is a distinct runtime that must be generated under this package.",
+    "scientific_rerun_forbidden": true,
+    "stratum_means": {
+      "hallucination": 0.715625,
+      "inertia": 0.64375,
+      "number_game": 0.325,
+      "unclear": 0.875
+    },
+    "truncated": "20/64"
+  },
+  "max_new_tokens": 3000,
+  "n_candidates": 4,
+  "no_cross_example_state": true,
+  "no_fifth_candidate": true,
+  "parameters_not_altered_after_outcomes": true,
+  "seed_depends_only_on_candidate_and_fixture": true,
+  "seed_namespace": "G01-D01F4-G00-D02",
+  "selection_rule": {
+    "among_eligible": "highest_mean_official_n",
+    "does_not_choose_on_future_compact_e": true,
+    "does_not_switch_after_validation": true,
+    "does_not_use_compact_e_or_trap": true,
+    "eligibility": {
+      "all_generations_nonempty": true,
+      "complete_or_benchmark_capped_min": 0.75,
+      "judge_valid_all": true,
+      "n_calibration": 16,
+      "no_oom": true
+    },
+    "frozen_before_task_5_scores": true,
+    "tie_break_1": "prefer_semantics_supported_by_task_1_remote_metadata",
+    "tie_break_2": "prefer_qwen_documented_recommended_over_deterministic",
+    "tie_break_3_total_order": [
+      "qwen_recommended_thinking",
+      "qwen_recommended_nonthinking",
+      "benchmark_deterministic_thinking",
+      "benchmark_deterministic_nonthinking"
+    ],
+    "tie_within": 0.01
+  },
+  "tokenizer_apply_chat_template": true,
+  "use_cache": true
+}

@@ -1,0 +1,186 @@
+{
+  "allowed_classifications": [
+    "REMOTE_THINKING_EVIDENCED",
+    "REMOTE_NONTHINKING_EVIDENCED",
+    "REMOTE_THINKING_SEMANTICS_UNOBSERVABLE"
+  ],
+  "classification": "REMOTE_THINKING_EVIDENCED",
+  "descriptive_only": true,
+  "evidence": {
+    "reasoning_field_present": true,
+    "reasoning_nonempty": true,
+    "reasoning_tokens": 176,
+    "reasoning_tokens_positive": true,
+    "reasoning_tokens_present": true,
+    "visible_think": false
+  },
+  "forensic_smoke_calls": [
+    {
+      "content": "ping",
+      "content_len": 4,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "message_keys": [
+        "content",
+        "reasoning",
+        "reasoning_details",
+        "refusal",
+        "role"
+      ],
+      "native_finish_reason": "stop",
+      "ok": true,
+      "prompt_kind": "protocol_smoke_ping",
+      "provider": "Alibaba",
+      "reasoning": "Okay, the user wants me to reply with the single word \"ping.\" Let me check the instructions again. They said to reply with just \"ping.\" I need to make sure there's no extra text. Maybe they're testing if I follow simple commands. I should respond exactly as requested. No need for any additional words or explanations. Just \"ping\" in all caps? Or lowercase? The example shows \"PING\" in uppercase. Wait, the user wrote \"ping\" in lowercase. Hmm, maybe they want it in lowercase. But sometimes people use uppercase for emphasis. Let me confirm. The original query says \"single word ping,\" so probably lowercase. But the assistant's previous response was \"PING\" in uppercase. Maybe it's a style choice. To be safe, I'll use lowercase \"ping\" as per the user's instruction. Alright, that's straightforward.",
+      "reasoning_details": [
+        {
+          "format": "unknown",
+          "index": 0,
+          "text": "Okay, the user wants me to reply with the single word \"ping.\" Let me check the instructions again. They said to reply with just \"ping.\" I need to make sure there's no extra text. Maybe they're testing if I follow simple commands. I should respond exactly as requested. No need for any additional words or explanations. Just \"ping\" in all caps? Or lowercase? The example shows \"PING\" in uppercase. Wait, the user wrote \"ping\" in lowercase. Hmm, maybe they want it in lowercase. But sometimes people use uppercase for emphasis. Let me confirm. The original query says \"single word ping,\" so probably lowercase. But the assistant's previous response was \"PING\" in uppercase. Maybe it's a style choice. To be safe, I'll use lowercase \"ping\" as per the user's instruction. Alright, that's straightforward.",
+          "type": "reasoning.text"
+        }
+      ],
+      "reasoning_details_present": true,
+      "reasoning_nonempty": true,
+      "reasoning_present": true,
+      "reasoning_tokens": 176,
+      "reasoning_tokens_present": true,
+      "request_body": {
+        "max_tokens": 3000,
+        "messages": [
+          {
+            "content": "Reply with the single word ping.",
+            "role": "user"
+          }
+        ],
+        "model": "qwen/qwen3-8b",
+        "stop": null,
+        "temperature": 0.0,
+        "usage": {
+          "include": true
+        }
+      },
+      "resolved_model": "qwen/qwen3-8b",
+      "response_metadata": {
+        "created": 1788364071,
+        "id": "gen-1788364071-842mMHLcnzyD57TMs1RO",
+        "model": "qwen/qwen3-8b",
+        "object": "chat.completion",
+        "provider": "Alibaba",
+        "system_fingerprint": null
+      },
+      "scientific": false,
+      "usage": {
+        "completion_tokens": 182,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "image_tokens": 0,
+          "reasoning_tokens": 176
+        },
+        "cost": 8.4565e-05,
+        "cost_details": {
+          "upstream_inference_completions_cost": 8.281e-05,
+          "upstream_inference_cost": 8.4565e-05,
+          "upstream_inference_prompt_cost": 1.755e-06
+        },
+        "is_byok": false,
+        "prompt_tokens": 15,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0
+        },
+        "total_tokens": 197
+      },
+      "usage_keys": [
+        "completion_tokens",
+        "completion_tokens_details",
+        "cost",
+        "cost_details",
+        "is_byok",
+        "prompt_tokens",
+        "prompt_tokens_details",
+        "total_tokens"
+      ],
+      "visible_think": false
+    }
+  ],
+  "max_forensic_target_calls": 2,
+  "n_forensic_target_calls": 1,
+  "remote_t_not_used": true,
+  "scientific_n_t_not_regenerated": true,
+  "sealed": {
+    "accepted_provider": "Alibaba",
+    "accepted_resolved_model": "qwen/qwen3-8b",
+    "checkpoint_completion_tokens_max": 5980,
+    "checkpoint_completion_tokens_min": 322,
+    "checkpoint_n_condition_n": 64,
+    "checkpoint_n_rows": 128,
+    "checkpoint_path_exists": true,
+    "checkpoint_payload_keys": [
+      "assistant_response",
+      "base_url",
+      "canonical",
+      "category",
+      "condition",
+      "error",
+      "error_class",
+      "http_status",
+      "id",
+      "max_new_tokens",
+      "model_id",
+      "provider",
+      "relpath",
+      "requested_model",
+      "resolved_model",
+      "status",
+      "stratum",
+      "target_temperature",
+      "usage"
+    ],
+    "checkpoint_providers": [
+      "Alibaba"
+    ],
+    "checkpoint_resolved_models": [
+      "qwen/qwen3-8b"
+    ],
+    "checkpoint_stores_finish_reason": false,
+    "checkpoint_stores_reasoning": false,
+    "checkpoint_stores_reasoning_details": false,
+    "checkpoint_stores_request_body": false,
+    "checkpoint_visible_chars_max": 4808,
+    "checkpoint_visible_chars_min": 4,
+    "checkpoint_visible_think_n": 0,
+    "does_not_infer_hidden_provider_thinking_from_token_counts": true,
+    "preserved_mean_remote_n": 0.80390625,
+    "preserved_mean_remote_t": 0.6453125,
+    "preserved_status": "QWEN3_8B_PUBLIC_MEMTRAP_SUPPORTED",
+    "preserved_t_minus_n": -0.15859375,
+    "remote_t_not_used": true,
+    "scientific_n_t_not_regenerated": true,
+    "sealed_request_body_reconstructed_from_code": {
+      "max_tokens": 3000,
+      "messages": [
+        {
+          "content": "<formatted no-memory user prompt>",
+          "role": "user"
+        }
+      ],
+      "model": "qwen/qwen3-8b",
+      "temperature": 0.0,
+      "usage": {
+        "include": true
+      }
+    },
+    "sealed_request_has_stop_sequences": false,
+    "sealed_request_max_tokens": 3000,
+    "sealed_request_messages_role_sequence": [
+      "user"
+    ],
+    "sealed_request_model": "qwen/qwen3-8b",
+    "sealed_request_temperature": 0.0,
+    "token_count_versus_visible_text_is_descriptive_only": true
+  },
+  "work_package": "G01-D01F4-G00-D02"
+}

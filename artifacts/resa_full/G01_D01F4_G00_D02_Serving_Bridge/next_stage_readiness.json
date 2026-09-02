@@ -1,0 +1,16 @@
+{
+  "authorized_next": "G01-D01F4-G00-D01-R01",
+  "authorizes_61000": false,
+  "authorizes_compact_e_memorytrap": false,
+  "authorizes_directeopt_state_existence_ladder": true,
+  "authorizes_f12": false,
+  "authorizes_fevg_training": false,
+  "authorizes_final_hidden_pooled_rescore": true,
+  "authorizes_g01_d01f4_g00_d01_r01": true,
+  "authorizes_governance_training": false,
+  "authorizes_native_vs_alt_b_semantic_diagnostic": true,
+  "authorizes_teacher_forced_aligned_metric": true,
+  "does_not_keep_tuning_generation_indefinitely": false,
+  "primary": "LOCAL_8B_SERVING_SEMANTICS_QUALIFIED",
+  "return_for_architecture_or_model_serving_review": false
+}

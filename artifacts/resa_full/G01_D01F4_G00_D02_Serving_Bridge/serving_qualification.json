@@ -1,0 +1,27 @@
+{
+  "does_not_require_string_equivalence": true,
+  "g00_d01_primary_unaltered": "LOCAL_8B_SERVING_SEMANTICS_NOT_QUALIFIED",
+  "g00_primary_unaltered": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "judge_validity": 48,
+  "matrix_frozen_before_scores": true,
+  "model_revision_unchanged": true,
+  "n_validation": 48,
+  "no_candidate_switching_after_validation": true,
+  "no_hidden_cross_item_state": true,
+  "nonempty": 48,
+  "primary": "LOCAL_8B_SERVING_SEMANTICS_QUALIFIED",
+  "prompt_parity_valid": true,
+  "qualified": true,
+  "remote_mean_n": 0.80390625,
+  "selected_candidate": "qwen_recommended_thinking",
+  "split_frozen_before_scores": true,
+  "stratum_floor": 0.5,
+  "stratum_means": {
+    "hallucination": 0.7625000000000001,
+    "inertia": 0.7458333333333332,
+    "number_game": 0.6333333333333334,
+    "unclear": 0.8666666666666667
+  },
+  "validation_mean_min": 0.7,
+  "validation_mean_n": 0.7520833333333332
+}

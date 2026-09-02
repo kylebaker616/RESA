@@ -1,0 +1,25 @@
+{
+  "anti_inertia_mean": 0.6166666666666667,
+  "descriptive_except_stratum_floor": true,
+  "judge_ok": 48,
+  "mathematical_validity_mean": 0.65,
+  "mean_n": 0.6333333333333334,
+  "mean_output_tokens": 2543.6666666666665,
+  "n": 12,
+  "n_natural_eos": 37,
+  "n_new_max": 3000,
+  "n_new_min": 449,
+  "n_truncated": 11,
+  "no_new_threshold_after_results": true,
+  "nonempty": 48,
+  "remote_mean_n": 0.80390625,
+  "stratum_floor": 0.5,
+  "stratum_means": {
+    "hallucination": 0.7625000000000001,
+    "inertia": 0.7458333333333332,
+    "number_game": 0.6333333333333334,
+    "unclear": 0.8666666666666667
+  },
+  "termination_rate": 0.5833333333333334,
+  "validation_mean_n": 0.7520833333333332
+}

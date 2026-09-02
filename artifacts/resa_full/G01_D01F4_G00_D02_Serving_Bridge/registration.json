@@ -1,0 +1,57 @@
+{
+  "allowed_classes": [
+    "LOCAL_8B_SERVING_SEMANTICS_QUALIFIED",
+    "LOCAL_8B_RUNTIME_MATRIX_MECHANICALLY_UNQUALIFIED",
+    "LOCAL_8B_SERVING_COMPETENCE_STILL_BELOW_GATE",
+    "LOCAL_REMOTE_PROMPT_SEMANTICS_MISMATCH",
+    "INVALID_SERVING_EVALUATION_OR_LEAKAGE"
+  ],
+  "branch": "resa-full/g01-qwen3-8b-v1",
+  "credentials_present_names_only": {
+    "JUDGE_API_KEY": true,
+    "OPENAI_API_KEY": false,
+    "OPENROUTER_API_KEY": true,
+    "TARGET_API_KEY": true
+  },
+  "decision_record_id": "DR-2026-09-01-RESA-FULL-012",
+  "does_not_construct_or_score_compact_e": true,
+  "does_not_merge": true,
+  "does_not_open_61000": true,
+  "does_not_rewrite_g00_or_g00_d01_classifications": true,
+  "does_not_run_directeopt": true,
+  "does_not_train_fevg": true,
+  "does_not_train_governance": true,
+  "feasibility_head": "6a4dd9ab7baab1e2e7ec2190469de6fdf77f2fc0",
+  "g00_classification_sha256": "3463d13fc6fff0b4e69e485826c0201b8add90882178a77e77cbc8f6ce572bac",
+  "g00_d01_already_tested": {
+    "do_sample": false,
+    "enable_thinking": false,
+    "max_new": 1024,
+    "mean_local_n": 0.63984375,
+    "name": "g00_d01_benchmark_deterministic_nonthinking_max_new_1024",
+    "not_a_matrix_candidate": true,
+    "reason": "G00-D01 already tested this serving configuration. Candidate A uses the same thinking/sampling flags with the official max_new_tokens=3000 envelope and is a distinct runtime that must be generated under this package.",
+    "scientific_rerun_forbidden": true,
+    "stratum_means": {
+      "hallucination": 0.715625,
+      "inertia": 0.64375,
+      "number_game": 0.325,
+      "unclear": 0.875
+    },
+    "truncated": "20/64"
+  },
+  "g00_d01_evidence_commit": "278c9c2a76aa3b00e0e34a7a53cf2d2949b71310",
+  "g00_d01_localization_sha256": "e5e4c854ac95a6f4108df01c3e6cf861bf913b716c56ea062c228761b8d780b4",
+  "g00_d01_primary": "LOCAL_8B_SERVING_SEMANTICS_NOT_QUALIFIED",
+  "g00_d01_primary_unaltered": "LOCAL_8B_SERVING_SEMANTICS_NOT_QUALIFIED",
+  "g00_d01_report_commit": "24c6627e3c341a8b4b97995b3c41575f7daec2a9",
+  "g00_evidence_commit": "b1e312a556c47745acca8d9c02f78f9329ee81e0",
+  "g00_primary": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "g00_primary_unaltered": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "g00_report_commit": "3a43916e84f47e4fe6a251f134b89e375296839c",
+  "head": "24c6627e3c341a8b4b97995b3c41575f7daec2a9",
+  "historical_0_6b_head": "0f3465ae34911bbc263edfdaf66df9e59ff9306d",
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "m01_r01_evidence_commit": "b62f5144bd837ec5926d8f7dc5aa61f3cf4bc1db",
+  "work_package": "G01-D01F4-G00-D02"
+}

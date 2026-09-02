@@ -1,0 +1,15 @@
+{
+  "g00_d01_primary_unaltered": "LOCAL_8B_SERVING_SEMANTICS_NOT_QUALIFIED",
+  "g00_d01_report_commit": "24c6627e3c341a8b4b97995b3c41575f7daec2a9",
+  "g00_primary_unaltered": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "opened_61000": false,
+  "primary": "LOCAL_8B_SERVING_SEMANTICS_QUALIFIED",
+  "ran_directeopt": false,
+  "remote_mean_n": 0.80390625,
+  "remote_semantics": "REMOTE_THINKING_EVIDENCED",
+  "selected_candidate": "qwen_recommended_thinking",
+  "trained_fevg": false,
+  "trained_governance": false,
+  "validation_mean_n": 0.7520833333333332,
+  "work_package": "G01-D01F4-G00-D02"
+}
