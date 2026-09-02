@@ -921,6 +921,45 @@ def _cmd_qualify_g01_d01f3_m01_r01(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_qualify_g01_d01f4_g00(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_g00 import run_g01_d01f4_g00
+
+    _ = args
+    summary = run_g01_d01f4_g00()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-G00",
+            "stage": "D01F4_G00_GOVERNANCE_READINESS",
+            "primary": payload["primary"],
+            "trained_fevg": False,
+            "trained_governance": False,
+            "f12_implemented": False,
+            "opened_61000": False,
+            "s_to_e_context_gate": False,
+            "governance_training_authorized": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_g01_d01f4_g00_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_g00 import run_restore_worker
+
+    run_restore_worker(
+        snapshot=Path(args.snapshot),
+        out_dir_path=Path(args.out),
+        alt_b_path=Path(args.alt_b),
+        pca_path=Path(args.pca),
+        s_static_path=Path(args.s_static),
+    )
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -1497,6 +1536,26 @@ def build_parser() -> argparse.ArgumentParser:
     m01_r01_restore.add_argument("--s-static", required=True)
     m01_r01_restore.add_argument("--out", required=True)
     m01_r01_restore.set_defaults(func=_cmd_g01_d01f3_m01_r01_restore_worker)
+
+    g01_d01f4_g00 = sub.add_parser(
+        "qualify-g01-d01f4-g00",
+        help=(
+            "G01-D01F4-G00 compact-E semantic MemoryTrap governance-readiness "
+            "(no governance training; no FEVG; no 61000; no F12)"
+        ),
+    )
+    g01_d01f4_g00.set_defaults(func=_cmd_qualify_g01_d01f4_g00)
+
+    g00_restore = sub.add_parser(
+        "g01-d01f4-g00-restore-worker",
+        help="Fresh-process G00 compact {E,S} restore worker (preserves snapshot work_package)",
+    )
+    g00_restore.add_argument("--snapshot", required=True)
+    g00_restore.add_argument("--alt-b", required=True)
+    g00_restore.add_argument("--pca", required=True)
+    g00_restore.add_argument("--s-static", required=True)
+    g00_restore.add_argument("--out", required=True)
+    g00_restore.set_defaults(func=_cmd_g01_d01f4_g00_restore_worker)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

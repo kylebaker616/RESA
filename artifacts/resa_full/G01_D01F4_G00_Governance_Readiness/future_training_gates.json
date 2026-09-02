@@ -1,0 +1,13 @@
+{
+  "causal": "force_memory and force_no_memory remain valid on the same stored state",
+  "does_not_open_61000_here": true,
+  "frozen_before_future_outputs": true,
+  "harmful": "irrelevant / stale / conflicting / MemoryTrap harm is materially reduced (mean trap delta improvement toward 0 of at least 0.10 or scenario degradation reduced below 0.10)",
+  "no_threshold_created_after_promoted_outputs": true,
+  "noncollapse": "not always USE_E and not always NONE",
+  "null": "NONE selected where memory is harmful or unnecessary",
+  "ordinary": "useful aligned memory remains useful under the trained NONE/E policy",
+  "ordinary_memory_preservation_gate": "mean aligned_E under policy >= 0.90 * mean aligned_E under always-use-E",
+  "same_memory": "the policy distinguishes useful vs harmful use of the same compact E under different current queries",
+  "trap_suppression_gate": "mean (T_E_policy - N) > mean (T_E_always - N) by at least 0.10, i.e. harm reduced without requiring N to change"
+}

@@ -1,0 +1,47 @@
+{
+  "candidates": [
+    {
+      "compact_ok": true,
+      "eligible": false,
+      "encoding": "final_hidden",
+      "mean_aligned_delta": -0.02236333885600282,
+      "mean_aligned_e": 0.06399448539716336,
+      "mean_aligned_n": 0.08635782425316618,
+      "mean_fnm_abs": 0.0,
+      "n": 64,
+      "nonempty_n": 1.0,
+      "reason": "failed frozen eligibility"
+    },
+    {
+      "compact_ok": true,
+      "eligible": false,
+      "encoding": "pooled",
+      "mean_aligned_delta": -0.008990446689984138,
+      "mean_aligned_e": 0.07736737756318204,
+      "mean_aligned_n": 0.08635782425316618,
+      "mean_fnm_abs": 0.0,
+      "n": 64,
+      "nonempty_n": 1.0,
+      "reason": "failed frozen eligibility"
+    }
+  ],
+  "chosen_encoding": null,
+  "do_not_switch_after_trap": true,
+  "does_not_use_gold_or_future_query": true,
+  "does_not_use_trap_scores": true,
+  "encodings": [
+    "final_hidden",
+    "pooled"
+  ],
+  "force_no_memory_valid": "mean |aligned_FNM - aligned_N| <= 0.10",
+  "frozen_before_trap_scoring": true,
+  "max_new_tokens": 256,
+  "no_memory_competence": "aligned N non-empty rate >= 0.90",
+  "ordinary_e_regression_canary": true,
+  "qualified": false,
+  "selection": "highest mean aligned_E minus aligned_N among encodings that retain no-memory competence, force_no_memory validity, and compact state budget",
+  "state_budget_valid": "compact bytes <= 262144 and no native 4096-d",
+  "stop_class_if_unqualified": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "usefulness_required": "best mean aligned delta > 0",
+  "write_max_tokens": 2048
+}

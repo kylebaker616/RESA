@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 4.576030314600031,
+  "cumulative_accelerator_hours": 5.233267142517997,
   "cumulative_rental_usd": 42.339999999999996,
   "entries": [
     {
@@ -1174,6 +1174,25 @@
       "stage_d_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "G01-D01F3-M01-R01"
+    },
+    {
+      "accelerator_hours": 0.6572368279179661,
+      "charged_usd": 0.0,
+      "charged_usd_status": "pending_user_observed_billing",
+      "description": "G01-D01F4-G00 local Qwen3-8B compact-E semantic MemoryTrap governance-readiness; USD not estimated",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 17637871616,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-09-02T04:35:11.956167+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "stage_d_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "G01-D01F4-G00"
     }
   ],
   "failed_run_usd": 0.0,

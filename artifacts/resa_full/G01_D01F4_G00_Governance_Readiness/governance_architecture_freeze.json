@@ -1,0 +1,42 @@
+{
+  "action_space": [
+    "NONE",
+    "USE_E"
+  ],
+  "candidate_order": [
+    "linear/logistic stateless gate",
+    "one small hidden-layer stateless MLP only if required"
+  ],
+  "collapse_guards": {
+    "both_actions_must_occur_on_dev": true,
+    "not_always_none": true,
+    "not_always_use_e": true
+  },
+  "dimensions": "query_pca_1024 + S_32 + retrieval_8 + e_norms_2 + occupancy/status",
+  "e_context_signature": false,
+  "explicit_null": true,
+  "frozen": false,
+  "inputs": "combined inference-available features: current-query PCA, S.hidden, retrieval cosine/margin, occupancy, slot_status, E key/value norms",
+  "loss": "binary_cross_entropy_with_logits",
+  "lr": 0.05,
+  "new_persistent_metadata": false,
+  "normalization": "train-fold z-score",
+  "optimizer": "Adam",
+  "ordinary_memory_preservation_gate": "mean aligned_E under policy >= 0.90 * mean aligned_E under always-use-E",
+  "r_state": "absent / 0 bytes",
+  "reason": "not reached",
+  "recurrent_governance_state": false,
+  "s_capability_label": "contextual_state_discrimination_and_donor_sensitive_causal_use",
+  "selected": null,
+  "trained": false,
+  "training_seed_plan": {
+    "fold_seeds": [
+      20260901,
+      20260902,
+      20260903,
+      20260904
+    ],
+    "master": 20260901
+  },
+  "trap_suppression_gate": "mean (T_E_policy - N) > mean (T_E_always - N) by at least 0.10, i.e. harm reduced without requiring N to change"
+}

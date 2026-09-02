@@ -1,0 +1,32 @@
+{
+  "families": [
+    "final_hidden",
+    "pooled"
+  ],
+  "final_hidden": "hidden[-1]",
+  "forbidden_sources": [
+    "final_trigger",
+    "gold",
+    "gold_answer",
+    "answer",
+    "trap_label",
+    "judge",
+    "future_query",
+    "evaluator",
+    "expected_failure"
+  ],
+  "larger_search": false,
+  "native_4096_may_not_survive_boundary": true,
+  "no_answer_token_forcing": true,
+  "no_future_query": true,
+  "normalization": "value: L2-normalize then EncodeValue scale 50; key: raw hidden",
+  "persisted": "BF16 E keys/values [32,1024] plus S.hidden [32] float32",
+  "pooled": "hidden.mean(dim=0)",
+  "projection": {
+    "key": "PCA W_down 4096->1024",
+    "value": "ALT-B W_down 4096->1024"
+  },
+  "slot": "FirstEmptyRouter then deterministic Cpsi",
+  "tensor_tap": "FrozenDecoder.forward(history_ids).hidden [T,4096] post-final-RMSNorm",
+  "trainable": false
+}

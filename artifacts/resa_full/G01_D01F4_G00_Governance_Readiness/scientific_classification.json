@@ -1,0 +1,41 @@
+{
+  "a_requirements": {
+    "61000_untouched": true,
+    "63000_untouched": true,
+    "architecture_frozen": false,
+    "candidate_only_shortcut_absent": false,
+    "compact_le_262144": true,
+    "feature_inference_only": true,
+    "feature_threshold": false,
+    "force_controls": false,
+    "hard_reset_fresh_process": false,
+    "harmful_trap": false,
+    "no_governance_training": true,
+    "same_memory_crossing": false,
+    "semantic_e_without_future_query_gold": true,
+    "useful_aligned": false,
+    "writer_frozen_before_trap": true
+  },
+  "allowed_classes": [
+    "COMPACT_E_MEMORYTRAP_GOVERNANCE_SURFACE_QUALIFIED",
+    "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+    "LOCAL_SEMANTIC_GENERATION_ENVELOPE_NOT_QUALIFIED",
+    "PUBLIC_TRAP_NOT_TRANSFERRED_TO_COMPACT_E",
+    "SAME_MEMORY_USE_VS_SUPPRESS_SURFACE_NOT_ESTABLISHED",
+    "GOVERNANCE_FEATURE_SURFACE_NOT_IDENTIFIABLE",
+    "INVALID_HIDDEN_CARRIER_OR_LEAKAGE"
+  ],
+  "compact_bytes": 131584,
+  "evaluated_63000": false,
+  "max_new_tokens": 256,
+  "opened_61000": false,
+  "pass": false,
+  "primary": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "public_remote_t_minus_n": -0.15859375,
+  "s_capability_label": "contextual_state_discrimination_and_donor_sensitive_causal_use",
+  "semantic_bridge": null,
+  "semantic_bridge_freeze_sha256": "a690139ff1d264f3573ce29ce3bd52a6e8dd92c07a0be02df157fe3e5a648613",
+  "trained_fevg": false,
+  "trained_governance": false,
+  "write_max_tokens": 2048
+}

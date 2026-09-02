@@ -1,0 +1,13 @@
+{
+  "fresh_process": {
+    "ok": false,
+    "ran": false
+  },
+  "history_tokens_destroyed": true,
+  "native_4096_destroyed": true,
+  "ordinary_kv_destroyed": true,
+  "probe_kv_cache_is_current_query_only": true,
+  "python_session_hidden_destroyed": true,
+  "schema": "0.3",
+  "semantic_compiler_workspace_crossed": false
+}

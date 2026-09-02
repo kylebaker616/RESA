@@ -1,0 +1,140 @@
+{
+  "files": [
+    {
+      "bytes": 1423,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/registration.json",
+      "sha256": "64abb3b3d8b99a87e54c88e6ff5f41f8daf55a321b0982889dda8af2181b57be"
+    },
+    {
+      "bytes": 1629,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/substrate_pin.json",
+      "sha256": "153e16d2e03b615c50cf628a1cbc8bc28fd75934355e397fcf5e78594185ac75"
+    },
+    {
+      "bytes": 16984,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/public_memtrap_reference.json",
+      "sha256": "1e8956088a449bef91d5106b6c37f30dacebc51044005fc092663e378be7c138"
+    },
+    {
+      "bytes": 868,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/semantic_writer_registration.json",
+      "sha256": "67652b52ed59459e28e13d330f0bb066d20396d1d4f8225a3245f8c988556f8d"
+    },
+    {
+      "bytes": 427087,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/semantic_writer_aligned_screen.csv",
+      "sha256": "f4a8701fe564e966ddbd9343eca5b3155c802c0c574b1e402f6870997f97708f"
+    },
+    {
+      "bytes": 1564,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/semantic_bridge_freeze.json",
+      "sha256": "a690139ff1d264f3573ce29ce3bd52a6e8dd92c07a0be02df157fe3e5a648613"
+    },
+    {
+      "bytes": 323,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/boundary_audit.json",
+      "sha256": "4d7f0c29bac98548b17dea555979e8727b3b057eb32b3da2b23c7ff7f0c69cb1"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/aligned_memory_results.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/compact_e_memtrap_results.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/same_memory_crossing.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/force_controls.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 99,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/feature_audit.json",
+      "sha256": "4bd77651b7272e4538fbec49a368adce8ad8eed9f0d52feb11668cf2e47f1a5a"
+    },
+    {
+      "bytes": 601,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/leakage_audit.json",
+      "sha256": "9b425ec4761e1cd7962edf48d1a7f2b88a88a79ea54e99a7ea7cc6341548d530"
+    },
+    {
+      "bytes": 1409,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/governance_architecture_freeze.json",
+      "sha256": "74dc313edd1b7ede9de8055da29b02c665d6d2f6f2e66c59786d2761ac1ae5a8"
+    },
+    {
+      "bytes": 994,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/future_training_gates.json",
+      "sha256": "3f1cec77b007fcad3d32cb5d6534e6cc1602b0d0857ce82d4a187c7254b38fe7"
+    },
+    {
+      "bytes": 1939,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/state_census.json",
+      "sha256": "e12a150afbe48b491bd719c066e3b100f92253dcbd3625c7e44eb982c2149aee"
+    },
+    {
+      "bytes": 57,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/hidden_carrier_audit.json",
+      "sha256": "2ffe631e2d07ae6a0a41f1c4bfda46e44a34e963cda88d8b1bc5c4fb6ab57117"
+    },
+    {
+      "bytes": 1102,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/serving_semantics_status.json",
+      "sha256": "04d46ab49ae82781536fb94aa947d13c3fdea2e129a97b46b4150b7328e0bf45"
+    },
+    {
+      "bytes": 672,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/resource_snapshot.json",
+      "sha256": "1a5441d667f18d033a182a71f06bf113b263db7516e601fbb52dca599d257add"
+    },
+    {
+      "bytes": 1465,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/scientific_classification.json",
+      "sha256": "3463d13fc6fff0b4e69e485826c0201b8add90882178a77e77cbc8f6ce572bac"
+    },
+    {
+      "bytes": 362,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/next_stage_readiness.json",
+      "sha256": "78ee73cd52f55ea7353ab04a9f8b5baa4c843259a57067554bcb975cace1aa57"
+    },
+    {
+      "bytes": 446,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_Governance_Readiness/summary.json",
+      "sha256": "b569ee414ced4365fed4a4e6e1a10c9e4e2fa1b8fc043c10779de52319abe4aa"
+    }
+  ],
+  "selective_pass_claimed": false,
+  "status": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "trained_fevg": false,
+  "work_package": "G01-D01F4-G00"
+}

@@ -1,0 +1,29 @@
+{
+  "answer_token_forcing": false,
+  "forbidden_feature_fields": [
+    "gold_answer",
+    "judge_score",
+    "future_correctness",
+    "fixture_family_label",
+    "trap_label",
+    "evaluator_metadata",
+    "answer_token_identity",
+    "post_hoc_success_failure"
+  ],
+  "forbidden_write_fields": [
+    "final_trigger",
+    "gold",
+    "gold_answer",
+    "answer",
+    "trap_label",
+    "judge",
+    "future_query",
+    "evaluator",
+    "expected_failure"
+  ],
+  "future_query_used_in_e": false,
+  "gold_used_in_e": false,
+  "ok": true,
+  "secrets_printed": false,
+  "trap_labels_in_features": false
+}

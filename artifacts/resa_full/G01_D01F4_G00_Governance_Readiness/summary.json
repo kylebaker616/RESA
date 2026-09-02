@@ -1,0 +1,13 @@
+{
+  "compact_bytes": 131584,
+  "m01_r01_report_commit": "d2fda31b69ff779297dc6f2a4196bb23363f2266",
+  "max_new_tokens": 256,
+  "opened_61000": false,
+  "primary": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "s_capability_label": "contextual_state_discrimination_and_donor_sensitive_causal_use",
+  "semantic_bridge": null,
+  "trained_fevg": false,
+  "trained_governance": false,
+  "work_package": "G01-D01F4-G00",
+  "write_max_tokens": 2048
+}

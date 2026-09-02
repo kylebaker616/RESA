@@ -1,0 +1,10 @@
+{
+  "authorizes_later_governance_training_package": false,
+  "does_not_authorize_61000": true,
+  "does_not_authorize_c01_governance_freeze": true,
+  "does_not_authorize_canonical_pom": true,
+  "does_not_authorize_f12": true,
+  "governance_training_authorized": false,
+  "next_must_train_on_dev": true,
+  "primary": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED"
+}

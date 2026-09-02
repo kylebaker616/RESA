@@ -1,0 +1,32 @@
+{
+  "allowed_classes": [
+    "COMPACT_E_MEMORYTRAP_GOVERNANCE_SURFACE_QUALIFIED",
+    "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+    "LOCAL_SEMANTIC_GENERATION_ENVELOPE_NOT_QUALIFIED",
+    "PUBLIC_TRAP_NOT_TRANSFERRED_TO_COMPACT_E",
+    "SAME_MEMORY_USE_VS_SUPPRESS_SURFACE_NOT_ESTABLISHED",
+    "GOVERNANCE_FEATURE_SURFACE_NOT_IDENTIFIABLE",
+    "INVALID_HIDDEN_CARRIER_OR_LEAKAGE"
+  ],
+  "branch": "resa-full/g01-qwen3-8b-v1",
+  "decision_record_id": "DR-2026-09-01-RESA-FULL-012",
+  "decision_record_sha256": "fb81980cda249afb07daf6dc25d1b1e96b2d28ab324f182fbf4a843bdd8224f5",
+  "does_not_add_e_context_signature": true,
+  "does_not_add_r_state": true,
+  "does_not_evaluate_63000": true,
+  "does_not_implement_f12": true,
+  "does_not_merge_canonical_0_6b": true,
+  "does_not_open_61000": true,
+  "does_not_train_fevg": true,
+  "does_not_train_governance": true,
+  "does_not_use_62000_63999": true,
+  "feasibility_head": "6a4dd9ab7baab1e2e7ec2190469de6fdf77f2fc0",
+  "head": "d2fda31b69ff779297dc6f2a4196bb23363f2266",
+  "historical_0_6b_head": "0f3465ae34911bbc263edfdaf66df9e59ff9306d",
+  "m01_r01_evidence_commit": "b62f5144bd837ec5926d8f7dc5aa61f3cf4bc1db",
+  "m01_r01_primary": "8B_G01_SUBSTRATE_ADOPTION_PASS_CORRECTED",
+  "m01_r01_report_commit": "d2fda31b69ff779297dc6f2a4196bb23363f2266",
+  "not_confirmatory_evaluation": true,
+  "public_development_reference_only": true,
+  "work_package": "G01-D01F4-G00"
+}
