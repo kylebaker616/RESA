@@ -1,0 +1,118 @@
+[G01-D01F4-RI01] TASK 0 freeze fresh development / engineering-holdout nonce banks
+[G01-D01F4-RI01]         eligible_tokens=144614 dev/heldout disjoint=True
+[G01-D01F4-RI01] TASK 1 no-memory logits equivalence at every insertion depth
+[G01-D01F4-RI01]         layer 12: fnm=0.000e+00 g0=0.000e+00 live=1.031e+01
+[G01-D01F4-RI01]         layer 20: fnm=0.000e+00 g0=0.000e+00 live=5.375e+00
+[G01-D01F4-RI01]         layer 28: fnm=0.000e+00 g0=0.000e+00 live=2.031e+00
+[G01-D01F4-RI01] TASK 2 static state audit and ephemeral tensor classification
+[G01-D01F4-RI01] TASK 3 nonce oracle qualification with the declared untrained initialization
+[G01-D01F4-RI01]         layer 12 untrained: NONSELECTIVE_USE intact=0.000 control=0.000
+[G01-D01F4-RI01]         layer 20 untrained: NONSELECTIVE_USE intact=0.000 control=0.000
+[G01-D01F4-RI01]         layer 28 untrained: NONSELECTIVE_USE intact=0.000 control=0.000
+[G01-D01F4-RI01] TASK 6 train ONLY the memory cross-attention reader parameters (development tasks)
+[G01-D01F4-RI01]     train step    0 nonce_nll=13.1527 hist_nll=3.0327 g=0.9990
+[G01-D01F4-RI01]     train step   25 nonce_nll=3.4854 hist_nll=1.4739 g=1.0194
+[G01-D01F4-RI01]     train step   50 nonce_nll=1.6638 hist_nll=6.1585 g=1.0168
+[G01-D01F4-RI01]     train step   75 nonce_nll=1.0149 hist_nll=1.1676 g=1.0055
+[G01-D01F4-RI01]     train step  100 nonce_nll=1.1409 hist_nll=1.3505 g=0.9932
+[G01-D01F4-RI01]     train step  125 nonce_nll=0.9672 hist_nll=0.6487 g=0.9836
+[G01-D01F4-RI01]     train step  150 nonce_nll=1.8274 hist_nll=0.1765 g=0.9723
+[G01-D01F4-RI01]     train step  175 nonce_nll=0.2237 hist_nll=0.6194 g=0.9625
+[G01-D01F4-RI01]     train step  200 nonce_nll=0.4676 hist_nll=0.1553 g=0.9486
+[G01-D01F4-RI01]     train step  225 nonce_nll=0.9069 hist_nll=1.9263 g=0.9370
+[G01-D01F4-RI01]     train step  250 nonce_nll=0.7534 hist_nll=0.9311 g=0.9257
+[G01-D01F4-RI01]     train step  275 nonce_nll=0.3237 hist_nll=0.7316 g=0.9157
+[G01-D01F4-RI01]     train step  300 nonce_nll=0.1160 hist_nll=0.3507 g=0.9060
+[G01-D01F4-RI01]     train step  325 nonce_nll=0.9594 hist_nll=0.6068 g=0.8960
+[G01-D01F4-RI01]     train step  350 nonce_nll=0.5238 hist_nll=0.2688 g=0.8864
+[G01-D01F4-RI01]     train step  375 nonce_nll=0.4770 hist_nll=0.0525 g=0.8752
+[G01-D01F4-RI01]     train step  400 nonce_nll=0.4235 hist_nll=0.8408 g=0.8590
+[G01-D01F4-RI01]     train step  425 nonce_nll=0.2094 hist_nll=0.3705 g=0.8476
+[G01-D01F4-RI01]     train step  450 nonce_nll=1.0525 hist_nll=0.2485 g=0.8407
+[G01-D01F4-RI01]     train step  475 nonce_nll=0.4564 hist_nll=0.5042 g=0.8282
+[G01-D01F4-RI01]     train step  500 nonce_nll=0.1524 hist_nll=0.0074 g=0.8204
+[G01-D01F4-RI01]     train step  525 nonce_nll=0.2164 hist_nll=0.1623 g=0.8091
+[G01-D01F4-RI01]     train step  550 nonce_nll=0.2614 hist_nll=0.0912 g=0.7949
+[G01-D01F4-RI01]     train step  575 nonce_nll=0.2076 hist_nll=0.2384 g=0.7922
+[G01-D01F4-RI01]     train step  600 nonce_nll=0.4867 hist_nll=0.1511 g=0.7833
+[G01-D01F4-RI01]     train step  625 nonce_nll=0.0745 hist_nll=0.0003 g=0.7719
+[G01-D01F4-RI01]     train step  650 nonce_nll=0.0658 hist_nll=1.5488 g=0.7634
+[G01-D01F4-RI01]     train step  675 nonce_nll=0.2351 hist_nll=0.0029 g=0.7571
+[G01-D01F4-RI01]     train step  700 nonce_nll=0.1162 hist_nll=0.2892 g=0.7445
+[G01-D01F4-RI01]     train step  725 nonce_nll=0.0984 hist_nll=0.1261 g=0.7376
+[G01-D01F4-RI01]     train step  750 nonce_nll=0.3170 hist_nll=0.0065 g=0.7276
+[G01-D01F4-RI01]     train step  775 nonce_nll=0.1334 hist_nll=0.4331 g=0.7167
+[G01-D01F4-RI01]     train step  799 nonce_nll=0.2425 hist_nll=0.1335 g=0.7056
+[G01-D01F4-RI01]     train step    0 nonce_nll=13.1566 hist_nll=1.3148 g=1.0010
+[G01-D01F4-RI01]     train step   25 nonce_nll=1.8606 hist_nll=1.5101 g=1.0222
+[G01-D01F4-RI01]     train step   50 nonce_nll=1.1778 hist_nll=0.1411 g=1.0233
+[G01-D01F4-RI01]     train step   75 nonce_nll=1.3289 hist_nll=2.6297 g=1.0127
+[G01-D01F4-RI01]     train step  100 nonce_nll=1.0216 hist_nll=1.6097 g=0.9981
+[G01-D01F4-RI01]     train step  125 nonce_nll=1.2255 hist_nll=1.3946 g=0.9878
+[G01-D01F4-RI01]     train step  150 nonce_nll=0.9510 hist_nll=1.6103 g=0.9790
+[G01-D01F4-RI01]     train step  175 nonce_nll=0.8515 hist_nll=0.0150 g=0.9731
+[G01-D01F4-RI01]     train step  200 nonce_nll=0.3429 hist_nll=0.9675 g=0.9651
+[G01-D01F4-RI01]     train step  225 nonce_nll=0.1993 hist_nll=1.6851 g=0.9565
+[G01-D01F4-RI01]     train step  250 nonce_nll=0.0075 hist_nll=0.9291 g=0.9465
+[G01-D01F4-RI01]     train step  275 nonce_nll=0.4081 hist_nll=0.9352 g=0.9370
+[G01-D01F4-RI01]     train step  300 nonce_nll=1.0132 hist_nll=0.1215 g=0.9327
+[G01-D01F4-RI01]     train step  325 nonce_nll=0.3527 hist_nll=0.0994 g=0.9232
+[G01-D01F4-RI01]     train step  350 nonce_nll=0.1837 hist_nll=0.0244 g=0.9157
+[G01-D01F4-RI01]     train step  375 nonce_nll=0.5223 hist_nll=0.0002 g=0.9088
+[G01-D01F4-RI01]     train step  400 nonce_nll=0.4455 hist_nll=0.7159 g=0.9061
+[G01-D01F4-RI01]     train step  425 nonce_nll=0.1753 hist_nll=0.0252 g=0.9028
+[G01-D01F4-RI01]     train step  450 nonce_nll=0.0252 hist_nll=0.5328 g=0.9006
+[G01-D01F4-RI01]     train step  475 nonce_nll=0.0082 hist_nll=0.0189 g=0.8939
+[G01-D01F4-RI01]     train step  500 nonce_nll=0.0079 hist_nll=0.3423 g=0.8876
+[G01-D01F4-RI01]     train step  525 nonce_nll=0.0038 hist_nll=0.0001 g=0.8779
+[G01-D01F4-RI01]     train step  550 nonce_nll=0.0032 hist_nll=0.0167 g=0.8681
+[G01-D01F4-RI01]     train step  575 nonce_nll=0.0028 hist_nll=0.3964 g=0.8577
+[G01-D01F4-RI01]     train step  600 nonce_nll=0.0021 hist_nll=0.2561 g=0.8441
+[G01-D01F4-RI01]     train step  625 nonce_nll=0.0027 hist_nll=0.2419 g=0.8306
+[G01-D01F4-RI01]     train step  650 nonce_nll=0.0038 hist_nll=0.7410 g=0.8158
+[G01-D01F4-RI01]     train step  675 nonce_nll=0.0025 hist_nll=0.9945 g=0.8043
+[G01-D01F4-RI01]     train step  700 nonce_nll=0.0025 hist_nll=0.4566 g=0.7914
+[G01-D01F4-RI01]     train step  725 nonce_nll=0.0020 hist_nll=0.1666 g=0.7822
+[G01-D01F4-RI01]     train step  750 nonce_nll=0.0030 hist_nll=0.0251 g=0.7727
+[G01-D01F4-RI01]     train step  775 nonce_nll=0.0029 hist_nll=0.1408 g=0.7581
+[G01-D01F4-RI01]     train step  799 nonce_nll=0.0024 hist_nll=0.0002 g=0.7472
+[G01-D01F4-RI01]     train step    0 nonce_nll=13.1561 hist_nll=1.8580 g=1.0010
+[G01-D01F4-RI01]     train step   25 nonce_nll=2.0879 hist_nll=2.1394 g=1.0243
+[G01-D01F4-RI01]     train step   50 nonce_nll=2.1441 hist_nll=0.9027 g=1.0259
+[G01-D01F4-RI01]     train step   75 nonce_nll=1.6401 hist_nll=1.5048 g=1.0166
+[G01-D01F4-RI01]     train step  100 nonce_nll=0.5866 hist_nll=0.6462 g=1.0118
+[G01-D01F4-RI01]     train step  125 nonce_nll=1.2016 hist_nll=1.5865 g=1.0046
+[G01-D01F4-RI01]     train step  150 nonce_nll=0.3294 hist_nll=0.2016 g=0.9959
+[G01-D01F4-RI01]     train step  175 nonce_nll=1.1714 hist_nll=0.8015 g=0.9868
+[G01-D01F4-RI01]     train step  200 nonce_nll=0.9177 hist_nll=0.4026 g=0.9800
+[G01-D01F4-RI01]     train step  225 nonce_nll=0.9998 hist_nll=1.5420 g=0.9754
+[G01-D01F4-RI01]     train step  250 nonce_nll=0.2483 hist_nll=0.0883 g=0.9696
+[G01-D01F4-RI01]     train step  275 nonce_nll=1.3718 hist_nll=1.1465 g=0.9644
+[G01-D01F4-RI01]     train step  300 nonce_nll=0.9705 hist_nll=0.2779 g=0.9589
+[G01-D01F4-RI01]     train step  325 nonce_nll=0.4486 hist_nll=0.8596 g=0.9574
+[G01-D01F4-RI01]     train step  350 nonce_nll=0.8698 hist_nll=0.0010 g=0.9519
+[G01-D01F4-RI01]     train step  375 nonce_nll=0.8485 hist_nll=0.4667 g=0.9466
+[G01-D01F4-RI01]     train step  400 nonce_nll=0.5969 hist_nll=0.0302 g=0.9433
+[G01-D01F4-RI01]     train step  425 nonce_nll=1.0168 hist_nll=0.1318 g=0.9407
+[G01-D01F4-RI01]     train step  450 nonce_nll=1.0134 hist_nll=0.0047 g=0.9355
+[G01-D01F4-RI01]     train step  475 nonce_nll=0.2086 hist_nll=0.0313 g=0.9333
+[G01-D01F4-RI01]     train step  500 nonce_nll=0.3456 hist_nll=0.0019 g=0.9307
+[G01-D01F4-RI01]     train step  525 nonce_nll=0.2094 hist_nll=0.4158 g=0.9262
+[G01-D01F4-RI01]     train step  550 nonce_nll=0.2472 hist_nll=0.0492 g=0.9241
+[G01-D01F4-RI01]     train step  575 nonce_nll=1.1171 hist_nll=0.0002 g=0.9192
+[G01-D01F4-RI01]     train step  600 nonce_nll=0.5648 hist_nll=0.0049 g=0.9149
+[G01-D01F4-RI01]     train step  625 nonce_nll=0.8846 hist_nll=0.0032 g=0.9109
+[G01-D01F4-RI01]     train step  650 nonce_nll=0.4772 hist_nll=0.5600 g=0.9101
+[G01-D01F4-RI01]     train step  675 nonce_nll=0.2544 hist_nll=0.0004 g=0.9081
+[G01-D01F4-RI01]     train step  700 nonce_nll=0.2209 hist_nll=0.0165 g=0.9081
+[G01-D01F4-RI01]     train step  725 nonce_nll=0.2425 hist_nll=1.1636 g=0.9055
+[G01-D01F4-RI01]     train step  750 nonce_nll=0.1306 hist_nll=0.0002 g=0.9054
+[G01-D01F4-RI01]     train step  775 nonce_nll=0.0298 hist_nll=0.0002 g=0.9012
+[G01-D01F4-RI01]     train step  799 nonce_nll=0.0946 hist_nll=0.0472 g=0.8956
+[G01-D01F4-RI01] TASK 3 (repeat) nonce oracle qualification with trained reader parameters
+[G01-D01F4-RI01]         layer 12 trained: NONSELECTIVE_USE intact=1.000 control=0.125
+[G01-D01F4-RI01]         layer 20 trained: NONSELECTIVE_USE intact=1.000 control=0.000
+[G01-D01F4-RI01]         layer 28 trained: NONSELECTIVE_USE intact=0.625 control=0.125
+[G01-D01F4-RI01]         nonce selective pass by layer: {12: False, 20: False, 28: False}
+[G01-D01F4-RI01] TASK 4 skipped: no insertion depth reached nonce selectivity
+[G01-D01F4-RI01] LAYER SELECTION no_passing_candidate -> None

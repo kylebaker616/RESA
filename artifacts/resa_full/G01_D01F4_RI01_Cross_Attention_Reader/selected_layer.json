@@ -1,0 +1,20 @@
+{
+  "all_depths_failed_semantic": false,
+  "candidates": [],
+  "passing_layers": [],
+  "preference_order": [
+    12,
+    20,
+    28
+  ],
+  "rule": {
+    "rule_frozen_before_execution": true,
+    "rule_may_not_change_after_results": true,
+    "step_1": "highest mean semantic delta_TF among passing candidates",
+    "step_1_required_margin_over_next_candidate": 0.05,
+    "step_2": "otherwise choose the LATEST passing layer"
+  },
+  "rule_applied": "no_passing_candidate",
+  "selected_layer": null,
+  "work_package": "G01-D01F4-RI01"
+}

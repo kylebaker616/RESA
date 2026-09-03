@@ -1,0 +1,51 @@
+{
+  "backbone_layers": 36,
+  "branches_at_every_layer": false,
+  "broad_layer_search": false,
+  "free_generation_stage_rule": "serving-visible free generation is executed only at insertion depths whose teacher-forced gates already pass; a depth failing the teacher-forced gates cannot pass the semantic gate under any free-generation outcome, so the ordering cannot change a classification",
+  "frozen_before_scientific_output": true,
+  "insertion_layer_roles": {
+    "12": "EARLY-MIDDLE",
+    "20": "MIDDLE",
+    "28": "LATE-MIDDLE"
+  },
+  "insertion_layers": [
+    12,
+    20,
+    28
+  ],
+  "multi_slot_gates": {
+    "donor_changes_response_frac_min": 0.75,
+    "max_memories": 4,
+    "mean_delta_tf_min": 0.1,
+    "permutation_max_mean_abs_delta_change": 0.05,
+    "positive_frac_min": 0.75,
+    "query_specific_argmax_slot_frac_min": 0.75,
+    "target_minus_unrelated_attention_min_exclusive": 0.0,
+    "targeted_erase_local_min_relative_drop": 0.5,
+    "unrelated_max_mean_abs_delta_change": 0.05
+  },
+  "one_branch_at_a_time": true,
+  "preference_order": [
+    12,
+    20,
+    28
+  ],
+  "selection_rule": {
+    "rule_frozen_before_execution": true,
+    "rule_may_not_change_after_results": true,
+    "step_1": "highest mean semantic delta_TF among passing candidates",
+    "step_1_required_margin_over_next_candidate": 0.05,
+    "step_2": "otherwise choose the LATEST passing layer"
+  },
+  "semantic_gates": {
+    "erase_removes_effect": true,
+    "force_no_memory_removes_effect": true,
+    "mean_delta_tf_min": 0.1,
+    "mean_free_delta_min_exclusive": 0.0,
+    "positive_frac_min": 0.75,
+    "sham_does_not_reproduce_effect": true
+  },
+  "untrained_first_rule": "oracle qualification is first attempted with the prospectively declared simple reader initialization; if any insertion depth fails nonce selectivity untrained, reader parameters are trained at EVERY depth so depths remain comparably treated",
+  "work_package": "G01-D01F4-RI01"
+}

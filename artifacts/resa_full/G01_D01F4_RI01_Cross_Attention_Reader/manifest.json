@@ -1,0 +1,131 @@
+{
+  "files": [
+    {
+      "bytes": 12872,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/registration.json",
+      "sha256": "5188d52deff2cd5abe9331702cacecb1d0e0f533f8d3c0f4c2179e125cff0057"
+    },
+    {
+      "bytes": 2076,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/architecture_manifest.json",
+      "sha256": "5871223b0d1add420f16f1fb62228e163fc9a07992b4ae6d357d6d5e5fffaafb"
+    },
+    {
+      "bytes": 5078,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/state_carrier_audit.json",
+      "sha256": "3f4b5904d3e70ab58b58f7dcafb07595b59d50dc892ccb83b208b8bc5037b916"
+    },
+    {
+      "bytes": 1825,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/baseline_equivalence.json",
+      "sha256": "4f2299c5de53c6cd919385e29b3925208eb4c138e668b9e3d303a971b5ff8989"
+    },
+    {
+      "bytes": 1952,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/layer_candidate_registration.json",
+      "sha256": "f0ca834dde57e90af1adcb3784a849e4fbe0b3b1b787d8a3fec7d3c9ade335b3"
+    },
+    {
+      "bytes": 135013,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/nonce_oracle_results.csv",
+      "sha256": "3bf0887bbec0ee81fd8abec073c886a90581ceed5ea007f18a6b2e136bd223b7"
+    },
+    {
+      "bytes": 61,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/semantic_single_slot.csv",
+      "sha256": "05f2767d274e199560e275048472f8daf6854bc01a521bd0d8ebf5940b98d4b2"
+    },
+    {
+      "bytes": 535,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/selected_layer.json",
+      "sha256": "7697546284da1c1f700bcf9ea2ee2fbac3a2f9cef1de384c0cacc820a45016e4"
+    },
+    {
+      "bytes": 61,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/semantic_multi_slot.csv",
+      "sha256": "05f2767d274e199560e275048472f8daf6854bc01a521bd0d8ebf5940b98d4b2"
+    },
+    {
+      "bytes": 26879,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/reader_training_manifest.json",
+      "sha256": "79158252a743ce2b6fdccc2e47751e0f046b8eb10693766d45ba3d12ab36541e"
+    },
+    {
+      "bytes": 61,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/heldout_nonce_results.csv",
+      "sha256": "05f2767d274e199560e275048472f8daf6854bc01a521bd0d8ebf5940b98d4b2"
+    },
+    {
+      "bytes": 61,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/heldout_semantic_results.csv",
+      "sha256": "05f2767d274e199560e275048472f8daf6854bc01a521bd0d8ebf5940b98d4b2"
+    },
+    {
+      "bytes": 61,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/slot_interventions.csv",
+      "sha256": "05f2767d274e199560e275048472f8daf6854bc01a521bd0d8ebf5940b98d4b2"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/restore_replay.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 1354,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/ephemeral_tensor_audit.json",
+      "sha256": "14b5061e9f1ac59111987bcf58007c330adcdddc7cb2b09e6434c07aae65fbb9"
+    },
+    {
+      "bytes": 2257,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/state_census.json",
+      "sha256": "f8408180561be3f7c8648176dae988fc3ad0d545f5c5c81f480516553f6e149c"
+    },
+    {
+      "bytes": 151,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/hidden_carrier_audit.json",
+      "sha256": "1bcf4a0572e85c7488848cb2e58a8c61562e152a5d08a498b2e0831747b6c1f3"
+    },
+    {
+      "bytes": 5285,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/scientific_classification.json",
+      "sha256": "02e68b6aab4bbe6de285af016cf7f4e4c7530c851de8f3b7f4ec8ab2ca43b3b4"
+    },
+    {
+      "bytes": 852,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/next_stage_readiness.json",
+      "sha256": "ecc3f0b97b623a2cc83014d9d184eeef3e547fd473a230939cabfb7c404563b0"
+    },
+    {
+      "bytes": 553,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/resource_snapshot.json",
+      "sha256": "25921a3984f0a9636ade7ba9be43226b3334bd7989442e736d3c1783798385b5"
+    },
+    {
+      "bytes": 446,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI01_Cross_Attention_Reader/summary.json",
+      "sha256": "9895523ca33c4e710880d1e2b384c707735c886bedcf521f9a28096e65ea5ea6"
+    }
+  ],
+  "work_package": "G01-D01F4-RI01"
+}

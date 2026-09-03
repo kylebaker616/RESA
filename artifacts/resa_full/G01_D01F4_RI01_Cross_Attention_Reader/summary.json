@@ -1,0 +1,13 @@
+{
+  "entry_primary_unaltered": "FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE",
+  "legacy_reader_status": "LEGACY_R01_READER",
+  "opened_61000": false,
+  "primary": "CROSS_ATTENTION_NONCE_SELECTIVITY_FAILURE",
+  "reader_name": "CROSS_ATTENTION_READER_V1",
+  "reader_trained": true,
+  "scored_memorytrap": false,
+  "selected_layer": null,
+  "trained_governance": false,
+  "trained_semantic_writer": false,
+  "work_package": "G01-D01F4-RI01"
+}

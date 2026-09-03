@@ -1064,6 +1064,47 @@ def _cmd_g01_d01f4_g00_d01_r01_restore_worker(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_g01_d01f4_ri01(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri01 import run_g01_d01f4_ri01
+
+    _ = args
+    summary = run_g01_d01f4_ri01()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-RI01",
+            "stage": "D01F4_RI01_CROSS_ATTENTION_READER",
+            "primary": payload["primary"],
+            "reader_name": payload["reader_name"],
+            "selected_layer": payload["selected_layer"],
+            "legacy_reader_status": payload["legacy_reader_status"],
+            "trained_semantic_writer": False,
+            "trained_governance": False,
+            "trained_fevg": False,
+            "scored_memorytrap": False,
+            "opened_61000": False,
+            "f12_implemented": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_g01_d01f4_ri01_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri01 import run_restore_worker
+
+    run_restore_worker(
+        snapshot=Path(args.snapshot),
+        reader_path=Path(args.reader),
+        layer=int(args.layer),
+        out_dir_path=Path(args.out),
+    )
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -1709,6 +1750,26 @@ def build_parser() -> argparse.ArgumentParser:
     g00_d01_r01_restore.add_argument("--s-static", required=True)
     g00_d01_r01_restore.add_argument("--out", required=True)
     g00_d01_r01_restore.set_defaults(func=_cmd_g01_d01f4_g00_d01_r01_restore_worker)
+
+    g01_d01f4_ri01 = sub.add_parser(
+        "experiment-g01-d01f4-ri01",
+        help=(
+            "G01-D01F4-RI01 parallel memory cross-attention read-interface redesign "
+            "(design/implement/oracle-qualify only; no semantic writer, no governance, "
+            "no MemoryTrap scoring, no 61000, no F12)"
+        ),
+    )
+    g01_d01f4_ri01.set_defaults(func=_cmd_experiment_g01_d01f4_ri01)
+
+    ri01_restore = sub.add_parser(
+        "g01-d01f4-ri01-restore-worker",
+        help="Fresh-process RI01 cross-attention reader restore worker",
+    )
+    ri01_restore.add_argument("--snapshot", required=True)
+    ri01_restore.add_argument("--reader", required=True)
+    ri01_restore.add_argument("--layer", required=True)
+    ri01_restore.add_argument("--out", required=True)
+    ri01_restore.set_defaults(func=_cmd_g01_d01f4_ri01_restore_worker)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

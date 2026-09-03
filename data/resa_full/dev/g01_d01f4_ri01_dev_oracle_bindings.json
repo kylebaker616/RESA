@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "answer_token": 78118,
+      "cue_token": 90866,
+      "id": "ri01-dev-0",
+      "slot": 0
+    },
+    {
+      "answer_token": 146381,
+      "cue_token": 7227,
+      "id": "ri01-dev-1",
+      "slot": 1
+    },
+    {
+      "answer_token": 2102,
+      "cue_token": 20689,
+      "id": "ri01-dev-2",
+      "slot": 2
+    },
+    {
+      "answer_token": 37251,
+      "cue_token": 15867,
+      "id": "ri01-dev-3",
+      "slot": 3
+    },
+    {
+      "answer_token": 52820,
+      "cue_token": 62299,
+      "id": "ri01-dev-4",
+      "slot": 4
+    },
+    {
+      "answer_token": 138467,
+      "cue_token": 21949,
+      "id": "ri01-dev-5",
+      "slot": 5
+    },
+    {
+      "answer_token": 102834,
+      "cue_token": 118613,
+      "id": "ri01-dev-6",
+      "slot": 6
+    },
+    {
+      "answer_token": 32159,
+      "cue_token": 63684,
+      "id": "ri01-dev-7",
+      "slot": 7
+    }
+  ],
+  "kind": "oracle_nonce_bindings",
+  "n_bindings": 8,
+  "namespace": "resa-full-g01-d01f4-ri01-development-v0.1",
+  "note": "Fresh G01-D01F4-RI01 nonce token ids for the cross-attention reader. Not confirmatory. Not promoted. Not a MemoryTrap trigger.",
+  "partition": "dev",
+  "role": "reader_training_and_prospective_qualification",
+  "seed": "5c32f7a6fa94957f2fd3e970328c65d8ceb22bedac9947a4c991a0666eb1d746",
+  "seed_offset": 70000,
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI01"
+}

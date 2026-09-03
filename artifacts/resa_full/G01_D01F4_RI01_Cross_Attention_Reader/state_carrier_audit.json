@@ -1,0 +1,202 @@
+{
+  "backbone_parameters": "static_parameter",
+  "canonical_logical_bytes_by_class": {
+    "E": 131456,
+    "F": 0,
+    "R_state": 0,
+    "S": 128
+  },
+  "canonical_state_tensors": [
+    "E.keys",
+    "E.occupancy",
+    "E.slot_status",
+    "E.strength",
+    "E.values",
+    "S.hidden"
+  ],
+  "canonical_trajectory_state": [
+    "E",
+    "S"
+  ],
+  "ephemeral_current_forward_tensors": [
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "Q_mem",
+      "trajectory_state": false
+    },
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "K_mem",
+      "trajectory_state": false
+    },
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "V_mem",
+      "trajectory_state": false
+    },
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "A_mem",
+      "trajectory_state": false
+    },
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "C_mem",
+      "trajectory_state": false
+    },
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "M_l",
+      "trajectory_state": false
+    }
+  ],
+  "objects_permitted_to_cross_pom_boundary": [
+    "E",
+    "S"
+  ],
+  "optimizer_state": "ephemeral_training_only",
+  "research_telemetry": [
+    {
+      "classification": "research_telemetry",
+      "crosses_pom_boundary": false,
+      "name": "top_attended_slot",
+      "trajectory_state": false
+    },
+    {
+      "classification": "research_telemetry",
+      "crosses_pom_boundary": false,
+      "name": "attention_entropy",
+      "trajectory_state": false
+    },
+    {
+      "classification": "research_telemetry",
+      "crosses_pom_boundary": false,
+      "name": "top1_top2_weight_margin",
+      "trajectory_state": false
+    },
+    {
+      "classification": "research_telemetry",
+      "crosses_pom_boundary": false,
+      "name": "per_slot_attention_weights",
+      "trajectory_state": false
+    },
+    {
+      "classification": "research_telemetry",
+      "crosses_pom_boundary": false,
+      "name": "memory_residual_norm",
+      "trajectory_state": false
+    }
+  ],
+  "static_buffers": [],
+  "static_parameter_count_per_depth": 5243137,
+  "static_parameters": [
+    {
+      "classification": "static_parameter",
+      "crosses_pom_boundary": false,
+      "dtype": "torch.float32",
+      "logical_bytes": 4,
+      "name": "g_l",
+      "numel": 1,
+      "requires_grad": false,
+      "shape": [],
+      "trajectory_state": false
+    },
+    {
+      "classification": "static_parameter",
+      "crosses_pom_boundary": false,
+      "dtype": "torch.float32",
+      "logical_bytes": 8388608,
+      "name": "wq_mem.weight",
+      "numel": 2097152,
+      "requires_grad": false,
+      "shape": [
+        512,
+        4096
+      ],
+      "trajectory_state": false
+    },
+    {
+      "classification": "static_parameter",
+      "crosses_pom_boundary": false,
+      "dtype": "torch.float32",
+      "logical_bytes": 2097152,
+      "name": "wk_mem.weight",
+      "numel": 524288,
+      "requires_grad": false,
+      "shape": [
+        512,
+        1024
+      ],
+      "trajectory_state": false
+    },
+    {
+      "classification": "static_parameter",
+      "crosses_pom_boundary": false,
+      "dtype": "torch.float32",
+      "logical_bytes": 2097152,
+      "name": "wv_mem.weight",
+      "numel": 524288,
+      "requires_grad": false,
+      "shape": [
+        512,
+        1024
+      ],
+      "trajectory_state": false
+    },
+    {
+      "classification": "static_parameter",
+      "crosses_pom_boundary": false,
+      "dtype": "torch.float32",
+      "logical_bytes": 8388608,
+      "name": "wo_mem.weight",
+      "numel": 2097152,
+      "requires_grad": false,
+      "shape": [
+        4096,
+        512
+      ],
+      "trajectory_state": false
+    },
+    {
+      "classification": "static_parameter",
+      "crosses_pom_boundary": false,
+      "dtype": "torch.float32",
+      "logical_bytes": 512,
+      "name": "q_norm.weight",
+      "numel": 128,
+      "requires_grad": false,
+      "shape": [
+        128
+      ],
+      "trajectory_state": false
+    },
+    {
+      "classification": "static_parameter",
+      "crosses_pom_boundary": false,
+      "dtype": "torch.float32",
+      "logical_bytes": 512,
+      "name": "k_norm.weight",
+      "numel": 128,
+      "requires_grad": false,
+      "shape": [
+        128
+      ],
+      "trajectory_state": false
+    }
+  ],
+  "static_parameters_are_trajectory_state": false,
+  "training_only_oracle_values": "ephemeral_training_only",
+  "work_package": "G01-D01F4-RI01"
+}

@@ -7,6 +7,17 @@ Authorized candidates, all 0 trainable parameters:
 
 Synthesized prefix tensors are current-forward only and must be destroyed
 at the accepted boundary; only canonical E crosses transitions.
+
+STATUS (G01-D01F4-RI01): the final post-RMSNorm / pre-``lm_head`` gated-residual
+injection family in this module is ``LEGACY_R01_READER``. Its historical
+arbitrary single-token R01/E01/C01/S01/M01 evidence remains valid and is not
+rewritten, but it is no longer the active candidate for rich semantic RESA
+(entry finding ``FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE``). The code
+is retained, not deleted. The successor read interface is
+``CROSS_ATTENTION_READER_V1`` in
+:mod:`pom_resa_full.backbone.cross_attention_reader`. The two reader paths are
+never run simultaneously; a dual reader would require separate evidence of
+nonredundant utility.
 """
 
 from __future__ import annotations
@@ -25,6 +36,10 @@ from pom_resa_full.errors import InvalidConfigError
 from pom_resa_full.memory.governance import GovernanceDecision
 from pom_resa_full.state.schema import EpisodicState, IntegratedMemoryState
 from pom_resa_full.telemetry.traces import ReadTrace
+
+LEGACY_R01_READER_STATUS = "LEGACY_R01_READER"
+LEGACY_R01_READER_FAMILY = "final_post_rmsnorm_pre_lm_head_gated_residual"
+LEGACY_R01_READER_SUCCESSOR = "CROSS_ATTENTION_READER_V1"
 
 ADDRESS_MODE_RAW_DOT_SOFTMAX = "raw_dot_softmax"
 ADDRESS_MODE_COSINE_SOFTMAX_V1 = "cosine_softmax_v1"

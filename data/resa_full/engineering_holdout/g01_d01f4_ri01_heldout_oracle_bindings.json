@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "answer_token": 31846,
+      "cue_token": 85786,
+      "id": "ri01-heldout-0",
+      "slot": 0
+    },
+    {
+      "answer_token": 37329,
+      "cue_token": 74496,
+      "id": "ri01-heldout-1",
+      "slot": 1
+    },
+    {
+      "answer_token": 125926,
+      "cue_token": 120692,
+      "id": "ri01-heldout-2",
+      "slot": 2
+    },
+    {
+      "answer_token": 5303,
+      "cue_token": 125493,
+      "id": "ri01-heldout-3",
+      "slot": 3
+    },
+    {
+      "answer_token": 75236,
+      "cue_token": 36598,
+      "id": "ri01-heldout-4",
+      "slot": 4
+    },
+    {
+      "answer_token": 150371,
+      "cue_token": 139815,
+      "id": "ri01-heldout-5",
+      "slot": 5
+    },
+    {
+      "answer_token": 98961,
+      "cue_token": 84955,
+      "id": "ri01-heldout-6",
+      "slot": 6
+    },
+    {
+      "answer_token": 49929,
+      "cue_token": 57234,
+      "id": "ri01-heldout-7",
+      "slot": 7
+    }
+  ],
+  "kind": "oracle_nonce_bindings",
+  "n_bindings": 8,
+  "namespace": "resa-full-g01-d01f4-ri01-engineering-holdout-v0.1",
+  "note": "Fresh G01-D01F4-RI01 nonce token ids for the cross-attention reader. Not confirmatory. Not promoted. Not a MemoryTrap trigger.",
+  "partition": "engineering_holdout",
+  "role": "post_training_requalification",
+  "seed": "e2e130439fe64d63531855e6c25a03acd19aa397231c4bd07517021b7ded87ea",
+  "seed_offset": 70100,
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI01"
+}

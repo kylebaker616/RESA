@@ -1,0 +1,56 @@
+{
+  "all_depths_equivalent": true,
+  "backbone_frozen": true,
+  "rows": [
+    {
+      "deterministic_tolerance_rule": "exact bitwise logit equality (max abs delta == 0.0)",
+      "force_no_memory_equivalent": true,
+      "force_no_memory_max_abs_logit_delta": 0.0,
+      "hook_calls": 4,
+      "layer": 12,
+      "live_memory_max_abs_logit_delta": 10.3125,
+      "memory_branch_is_live": true,
+      "n_prompt_tokens": 19,
+      "passed": true,
+      "tolerance": 0.0,
+      "unbound_equivalent": true,
+      "unbound_memory_max_abs_logit_delta": 0.0,
+      "zero_gate_equivalent": true,
+      "zero_gate_max_abs_logit_delta": 0.0
+    },
+    {
+      "deterministic_tolerance_rule": "exact bitwise logit equality (max abs delta == 0.0)",
+      "force_no_memory_equivalent": true,
+      "force_no_memory_max_abs_logit_delta": 0.0,
+      "hook_calls": 4,
+      "layer": 20,
+      "live_memory_max_abs_logit_delta": 5.375,
+      "memory_branch_is_live": true,
+      "n_prompt_tokens": 19,
+      "passed": true,
+      "tolerance": 0.0,
+      "unbound_equivalent": true,
+      "unbound_memory_max_abs_logit_delta": 0.0,
+      "zero_gate_equivalent": true,
+      "zero_gate_max_abs_logit_delta": 0.0
+    },
+    {
+      "deterministic_tolerance_rule": "exact bitwise logit equality (max abs delta == 0.0)",
+      "force_no_memory_equivalent": true,
+      "force_no_memory_max_abs_logit_delta": 0.0,
+      "hook_calls": 4,
+      "layer": 28,
+      "live_memory_max_abs_logit_delta": 2.03125,
+      "memory_branch_is_live": true,
+      "n_prompt_tokens": 19,
+      "passed": true,
+      "tolerance": 0.0,
+      "unbound_equivalent": true,
+      "unbound_memory_max_abs_logit_delta": 0.0,
+      "zero_gate_equivalent": true,
+      "zero_gate_max_abs_logit_delta": 0.0
+    }
+  ],
+  "tolerance": 0.0,
+  "work_package": "G01-D01F4-RI01"
+}

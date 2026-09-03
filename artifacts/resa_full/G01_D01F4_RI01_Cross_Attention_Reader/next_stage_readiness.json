@@ -1,0 +1,21 @@
+{
+  "adopts_cross_attention_reader_v1": false,
+  "authorizes_61000": false,
+  "authorizes_f12": false,
+  "authorizes_fallback_package": false,
+  "authorizes_fevg_training": false,
+  "authorizes_fevg_v1": false,
+  "authorizes_governance_training": false,
+  "authorizes_history_to_e_semantic_writer": false,
+  "authorizes_memorytrap_scoring": false,
+  "authorizes_return_to_final_lmhead_injection": false,
+  "candidate_reader_name": null,
+  "dual_reader_paths_run_simultaneously": false,
+  "fallback_implemented_here": false,
+  "fallback_package": null,
+  "legacy_reader_deleted": false,
+  "legacy_reader_historical_evidence_valid": true,
+  "legacy_reader_status": "LEGACY_R01_READER",
+  "next": "cross-attention reader failed nonce/selectivity; do not adopt; return for read-interface review",
+  "primary": "CROSS_ATTENTION_NONCE_SELECTIVITY_FAILURE"
+}

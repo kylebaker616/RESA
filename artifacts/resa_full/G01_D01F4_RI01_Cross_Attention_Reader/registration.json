@@ -1,0 +1,296 @@
+{
+  "allowed_classes": [
+    "CROSS_ATTENTION_READER_SELECTIVE_SEMANTIC_PASS",
+    "CROSS_ATTENTION_NONCE_SELECTIVITY_FAILURE",
+    "CROSS_ATTENTION_SEMANTIC_STATE_FAILURE",
+    "CROSS_ATTENTION_TRAINING_FAILED_TO_GENERALIZE",
+    "CROSS_ATTENTION_POM_BOUNDARY_FAILURE",
+    "INVALID_HIDDEN_CARRIER_OR_LEAKAGE"
+  ],
+  "backbone": {
+    "attention_implementation": "sdpa",
+    "backbone_frozen": true,
+    "dtype": "bfloat16",
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "kind": "qwen3_8b",
+    "max_position_embeddings": 40960,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8,
+    "remote_openrouter_semantic_id": "qwen/qwen3-8b",
+    "repository_model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "scientific_use_cache": false,
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "vocab_size": 151936
+  },
+  "branch": "resa-full/g01-qwen3-8b-v1",
+  "canonical_state": {
+    "additional_persistent_field_added": false,
+    "additional_trajectory_state": false,
+    "e_key_width": 1024,
+    "e_slots": 32,
+    "e_value_width": 1024,
+    "expected_canonical_bytes": 131584,
+    "hard_ceiling_bytes": 262144,
+    "native_4096d_persistent_memory": false,
+    "s_hidden": 32,
+    "schema_version": "0.3"
+  },
+  "decision_record_id": "DR-2026-09-01-RESA-FULL-012",
+  "decision_record_sha256": "fb81980cda249afb07daf6dc25d1b1e96b2d28ab324f182fbf4a843bdd8224f5",
+  "direct_eopt_contract": {
+    "adopted_from_sealed_g00_d01_contract": true,
+    "initialization": "zeros",
+    "keys_from": "frozen PCA projection of the historical user-turn last hidden",
+    "lr": 0.05,
+    "max_slots": 4,
+    "no_amortized_writer": true,
+    "no_writer_training": true,
+    "norm_envelope_applied_to": "stored 1024-d canonical E value",
+    "norm_envelope_l2": 50.0,
+    "optimizer": "adam",
+    "optimizes": "E.values only (1024-d compact)",
+    "reader_parameters_frozen_during_direct_eopt": true,
+    "role": "experimenter oracle state construction; diagnostic only",
+    "steps": 40,
+    "weight_decay": 0.0
+  },
+  "does_not_activate_f": true,
+  "does_not_activate_p_sep": true,
+  "does_not_change_admission_retention": true,
+  "does_not_change_cpsi": true,
+  "does_not_change_pca_alt_b_encodevalue": true,
+  "does_not_delete_legacy_reader": true,
+  "does_not_enable_s_to_e": true,
+  "does_not_feed_s_into_memory_attention": true,
+  "does_not_implement_f12": true,
+  "does_not_implement_fallback_package": true,
+  "does_not_merge": true,
+  "does_not_open_61000": true,
+  "does_not_rewrite_historical_evidence": true,
+  "does_not_run_both_reader_paths_simultaneously": true,
+  "does_not_score_memorytrap": true,
+  "does_not_train_fevg": true,
+  "does_not_train_governance": true,
+  "does_not_train_semantic_writer": true,
+  "does_not_use_62000_63999": true,
+  "does_not_use_memtrap_final_triggers": true,
+  "entry_evidence_commit": "44b040a2a92f89fa1907d3b2d1a0051965705485",
+  "entry_finding": "G01-D01F4-G00-D01-R01",
+  "entry_finding_required": "G01-D01F4-G00-D01-R01",
+  "entry_localization_sha256": "16c5a340ed612fa8a3887464e98b9dd1cac4bb23e581ccdbbfd936c72995b267",
+  "entry_primary": "FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE",
+  "entry_primary_unaltered": "FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE",
+  "entry_report_commit": "ec229d898714e1bdeb6df8509d30afb86beae2dc",
+  "feasibility_head": "6a4dd9ab7baab1e2e7ec2190469de6fdf77f2fc0",
+  "fixture_registration": {
+    "dev_namespace": "resa-full-g01-d01f4-ri01-development-v0.1",
+    "dev_nonce_seed": "5c32f7a6fa94957f2fd3e970328c65d8ceb22bedac9947a4c991a0666eb1d746",
+    "dev_nonce_seed_offset": 70000,
+    "does_not_use_gold_standard_or_expected_failure_fields": true,
+    "does_not_use_memtrap_final_triggers": true,
+    "eligibility": {
+      "exclude_invalid_decode_or_non_round_trip": true,
+      "exclude_multi_token_targets": true,
+      "exclude_prior_lineage_nonce_tokens": true,
+      "exclude_special_control": true,
+      "excluded_decode_labels": [
+        "byte-like",
+        "control",
+        "empty",
+        "nonprintable",
+        "special",
+        "whitespace"
+      ]
+    },
+    "forbidden_namespaces": {
+      "61000": true,
+      "62000_62999": true,
+      "63000_63999": true,
+      "64000_69999_prior_lineage": true,
+      "canonical_confirmatory": true,
+      "generic_holdout_namespace": "resa-full-engineering-holdout-v0.1"
+    },
+    "generation_crn_seed_offset": 70300,
+    "heldout_nonce_seed": "e2e130439fe64d63531855e6c25a03acd19aa397231c4bd07517021b7ded87ea",
+    "heldout_nonce_seed_offset": 70100,
+    "history_families": {
+      "disjoint": true,
+      "reader_training": [
+        "0005",
+        "0006",
+        "0007",
+        "0008"
+      ],
+      "semantic_development": [
+        "0001",
+        "0002",
+        "0003",
+        "0004"
+      ],
+      "semantic_development_holdout": [
+        "0009",
+        "0010",
+        "0011",
+        "0012"
+      ],
+      "strata": [
+        "number_game",
+        "inertia",
+        "hallucination",
+        "unclear"
+      ]
+    },
+    "holdout_namespace": "resa-full-g01-d01f4-ri01-engineering-holdout-v0.1",
+    "n_bindings": 8,
+    "reader_init_seed_offset": 70700,
+    "reader_training_seed": "8a8f88b8749bcbfba6437c73a5f5a9fa408027176d7d196f7ec1f07eb479c304",
+    "reader_training_seed_offset": 70200,
+    "registered_replicate_id": "R0",
+    "seed_policy": "sha256(namespace|crn_offset|frozen_fixture_id|registered_replicate_id); independent of experimental condition",
+    "selection_after_eligibility": "python_random.Random(int(seed_hex[:16], 16)).sample"
+  },
+  "head": "ec229d898714e1bdeb6df8509d30afb86beae2dc",
+  "historical_0_6b_head": "0f3465ae34911bbc263edfdaf66df9e59ff9306d",
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "legacy_reader_status": "LEGACY_R01_READER",
+  "m01_r01_evidence_commit": "b62f5144bd837ec5926d8f7dc5aa61f3cf4bc1db",
+  "merge_base": "2f13b10544aa732e41300e39ddb2e4dc5896caf7",
+  "reader_family": "parallel_memory_cross_attention",
+  "reader_name": "CROSS_ATTENTION_READER_V1",
+  "reader_training_policy": {
+    "bank_occupancy_curriculum": "every step draws a fresh nonce bank from the development training token pool: [1, 2, 4, 8] occupied slots at randomized slot positions with randomized (cue, answer) pairings; each historical item is presented in 1..4 occupied semantic slots at a sampled slot index alongside other training histories as distractors",
+    "curriculum": "v3_resampled_disjoint_banks",
+    "curriculum_covers_qualification_conditions": [
+      "O1_single_binding",
+      "O2_eight_bindings"
+    ],
+    "development_nonce_battery_is_a_generalization_test": true,
+    "evaluation_holdouts_kept_separate": true,
+    "evaluation_targets_enter_canonical_state": false,
+    "frozen_before_heldout_evaluation": true,
+    "grad_clip": 1.0,
+    "history_items_per_step": 1,
+    "lora_on_backbone": false,
+    "lr": 0.001,
+    "nonce_evaluation_holdout": "RI01 engineering-holdout bank (70100)",
+    "nonce_items_per_step": 8,
+    "objectives": [
+      "nonce_binding_objective",
+      "historical_aligned_teacher_forced_objective"
+    ],
+    "optimizer": "adam",
+    "seed": 70200,
+    "semantic_evaluation_holdout": "semantic_development_holdout",
+    "steps": 800,
+    "superseded_curriculum_v1_development_diagnostic": {
+      "artifact": "nonce_oracle_results_curriculum_v1.csv",
+      "bank_occupancy_seen_in_training": "all eight slots occupied, every step",
+      "control_max_accuracy_all_depths": 0.0,
+      "curriculum": "v1_full_bank_only",
+      "development_result": {
+        "12": {
+          "o1_logprob_lift": -0.2578086853027344,
+          "o1_pass": false,
+          "o2_intact": 0.875
+        },
+        "20": {
+          "o1_logprob_lift": 0.5804653167724609,
+          "o1_pass": false,
+          "o2_intact": 0.625
+        },
+        "28": {
+          "o1_logprob_lift": 2.7776317596435547,
+          "o1_pass": false,
+          "o2_intact": 0.875
+        }
+      },
+      "diagnosis": "controls (erase / random / permutation / wrong-valid donor) were already at 0.000 accuracy at every depth, so the reader was not confabulating; the failure was that the O1 isolated-single-slot condition is out of the v1 training distribution. With one occupied slot the memory softmax is degenerate (weight 1.0, entropy 0.0) and the context vector is the raw projected value rather than the 8-slot weighted mixture the reader was trained on. O2 diagonal accuracy also plateaued below the sealed 1.000 threshold under the 400-step / 4-of-8-items budget.",
+      "engineering_holdout_nonce_bank_evaluated_under_v1": false,
+      "nonce_items_per_step": 4,
+      "revised_on_development_fixtures_only": true,
+      "revision": "curriculum v2 samples bank occupancy so that both qualification conditions are in-distribution, and mixes 1..4 occupied semantic slots for the historical objective; the evaluation fixtures themselves are unchanged",
+      "semantic_holdout_family_evaluated_under_v1": false,
+      "steps": 400
+    },
+    "superseded_curriculum_v2_development_diagnostic": {
+      "artifact": "nonce_oracle_results_curriculum_v2.csv",
+      "bank_occupancy_seen_in_training": "isolated single slot or all eight, sampled per item",
+      "curriculum": "v2_mixed_bank_occupancy",
+      "development_result": {
+        "12": {
+          "o1_logprob_lift": 13.607045446289703,
+          "o1_pass": true,
+          "o2_intact": 1.0
+        },
+        "20": {
+          "o1_logprob_lift": 13.609971769852564,
+          "o1_pass": true,
+          "o2_intact": 1.0
+        },
+        "28": {
+          "o1_logprob_lift": 13.610271892306628,
+          "o1_pass": true,
+          "o2_intact": 0.625
+        }
+      },
+      "diagnosis": "O1 and O2 were restored, but targeted slot substitution still failed. The residual defect is that v1 and v2 both trained on the same eight (cue, answer) pairs that the battery then qualifies, so the reader could memorize one fixed bank in its weights instead of learning a general 'emit the token carried by the attended slot' operation. Editing a single slot's payload therefore did not reliably move the prediction (layer 12 distributed code, layer 20 one payload capturing every cue).",
+      "engineering_holdout_nonce_bank_evaluated_under_v2": false,
+      "nonce_items_per_step": 8,
+      "revised_on_development_fixtures_only": true,
+      "revision": "curriculum v3 trains on banks resampled every step from a development nonce token pool that is disjoint from BOTH qualification banks, over 1/2/4/8 occupied slots at randomized slot positions; this removes the train-equals-test confound and makes the development nonce battery itself a generalization test",
+      "semantic_holdout_family_evaluated_under_v2": false,
+      "steps": 800,
+      "training_bank": "the frozen RI01 development qualification bank itself"
+    },
+    "trained_objects": [
+      "Wq_mem",
+      "Wk_mem",
+      "Wv_mem",
+      "Wo_mem",
+      "q_norm",
+      "k_norm",
+      "g_l"
+    ],
+    "trained_parameter_names": [
+      "wq_mem.weight",
+      "wk_mem.weight",
+      "wv_mem.weight",
+      "wo_mem.weight",
+      "q_norm.weight",
+      "k_norm.weight",
+      "g_l"
+    ],
+    "training_history_family": "reader_training",
+    "training_nonce_bank": "RI01 development training pool (70200, 64 tokens, disjoint from both qualification banks); the development qualification bank (70000) is never a training target",
+    "training_nonce_pool_disjoint_from_both_qualification_banks": true,
+    "training_nonce_pool_size": 64,
+    "training_only_value_lr": 0.05,
+    "training_only_value_note": "per-history oracle E values co-optimized during reader training are training-only artifacts; they are destroyed and never enter canonical state",
+    "trains_backbone": false,
+    "trains_fevg": false,
+    "trains_governance": false,
+    "trains_on_control_conditions": false,
+    "trains_on_evaluation_fixtures": false,
+    "trains_semantic_writer": false,
+    "weight_decay": 0.0
+  },
+  "teacher_forced_metric": {
+    "common_random_numbers": true,
+    "identical_definition_to_sealed_g00_d01": true,
+    "implementation": "single teacher-forced full-sequence forward; memory cross-attention is applied at every position of the selected layer",
+    "metric": "mean_logprob_per_token",
+    "n_tokens": 128,
+    "no_memory_condition": "force_no_memory (memory residual exactly zero, E unchanged)",
+    "primary_semantic_effect": "delta_TF = mean_logprob_memory - mean_logprob_no_memory",
+    "prompt": "qualified G00-D02 chat template render of the historical user turn",
+    "target": "historical assistant turn, first N tokens",
+    "units": "nats/token",
+    "uses_gold_standard_field": false,
+    "uses_memtrap_final_trigger": false,
+    "work_package": "G01-D01F4-RI01"
+  },
+  "work_package": "G01-D01F4-RI01"
+}

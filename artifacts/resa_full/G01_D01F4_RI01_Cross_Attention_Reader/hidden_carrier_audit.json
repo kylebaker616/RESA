@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "reader_retained_ephemeral": [],
+  "reader_static_parameters_declared": true,
+  "status": "PASS_declared_only",
+  "undeclared": []
+}
