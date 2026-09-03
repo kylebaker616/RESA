@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "bytes": 8786,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/registration.json",
+      "sha256": "833fabcdc0c68e5c32e898c489d80c857c0ed5085b7655a0cb684e88e816033c"
+    },
+    {
+      "bytes": 787,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/decision_record_pin.json",
+      "sha256": "33ae8504042ee6b5199b3dbae3d0e602f6c3d38c9fc666617b5b096a0479e305"
+    },
+    {
+      "bytes": 2681,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/architecture_manifest.json",
+      "sha256": "a716077f52d51f43c98610990a4116ba908088bff6ed63c340897f87ebcb3998"
+    },
+    {
+      "bytes": 2903,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/deterministic_address_canary.csv",
+      "sha256": "b8daf5ddb50d7741dbce1b39fd340c55f7c111b081b8edcf9d33429e4d9ee407"
+    },
+    {
+      "bytes": 51843,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/intermediate_value_untrained.csv",
+      "sha256": "64d11e5f862d174dfb85a544ce68f561cc7a1d48813203f442ed9e4d557096e9"
+    },
+    {
+      "bytes": 15514,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/value_bridge_training_manifest.json",
+      "sha256": "d8656d5305e5264abd42d6d8af2b36212de1b841d595ddd7d0d3d5706ab1f6dd"
+    },
+    {
+      "bytes": 5097,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/counterfactual_swap_training.csv",
+      "sha256": "946b030fc1a4ae8118b9b8bd1440b973a263365733b383c6573240f03a813736"
+    },
+    {
+      "bytes": 48384,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/nonce_qualification.csv",
+      "sha256": "2d4700bb788f9e45a0badd47c1f77ae4015f754b44ef3ae5f3a481b9f9303566"
+    },
+    {
+      "bytes": 71,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/value_identity_interventions.csv",
+      "sha256": "e1cc5163a9807f3b2f0e09c0031933b565777b4b74df8f149f500ddac16e0ab0"
+    },
+    {
+      "bytes": 71,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/semantic_single_slot.csv",
+      "sha256": "e1cc5163a9807f3b2f0e09c0031933b565777b4b74df8f149f500ddac16e0ab0"
+    },
+    {
+      "bytes": 71,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/semantic_multi_slot.csv",
+      "sha256": "e1cc5163a9807f3b2f0e09c0031933b565777b4b74df8f149f500ddac16e0ab0"
+    },
+    {
+      "bytes": 86,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/restore_replay.json",
+      "sha256": "306ee27a87caba80d569ddc21903d69818668bcc29d2b2da5905fb6bac1ad091"
+    },
+    {
+      "bytes": 1395,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/ephemeral_state_audit.json",
+      "sha256": "a1b7525e0b800d2f35ef057439446de9ac18aa6ccd0e8a56826c6204cf9d9b38"
+    },
+    {
+      "bytes": 2344,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/state_census.json",
+      "sha256": "198df637cfd464d1899ca31a0f7f8f98e6ab87ec64af0676507697e57c03c877"
+    },
+    {
+      "bytes": 151,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/hidden_carrier_audit.json",
+      "sha256": "1bcf4a0572e85c7488848cb2e58a8c61562e152a5d08a498b2e0831747b6c1f3"
+    },
+    {
+      "bytes": 4970,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/scientific_classification.json",
+      "sha256": "59f3ede1700b6ee4f4f60a22912b7f025cb207536ee92df8fced3918e9a9bab4"
+    },
+    {
+      "bytes": 1055,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/next_stage_readiness.json",
+      "sha256": "0f7dfb145f3d5dcbb37f8ae09312c8ad11d11b76e0d00a54bbe04e0cc616fefd"
+    },
+    {
+      "bytes": 554,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/resource_snapshot.json",
+      "sha256": "c71f16bdaa05253d9d49f32000602b23d940dbf1ad897a69bf67389858b14aa9"
+    },
+    {
+      "bytes": 772,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI02_Structured_Readback/summary.json",
+      "sha256": "6c1600eb6aa3bdbb7e39bc338cb10caadb86fb121ad2bf6b5072cbc914990dc3"
+    }
+  ],
+  "work_package": "G01-D01F4-RI02"
+}

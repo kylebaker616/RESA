@@ -1,0 +1,48 @@
+{
+  "ephemeral_tensors": [
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "q_current",
+      "trajectory_state": false
+    },
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "cosine_scores",
+      "trajectory_state": false
+    },
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "selected_slot",
+      "trajectory_state": false
+    },
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "selected_value",
+      "trajectory_state": false
+    },
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "h_mem",
+      "trajectory_state": false
+    },
+    {
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "memory_residual",
+      "trajectory_state": false
+    }
+  ],
+  "ran": false,
+  "work_package": "G01-D01F4-RI02"
+}

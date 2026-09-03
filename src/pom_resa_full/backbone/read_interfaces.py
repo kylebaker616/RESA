@@ -13,11 +13,11 @@ injection family in this module is ``LEGACY_R01_READER``. Its historical
 arbitrary single-token R01/E01/C01/S01/M01 evidence remains valid and is not
 rewritten, but it is no longer the active candidate for rich semantic RESA
 (entry finding ``FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE``). The code
-is retained, not deleted. The successor read interface is
-``CROSS_ATTENTION_READER_V1`` in
-:mod:`pom_resa_full.backbone.cross_attention_reader`. The two reader paths are
-never run simultaneously; a dual reader would require separate evidence of
-nonredundant utility.
+is retained, not deleted. ``CROSS_ATTENTION_READER_V1`` (RI01) is
+``NOT_ADOPTED``. The current candidate read interface is
+``STRUCTURED_READBACK_V2`` in
+:mod:`pom_resa_full.backbone.structured_readback`. Reader paths are
+never run simultaneously.
 """
 
 from __future__ import annotations

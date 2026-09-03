@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "answer_token": 93436,
+      "cue_token": 127050,
+      "id": "ri02-canary-0",
+      "slot": 0
+    },
+    {
+      "answer_token": 93754,
+      "cue_token": 65490,
+      "id": "ri02-canary-1",
+      "slot": 1
+    },
+    {
+      "answer_token": 32008,
+      "cue_token": 132263,
+      "id": "ri02-canary-2",
+      "slot": 2
+    },
+    {
+      "answer_token": 37559,
+      "cue_token": 86005,
+      "id": "ri02-canary-3",
+      "slot": 3
+    },
+    {
+      "answer_token": 96158,
+      "cue_token": 27527,
+      "id": "ri02-canary-4",
+      "slot": 4
+    },
+    {
+      "answer_token": 93465,
+      "cue_token": 79803,
+      "id": "ri02-canary-5",
+      "slot": 5
+    },
+    {
+      "answer_token": 86768,
+      "cue_token": 18393,
+      "id": "ri02-canary-6",
+      "slot": 6
+    },
+    {
+      "answer_token": 131583,
+      "cue_token": 98586,
+      "id": "ri02-canary-7",
+      "slot": 7
+    }
+  ],
+  "kind": "oracle_nonce_bindings",
+  "n_bindings": 8,
+  "namespace": "resa-full-g01-d01f4-ri02-development-v0.1",
+  "note": "Fresh G01-D01F4-RI02 nonce token ids for STRUCTURED_READBACK_V2. Not confirmatory. Not promoted. Not a MemoryTrap trigger.",
+  "partition": "dev",
+  "role": "address_canary",
+  "seed": "b999d8cbf394889456090da2f8f4fab39dd0d9be865662b443e31e0a07a0b14a",
+  "seed_offset": 71050,
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI02"
+}

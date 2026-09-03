@@ -21,9 +21,10 @@ At the selected layer ``l``::
 cross the POM boundary. Canonical E remains 32 sparse slots of 1024-d keys and
 1024-d values; the reader projects 1024 -> memory head dims ephemerally.
 
-``Q_mem`` / ``K_mem`` / ``V_mem`` / ``A_mem`` / ``C_mem`` / ``M_l`` are
-current-forward tensors only. The reader refuses to retain them between
-forwards; :func:`assert_no_ephemeral_retention` is the fail-closed check.
+``CROSS_ATTENTION_READER_V1`` is **not adopted** after G01-D01F4-RI01
+(``CROSS_ATTENTION_NONCE_SELECTIVITY_FAILURE``). It is retained as
+historical code. The current candidate is ``STRUCTURED_READBACK_V2``.
+The two (or three) reader paths are never run simultaneously.
 """
 
 from __future__ import annotations

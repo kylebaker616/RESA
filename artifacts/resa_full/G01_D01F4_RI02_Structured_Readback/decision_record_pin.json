@@ -1,0 +1,12 @@
+{
+  "architectural_response": "do not relearn E addressing; reuse qualified deterministic E-key geometry and isolate VALUE INTEGRATION",
+  "cross_attention_reader_v1_status": "NOT_ADOPTED",
+  "decision_record_id": "DR-2026-09-02-RESA-FULL-013",
+  "new_reader_candidate": "STRUCTURED_READBACK_V2",
+  "not_a_reinterpretation_of_ri01": true,
+  "prior_decision_record_id": "DR-2026-09-01-RESA-FULL-012",
+  "prior_decision_record_sha256": "fb81980cda249afb07daf6dc25d1b1e96b2d28ab324f182fbf4a843bdd8224f5",
+  "reason": "jointly learned query/key/value memory attention failed compositional transfer to unseen nonce bindings",
+  "relpath": "docs/resa_full/DR-2026-09-02-RESA-FULL-013_Structured_Readback_V2.md",
+  "sha256": "fd950f360246d3c587f220ef66e4be0c4b4b6bff62e94c6d752501eb02b6e36c"
+}

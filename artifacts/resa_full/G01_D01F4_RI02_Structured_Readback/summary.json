@@ -1,0 +1,23 @@
+{
+  "address_ok": true,
+  "cross_attention_reader_v1_status": "NOT_ADOPTED",
+  "entry_primary_unaltered": "FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE",
+  "f12_implemented": false,
+  "legacy_reader_status": "LEGACY_R01_READER",
+  "nonce_selective_pass": false,
+  "opened_61000": false,
+  "pom_boundary_ok": null,
+  "primary": "STRUCTURED_VALUE_INTEGRATION_GENERALIZATION_FAILURE",
+  "reader_name": "STRUCTURED_READBACK_V2",
+  "reader_trained": true,
+  "scored_memorytrap": false,
+  "selected_layer": null,
+  "semantic_multi_pass": false,
+  "semantic_single_pass": false,
+  "status": "FAIL",
+  "trained_fevg": false,
+  "trained_governance": false,
+  "trained_semantic_writer": false,
+  "value_path": "value_bridge_1024_256_4096",
+  "work_package": "G01-D01F4-RI02"
+}
