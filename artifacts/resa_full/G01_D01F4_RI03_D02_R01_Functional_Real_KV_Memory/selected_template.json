@@ -1,0 +1,10 @@
+{
+  "calibration_argmax_rate": 0.875,
+  "calibration_mean_lift": 34.95943550372618,
+  "frozen_before_qualification_bindings_opened": true,
+  "instruction_note": "lookup-table readback with only-the-value constraint",
+  "memory": "Lookup table:\n{cue} -> {answer}\n\n",
+  "query": "Query: What value is stored for {cue}?\nReply with only the stored value.\nAnswer:",
+  "selection_rule": "highest full-context arbitrary-binding argmax; tie-break mean A-B lift then registration order",
+  "template_id": "T3_lookup_table"
+}

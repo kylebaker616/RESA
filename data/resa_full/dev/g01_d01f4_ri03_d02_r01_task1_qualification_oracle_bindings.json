@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "answer_surface": "draulic",
+      "answer_token": 32742,
+      "cue_surface": "iced",
+      "cue_token": 7572,
+      "id": "t1q-0",
+      "slot": 0
+    },
+    {
+      "answer_surface": "ator",
+      "answer_token": 850,
+      "cue_surface": "ircle",
+      "cue_token": 7074,
+      "id": "t1q-1",
+      "slot": 1
+    },
+    {
+      "answer_surface": "ucson",
+      "answer_token": 59285,
+      "cue_surface": "grad",
+      "cue_token": 6759,
+      "id": "t1q-2",
+      "slot": 2
+    },
+    {
+      "answer_surface": "OVER",
+      "answer_token": 49105,
+      "cue_surface": "Drupal",
+      "cue_token": 42492,
+      "id": "t1q-3",
+      "slot": 3
+    },
+    {
+      "answer_surface": "ponge",
+      "answer_token": 36254,
+      "cue_surface": "gio",
+      "cue_token": 45145,
+      "id": "t1q-4",
+      "slot": 4
+    },
+    {
+      "answer_surface": "fieldname",
+      "answer_token": 86098,
+      "cue_surface": "Connections",
+      "cue_token": 54751,
+      "id": "t1q-5",
+      "slot": 5
+    },
+    {
+      "answer_surface": "vely",
+      "answer_token": 16239,
+      "cue_surface": "SECTION",
+      "cue_token": 58778,
+      "id": "t1q-6",
+      "slot": 6
+    },
+    {
+      "answer_surface": "verted",
+      "answer_token": 21630,
+      "cue_surface": "asar",
+      "cue_token": 66938,
+      "id": "t1q-7",
+      "slot": 7
+    }
+  ],
+  "kind": "ordinary_one_shot_bindings",
+  "n_bindings": 8,
+  "namespace": "resa-full-g01-d01f4-ri03-d02-r01-qualification-v0.1",
+  "note": "Fresh G01-D01F4-RI03-D02-R01 ordinary tokenizer-valid one-shot bindings. Not confirmatory. Not promoted. Not a MemoryTrap trigger. Not compact E.",
+  "partition": "dev",
+  "role": "task1_qualification",
+  "seed": "a3b7d90d0fbccb2c42684af0e253b09446e74a620481c48b294b3bc03afe8994",
+  "seed_offset": 75100,
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI03-D02-R01"
+}

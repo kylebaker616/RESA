@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "bytes": 7122,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R01_Functional_Real_KV_Memory/registration.json",
+      "sha256": "02e17b621bfb55d32682843e046279992224fe61dd4152c39f9ea2decab2af56"
+    },
+    {
+      "bytes": 661,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R01_Functional_Real_KV_Memory/interpretation_corrections.json",
+      "sha256": "d6201707fd04ee752765f40474616de77ac4b1fb1502275519067ead751b6dec"
+    },
+    {
+      "bytes": 521,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R01_Functional_Real_KV_Memory/selected_template.json",
+      "sha256": "d1c73894f96dc35e759ecb00c157ab07d176cd2f691feb5e4f91129b0e5f5a16"
+    },
+    {
+      "bytes": 5997,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R01_Functional_Real_KV_Memory/task1_calibration.csv",
+      "sha256": "2299d86fe39f1c24f5219ef4dd1fc0432957c9f3604bc934c2b99a4eb27c4752"
+    },
+    {
+      "bytes": 2249,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R01_Functional_Real_KV_Memory/task1_qualification.csv",
+      "sha256": "6398e0a88848561678ee2e22f13bd799410505f9058a3d133bc6a9bb3fc89f5a"
+    },
+    {
+      "bytes": 563,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R01_Functional_Real_KV_Memory/task1_free_generation.csv",
+      "sha256": "bfb6302380f9d6724a76a3e194a6dd468932e30231d6f15e15d44d84717e01ea"
+    },
+    {
+      "bytes": 144,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R01_Functional_Real_KV_Memory/task1_gate.json",
+      "sha256": "9265f769d2ad35ee37240fc1c29f1501442ac47a2d374840a36dbfb806833630"
+    },
+    {
+      "bytes": 1484,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R01_Functional_Real_KV_Memory/scientific_classification.json",
+      "sha256": "5a4fd104bd2ec8a3b3465c6b871bbdef64decb16120c9be8ed988bfdc56dd8bd"
+    },
+    {
+      "bytes": 884,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R01_Functional_Real_KV_Memory/next_stage_readiness.json",
+      "sha256": "9f7fe2b2dbf3514452cc9919f4ce52be999c8b282c608ca97b206573b0cb45b6"
+    },
+    {
+      "bytes": 280,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R01_Functional_Real_KV_Memory/summary.json",
+      "sha256": "c48481735c9dddbf0a2ef4a58d217fbf5ecfa58c1f74c2e6709743d7070e0e5a"
+    },
+    {
+      "bytes": 416,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R01_Functional_Real_KV_Memory/resource_snapshot.json",
+      "sha256": "09cfbb2c1ca9d9e75f177b3c5021b3fa0b0fb15399f85c010f0349df8d99dba5"
+    }
+  ]
+}

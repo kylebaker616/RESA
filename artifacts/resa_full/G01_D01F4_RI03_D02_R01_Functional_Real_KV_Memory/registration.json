@@ -1,0 +1,177 @@
+{
+  "allowed_classes": [
+    "FUNCTIONAL_REAL_KV_TRANSPLANT_REDUCIBLE_WITHIN_BUDGET",
+    "FUNCTIONAL_REAL_KV_TRANSPLANT_REDUCIBLE_OVER_BUDGET",
+    "FUNCTIONAL_REAL_KV_TRANSPLANT_DISTRIBUTED_OVER_BUDGET",
+    "FUNCTIONAL_REAL_KV_TRANSPLANT_FAILURE",
+    "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+    "INVALID_POSITION_OR_CACHE_PROTOCOL"
+  ],
+  "backbone": {
+    "attention_implementation": "sdpa",
+    "backbone_frozen": true,
+    "dtype": "bfloat16",
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "kind": "qwen3_8b",
+    "max_position_embeddings": 40960,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8,
+    "remote_openrouter_semantic_id": "qwen/qwen3-8b",
+    "repository_model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "scientific_use_cache": false,
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "vocab_size": 151936
+  },
+  "branch": "resa-full/g01-qwen3-8b-v1",
+  "does_not_implement_f12": true,
+  "does_not_open_61000": true,
+  "does_not_score_memorytrap": true,
+  "does_not_train_governance": true,
+  "does_not_train_reader": true,
+  "does_not_train_semantic_writer": true,
+  "does_not_use_compact_e": true,
+  "fixture_registration": {
+    "add_generation_prompt": true,
+    "calibration_seed_offset": 75050,
+    "dev_namespace": "resa-full-g01-d01f4-ri03-d02-r01-development-v0.1",
+    "development_causal_layer_count": 12,
+    "development_layer_probe_positions": 8,
+    "does_not_open_61000": true,
+    "enable_thinking": false,
+    "forbidden_ranges": [
+      [
+        60000,
+        60999
+      ],
+      [
+        61000,
+        61999
+      ],
+      [
+        62000,
+        62999
+      ],
+      [
+        63000,
+        63999
+      ],
+      [
+        64000,
+        71999
+      ],
+      [
+        72000,
+        72999
+      ],
+      [
+        73000,
+        73999
+      ],
+      [
+        74000,
+        74999
+      ]
+    ],
+    "free_gen_seed_offset": 75600,
+    "gates": {
+      "donor_specificity_min": 0.75,
+      "full_context_argmax_min": 0.75,
+      "full_context_lift_min_nats": 1.0,
+      "reduction_argmax_min": 0.75,
+      "reduction_lift_retain_min": 0.75,
+      "transplant_a_match_max_abs_logit_diff": 1.0,
+      "transplant_agree_a_min": 0.75,
+      "transplant_argmax_min": 0.75,
+      "transplant_recovery_min": 0.9
+    },
+    "intervention_seed_offset": 75400,
+    "layer_dev_seed_offset": 75500,
+    "layer_group_names": [
+      "all_layers",
+      "early_middle",
+      "middle_late",
+      "late_half"
+    ],
+    "localization_dev_seed_offset": 75200,
+    "n_bindings": 8,
+    "pom_inherited_state_ceiling_bytes": 262144,
+    "position_policy_primary": "prefix_append_token_by_token",
+    "position_selection_algorithm": {
+      "development_fixtures_only_for_algorithm_and_layer_group_freeze": true,
+      "id": "single_position_restoration_target_logprob_rank_v1",
+      "k_policy": "k is taken from the frozen reduction ladder; never chosen per qualification item from that item's argmax outcome",
+      "qualification_applies_frozen_algorithm": true,
+      "rank": "descending target_logprob; ties broken by lower position index",
+      "score": "target_logprob of the destination continuation when only that source position's genuine K/V is restored and all other source positions are zeroed"
+    },
+    "prompt_templates": [
+      {
+        "instruction_note": "explicit code-association; first generated token is the code",
+        "memory": "The code associated with {cue} is {answer}.\n\n",
+        "query": "Question: What is the code associated with {cue}?\nAnswer:",
+        "template_id": "T1_explicit_code_answer"
+      },
+      {
+        "instruction_note": "access-code instruction with only-the-code constraint",
+        "memory": "Remember this fact. The access code for {cue} is {answer}. When asked, reply with only that access code.\n\n",
+        "query": "Question: What is the access code for {cue}?\nReply with only the access code.\nAnswer:",
+        "template_id": "T2_access_code_only"
+      },
+      {
+        "instruction_note": "lookup-table readback with only-the-value constraint",
+        "memory": "Lookup table:\n{cue} -> {answer}\n\n",
+        "query": "Query: What value is stored for {cue}?\nReply with only the stored value.\nAnswer:",
+        "template_id": "T3_lookup_table"
+      }
+    ],
+    "qual_namespace": "resa-full-g01-d01f4-ri03-d02-r01-qualification-v0.1",
+    "reduction_qual_seed_offset": 75300,
+    "reduction_rungs": [
+      "full",
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "registered_replicate_id": "R0",
+    "seed_namespace": "G01-D01F4-RI03-D02-R01",
+    "task1_qual_seed_offset": 75100,
+    "tokenization_policy": "chat_template_user_concat_prefix_stable",
+    "work_package": "G01-D01F4-RI03-D02-R01"
+  },
+  "g00_d02_thinking_mechanically_incompatible_with_first_token_answer": true,
+  "head_commit": "9d8b434a65f59f9bd7f1cb0d8661f467acc6191c",
+  "interpretation_corrections": {
+    "d0_four_position_status": "existence observation on one development fixture; must not be generalized as 'four positions are sufficient' or '589824 bytes is the minimum functional state'",
+    "do_not_rewrite_sealed_reports": true,
+    "original_control_a_argmax_accuracy": "0/8",
+    "ri03_d01_norm_audit": "effective V ceiling violation on 16/16 optimized rows; preserve DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED; do not use a norm-bounded impossibility interpretation",
+    "ri03_d02_does_not_prove": "functional associative-memory preservation by argmax",
+    "ri03_d02_proves": "real-cache transplant equivalence under prefix-stable token-by-token continuation"
+  },
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "position_selection_algorithm": {
+    "development_fixtures_only_for_algorithm_and_layer_group_freeze": true,
+    "id": "single_position_restoration_target_logprob_rank_v1",
+    "k_policy": "k is taken from the frozen reduction ladder; never chosen per qualification item from that item's argmax outcome",
+    "qualification_applies_frozen_algorithm": true,
+    "rank": "descending target_logprob; ties broken by lower position index",
+    "score": "target_logprob of the destination continuation when only that source position's genuine K/V is restored and all other source positions are zeroed"
+  },
+  "real_kv_are_experimenter_only_oracle_state": true,
+  "ri03_d01_evidence_commit": "6c9fb362a33fb2a8d485efe1525808c76bb53591",
+  "ri03_d01_primary": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d01_report_commit": "4ff5a024884b455496c75f3b80f56b12763f1134",
+  "ri03_d02_evidence_commit": "fd424e67f5c0e1ecf72a67521b1564ed68834632",
+  "ri03_d02_primary": "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+  "ri03_d02_report_commit": "9d8b434a65f59f9bd7f1cb0d8661f467acc6191c",
+  "ri03_evidence_commit": "39385346431741963361b508fec2b4fcbf35a1a3",
+  "ri03_primary": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri03_report_commit": "c3dc8c719156c43ada366d1e61184766a8933dd6",
+  "teacher_forced_enable_thinking": false,
+  "work_package": "G01-D01F4-RI03-D02-R01"
+}

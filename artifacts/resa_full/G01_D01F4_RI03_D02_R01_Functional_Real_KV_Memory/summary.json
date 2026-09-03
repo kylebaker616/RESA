@@ -1,0 +1,9 @@
+{
+  "primary": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "protocol_ok": true,
+  "selected_template_id": "T3_lookup_table",
+  "stop_reason": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "task_qualified": false,
+  "transplant_ok": false,
+  "work_package": "G01-D01F4-RI03-D02-R01"
+}

@@ -1,0 +1,18 @@
+{
+  "authorize_compact_e_to_native_compiler": false,
+  "authorize_early_continuous_memory_tokens_v1": false,
+  "do_not_continue_free_kv_optimization": true,
+  "do_not_implement_early_memory_token_architecture_in_this_run": true,
+  "f12_implemented": false,
+  "next": "no registered template reached the full-context nonce-task gate; do not infer anything about cache memory from an unqualified task",
+  "opened_61000": false,
+  "primary": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "ri03_classification_unchanged": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri03_d01_classification_unchanged": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d02_classification_unchanged": "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+  "scored_memorytrap": false,
+  "trained_governance": false,
+  "trained_reader": false,
+  "trained_semantic_writer": false,
+  "used_compact_e": false
+}

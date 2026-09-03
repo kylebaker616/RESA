@@ -1,0 +1,6 @@
+{
+  "argmax_rate_a": 0.5,
+  "mean_lift_a_minus_b": 24.024721842391955,
+  "selected_template_id": "T3_lookup_table",
+  "task_qualified": false
+}

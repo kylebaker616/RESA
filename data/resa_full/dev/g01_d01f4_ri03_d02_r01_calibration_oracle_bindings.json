@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "answer_surface": "Mayor",
+      "answer_token": 85574,
+      "cue_surface": "MouseButton",
+      "cue_token": 76544,
+      "id": "cal-0",
+      "slot": 0
+    },
+    {
+      "answer_surface": "rut",
+      "answer_token": 69446,
+      "cue_surface": "ito",
+      "cue_token": 6357,
+      "id": "cal-1",
+      "slot": 1
+    },
+    {
+      "answer_surface": "SizeMode",
+      "answer_token": 32076,
+      "cue_surface": "adata",
+      "cue_token": 4602,
+      "id": "cal-2",
+      "slot": 2
+    },
+    {
+      "answer_surface": "mouseout",
+      "answer_token": 55711,
+      "cue_surface": "scriptions",
+      "cue_token": 29966,
+      "id": "cal-3",
+      "slot": 3
+    },
+    {
+      "answer_surface": "Daniel",
+      "answer_token": 40586,
+      "cue_surface": "ynos",
+      "cue_token": 80393,
+      "id": "cal-4",
+      "slot": 4
+    },
+    {
+      "answer_surface": "ynet",
+      "answer_token": 97988,
+      "cue_surface": "nsic",
+      "cue_token": 42211,
+      "id": "cal-5",
+      "slot": 5
+    },
+    {
+      "answer_surface": "listener",
+      "answer_token": 35039,
+      "cue_surface": "aktu",
+      "cue_token": 50654,
+      "id": "cal-6",
+      "slot": 6
+    },
+    {
+      "answer_surface": "osci",
+      "answer_token": 84628,
+      "cue_surface": "variables",
+      "cue_token": 18616,
+      "id": "cal-7",
+      "slot": 7
+    }
+  ],
+  "kind": "ordinary_one_shot_bindings",
+  "n_bindings": 8,
+  "namespace": "resa-full-g01-d01f4-ri03-d02-r01-development-v0.1",
+  "note": "Fresh G01-D01F4-RI03-D02-R01 ordinary tokenizer-valid one-shot bindings. Not confirmatory. Not promoted. Not a MemoryTrap trigger. Not compact E.",
+  "partition": "dev",
+  "role": "template_calibration",
+  "seed": "b9e56d04448c15a06b2858c61db42b5452f530138bd9cb9d249dbf8861cc0714",
+  "seed_offset": 75050,
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI03-D02-R01"
+}
