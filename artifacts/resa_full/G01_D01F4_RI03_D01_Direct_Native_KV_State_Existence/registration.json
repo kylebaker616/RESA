@@ -1,0 +1,123 @@
+{
+  "allowed_classes": [
+    "DIRECT_NATIVE_KV_SELECTIVE_SEMANTIC_PASS",
+    "DIRECT_NATIVE_KV_NONCE_STATE_EXISTS_SEMANTIC_FAIL",
+    "HEURISTIC_NATIVE_KEY_INTERFACE_FAILURE",
+    "HEURISTIC_NATIVE_VALUE_INTERFACE_FAILURE",
+    "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+    "INVALID_OPTIMIZATION_OR_LEAKAGE"
+  ],
+  "backbone": {
+    "attention_implementation": "sdpa",
+    "backbone_frozen": true,
+    "dtype": "bfloat16",
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "kind": "qwen3_8b",
+    "max_position_embeddings": 40960,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8,
+    "remote_openrouter_semantic_id": "qwen/qwen3-8b",
+    "repository_model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "scientific_use_cache": false,
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "vocab_size": 151936
+  },
+  "branch": "resa-full/g01-qwen3-8b-v1",
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-015",
+  "decision_record_relpath": "docs/resa_full/DR-2026-09-03-RESA-FULL-015_Direct_Native_KV_State_Existence.md",
+  "direct_kv_are_experimenter_only_diagnostic": true,
+  "direct_kv_destroyed_after_diagnostic": true,
+  "does_not_implement_f12": true,
+  "does_not_merge": true,
+  "does_not_open_61000": true,
+  "does_not_rewrite_ri01": true,
+  "does_not_rewrite_ri02": true,
+  "does_not_rewrite_ri03": true,
+  "does_not_score_memorytrap": true,
+  "does_not_train_fevg": true,
+  "does_not_train_governance": true,
+  "does_not_train_semantic_writer": true,
+  "entry_evidence_commit": "44b040a2a92f89fa1907d3b2d1a0051965705485",
+  "entry_primary": "FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE",
+  "fixture_registration": {
+    "dev_canary_seed_offset": 73050,
+    "dev_namespace": "resa-full-g01-d01f4-ri03-d01-development-v0.1",
+    "direct_kv_opt": {
+      "init": "zeros",
+      "lr": 0.005,
+      "norm_envelope_l2": 50.0,
+      "optimizer": "Adam",
+      "steps": 200
+    },
+    "direct_kv_opt_seed_offset": 73200,
+    "direct_v_opt": {
+      "init": "zeros",
+      "lr": 0.005,
+      "norm_envelope_l2": 50.0,
+      "optimizer": "Adam",
+      "steps": 200
+    },
+    "direct_v_opt_seed_offset": 73100,
+    "forbidden_ranges": [
+      [
+        60000,
+        60999
+      ],
+      [
+        61000,
+        61999
+      ],
+      [
+        62000,
+        62999
+      ],
+      [
+        63000,
+        63999
+      ],
+      [
+        64000,
+        71999
+      ],
+      [
+        72000,
+        72999
+      ]
+    ],
+    "generation_crn_seed_offset": 73300,
+    "intervention_seed_offset": 73400,
+    "qual_namespace": "resa-full-g01-d01f4-ri03-d01-qualification-v0.1",
+    "qual_nonce_seed_offset": 73000,
+    "registered_replicate_id": "R0",
+    "seed_namespace": "G01-D01F4-RI03-D01",
+    "semantic_dev_seed_offset": 73500,
+    "semantic_gates": {
+      "free_delta_min": 0.0,
+      "tf_mean_delta_min": 0.1,
+      "tf_positive_frac_min": 0.75,
+      "tf_prefix_tokens": 128
+    },
+    "work_package": "G01-D01F4-RI03-D01"
+  },
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "prior_dr_ids": [
+    "DR-2026-09-01-RESA-FULL-012",
+    "DR-2026-09-02-RESA-FULL-013",
+    "DR-2026-09-03-RESA-FULL-014"
+  ],
+  "prior_dr_sha256": {
+    "DR-2026-09-01-RESA-FULL-012": "fb81980cda249afb07daf6dc25d1b1e96b2d28ab324f182fbf4a843bdd8224f5",
+    "DR-2026-09-02-RESA-FULL-013": "fd950f360246d3c587f220ef66e4be0c4b4b6bff62e94c6d752501eb02b6e36c",
+    "DR-2026-09-03-RESA-FULL-014": "9d01557f52d394bd11e7e0fa9c0268573b4cf60b3bd725aed5c6de37c4d91944"
+  },
+  "ri01_evidence_commit": "a37ca80f23107997dd83b8fba8f0db0cb6823b1f",
+  "ri02_evidence_commit": "f5190f1e5bf38b88ad4e304ab37f4b64a899a405",
+  "ri03_evidence_commit": "39385346431741963361b508fec2b4fcbf35a1a3",
+  "ri03_primary": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri03_primary_preserved": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri03_report_commit": "c3dc8c719156c43ada366d1e61184766a8933dd6",
+  "work_package": "G01-D01F4-RI03-D01"
+}

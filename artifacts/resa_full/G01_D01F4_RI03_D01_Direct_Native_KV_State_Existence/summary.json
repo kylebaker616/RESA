@@ -1,0 +1,11 @@
+{
+  "peak_vram_bytes": 16494896128,
+  "primary": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_primary_preserved": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "task2_passed": false,
+  "task3_passed": false,
+  "task4_passed": false,
+  "task5_passed": false,
+  "wall_time_s": 266.59252125024796,
+  "work_package": "G01-D01F4-RI03-D01"
+}

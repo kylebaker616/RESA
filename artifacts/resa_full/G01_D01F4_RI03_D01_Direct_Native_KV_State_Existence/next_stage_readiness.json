@@ -1,0 +1,14 @@
+{
+  "authorizes_history_to_e_writer": false,
+  "f12_implemented": false,
+  "heuristic_key_failure_localized": false,
+  "heuristic_value_failure_localized": false,
+  "next": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED: even directly optimized native K/V cannot support arbitrary nonce bindings; stop this reader family; next: compare continuous memory / soft-prefix tokens, distributed trainable adapters, or relax frozen-backbone constraint",
+  "opened_61000": false,
+  "primary": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_classification_unchanged": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "scored_memorytrap": false,
+  "stop_single_layer_ephemeral_family": true,
+  "trained_governance": false,
+  "trained_semantic_writer": false
+}

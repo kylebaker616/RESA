@@ -1179,6 +1179,35 @@ def _cmd_experiment_g01_d01f4_ri03(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_g01_d01f4_ri03_d01(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri03_d01_run import run_g01_d01f4_ri03_d01
+
+    _ = args
+    result = run_g01_d01f4_ri03_d01()
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-RI03-D01",
+            "stage": "D01F4_RI03_D01_DIRECT_NATIVE_KV_STATE_EXISTENCE",
+            "primary": result["primary"],
+            "ri03_primary_preserved": result["ri03_primary_preserved"],
+            "task2_passed": result["task2_passed"],
+            "task3_passed": result["task3_passed"],
+            "task4_passed": result["task4_passed"],
+            "task5_passed": result["task5_passed"],
+            "trained_semantic_writer": False,
+            "trained_governance": False,
+            "scored_memorytrap": False,
+            "opened_61000": False,
+            "f12_implemented": False,
+            "out_dir": result["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_g01_d01f4_ri03_restore_worker(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01f4_ri03 import run_restore_worker
 
@@ -1888,6 +1917,15 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     g01_d01f4_ri03.set_defaults(func=_cmd_experiment_g01_d01f4_ri03)
+
+    g01_d01f4_ri03_d01 = sub.add_parser(
+        "experiment-g01-d01f4-ri03-d01",
+        help=(
+            "G01-D01F4-RI03-D01 direct native K/V state-existence autopsy "
+            "(positive control; no semantic writer, no governance, no MemoryTrap)"
+        ),
+    )
+    g01_d01f4_ri03_d01.set_defaults(func=_cmd_experiment_g01_d01f4_ri03_d01)
 
     ri03_restore = sub.add_parser(
         "g01-d01f4-ri03-restore-worker",

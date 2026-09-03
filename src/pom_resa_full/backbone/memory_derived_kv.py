@@ -101,6 +101,10 @@ class MemoryKVTelemetry:
     source: str = "none"
     k_mem_norm: float = 0.0
     v_mem_norm: float = 0.0
+    # Attention-weight diagnostics (set when capture_attention_weights=True)
+    memory_attention_mass: float = 0.0
+    max_memory_attention_weight: float = 0.0
+    ordinary_attention_mass: float = 0.0
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -110,6 +114,9 @@ class MemoryKVTelemetry:
             "source": self.source,
             "k_mem_norm": self.k_mem_norm,
             "v_mem_norm": self.v_mem_norm,
+            "memory_attention_mass": self.memory_attention_mass,
+            "max_memory_attention_weight": self.max_memory_attention_weight,
+            "ordinary_attention_mass": self.ordinary_attention_mass,
         }
 
 
@@ -230,7 +237,11 @@ class EphemeralMemoryDerivedKV(nn.Module):
         self.bridge = LinearKVBridge(e_dim=self.e_dim, d_kv_total=self.d_kv_total)
         self.force_no_memory = False
         self.capture_telemetry = False
+        self.capture_attention_weights = False
         self.last_telemetry: MemoryKVTelemetry | None = None
+        # Side-channel for attention weight diagnostics (set by _forward_with_memory)
+        self._last_attn_weights: torch.Tensor | None = None
+        self._last_n_mem: int = 0
         self._bound_k_mem: torch.Tensor | None = None
         self._bound_v_mem: torch.Tensor | None = None
         self._bound_keys: torch.Tensor | None = None
@@ -396,6 +407,8 @@ class EphemeralMemoryDerivedKV(nn.Module):
         self._bound_values = None
         self._bound_occupancy = None
         self.last_telemetry = None
+        self._last_attn_weights = None
+        self._last_n_mem = 0
 
     def has_ephemeral(self) -> bool:
         return any(getattr(self, attr) is not None for attr in _BOUND_ATTRS)
@@ -469,6 +482,38 @@ class EphemeralMemoryDerivedKV(nn.Module):
             )
         return k_mem, v_mem
 
+    def extract_attention_weight_diagnostics(self) -> dict[str, float]:
+        """Extract memory/ordinary attention mass from captured attention weights.
+
+        Returns zero diagnostics if capture_attention_weights was not set or weights
+        are not available. Safe to call even when weights are None.
+        """
+        w = self._last_attn_weights
+        n_mem = self._last_n_mem
+        if w is None or n_mem <= 0:
+            return {
+                "memory_attention_mass": 0.0,
+                "max_memory_attention_weight": 0.0,
+                "ordinary_attention_mass": 0.0,
+            }
+        # w: [batch, heads, q_len, k_len] or None
+        # For sdpa implementation, attn_weights may be None; handle gracefully.
+        try:
+            weights = w.detach().float()
+            # memory slots are the first n_mem key positions
+            mem_w = weights[..., :n_mem]  # [..., n_mem]
+            ord_w = weights[..., n_mem:]  # [..., n_current]
+            mem_mass = float(mem_w.mean().item())
+            max_mem = float(mem_w.max().item())
+            ord_mass = float(ord_w.mean().item())
+        except Exception:
+            mem_mass = max_mem = ord_mass = 0.0
+        return {
+            "memory_attention_mass": mem_mass,
+            "max_memory_attention_weight": max_mem,
+            "ordinary_attention_mass": ord_mass,
+        }
+
     def _require_attn(self) -> Any:
         if self._attn is None:
             raise InvalidConfigError("reader has no attached Qwen attention module")
@@ -512,7 +557,7 @@ class MemoryDerivedKVHook:
                     past_key_values,
                     **kwargs,
                 )
-            return _forward_with_memory(
+            result = _forward_with_memory(
                 attn,
                 hidden_states=hidden_states,
                 position_embeddings=position_embeddings,
@@ -520,8 +565,18 @@ class MemoryDerivedKVHook:
                 past_key_values=past_key_values,
                 k_mem=memory[0],
                 v_mem=memory[1],
+                _capture_attention_weights=self.reader.capture_attention_weights,
                 **kwargs,
             )
+            # Capture attention weight side-channel for TASK 1 diagnostics
+            if (
+                self.reader.capture_attention_weights
+                and isinstance(result, tuple)
+                and len(result) >= 2
+            ):
+                self.reader._last_attn_weights = result[1]
+                self.reader._last_n_mem = int(memory[0].shape[0])
+            return result
 
         attn.forward = wrapped_forward
 
@@ -549,6 +604,7 @@ def _forward_with_memory(
     past_key_values: Any,
     k_mem: torch.Tensor,
     v_mem: torch.Tensor,
+    _capture_attention_weights: bool = False,
     **kwargs: Any,
 ) -> tuple[torch.Tensor, torch.Tensor | None]:
     """Pinned Qwen3Attention.forward with post-RoPE memory prefix. No RoPE on memory."""
@@ -589,9 +645,13 @@ def _forward_with_memory(
         dtype=query_states.dtype,
         device=query_states.device,
     )
-    attention_interface: Callable[..., Any] = ALL_ATTENTION_FUNCTIONS.get_interface(
-        attn.config._attn_implementation, eager_attention_forward
-    )
+    # When capturing attention weights for diagnostics, force eager path so weights are returned.
+    if _capture_attention_weights:
+        attention_interface: Callable[..., Any] = eager_attention_forward
+    else:
+        attention_interface = ALL_ATTENTION_FUNCTIONS.get_interface(
+            attn.config._attn_implementation, eager_attention_forward
+        )
     attn_output, attn_weights = attention_interface(
         attn,
         query_states,
@@ -617,11 +677,14 @@ def bound_native(
     *,
     force_no_memory: bool = False,
     capture_telemetry: bool = False,
+    capture_attention_weights: bool = False,
 ) -> Iterator[EphemeralMemoryDerivedKV]:
     prev_force = reader.force_no_memory
     prev_capture = reader.capture_telemetry
+    prev_cap_attn = reader.capture_attention_weights
     reader.force_no_memory = bool(force_no_memory)
     reader.capture_telemetry = bool(capture_telemetry)
+    reader.capture_attention_weights = bool(capture_attention_weights)
     reader.bind_native(None if force_no_memory else k_mem, None if force_no_memory else v_mem)
     try:
         yield reader
@@ -629,7 +692,10 @@ def bound_native(
         reader.bind_native(None, None)
         reader.force_no_memory = prev_force
         reader.capture_telemetry = prev_capture
+        reader.capture_attention_weights = prev_cap_attn
         reader.last_telemetry = None
+        reader._last_attn_weights = None
+        reader._last_n_mem = 0
 
 
 @contextmanager
