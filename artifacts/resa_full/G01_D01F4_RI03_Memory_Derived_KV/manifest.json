@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "bytes": 9348,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/registration.json",
+      "sha256": "1b9a008dd0b754c019b7a8c98c1f36f4fb65dc8cdfbe2d00e993580da4f59789"
+    },
+    {
+      "bytes": 1113,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/decision_record_pin.json",
+      "sha256": "9bb972fdcd657eb1a0208b367791dab053f001f42faab7a4cfc6b64551199b83"
+    },
+    {
+      "bytes": 2736,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/architecture_manifest.json",
+      "sha256": "13864c5bff402f0a3b01f33e55258bfb7b0268879665a11af5450d1fba5cb8b1"
+    },
+    {
+      "bytes": 1012,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/native_attention_parity.json",
+      "sha256": "4d8f7d0a836c6b88d0e4eb93929070e7c9ea4e7d8360ebff94d0f333ceb70221"
+    },
+    {
+      "bytes": 53502,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/native_kv_oracle_results.csv",
+      "sha256": "b7528afd317005560bd596aac8ee96c52c59d7c64bc0a90b21f87884455256b9"
+    },
+    {
+      "bytes": 60,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/compact_kv_bridge_canary.csv",
+      "sha256": "aeb0343fafd02f13eaa6d26e0d882f419765cf04b8c700617f29c19a3737f9d5"
+    },
+    {
+      "bytes": 1307,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/kv_bridge_training_manifest.json",
+      "sha256": "0c89e14759c15b24684915f152810993630c7599eda55aee89103d0bdb6ad1c4"
+    },
+    {
+      "bytes": 60,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/compact_nonce_qualification.csv",
+      "sha256": "aeb0343fafd02f13eaa6d26e0d882f419765cf04b8c700617f29c19a3737f9d5"
+    },
+    {
+      "bytes": 60,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/value_identity_interventions.csv",
+      "sha256": "aeb0343fafd02f13eaa6d26e0d882f419765cf04b8c700617f29c19a3737f9d5"
+    },
+    {
+      "bytes": 60,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/semantic_single_slot.csv",
+      "sha256": "aeb0343fafd02f13eaa6d26e0d882f419765cf04b8c700617f29c19a3737f9d5"
+    },
+    {
+      "bytes": 60,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/semantic_multi_slot.csv",
+      "sha256": "aeb0343fafd02f13eaa6d26e0d882f419765cf04b8c700617f29c19a3737f9d5"
+    },
+    {
+      "bytes": 75,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/restore_replay.json",
+      "sha256": "a913ca9627e0ddf4cbdf305c578e92a07f01273c6d15a7cf6ff875445bda224b"
+    },
+    {
+      "bytes": 1600,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/ephemeral_kv_audit.json",
+      "sha256": "87cc1b7fc71b63669c4ee6c3203b694deea016d5da218aedefb52f6a3a46808b"
+    },
+    {
+      "bytes": 2342,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/state_census.json",
+      "sha256": "83b2b0baa6b17e0eaaa92939f9d87480ad38ac8fade8b757fd16d84b56f50fa8"
+    },
+    {
+      "bytes": 301,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/hidden_carrier_audit.json",
+      "sha256": "90b78b8c5f396ec44349d56700bc48bbc3e86abf872e4ee18949247cf1c9352f"
+    },
+    {
+      "bytes": 3948,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/scientific_classification.json",
+      "sha256": "31183c019b71fd9a67089cf9c2de24c4d219684b3068196c3c6ec8862ab968fc"
+    },
+    {
+      "bytes": 1172,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/next_stage_readiness.json",
+      "sha256": "78995d8b273e9c51d11f757b46ac9a63eacceb7e1eca3421e30167329f5a6308"
+    },
+    {
+      "bytes": 554,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/resource_snapshot.json",
+      "sha256": "5d45d8de2de7428432a5732146e899743c4110c1f0dacdcc34980c692e7fc4a4"
+    },
+    {
+      "bytes": 987,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_Memory_Derived_KV/summary.json",
+      "sha256": "c8c7a9fcd8dd89dec56c1e3f4a6bfcf5d8fc7c3731ca85010abec70edc525cc7"
+    }
+  ],
+  "work_package": "G01-D01F4-RI03"
+}

@@ -1148,6 +1148,50 @@ def _cmd_g01_d01f4_ri02_restore_worker(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_g01_d01f4_ri03(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri03 import run_g01_d01f4_ri03
+
+    _ = args
+    summary = run_g01_d01f4_ri03()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-RI03",
+            "stage": "D01F4_RI03_MEMORY_DERIVED_KV",
+            "primary": payload["primary"],
+            "reader_name": payload["reader_name"],
+            "selected_layer": payload["selected_layer"],
+            "legacy_reader_status": payload["legacy_reader_status"],
+            "cross_attention_reader_v1_status": payload["cross_attention_reader_v1_status"],
+            "structured_readback_v2_status": payload["structured_readback_v2_status"],
+            "trained_semantic_writer": False,
+            "trained_governance": False,
+            "trained_fevg": False,
+            "scored_memorytrap": False,
+            "opened_61000": False,
+            "f12_implemented": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_g01_d01f4_ri03_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri03 import run_restore_worker
+
+    run_restore_worker(
+        snapshot=Path(args.snapshot),
+        reader_path=Path(args.reader),
+        layer=int(args.layer),
+        use_adapter=bool(int(args.use_adapter)),
+        out_dir_path=Path(args.out),
+    )
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -1834,6 +1878,27 @@ def build_parser() -> argparse.ArgumentParser:
     ri02_restore.add_argument("--use-adapter", required=True)
     ri02_restore.add_argument("--out", required=True)
     ri02_restore.set_defaults(func=_cmd_g01_d01f4_ri02_restore_worker)
+
+    g01_d01f4_ri03 = sub.add_parser(
+        "experiment-g01-d01f4-ri03",
+        help=(
+            "G01-D01F4-RI03 ephemeral memory-derived K/V reader "
+            "(native self-attention memory prefix; no semantic writer, no governance, "
+            "no MemoryTrap, no 61000, no F12)"
+        ),
+    )
+    g01_d01f4_ri03.set_defaults(func=_cmd_experiment_g01_d01f4_ri03)
+
+    ri03_restore = sub.add_parser(
+        "g01-d01f4-ri03-restore-worker",
+        help="Fresh-process RI03 memory-derived K/V restore worker",
+    )
+    ri03_restore.add_argument("--snapshot", required=True)
+    ri03_restore.add_argument("--reader", required=True)
+    ri03_restore.add_argument("--layer", required=True)
+    ri03_restore.add_argument("--use-adapter", required=True)
+    ri03_restore.add_argument("--out", required=True)
+    ri03_restore.set_defaults(func=_cmd_g01_d01f4_ri03_restore_worker)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

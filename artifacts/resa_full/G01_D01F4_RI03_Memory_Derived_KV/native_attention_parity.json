@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "force_no_memory_equivalent": true,
+      "force_no_memory_max_abs_logit_delta": 0.0,
+      "hook_calls": 4,
+      "layer": 20,
+      "live_memory_max_abs_logit_delta": 0.5078125,
+      "memory_absent_equivalent": true,
+      "memory_absent_max_abs_logit_delta": 0.0,
+      "memory_branch_is_live": true,
+      "n_prompt_tokens": 24,
+      "no_memory_kv_retained": true,
+      "passed": true,
+      "tolerance": 0.0,
+      "use_cache_current_call_only": true
+    },
+    {
+      "force_no_memory_equivalent": true,
+      "force_no_memory_max_abs_logit_delta": 0.0,
+      "hook_calls": 4,
+      "layer": 28,
+      "live_memory_max_abs_logit_delta": 0.359375,
+      "memory_absent_equivalent": true,
+      "memory_absent_max_abs_logit_delta": 0.0,
+      "memory_branch_is_live": true,
+      "n_prompt_tokens": 24,
+      "no_memory_kv_retained": true,
+      "passed": true,
+      "tolerance": 0.0,
+      "use_cache_current_call_only": true
+    }
+  ],
+  "tolerance": 0.0
+}

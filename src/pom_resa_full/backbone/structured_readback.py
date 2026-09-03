@@ -19,6 +19,11 @@ Retrieval runs once from the current user query before response generation.
 The selected physical slot remains fixed for that response. ``Q_mem`` /
 learned ``Wk`` / learned slot routers are forbidden.
 
+``STRUCTURED_READBACK_V2`` is **not adopted** after G01-D01F4-RI02
+(``STRUCTURED_VALUE_INTEGRATION_GENERALIZATION_FAILURE``). It is retained as
+historical code. The current candidate is ``EPHEMERAL_MEMORY_DERIVED_KV_V1``.
+Reader paths are never run simultaneously.
+
 ``g``, the optional value-bridge weights, and RMSNorm scale (adapter path) are
 *static shared parameters*. They are not trajectory state and never cross the
 POM boundary. Canonical E remains 32 sparse slots of 1024-d keys and 1024-d

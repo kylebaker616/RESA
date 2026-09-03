@@ -1,0 +1,54 @@
+{
+  "ephemeral_tensors": [
+    {
+      "canonical_memory": false,
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "K_mem",
+      "trajectory_state": false
+    },
+    {
+      "canonical_memory": false,
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "V_mem",
+      "trajectory_state": false
+    },
+    {
+      "canonical_memory": false,
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "k_hidden",
+      "trajectory_state": false
+    },
+    {
+      "canonical_memory": false,
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "v_hidden",
+      "trajectory_state": false
+    },
+    {
+      "canonical_memory": false,
+      "classification": "ephemeral_current_forward_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "memory_attention_mask_prefix",
+      "trajectory_state": false
+    },
+    {
+      "canonical_memory": false,
+      "classification": "ephemeral_current_call_tensor",
+      "crosses_pom_boundary": false,
+      "survives_accepted_transition": false,
+      "tensor": "current_call_attention_kv",
+      "trajectory_state": false
+    }
+  ],
+  "ran": false,
+  "work_package": "G01-D01F4-RI03"
+}

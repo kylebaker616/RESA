@@ -1,0 +1,9 @@
+{
+  "memory_derived_kv_classification": "ephemeral_current_forward_tensor",
+  "ok": true,
+  "ordinary_generation_kv_classification": "ephemeral_current_call_tensor",
+  "reader_retained_ephemeral": [],
+  "reader_static_parameters_declared": true,
+  "status": "PASS_declared_only",
+  "undeclared": []
+}

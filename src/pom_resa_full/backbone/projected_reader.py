@@ -4,11 +4,12 @@ Gated-residual injection remains the qualified 0.6B family. Query and stored
 K/V live in canonical E dim; retrieved values are projected up only at the
 ephemeral injection site.
 
-STATUS (G01-D01F4-RI02): ``LEGACY_R01_READER``. Retained, not deleted; its
+STATUS (G01-D01F4-RI03): ``LEGACY_R01_READER``. Retained, not deleted; its
 historical narrow single-token evidence stands. ``CROSS_ATTENTION_READER_V1``
-is ``NOT_ADOPTED``. The current candidate is ``STRUCTURED_READBACK_V2``.
-Not run simultaneously with any other reader. The oracle-E constructors here
-remain in use for experimenter-installed nonce banks.
+and ``STRUCTURED_READBACK_V2`` are ``NOT_ADOPTED``. The current candidate is
+``EPHEMERAL_MEMORY_DERIVED_KV_V1``. Not run simultaneously with any other
+reader. The oracle-E constructors here remain in use for experimenter-installed
+nonce banks.
 """
 
 from __future__ import annotations

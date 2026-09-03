@@ -1,0 +1,48 @@
+{
+  "policy": {
+    "counterfactual_pairs_mandatory": true,
+    "curriculum": "counterfactual_swap_v1",
+    "d_kv_total": 1024,
+    "does_not_introduce_semantic_histories": true,
+    "does_not_use_training_nll_as_qualification": true,
+    "frozen_before_qualification": true,
+    "grad_clip": 1.0,
+    "hidden_mlp": false,
+    "lora_on_backbone": false,
+    "lr": 0.001,
+    "no_fixed_cue_answer_association": true,
+    "no_post_hoc_step_expansion": true,
+    "occupancies": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "optimizer": "adam",
+    "pairs_per_step": 2,
+    "primary_objective": "answer_token_nll_both_counterfactual_members",
+    "random_physical_slot_placement": true,
+    "recorded_auxiliaries": [
+      "donor_specific_logprob_margin",
+      "force_no_memory_margin",
+      "collateral_target_token_probabilities"
+    ],
+    "seed": 72100,
+    "steps": 800,
+    "trained_objects": [
+      "key_bridge_1024_to_d_kv_total",
+      "value_bridge_1024_to_d_kv_total"
+    ],
+    "training_answer_pool": 4096,
+    "training_cue_pool": 4096,
+    "trains_backbone": false,
+    "trains_fevg": false,
+    "trains_governance": false,
+    "trains_query_path": false,
+    "trains_semantic_writer": false,
+    "vary_keys_independently": true,
+    "weight_decay": 0.0
+  },
+  "ran": false,
+  "runs": []
+}

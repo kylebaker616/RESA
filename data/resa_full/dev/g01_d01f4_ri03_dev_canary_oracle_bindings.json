@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "answer_token": 73756,
+      "cue_token": 57582,
+      "id": "ri03-canary-0",
+      "slot": 0
+    },
+    {
+      "answer_token": 142261,
+      "cue_token": 123223,
+      "id": "ri03-canary-1",
+      "slot": 1
+    },
+    {
+      "answer_token": 6623,
+      "cue_token": 27089,
+      "id": "ri03-canary-2",
+      "slot": 2
+    },
+    {
+      "answer_token": 108713,
+      "cue_token": 3692,
+      "id": "ri03-canary-3",
+      "slot": 3
+    },
+    {
+      "answer_token": 26428,
+      "cue_token": 95895,
+      "id": "ri03-canary-4",
+      "slot": 4
+    },
+    {
+      "answer_token": 50127,
+      "cue_token": 138335,
+      "id": "ri03-canary-5",
+      "slot": 5
+    },
+    {
+      "answer_token": 133593,
+      "cue_token": 31448,
+      "id": "ri03-canary-6",
+      "slot": 6
+    },
+    {
+      "answer_token": 77216,
+      "cue_token": 108807,
+      "id": "ri03-canary-7",
+      "slot": 7
+    }
+  ],
+  "kind": "oracle_nonce_bindings",
+  "n_bindings": 8,
+  "namespace": "resa-full-g01-d01f4-ri03-development-v0.1",
+  "note": "Fresh G01-D01F4-RI03 nonce token ids for EPHEMERAL_MEMORY_DERIVED_KV_V1. Not confirmatory. Not promoted. Not a MemoryTrap trigger.",
+  "partition": "dev",
+  "role": "native_kv_canary",
+  "seed": "1406bc5a10180225f83afc5e86467a18f6a76616a83f1d86a5718bfa837d5222",
+  "seed_offset": 72050,
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI03"
+}

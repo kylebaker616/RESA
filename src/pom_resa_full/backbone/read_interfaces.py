@@ -14,9 +14,9 @@ arbitrary single-token R01/E01/C01/S01/M01 evidence remains valid and is not
 rewritten, but it is no longer the active candidate for rich semantic RESA
 (entry finding ``FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE``). The code
 is retained, not deleted. ``CROSS_ATTENTION_READER_V1`` (RI01) is
-``NOT_ADOPTED``. The current candidate read interface is
-``STRUCTURED_READBACK_V2`` in
-:mod:`pom_resa_full.backbone.structured_readback`. Reader paths are
+``NOT_ADOPTED``. ``STRUCTURED_READBACK_V2`` is ``NOT_ADOPTED``. The current
+candidate read interface is ``EPHEMERAL_MEMORY_DERIVED_KV_V1`` in
+:mod:`pom_resa_full.backbone.memory_derived_kv`. Reader paths are
 never run simultaneously.
 """
 

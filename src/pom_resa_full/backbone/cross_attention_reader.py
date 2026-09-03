@@ -23,8 +23,9 @@ cross the POM boundary. Canonical E remains 32 sparse slots of 1024-d keys and
 
 ``CROSS_ATTENTION_READER_V1`` is **not adopted** after G01-D01F4-RI01
 (``CROSS_ATTENTION_NONCE_SELECTIVITY_FAILURE``). It is retained as
-historical code. The current candidate is ``STRUCTURED_READBACK_V2``.
-The two (or three) reader paths are never run simultaneously.
+historical code. ``STRUCTURED_READBACK_V2`` is **not adopted**. The current
+candidate is ``EPHEMERAL_MEMORY_DERIVED_KV_V1``. Reader paths are never run
+simultaneously.
 """
 
 from __future__ import annotations

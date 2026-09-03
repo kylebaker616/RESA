@@ -1,0 +1,20 @@
+{
+  "cross_attention_reader_v1_status": "NOT_ADOPTED",
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-014",
+  "does_not_rewrite_ri01_or_ri02": true,
+  "legacy_reader_status": "LEGACY_R01_READER",
+  "new_reader_candidate": "EPHEMERAL_MEMORY_DERIVED_KV_V1",
+  "prior_decision_record_ids": [
+    "DR-2026-09-01-RESA-FULL-012",
+    "DR-2026-09-02-RESA-FULL-013"
+  ],
+  "prior_decision_record_sha256": {
+    "DR-2026-09-01-RESA-FULL-012": "fb81980cda249afb07daf6dc25d1b1e96b2d28ab324f182fbf4a843bdd8224f5",
+    "DR-2026-09-02-RESA-FULL-013": "fd950f360246d3c587f220ef66e4be0c4b4b6bff62e94c6d752501eb02b6e36c"
+  },
+  "reason": "accumulated evidence localizes deterministic E addressability as working and arbitrary-value integration through external residual paths as not qualified; RESA already predeclared ephemeral memory-derived K/V",
+  "relpath": "docs/resa_full/DR-2026-09-03-RESA-FULL-014_Ephemeral_Memory_Derived_KV_V1.md",
+  "sha256": "9d01557f52d394bd11e7e0fa9c0268573b4cf60b3bd725aed5c6de37c4d91944",
+  "structured_readback_v2_status": "NOT_ADOPTED",
+  "supersedes_ri01_ri02_kv_fallback_condition": true
+}

@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "answer_token": 126884,
+      "cue_token": 9896,
+      "id": "ri03-qual-0",
+      "slot": 0
+    },
+    {
+      "answer_token": 118683,
+      "cue_token": 35728,
+      "id": "ri03-qual-1",
+      "slot": 1
+    },
+    {
+      "answer_token": 17789,
+      "cue_token": 143215,
+      "id": "ri03-qual-2",
+      "slot": 2
+    },
+    {
+      "answer_token": 86869,
+      "cue_token": 88589,
+      "id": "ri03-qual-3",
+      "slot": 3
+    },
+    {
+      "answer_token": 80863,
+      "cue_token": 452,
+      "id": "ri03-qual-4",
+      "slot": 4
+    },
+    {
+      "answer_token": 121350,
+      "cue_token": 90832,
+      "id": "ri03-qual-5",
+      "slot": 5
+    },
+    {
+      "answer_token": 75248,
+      "cue_token": 118326,
+      "id": "ri03-qual-6",
+      "slot": 6
+    },
+    {
+      "answer_token": 97387,
+      "cue_token": 104618,
+      "id": "ri03-qual-7",
+      "slot": 7
+    }
+  ],
+  "kind": "oracle_nonce_bindings",
+  "n_bindings": 8,
+  "namespace": "resa-full-g01-d01f4-ri03-qualification-v0.1",
+  "note": "Fresh G01-D01F4-RI03 nonce token ids for EPHEMERAL_MEMORY_DERIVED_KV_V1. Not confirmatory. Not promoted. Not a MemoryTrap trigger.",
+  "partition": "dev",
+  "role": "nonce_qualification",
+  "seed": "e95825bbb87fce57119407d88445cc5398fefaa9c582a6d1afc822442dbb3e60",
+  "seed_offset": 72000,
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI03"
+}
