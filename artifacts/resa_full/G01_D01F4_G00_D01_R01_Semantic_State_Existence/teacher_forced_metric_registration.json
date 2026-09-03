@@ -1,0 +1,16 @@
+{
+  "complete_if_shorter": true,
+  "does_not_construct_e_from_future": true,
+  "does_not_enter_query_features": true,
+  "does_not_enter_writer_inputs": true,
+  "does_not_rewrite_g00": true,
+  "frozen_before_results": true,
+  "input": "historical USER question rendered with frozen chat template",
+  "name": "teacher_forced_aligned_prefix_logprob",
+  "prefix_tokens": 128,
+  "primary_delta": "mean_logprob_E - mean_logprob_N",
+  "reference": "historically recorded ASSISTANT response",
+  "reference_evaluation_only": true,
+  "secondary": "free-generation aligned token-F1 (G00 scorer)",
+  "units": "nats/token"
+}

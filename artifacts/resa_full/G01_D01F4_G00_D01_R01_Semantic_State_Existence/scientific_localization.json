@@ -1,0 +1,73 @@
+{
+  "addressability_fail": false,
+  "allowed_classes": [
+    "EXISTING_SEMANTIC_WRITER_QUALIFIES_UNDER_CORRECTED_RUNTIME",
+    "COMPACT_SEMANTIC_E_STATE_EXISTS_AMORTIZED_WRITER_FAILURE",
+    "SEMANTIC_MULTI_SLOT_ADDRESSABILITY_BOTTLENECK",
+    "SEMANTIC_ALT_B_PROJECTION_OR_COMPACT_SUBSPACE_BOTTLENECK",
+    "FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE",
+    "INVALID_HIDDEN_CARRIER_OR_LEAKAGE",
+    "DIAGNOSTIC_INCONCLUSIVE"
+  ],
+  "authorizes_governance_training": false,
+  "backbone": {
+    "attention_implementation": "sdpa",
+    "backbone_frozen": true,
+    "dtype": "bfloat16",
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "kind": "qwen3_8b",
+    "max_position_embeddings": 40960,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8,
+    "remote_openrouter_semantic_id": "qwen/qwen3-8b",
+    "repository_model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "scientific_use_cache": false,
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "vocab_size": 151936
+  },
+  "compact_multi_pass": false,
+  "compact_single_pass": false,
+  "completed": true,
+  "direct_eopt_diagnostic_only": true,
+  "does_not_call_g00_pass": true,
+  "does_not_retract_d02_serving_qualification": true,
+  "does_not_retract_r01_e01_c01_s01_m01": true,
+  "does_not_rewrite_historical_classifications": true,
+  "does_not_score_trap": true,
+  "encoding_summary": {
+    "final_hidden": {
+      "mean_delta_tf": -0.3810148996234776,
+      "mean_free_delta": -0.005886334613135775,
+      "n": 16,
+      "pass": false,
+      "positive_frac": 0.1875
+    },
+    "pooled": {
+      "mean_delta_tf": -0.22633384027735562,
+      "mean_free_delta": -0.0058446260571818846,
+      "n": 16,
+      "pass": false,
+      "positive_frac": 0.0
+    }
+  },
+  "existing_encoding_tf_pass": false,
+  "f12_implemented": false,
+  "g00_d01_primary_unaltered": "LOCAL_8B_SERVING_SEMANTICS_NOT_QUALIFIED",
+  "g00_d02_primary_unaltered": "LOCAL_8B_SERVING_SEMANTICS_QUALIFIED",
+  "g00_primary_unaltered": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "hidden_carrier_ok": true,
+  "native_direct_pass": false,
+  "opened_61000": false,
+  "primary": "FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE",
+  "qualified_validation_mean_n": 0.7520833333333332,
+  "ran_direct": true,
+  "ran_native_direct": true,
+  "restore_ok": null,
+  "selective_pass_not_claimed_for_semantic_e": true,
+  "serving_runtime": "qwen_recommended_thinking",
+  "trained_fevg": false,
+  "trained_governance": false
+}

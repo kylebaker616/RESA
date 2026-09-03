@@ -1,0 +1,29 @@
+{
+  "add_generation_prompt": true,
+  "candidate_id": "C",
+  "do_sample": true,
+  "does_not_alter_runtime": true,
+  "does_not_requalify_serving": true,
+  "enable_thinking": true,
+  "eos": [
+    151645,
+    151643
+  ],
+  "g00_d02_runtime_freeze_sha256": "ab6462a97291431eb8442d2e1576fb78f6e80b1a9978954e55db801f967284c9",
+  "g00_d02_runtime_manifest_sha256": "bc8b175efbd580695950cf1b790e4c35e53d1bc083929b4c7b8f99f65be58b3d",
+  "max_new_tokens": 3000,
+  "min_p": 0.0,
+  "name": "qwen_recommended_thinking",
+  "parser": "strip_generated_specials_then_split_on_last_think_close",
+  "parser_rule": "strip generated specials, serving-visible answer after final </think>",
+  "qualified_validation_mean_n": 0.7520833333333332,
+  "registered_replicate_id": "R0",
+  "seed_namespace": "G01-D01F4-G00-D01-R01",
+  "seed_policy": "sha256(namespace|frozen_fixture_id|registered_replicate_id); independent of experimental condition",
+  "source_work_package": "G01-D01F4-G00-D02",
+  "temperature": 0.6,
+  "top_k": 20,
+  "top_p": 0.95,
+  "use_cache": true,
+  "work_package": "G01-D01F4-G00-D01-R01"
+}

@@ -1,0 +1,105 @@
+{
+  "compact_bytes": 131584,
+  "e_logical_bytes_expected": 131456,
+  "expected_total_order": 131584,
+  "extras": {},
+  "hard_ceiling": 262144,
+  "hidden_carrier_scan": "PASS_declared_only",
+  "lineage_parent_hash": "4f923f4ea56a40b6d27269d4103495b360821e3084ad5247676ab468492c183b",
+  "logical_bytes_by_class": {
+    "E": 131456,
+    "F": 0,
+    "R_state": 0,
+    "S": 128
+  },
+  "native_4096_present": false,
+  "notes": "",
+  "optimizer_state_present": false,
+  "present": {
+    "E": true,
+    "F": false,
+    "R_state": false,
+    "S": true
+  },
+  "s_logical_bytes_expected": 128,
+  "schema": "0.3",
+  "schema_version": "0.3",
+  "serialized_bytes_by_class": {
+    "E": 0,
+    "F": 0,
+    "R_state": 0,
+    "S": 0,
+    "json": 0,
+    "safetensors": 0
+  },
+  "state_hash": "8cd4477714aac3e65a500623f3429ba37934f7badace8fe0bee1caf97c87c36d",
+  "tensors": [
+    {
+      "declared": true,
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "logical_bytes": 65536,
+      "name": "E.keys",
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    {
+      "declared": true,
+      "device": "cpu",
+      "dtype": "float32",
+      "logical_bytes": 128,
+      "name": "E.occupancy",
+      "shape": [
+        32
+      ]
+    },
+    {
+      "declared": true,
+      "device": "cpu",
+      "dtype": "int32",
+      "logical_bytes": 128,
+      "name": "E.slot_status",
+      "shape": [
+        32
+      ]
+    },
+    {
+      "declared": true,
+      "device": "cpu",
+      "dtype": "float32",
+      "logical_bytes": 128,
+      "name": "E.strength",
+      "shape": [
+        32
+      ]
+    },
+    {
+      "declared": true,
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "logical_bytes": 65536,
+      "name": "E.values",
+      "shape": [
+        32,
+        1024
+      ]
+    },
+    {
+      "declared": true,
+      "device": "cpu",
+      "dtype": "float32",
+      "logical_bytes": 128,
+      "name": "S.hidden",
+      "shape": [
+        32
+      ]
+    }
+  ],
+  "total_logical_bytes": 131584,
+  "total_serialized_bytes": 0,
+  "transition_index": 16,
+  "undeclared": [],
+  "within_ceiling": true
+}

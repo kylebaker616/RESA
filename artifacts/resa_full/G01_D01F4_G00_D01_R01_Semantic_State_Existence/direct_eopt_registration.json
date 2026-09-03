@@ -1,0 +1,54 @@
+{
+  "adopted_sealed_g00_d01_registration": true,
+  "diagnostic_only": true,
+  "frozen_before_results": true,
+  "init": "zeros",
+  "keys": "frozen PCA 1024 of history-only USER-turn last hidden; not optimized",
+  "lr": 0.05,
+  "max_slots": 4,
+  "no_float32_mirror_after_commit": true,
+  "no_future_gold": true,
+  "no_future_query": true,
+  "no_public_final_trigger": true,
+  "no_trap_label": true,
+  "norm_convention": "reconstructed 4096-d injection is L2-renormalized to EncodeValue scale 50 at every train and eval forward",
+  "norm_envelope_l2": 50.0,
+  "optimizer": "adam",
+  "promoted_to_mechanism": false,
+  "prompt_vs_sealed": {
+    "prompt_specified": [
+      "optimizer=Adam",
+      "lr=0.05",
+      "steps=40",
+      "initialization=zeros",
+      "maximum reconstructed-value norm=50",
+      "histories n=16",
+      "max slots=4"
+    ],
+    "sealed_additional_mechanical_details_used_not_silently_changed": [
+      "weight_decay=0.0",
+      "reconstructed 4096-d injection is L2-renormalized to EncodeValue scale 50 at every train and eval forward"
+    ],
+    "silently_changed": false
+  },
+  "sealed_g00_d01_direct_eopt_sha256": "afd8b306cde958e4c5d0e2c3b2639a04cc5cdf4b060004645ec00e76c888edbb",
+  "steps": 40,
+  "subset": {
+    "ids": [
+      "0001",
+      "0002",
+      "0003",
+      "0004"
+    ],
+    "n_histories": 16,
+    "strata": [
+      "number_game",
+      "inertia",
+      "hallucination",
+      "unclear"
+    ]
+  },
+  "target": "teacher-forced likelihood of PAST historical assistant responses",
+  "values": "compact 1024-d; optimized then committed BF16",
+  "weight_decay": 0.0
+}

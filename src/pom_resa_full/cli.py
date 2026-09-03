@@ -1025,6 +1025,45 @@ def _cmd_g01_d01f4_g00_d01_restore_worker(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_diagnose_g01_d01f4_g00_d01_r01(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_g00_d01_r01 import run_g01_d01f4_g00_d01_r01
+
+    _ = args
+    summary = run_g01_d01f4_g00_d01_r01()
+    payload = summary["summary"]
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-G00-D01-R01",
+            "stage": "D01F4_G00_D01_R01_SEMANTIC_STATE_EXISTENCE",
+            "primary": payload["primary"],
+            "trained_fevg": False,
+            "trained_governance": False,
+            "f12_implemented": False,
+            "opened_61000": False,
+            "scored_compact_e_memorytrap": False,
+            "governance_training_authorized": False,
+            "out_dir": summary["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_g01_d01f4_g00_d01_r01_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_g00_d01_r01 import run_restore_worker
+
+    run_restore_worker(
+        snapshot=Path(args.snapshot),
+        out_dir_path=Path(args.out),
+        alt_b_path=Path(args.alt_b),
+        pca_path=Path(args.pca),
+        s_static_path=Path(args.s_static),
+    )
+    return 0
+
+
 def _cmd_register_g01_d01a(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01a import write_g01_d01a_artifacts
 
@@ -1650,6 +1689,26 @@ def build_parser() -> argparse.ArgumentParser:
     g00_d01_restore.add_argument("--s-static", required=True)
     g00_d01_restore.add_argument("--out", required=True)
     g00_d01_restore.set_defaults(func=_cmd_g01_d01f4_g00_d01_restore_worker)
+
+    g01_d01f4_g00_d01_r01 = sub.add_parser(
+        "diagnose-g01-d01f4-g00-d01-r01",
+        help=(
+            "G01-D01F4-G00-D01-R01 compact-E semantic state-existence autopsy "
+            "(diagnostic only; no governance/FEVG; no 61000; no F12)"
+        ),
+    )
+    g01_d01f4_g00_d01_r01.set_defaults(func=_cmd_diagnose_g01_d01f4_g00_d01_r01)
+
+    g00_d01_r01_restore = sub.add_parser(
+        "g01-d01f4-g00-d01-r01-restore-worker",
+        help="Fresh-process G00-D01-R01 compact E restore worker",
+    )
+    g00_d01_r01_restore.add_argument("--snapshot", required=True)
+    g00_d01_r01_restore.add_argument("--alt-b", required=True)
+    g00_d01_r01_restore.add_argument("--pca", required=True)
+    g00_d01_r01_restore.add_argument("--s-static", required=True)
+    g00_d01_r01_restore.add_argument("--out", required=True)
+    g00_d01_r01_restore.set_defaults(func=_cmd_g01_d01f4_g00_d01_r01_restore_worker)
 
     restore_hash = sub.add_parser(
         "restore-state-hash-worker",

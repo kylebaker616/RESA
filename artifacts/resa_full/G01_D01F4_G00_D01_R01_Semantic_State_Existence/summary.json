@@ -1,0 +1,13 @@
+{
+  "g00_d01_primary_unaltered": "LOCAL_8B_SERVING_SEMANTICS_NOT_QUALIFIED",
+  "g00_d02_primary_unaltered": "LOCAL_8B_SERVING_SEMANTICS_QUALIFIED",
+  "g00_d02_report_commit": "f38b18a21a31521ee702f3a5742fd248f1e9d603",
+  "g00_primary_unaltered": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "opened_61000": false,
+  "primary": "FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE",
+  "qualified_validation_mean_n": 0.7520833333333332,
+  "scored_compact_e_memorytrap": false,
+  "trained_fevg": false,
+  "trained_governance": false,
+  "work_package": "G01-D01F4-G00-D01-R01"
+}

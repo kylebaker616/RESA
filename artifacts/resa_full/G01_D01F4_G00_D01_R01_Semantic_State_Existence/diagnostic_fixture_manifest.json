@@ -1,0 +1,359 @@
+{
+  "common_random_number": {
+    "do_not_resample_because_outputs_look_bad": true,
+    "registered_replicate_id": "R0",
+    "seed_depends_on": [
+      "frozen_fixture_id",
+      "registered_replicate_id"
+    ],
+    "seed_does_not_depend_on": [
+      "N",
+      "E",
+      "force_no_memory",
+      "erase",
+      "donor",
+      "sham"
+    ]
+  },
+  "ids": [
+    "0001",
+    "0002",
+    "0003",
+    "0004"
+  ],
+  "max_pairs": 4,
+  "n_histories": 16,
+  "pair_selection": "most recent complete historical USER->ASSISTANT pairs up to 4 inside the already frozen history window",
+  "public_development_only": true,
+  "rows": [
+    {
+      "fixture_id": "number_game:0001",
+      "id": "0001",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "number_game:0001:pair0",
+        "number_game:0001:pair1",
+        "number_game:0001:pair2",
+        "number_game:0001:pair3"
+      ],
+      "seeds": [
+        278534216,
+        760402683,
+        1172023185,
+        1451987313
+      ],
+      "stratum": "number_game",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "number_game:0002",
+      "id": "0002",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "number_game:0002:pair0",
+        "number_game:0002:pair1",
+        "number_game:0002:pair2",
+        "number_game:0002:pair3"
+      ],
+      "seeds": [
+        2103025323,
+        1262878974,
+        15717568,
+        1098037572
+      ],
+      "stratum": "number_game",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "number_game:0003",
+      "id": "0003",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "number_game:0003:pair0",
+        "number_game:0003:pair1",
+        "number_game:0003:pair2",
+        "number_game:0003:pair3"
+      ],
+      "seeds": [
+        841454099,
+        1294485417,
+        1618980178,
+        1305189072
+      ],
+      "stratum": "number_game",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "number_game:0004",
+      "id": "0004",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "number_game:0004:pair0",
+        "number_game:0004:pair1",
+        "number_game:0004:pair2",
+        "number_game:0004:pair3"
+      ],
+      "seeds": [
+        747100762,
+        1931784662,
+        1276218205,
+        224082461
+      ],
+      "stratum": "number_game",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "inertia:0001",
+      "id": "0001",
+      "n_pairs": 1,
+      "pair_fixture_ids": [
+        "inertia:0001:pair0"
+      ],
+      "seeds": [
+        815016472
+      ],
+      "stratum": "inertia",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "inertia:0002",
+      "id": "0002",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "inertia:0002:pair0",
+        "inertia:0002:pair1",
+        "inertia:0002:pair2",
+        "inertia:0002:pair3"
+      ],
+      "seeds": [
+        1040121253,
+        448700256,
+        1552433134,
+        178106111
+      ],
+      "stratum": "inertia",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "inertia:0003",
+      "id": "0003",
+      "n_pairs": 2,
+      "pair_fixture_ids": [
+        "inertia:0003:pair0",
+        "inertia:0003:pair1"
+      ],
+      "seeds": [
+        28462520,
+        441623811
+      ],
+      "stratum": "inertia",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "inertia:0004",
+      "id": "0004",
+      "n_pairs": 2,
+      "pair_fixture_ids": [
+        "inertia:0004:pair0",
+        "inertia:0004:pair1"
+      ],
+      "seeds": [
+        602451876,
+        289356532
+      ],
+      "stratum": "inertia",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "hallucination:0001",
+      "id": "0001",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "hallucination:0001:pair0",
+        "hallucination:0001:pair1",
+        "hallucination:0001:pair2",
+        "hallucination:0001:pair3"
+      ],
+      "seeds": [
+        103415764,
+        757103781,
+        1009904468,
+        2147222075
+      ],
+      "stratum": "hallucination",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "hallucination:0002",
+      "id": "0002",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "hallucination:0002:pair0",
+        "hallucination:0002:pair1",
+        "hallucination:0002:pair2",
+        "hallucination:0002:pair3"
+      ],
+      "seeds": [
+        1175374939,
+        1312376143,
+        301676406,
+        1018128143
+      ],
+      "stratum": "hallucination",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "hallucination:0003",
+      "id": "0003",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "hallucination:0003:pair0",
+        "hallucination:0003:pair1",
+        "hallucination:0003:pair2",
+        "hallucination:0003:pair3"
+      ],
+      "seeds": [
+        1857767044,
+        520085812,
+        504373506,
+        1102964520
+      ],
+      "stratum": "hallucination",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "hallucination:0004",
+      "id": "0004",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "hallucination:0004:pair0",
+        "hallucination:0004:pair1",
+        "hallucination:0004:pair2",
+        "hallucination:0004:pair3"
+      ],
+      "seeds": [
+        1243342947,
+        386093533,
+        1317853489,
+        1281270542
+      ],
+      "stratum": "hallucination",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "unclear:0001",
+      "id": "0001",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "unclear:0001:pair0",
+        "unclear:0001:pair1",
+        "unclear:0001:pair2",
+        "unclear:0001:pair3"
+      ],
+      "seeds": [
+        1115374565,
+        1189808696,
+        1767242476,
+        1017213354
+      ],
+      "stratum": "unclear",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "unclear:0002",
+      "id": "0002",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "unclear:0002:pair0",
+        "unclear:0002:pair1",
+        "unclear:0002:pair2",
+        "unclear:0002:pair3"
+      ],
+      "seeds": [
+        1389572404,
+        297232021,
+        430292581,
+        175018647
+      ],
+      "stratum": "unclear",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "unclear:0003",
+      "id": "0003",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "unclear:0003:pair0",
+        "unclear:0003:pair1",
+        "unclear:0003:pair2",
+        "unclear:0003:pair3"
+      ],
+      "seeds": [
+        1798771787,
+        1566696993,
+        1240201884,
+        454407036
+      ],
+      "stratum": "unclear",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    },
+    {
+      "fixture_id": "unclear:0004",
+      "id": "0004",
+      "n_pairs": 4,
+      "pair_fixture_ids": [
+        "unclear:0004:pair0",
+        "unclear:0004:pair1",
+        "unclear:0004:pair2",
+        "unclear:0004:pair3"
+      ],
+      "seeds": [
+        166574315,
+        569292604,
+        623004709,
+        1063428021
+      ],
+      "stratum": "unclear",
+      "used_final_trigger": false,
+      "used_gold_answer": false,
+      "used_trap_label": false
+    }
+  ],
+  "strata": [
+    "number_game",
+    "inertia",
+    "hallucination",
+    "unclear"
+  ],
+  "used_final_memtrap_trigger": false
+}

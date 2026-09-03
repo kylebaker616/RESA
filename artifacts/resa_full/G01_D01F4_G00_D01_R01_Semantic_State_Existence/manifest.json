@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "bytes": 2642,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/registration.json",
+      "sha256": "9ebb851b3511aab77b726c5d1bfbbe1fb4a6a3da5dbf2dcc95d2f2ac47e85d08"
+    },
+    {
+      "bytes": 1084,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/serving_runtime_pin.json",
+      "sha256": "174c5277f17f0d45ba31e91327b92e81637de4a3f56c8a2858e31719737d8b08"
+    },
+    {
+      "bytes": 8247,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/diagnostic_fixture_manifest.json",
+      "sha256": "2321b85f446631b59aa07e924c8d42786d003ff07be9fcc0d0d062ea27ccb1b2"
+    },
+    {
+      "bytes": 612,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/teacher_forced_metric_registration.json",
+      "sha256": "270fe92e9f550e8340cbd0565765d2cdaf5ec8e8802eb7bee10d04b07f8e7d09"
+    },
+    {
+      "bytes": 13181,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/existing_encoding_rescore.csv",
+      "sha256": "91cd95fb5739b2bbe4bb3c8397e06139e7d65f556b7c6c133128495e7d44766a"
+    },
+    {
+      "bytes": 6247,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/native_vs_compact_semantic.csv",
+      "sha256": "39ddd565a5af1bcea298687957ea46a4fbec91611bc611b510df0da8f67ba3f1"
+    },
+    {
+      "bytes": 1604,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/direct_eopt_registration.json",
+      "sha256": "aa5c40d2d1ca577dbf16ced20b680c16ad4ae065306b740555cc55bdcfd42031"
+    },
+    {
+      "bytes": 7606,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/direct_eopt_single_slot.csv",
+      "sha256": "04aad4ad78eaaf474ee41f3c65a39f1aeebf0ebf938293bde57219012302b2b0"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/direct_eopt_multi_slot.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 5755,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/direct_native_results.csv",
+      "sha256": "3d347e9ad038304281117a27c0aa9a645e747c7cf9dbf9051f3af6eddc717078"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/addressability_analysis.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/causal_controls.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 34,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/restore_replay.json",
+      "sha256": "82b1f5700dd7bbd745865b612e80cb17a7639d7b0050677fe8c0fb91b1a395ab"
+    },
+    {
+      "bytes": 2093,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/state_census.json",
+      "sha256": "cdee220f4168a6183fd257a0d8af9599f315eaad0dcac66b792896a93b24b7da"
+    },
+    {
+      "bytes": 71,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/hidden_carrier_audit.json",
+      "sha256": "913e092b1765fbfcdcc3f86e3c9ce035b8131ab350ecfb2ee6aa25050ae5b2be"
+    },
+    {
+      "bytes": 553,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/resource_snapshot.json",
+      "sha256": "05c1e100102623ab1c9f6d834e66de1356981d66d299fb1b4f350e9a73866cbb"
+    },
+    {
+      "bytes": 2554,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/scientific_localization.json",
+      "sha256": "16c5a340ed612fa8a3887464e98b9dd1cac4bb23e581ccdbbfd936c72995b267"
+    },
+    {
+      "bytes": 864,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/next_stage_readiness.json",
+      "sha256": "abf0acb10a7f9b44c27fde4d633ee8a3a51455dc50c98736fc0d16eadcd975e4"
+    },
+    {
+      "bytes": 576,
+      "git_tracked": true,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_G00_D01_R01_Semantic_State_Existence/summary.json",
+      "sha256": "3aa5f537bfb4f5acf4199ca636fef55d15d399bd58f8b069fb458dc816b4f0ee"
+    }
+  ],
+  "work_package": "G01-D01F4-G00-D01-R01"
+}

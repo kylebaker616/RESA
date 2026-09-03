@@ -1,0 +1,18 @@
+{
+  "authorizes_61000": false,
+  "authorizes_address_interface_review": false,
+  "authorizes_compact_e_memorytrap": false,
+  "authorizes_compact_projection_architecture_review": false,
+  "authorizes_f12": false,
+  "authorizes_fevg_training": false,
+  "authorizes_g00_requalification": false,
+  "authorizes_governance_training": false,
+  "authorizes_read_interface_architecture_review": true,
+  "authorizes_semantic_writer_external_review": false,
+  "direct_eopt_promoted": false,
+  "g00_classification_unaltered": "COMPACT_E_SEMANTIC_INTERFACE_NOT_QUALIFIED",
+  "g00_d01_classification_unaltered": "LOCAL_8B_SERVING_SEMANTICS_NOT_QUALIFIED",
+  "g00_d02_classification_unaltered": "LOCAL_8B_SERVING_SEMANTICS_QUALIFIED",
+  "next": "return for semantic read-interface redesign; do not repair here",
+  "primary": "FINAL_LMHEAD_READER_SEMANTIC_EXPRESSIVITY_FAILURE"
+}
