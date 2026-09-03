@@ -1,0 +1,9 @@
+binding_id,runtime,prefix_stable,note
+d-0,direct_non_thinking,0,chat_template_not_prefix_stable
+d-0,qualified_thinking,0,chat_template_not_prefix_stable
+d-1,direct_non_thinking,0,chat_template_not_prefix_stable
+d-1,qualified_thinking,0,chat_template_not_prefix_stable
+d-2,direct_non_thinking,0,chat_template_not_prefix_stable
+d-2,qualified_thinking,0,chat_template_not_prefix_stable
+d-3,direct_non_thinking,0,chat_template_not_prefix_stable
+d-3,qualified_thinking,0,chat_template_not_prefix_stable

@@ -1,0 +1,11 @@
+{
+  "f12_implemented": false,
+  "next": "frozen Qwen consumes transplanted native memory but useful representation is distributed; next: test early continuous memory tokens / learned decompressor",
+  "opened_61000": false,
+  "primary": "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+  "ri03_classification_unchanged": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri03_d01_classification_unchanged": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "scored_memorytrap": false,
+  "trained_governance": false,
+  "trained_semantic_writer": false
+}

@@ -1,0 +1,94 @@
+{
+  "files": [
+    {
+      "bytes": 4086,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/registration.json",
+      "sha256": "1888a5ef468505c3b7b79375b5639df395eb54282e846c43618c44fa65a1c5d1"
+    },
+    {
+      "bytes": 8020,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/d01_norm_correction_audit.json",
+      "sha256": "5c8b3b0876f065402dbc7bc38119398b49dfa79cff1e908471aa3312513394e2"
+    },
+    {
+      "bytes": 1548,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/task2_primary_transplant.csv",
+      "sha256": "1aefc9d29a4d2237160d6545d0591a87d6bdc902ffd94fc781891e79df8e637b"
+    },
+    {
+      "bytes": 1536,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/task3_position_policy.csv",
+      "sha256": "b20e7ce633256e396f3e0ffdd64200b2faf60b9650cd0730b9f3feb8eccdf452"
+    },
+    {
+      "bytes": 8609,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/task4_causal_controls.csv",
+      "sha256": "603f1c5fee9c9e0f36f93d4c47beca2ea7694b71aa0555ad6f309cff9e8516d7"
+    },
+    {
+      "bytes": 4923,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/task5_localization_single.csv",
+      "sha256": "24c49d2429fd37dedf4f151d84e651cdb98bf3a9246861e39beedead1e621531"
+    },
+    {
+      "bytes": 3256,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/task5_localization_cumulative.csv",
+      "sha256": "894613c2d780bcea8731ba7da27a6efbb3d4515380a4453ce54c5168db61f757"
+    },
+    {
+      "bytes": 2847,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/task6_reduction_rungs.csv",
+      "sha256": "227e8ec441878afd3020e2814d99bad7a8cceb87b32742d3ed3e42602310a79e"
+    },
+    {
+      "bytes": 2547,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/task7_layer_ablation.csv",
+      "sha256": "1ffacc235b7fa87268395c37fa8e1ddc5fae10b40936a54a2c063c6b2327c2e7"
+    },
+    {
+      "bytes": 507,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/task8_thinking_runtime.csv",
+      "sha256": "f502182d63e09cd0527ed3e395ddded2d2bbf3c86ceb4463773b1f8d3a518e9d"
+    },
+    {
+      "bytes": 3493,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/task9_state_size_accounting.csv",
+      "sha256": "0e3a009fc793895203173e2dcbcb6c1c6f5d2817905a103416f794a933dcf87d"
+    },
+    {
+      "bytes": 1541,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/scientific_classification.json",
+      "sha256": "5d96fc4ee86251fe28c06361f9c72dfb0c66461e5acca47c01bf85b8d483398e"
+    },
+    {
+      "bytes": 547,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/next_stage_readiness.json",
+      "sha256": "9947616802229c5d29110f310900ff7d2185993ad0edd28045ff84d5043cc4e8"
+    },
+    {
+      "bytes": 249,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/summary.json",
+      "sha256": "3e6bb618ff0fa6c30fea64c72e81f8b1aaad6ac32b40e3076eb2c302dd07d63e"
+    },
+    {
+      "bytes": 255,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_Real_Prefill_KV_Transplant/resource_snapshot.json",
+      "sha256": "ec97971cf6531f8c75171fbf9fc4577b510c99a097962149368f4a5f686034d7"
+    }
+  ]
+}

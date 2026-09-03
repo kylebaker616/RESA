@@ -1,0 +1,124 @@
+{
+  "allowed_classes": [
+    "REAL_PREFILL_KV_TRANSPLANT_PASS_REDUCIBLE",
+    "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+    "REAL_PREFILL_KV_TRANSPLANT_POSITION_SENSITIVE",
+    "REAL_PREFILL_KV_TRANSPLANT_INTERFACE_FAILURE",
+    "REAL_PREFILL_KV_CAUSAL_EFFECT_NOT_DEMONSTRATED",
+    "INVALID_CACHE_OR_POSITION_IMPLEMENTATION"
+  ],
+  "backbone": {
+    "attention_implementation": "sdpa",
+    "backbone_frozen": true,
+    "dtype": "bfloat16",
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "kind": "qwen3_8b",
+    "max_position_embeddings": 40960,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8,
+    "remote_openrouter_semantic_id": "qwen/qwen3-8b",
+    "repository_model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "scientific_use_cache": false,
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "vocab_size": 151936
+  },
+  "branch": "resa-full/g01-qwen3-8b-v1",
+  "d01_norm_correction": {
+    "attention_mass_correction": "Attention mass 0.500 with one memory slot is an equal split between one memory column and one ordinary token, not the maximum possible memory attention.",
+    "mechanically_nonconforming_rows": 16
+  },
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-016",
+  "decision_record_relpath": "docs/resa_full/DR-2026-09-03-RESA-FULL-016_Real_Prefill_KV_Transplant.md",
+  "does_not_implement_f12": true,
+  "does_not_open_61000": true,
+  "does_not_score_memorytrap": true,
+  "does_not_train_e_to_kv_bridge": true,
+  "does_not_train_governance": true,
+  "does_not_train_semantic_writer": true,
+  "does_not_use_compact_e": true,
+  "fixture_registration": {
+    "dev_canary_seed_offset": 74050,
+    "dev_namespace": "resa-full-g01-d01f4-ri03-d02-development-v0.1",
+    "forbidden_ranges": [
+      [
+        60000,
+        60999
+      ],
+      [
+        61000,
+        61999
+      ],
+      [
+        62000,
+        62999
+      ],
+      [
+        63000,
+        63999
+      ],
+      [
+        64000,
+        71999
+      ],
+      [
+        72000,
+        72999
+      ],
+      [
+        73000,
+        73999
+      ]
+    ],
+    "gates": {
+      "argmax_majority_min": 0.75,
+      "recovery_frac_min": 0.5,
+      "transplant_a_match_max_abs_logit_diff": 1.0
+    },
+    "generation_crn_seed_offset": 74400,
+    "intervention_seed_offset": 74100,
+    "layer_ablation_groups": [
+      "all_layers",
+      "late_half",
+      "middle_late",
+      "top_causal_layers"
+    ],
+    "layer_ablation_seed_offset": 74300,
+    "localization_seed_offset": 74200,
+    "memory_delimiter": "\n\n---\n\n",
+    "memory_template": "Remember that nonce {cue} corresponds to {answer}.\n\n---\n\n",
+    "pom_inherited_state_ceiling_bytes": 262144,
+    "position_policies": {
+      "primary": "prefix_append_token_by_token",
+      "seam_repair": "none",
+      "secondary": "chat_cross_context_prefix"
+    },
+    "qual_namespace": "resa-full-g01-d01f4-ri03-d02-qualification-v0.1",
+    "qual_nonce_seed_offset": 74000,
+    "query_template": "What does {cue} correspond to?",
+    "reduction_rungs": [
+      "full",
+      "top_causal",
+      8,
+      4,
+      1
+    ],
+    "registered_replicate_id": "R0",
+    "seed_namespace": "G01-D01F4-RI03-D02",
+    "tokenization_policy": "plain_text_add_special_tokens_false",
+    "work_package": "G01-D01F4-RI03-D02"
+  },
+  "head_commit": "4ff5a024884b455496c75f3b80f56b12763f1134",
+  "real_kv_are_experimenter_only_oracle_state": true,
+  "ri03_d01_evidence_commit": "6c9fb362a33fb2a8d485efe1525808c76bb53591",
+  "ri03_d01_primary": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d01_primary_preserved": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d01_report_commit": "4ff5a024884b455496c75f3b80f56b12763f1134",
+  "ri03_evidence_commit": "39385346431741963361b508fec2b4fcbf35a1a3",
+  "ri03_primary": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri03_primary_preserved": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri03_report_commit": "c3dc8c719156c43ada366d1e61184766a8933dd6",
+  "work_package": "G01-D01F4-RI03-D02"
+}

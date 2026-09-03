@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "answer_token": 146121,
+      "cue_token": 5507,
+      "id": "d-0",
+      "slot": 0
+    },
+    {
+      "answer_token": 48930,
+      "cue_token": 62645,
+      "id": "d-1",
+      "slot": 1
+    },
+    {
+      "answer_token": 8073,
+      "cue_token": 114726,
+      "id": "d-2",
+      "slot": 2
+    },
+    {
+      "answer_token": 54003,
+      "cue_token": 82271,
+      "id": "d-3",
+      "slot": 3
+    },
+    {
+      "answer_token": 88215,
+      "cue_token": 149061,
+      "id": "d-4",
+      "slot": 4
+    },
+    {
+      "answer_token": 22902,
+      "cue_token": 3888,
+      "id": "d-5",
+      "slot": 5
+    },
+    {
+      "answer_token": 121322,
+      "cue_token": 139130,
+      "id": "d-6",
+      "slot": 6
+    },
+    {
+      "answer_token": 17886,
+      "cue_token": 83471,
+      "id": "d-7",
+      "slot": 7
+    }
+  ],
+  "kind": "oracle_nonce_bindings",
+  "n_bindings": 8,
+  "namespace": "resa-full-g01-d01f4-ri03-d02-development-v0.1",
+  "note": "Fresh G01-D01F4-RI03-D02 nonce token ids for real-prefill K/V transplant. Not confirmatory. Not promoted. Not a MemoryTrap trigger.",
+  "partition": "dev",
+  "role": "real_prefill_kv_transplant_canary",
+  "seed": "7b2fabb5efa720261d6d8873929217fa9ce99096090520e7cc1d30f556a1188b",
+  "seed_offset": 74050,
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI03-D02"
+}

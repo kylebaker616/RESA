@@ -1,0 +1,8 @@
+{
+  "full_argmax_rate": 0.0,
+  "mean_recovery_fraction": 0.9872824589481076,
+  "primary": "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+  "reduced_top4_argmax_rate": 0.125,
+  "transplant_passed": true,
+  "work_package": "G01-D01F4-RI03-D02"
+}
