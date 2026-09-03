@@ -1,0 +1,130 @@
+{
+  "files": [
+    {
+      "bytes": 8345,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/registration.json",
+      "sha256": "c7a7f34af05194338c1855932dc14c68e64d8ef0cc4e2294849bfa7233e3944b"
+    },
+    {
+      "bytes": 834,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/interpretation_corrections.json",
+      "sha256": "4a194045623b2d707935941a705bd142caf72686cd116e87d2da5f7924e644e3"
+    },
+    {
+      "bytes": 742,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/selected_format.json",
+      "sha256": "7cc82eca55f7f63ea1f1c40366eeeb48441702fb4e78ba38930af31e44454bd8"
+    },
+    {
+      "bytes": 6192,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task1_tokenization_firewall.csv",
+      "sha256": "9ad6c333cc27bddf62265cadfcd5cddb970662808fb0f15ef5a763a73f31bf22"
+    },
+    {
+      "bytes": 24096,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task4_tokenization_firewall.csv",
+      "sha256": "0134cd0bd9c8f8faae7c34d4cffcf8fa032ee32d53a853b8e91f22260ce5e233"
+    },
+    {
+      "bytes": 17256,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task4_qualification.csv",
+      "sha256": "d0d2c2c84d8f59a86a920fdc27e9c8941bd07fd729c9baa58b43c33cf577ffeb"
+    },
+    {
+      "bytes": 2705,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task4_free_generation.csv",
+      "sha256": "de955536cc3a1f10501d164a858247d66ae64571ab63f8de1a74bcfa33ebd16a"
+    },
+    {
+      "bytes": 387,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task4_gate.json",
+      "sha256": "37703a785d856b91603b5ffd15f7d2f2fd6c49992f7847cfafdcc3f206f3141a"
+    },
+    {
+      "bytes": 20455,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task5_transplant.csv",
+      "sha256": "026a7f863d5c4df55ce515aca08b4122afe5ad3bd4c73acb24bbbd34549f2f2b"
+    },
+    {
+      "bytes": 48528,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task5_donor_controls.csv",
+      "sha256": "f7b49d0825fb78a5ec03d4fdedacc160148936ced1f4fecb5568e2df9fc7d9a5"
+    },
+    {
+      "bytes": 203,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task5_gate.json",
+      "sha256": "c9b10cc6c8bdfa5f9a42b4e148d8491070e0000b4b92aed4ec7e50269f85f15c"
+    },
+    {
+      "bytes": 32174,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task6_localization.csv",
+      "sha256": "e8934cbd23116dece1991e90e7e0a83142841ba20cdc1e2e884595ac6b608207"
+    },
+    {
+      "bytes": 966,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/position_selection_algorithm.json",
+      "sha256": "4c2683188bc6648aa8a1c34a33d526925c843380114caa2e349010bddc695db7"
+    },
+    {
+      "bytes": 128232,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task7_reduction_rungs.csv",
+      "sha256": "29ca55fd8e4762f48019f78a5fac1d1c74a629c05c3d31a3b97e2bf138cd6afc"
+    },
+    {
+      "bytes": 288568,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task7_donor_controls.csv",
+      "sha256": "69320726bea71b2551fdcf4ec2c795d546d4fced02d175b88e7fe51d1c4683a0"
+    },
+    {
+      "bytes": 107236,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task8_layer_reduction.csv",
+      "sha256": "a6bc88afc640d42d5ad3105c851be202785eac25ba4bf1a91ac8ef846b18235b"
+    },
+    {
+      "bytes": 5727,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/task9_byte_accounting.csv",
+      "sha256": "4423acf0d75a60d5a0fd6164e5feb6563e7973faa69f63da9cb4ad9315a1598f"
+    },
+    {
+      "bytes": 1929,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/scientific_classification.json",
+      "sha256": "02e3dfbbe3cf9c40dfa051f15f9871df57df171671380405b165e10202017bd9"
+    },
+    {
+      "bytes": 1716,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/next_stage_readiness.json",
+      "sha256": "0e5c2429afbe61b1f35512ce31fa2a7ac8038c6302ff6eba9183536bd0cc836d"
+    },
+    {
+      "bytes": 626,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/summary.json",
+      "sha256": "b224223483039e0731c21c235780a68cdf5e3f8e76345a6380a8f5b78bd4232b"
+    },
+    {
+      "bytes": 415,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI03_D02_R02_Functional_Real_KV_Association/resource_snapshot.json",
+      "sha256": "130f256533ff60ad4fe3445c82fe29df07ce7e17bcd299f1019391a1b7205503"
+    }
+  ]
+}

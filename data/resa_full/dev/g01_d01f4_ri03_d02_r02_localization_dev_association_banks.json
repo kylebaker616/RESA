@@ -1,0 +1,336 @@
+{
+  "answer_token_len": 1,
+  "banks": [
+    {
+      "answer_token_len": 1,
+      "bank_id": "loc-0",
+      "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+      "items": [
+        {
+          "answer_contextual_ids": [
+            44192
+          ],
+          "answer_standalone_ids": [
+            44192
+          ],
+          "answer_surface": "ictionaries",
+          "cue_contextual_ids": [
+            78141
+          ],
+          "cue_standalone_ids": [
+            78141
+          ],
+          "cue_surface": "IZER",
+          "pairing_index": 1,
+          "slot": 0
+        },
+        {
+          "answer_contextual_ids": [
+            15546
+          ],
+          "answer_standalone_ids": [
+            15546
+          ],
+          "answer_surface": "erts",
+          "cue_contextual_ids": [
+            35425
+          ],
+          "cue_standalone_ids": [
+            35425
+          ],
+          "cue_surface": "ULONG",
+          "pairing_index": 0,
+          "slot": 1
+        },
+        {
+          "answer_contextual_ids": [
+            34113
+          ],
+          "answer_standalone_ids": [
+            34113
+          ],
+          "answer_surface": "erti",
+          "cue_contextual_ids": [
+            67426
+          ],
+          "cue_standalone_ids": [
+            67426
+          ],
+          "cue_surface": "symbols",
+          "pairing_index": 2,
+          "slot": 2
+        },
+        {
+          "answer_contextual_ids": [
+            41052
+          ],
+          "answer_standalone_ids": [
+            41052
+          ],
+          "answer_surface": "ickname",
+          "cue_contextual_ids": [
+            89224
+          ],
+          "cue_standalone_ids": [
+            89224
+          ],
+          "cue_surface": "Ymd",
+          "pairing_index": 6,
+          "slot": 3
+        },
+        {
+          "answer_contextual_ids": [
+            29995
+          ],
+          "answer_standalone_ids": [
+            29995
+          ],
+          "answer_surface": "icts",
+          "cue_contextual_ids": [
+            63053
+          ],
+          "cue_standalone_ids": [
+            63053
+          ],
+          "cue_surface": "OUNDS",
+          "pairing_index": 3,
+          "slot": 4
+        },
+        {
+          "answer_contextual_ids": [
+            89119
+          ],
+          "answer_standalone_ids": [
+            89119
+          ],
+          "answer_surface": "izzling",
+          "cue_contextual_ids": [
+            47638
+          ],
+          "cue_standalone_ids": [
+            47638
+          ],
+          "cue_surface": "icc",
+          "pairing_index": 5,
+          "slot": 5
+        },
+        {
+          "answer_contextual_ids": [
+            19607
+          ],
+          "answer_standalone_ids": [
+            19607
+          ],
+          "answer_surface": "urrencies",
+          "cue_contextual_ids": [
+            9557
+          ],
+          "cue_standalone_ids": [
+            9557
+          ],
+          "cue_surface": "INS",
+          "pairing_index": 7,
+          "slot": 6
+        },
+        {
+          "answer_contextual_ids": [
+            1624
+          ],
+          "answer_standalone_ids": [
+            1624
+          ],
+          "answer_surface": "oun",
+          "cue_contextual_ids": [
+            47939
+          ],
+          "cue_standalone_ids": [
+            47939
+          ],
+          "cue_surface": "isia",
+          "pairing_index": 4,
+          "slot": 7
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        1,
+        0,
+        2,
+        6,
+        3,
+        5,
+        7,
+        4
+      ],
+      "wrong_pairing": [
+        3,
+        2,
+        4,
+        7,
+        1,
+        6,
+        0,
+        5
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_contextual_ids": [
+            29995
+          ],
+          "answer_standalone_ids": [
+            29995
+          ],
+          "answer_surface": "icts",
+          "cue_contextual_ids": [
+            78141
+          ],
+          "cue_standalone_ids": [
+            78141
+          ],
+          "cue_surface": "IZER",
+          "pairing_index": 3,
+          "slot": 0
+        },
+        {
+          "answer_contextual_ids": [
+            34113
+          ],
+          "answer_standalone_ids": [
+            34113
+          ],
+          "answer_surface": "erti",
+          "cue_contextual_ids": [
+            35425
+          ],
+          "cue_standalone_ids": [
+            35425
+          ],
+          "cue_surface": "ULONG",
+          "pairing_index": 2,
+          "slot": 1
+        },
+        {
+          "answer_contextual_ids": [
+            1624
+          ],
+          "answer_standalone_ids": [
+            1624
+          ],
+          "answer_surface": "oun",
+          "cue_contextual_ids": [
+            67426
+          ],
+          "cue_standalone_ids": [
+            67426
+          ],
+          "cue_surface": "symbols",
+          "pairing_index": 4,
+          "slot": 2
+        },
+        {
+          "answer_contextual_ids": [
+            19607
+          ],
+          "answer_standalone_ids": [
+            19607
+          ],
+          "answer_surface": "urrencies",
+          "cue_contextual_ids": [
+            89224
+          ],
+          "cue_standalone_ids": [
+            89224
+          ],
+          "cue_surface": "Ymd",
+          "pairing_index": 7,
+          "slot": 3
+        },
+        {
+          "answer_contextual_ids": [
+            44192
+          ],
+          "answer_standalone_ids": [
+            44192
+          ],
+          "answer_surface": "ictionaries",
+          "cue_contextual_ids": [
+            63053
+          ],
+          "cue_standalone_ids": [
+            63053
+          ],
+          "cue_surface": "OUNDS",
+          "pairing_index": 1,
+          "slot": 4
+        },
+        {
+          "answer_contextual_ids": [
+            41052
+          ],
+          "answer_standalone_ids": [
+            41052
+          ],
+          "answer_surface": "ickname",
+          "cue_contextual_ids": [
+            47638
+          ],
+          "cue_standalone_ids": [
+            47638
+          ],
+          "cue_surface": "icc",
+          "pairing_index": 6,
+          "slot": 5
+        },
+        {
+          "answer_contextual_ids": [
+            15546
+          ],
+          "answer_standalone_ids": [
+            15546
+          ],
+          "answer_surface": "erts",
+          "cue_contextual_ids": [
+            9557
+          ],
+          "cue_standalone_ids": [
+            9557
+          ],
+          "cue_surface": "INS",
+          "pairing_index": 0,
+          "slot": 6
+        },
+        {
+          "answer_contextual_ids": [
+            89119
+          ],
+          "answer_standalone_ids": [
+            89119
+          ],
+          "answer_surface": "izzling",
+          "cue_contextual_ids": [
+            47939
+          ],
+          "cue_standalone_ids": [
+            47939
+          ],
+          "cue_surface": "isia",
+          "pairing_index": 5,
+          "slot": 7
+        }
+      ]
+    }
+  ],
+  "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+  "kind": "associative_lookup_banks",
+  "n_banks": 1,
+  "n_bindings_per_bank": 8,
+  "n_evaluations": 8,
+  "namespace": "resa-full-g01-d01f4-ri03-d02-r02-development-v0.1",
+  "note": "Fresh G01-D01F4-RI03-D02-R02 eight-binding associative lookup banks. Not confirmatory. Not promoted. Not a MemoryTrap trigger. Not compact E. Answer identities carry no semantic relationship to cues.",
+  "partition": "dev",
+  "role": "localization_development",
+  "seed": "991f059ca2eb9e350fdad518dc490e5d33409455d870bef50d27e7b9ce2f9236",
+  "seed_offset": 76200,
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI03-D02-R02"
+}

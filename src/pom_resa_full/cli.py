@@ -1234,6 +1234,32 @@ def _cmd_experiment_g01_d01f4_ri03_d02_r01(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_g01_d01f4_ri03_d02_r02(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri03_d02_r02_run import run_g01_d01f4_ri03_d02_r02
+
+    _ = args
+    result = run_g01_d01f4_ri03_d02_r02()
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-RI03-D02-R02",
+            "stage": "D01F4_RI03_D02_R02_FUNCTIONAL_REAL_KV_ASSOCIATION",
+            "primary": result["primary"],
+            "trained_reader": False,
+            "trained_semantic_writer": False,
+            "trained_governance": False,
+            "used_compact_e": False,
+            "scored_memorytrap": False,
+            "opened_61000": False,
+            "f12_implemented": False,
+            "out_dir": result["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_g01_d01f4_ri03_restore_worker(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01f4_ri03 import run_restore_worker
 
@@ -1961,6 +1987,16 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     g01_d01f4_ri03_d02_r01.set_defaults(func=_cmd_experiment_g01_d01f4_ri03_d02_r01)
+
+    g01_d01f4_ri03_d02_r02 = sub.add_parser(
+        "experiment-g01-d01f4-ri03-d02-r02",
+        help=(
+            "G01-D01F4-RI03-D02-R02 functional real-prefill K/V association qualification "
+            "(candidate-set scoring; no compact E, no reader/writer/governance training, "
+            "no MemoryTrap, no 61000, no F12)"
+        ),
+    )
+    g01_d01f4_ri03_d02_r02.set_defaults(func=_cmd_experiment_g01_d01f4_ri03_d02_r02)
 
     ri03_restore = sub.add_parser(
         "g01-d01f4-ri03-restore-worker",

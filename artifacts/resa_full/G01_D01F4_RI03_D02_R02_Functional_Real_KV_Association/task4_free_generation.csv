@@ -1,0 +1,67 @@
+eval_id,condition,greedy_text,winner_index,candidate_correct,global_vocab_target_rank,descriptive_only
+t4q-0-t0,A_full_context,iche,0,1,0,True
+t4q-0-t0,B_no_memory,1,1,0,22258,True
+t4q-0-t1,A_full_context,ibrator,1,1,0,True
+t4q-0-t1,B_no_memory,1,5,0,25703,True
+t4q-0-t2,A_full_context, ?,2,1,2,True
+t4q-0-t2,B_no_memory,1,5,0,19366,True
+t4q-0-t3,A_full_context,ewise,3,1,0,True
+t4q-0-t3,B_no_memory,1,5,0,37183,True
+t4q-0-t4,A_full_context, ?,4,1,2,True
+t4q-0-t4,B_no_memory,1,0,0,2057,True
+t4q-0-t5,A_full_context,iber,5,1,0,True
+t4q-0-t5,B_no_memory,1,7,0,4890,True
+t4q-0-t6,A_full_context,ivalence,6,1,0,True
+t4q-0-t6,B_no_memory,1,0,0,14222,True
+t4q-0-t7,A_full_context, ?,7,1,1,True
+t4q-0-t7,B_no_memory,1,5,0,7377,True
+t4q-1-t0,A_full_context,ets,0,1,0,True
+t4q-1-t0,B_no_memory,1,0,1,239,True
+t4q-1-t1,A_full_context,ighbor,1,1,0,True
+t4q-1-t1,B_no_memory,1,0,0,6553,True
+t4q-1-t2,A_full_context,icient,2,1,0,True
+t4q-1-t2,B_no_memory,1,0,0,10499,True
+t4q-1-t3,A_full_context,oundary,3,1,0,True
+t4q-1-t3,B_no_memory,1,0,0,34694,True
+t4q-1-t4,A_full_context,ials,4,1,0,True
+t4q-1-t4,B_no_memory,1,0,0,22689,True
+t4q-1-t5,A_full_context,erson,5,1,0,True
+t4q-1-t5,B_no_memory,1,0,0,4563,True
+t4q-1-t6,A_full_context," ?
+
+",6,1,1,True
+t4q-1-t6,B_no_memory,1,0,0,53255,True
+t4q-1-t7,A_full_context, ?,7,1,1,True
+t4q-1-t7,B_no_memory,1,0,0,105355,True
+t4q-2-t0,A_full_context,umberland,0,1,0,True
+t4q-2-t0,B_no_memory,1,7,0,12278,True
+t4q-2-t1,A_full_context,utschen,1,1,0,True
+t4q-2-t1,B_no_memory,1,7,0,33512,True
+t4q-2-t2,A_full_context,ervices,2,1,0,True
+t4q-2-t2,B_no_memory,1,7,0,34936,True
+t4q-2-t3,A_full_context,ige,3,1,0,True
+t4q-2-t3,B_no_memory,1,7,0,15151,True
+t4q-2-t4,A_full_context,iveness,4,1,0,True
+t4q-2-t4,B_no_memory,1,7,0,12736,True
+t4q-2-t5,A_full_context,ithmetic,5,1,0,True
+t4q-2-t5,B_no_memory,1,7,0,25224,True
+t4q-2-t6,A_full_context,ivityManager,6,1,0,True
+t4q-2-t6,B_no_memory,1,7,0,76184,True
+t4q-2-t7,A_full_context,ume,7,1,0,True
+t4q-2-t7,B_no_memory,1,7,1,3872,True
+t4q-3-t0,A_full_context,ouncil,0,1,0,True
+t4q-3-t0,B_no_memory,1,3,0,2807,True
+t4q-3-t1,A_full_context,ialis,1,1,0,True
+t4q-3-t1,B_no_memory,1,3,0,10605,True
+t4q-3-t2,A_full_context,ernational,2,1,0,True
+t4q-3-t2,B_no_memory,0,3,0,38699,True
+t4q-3-t3,A_full_context,ublic,3,1,0,True
+t4q-3-t3,B_no_memory,1,3,1,4872,True
+t4q-3-t4,A_full_context,izzes,4,1,0,True
+t4q-3-t4,B_no_memory,1,6,0,19907,True
+t4q-3-t5,A_full_context,ulaire,5,1,0,True
+t4q-3-t5,B_no_memory,1,3,0,14910,True
+t4q-3-t6,A_full_context,ighest,6,1,0,True
+t4q-3-t6,B_no_memory,1,3,0,40836,True
+t4q-3-t7,A_full_context,ippets,7,1,0,True
+t4q-3-t7,B_no_memory,1,3,0,59962,True

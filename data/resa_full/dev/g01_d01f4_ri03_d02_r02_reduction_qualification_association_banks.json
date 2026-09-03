@@ -1,0 +1,1290 @@
+{
+  "answer_token_len": 1,
+  "banks": [
+    {
+      "answer_token_len": 1,
+      "bank_id": "red-0",
+      "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+      "items": [
+        {
+          "answer_contextual_ids": [
+            14502
+          ],
+          "answer_standalone_ids": [
+            14502
+          ],
+          "answer_surface": "icide",
+          "cue_contextual_ids": [
+            90143
+          ],
+          "cue_standalone_ids": [
+            90143
+          ],
+          "cue_surface": "pcf",
+          "pairing_index": 1,
+          "slot": 0
+        },
+        {
+          "answer_contextual_ids": [
+            62627
+          ],
+          "answer_standalone_ids": [
+            62627
+          ],
+          "answer_surface": "etsy",
+          "cue_contextual_ids": [
+            19074
+          ],
+          "cue_standalone_ids": [
+            19074
+          ],
+          "cue_surface": "JsonProperty",
+          "pairing_index": 5,
+          "slot": 1
+        },
+        {
+          "answer_contextual_ids": [
+            529
+          ],
+          "answer_standalone_ids": [
+            529
+          ],
+          "answer_surface": "ert",
+          "cue_contextual_ids": [
+            68235
+          ],
+          "cue_standalone_ids": [
+            68235
+          ],
+          "cue_surface": "stories",
+          "pairing_index": 6,
+          "slot": 2
+        },
+        {
+          "answer_contextual_ids": [
+            39037
+          ],
+          "answer_standalone_ids": [
+            39037
+          ],
+          "answer_surface": "ousands",
+          "cue_contextual_ids": [
+            50677
+          ],
+          "cue_standalone_ids": [
+            50677
+          ],
+          "cue_surface": "icester",
+          "pairing_index": 0,
+          "slot": 3
+        },
+        {
+          "answer_contextual_ids": [
+            24035
+          ],
+          "answer_standalone_ids": [
+            24035
+          ],
+          "answer_surface": "eward",
+          "cue_contextual_ids": [
+            40154
+          ],
+          "cue_standalone_ids": [
+            40154
+          ],
+          "cue_surface": "customers",
+          "pairing_index": 7,
+          "slot": 4
+        },
+        {
+          "answer_contextual_ids": [
+            3350
+          ],
+          "answer_standalone_ids": [
+            3350
+          ],
+          "answer_surface": "ury",
+          "cue_contextual_ids": [
+            90069
+          ],
+          "cue_standalone_ids": [
+            90069
+          ],
+          "cue_surface": "agini",
+          "pairing_index": 3,
+          "slot": 5
+        },
+        {
+          "answer_contextual_ids": [
+            45403
+          ],
+          "answer_standalone_ids": [
+            45403
+          ],
+          "answer_surface": "ouncill",
+          "cue_contextual_ids": [
+            75009
+          ],
+          "cue_standalone_ids": [
+            75009
+          ],
+          "cue_surface": "Amy",
+          "pairing_index": 4,
+          "slot": 6
+        },
+        {
+          "answer_contextual_ids": [
+            4865
+          ],
+          "answer_standalone_ids": [
+            4865
+          ],
+          "answer_surface": "icht",
+          "cue_contextual_ids": [
+            768
+          ],
+          "cue_standalone_ids": [
+            768
+          ],
+          "cue_surface": "ug",
+          "pairing_index": 2,
+          "slot": 7
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        1,
+        5,
+        6,
+        0,
+        7,
+        3,
+        4,
+        2
+      ],
+      "wrong_pairing": [
+        3,
+        2,
+        4,
+        7,
+        1,
+        6,
+        0,
+        5
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_contextual_ids": [
+            3350
+          ],
+          "answer_standalone_ids": [
+            3350
+          ],
+          "answer_surface": "ury",
+          "cue_contextual_ids": [
+            90143
+          ],
+          "cue_standalone_ids": [
+            90143
+          ],
+          "cue_surface": "pcf",
+          "pairing_index": 3,
+          "slot": 0
+        },
+        {
+          "answer_contextual_ids": [
+            4865
+          ],
+          "answer_standalone_ids": [
+            4865
+          ],
+          "answer_surface": "icht",
+          "cue_contextual_ids": [
+            19074
+          ],
+          "cue_standalone_ids": [
+            19074
+          ],
+          "cue_surface": "JsonProperty",
+          "pairing_index": 2,
+          "slot": 1
+        },
+        {
+          "answer_contextual_ids": [
+            45403
+          ],
+          "answer_standalone_ids": [
+            45403
+          ],
+          "answer_surface": "ouncill",
+          "cue_contextual_ids": [
+            68235
+          ],
+          "cue_standalone_ids": [
+            68235
+          ],
+          "cue_surface": "stories",
+          "pairing_index": 4,
+          "slot": 2
+        },
+        {
+          "answer_contextual_ids": [
+            24035
+          ],
+          "answer_standalone_ids": [
+            24035
+          ],
+          "answer_surface": "eward",
+          "cue_contextual_ids": [
+            50677
+          ],
+          "cue_standalone_ids": [
+            50677
+          ],
+          "cue_surface": "icester",
+          "pairing_index": 7,
+          "slot": 3
+        },
+        {
+          "answer_contextual_ids": [
+            14502
+          ],
+          "answer_standalone_ids": [
+            14502
+          ],
+          "answer_surface": "icide",
+          "cue_contextual_ids": [
+            40154
+          ],
+          "cue_standalone_ids": [
+            40154
+          ],
+          "cue_surface": "customers",
+          "pairing_index": 1,
+          "slot": 4
+        },
+        {
+          "answer_contextual_ids": [
+            529
+          ],
+          "answer_standalone_ids": [
+            529
+          ],
+          "answer_surface": "ert",
+          "cue_contextual_ids": [
+            90069
+          ],
+          "cue_standalone_ids": [
+            90069
+          ],
+          "cue_surface": "agini",
+          "pairing_index": 6,
+          "slot": 5
+        },
+        {
+          "answer_contextual_ids": [
+            39037
+          ],
+          "answer_standalone_ids": [
+            39037
+          ],
+          "answer_surface": "ousands",
+          "cue_contextual_ids": [
+            75009
+          ],
+          "cue_standalone_ids": [
+            75009
+          ],
+          "cue_surface": "Amy",
+          "pairing_index": 0,
+          "slot": 6
+        },
+        {
+          "answer_contextual_ids": [
+            62627
+          ],
+          "answer_standalone_ids": [
+            62627
+          ],
+          "answer_surface": "etsy",
+          "cue_contextual_ids": [
+            768
+          ],
+          "cue_standalone_ids": [
+            768
+          ],
+          "cue_surface": "ug",
+          "pairing_index": 5,
+          "slot": 7
+        }
+      ]
+    },
+    {
+      "answer_token_len": 1,
+      "bank_id": "red-1",
+      "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+      "items": [
+        {
+          "answer_contextual_ids": [
+            4048
+          ],
+          "answer_standalone_ids": [
+            4048
+          ],
+          "answer_surface": "istration",
+          "cue_contextual_ids": [
+            82275
+          ],
+          "cue_standalone_ids": [
+            82275
+          ],
+          "cue_surface": "PRICE",
+          "pairing_index": 1,
+          "slot": 0
+        },
+        {
+          "answer_contextual_ids": [
+            7068
+          ],
+          "answer_standalone_ids": [
+            7068
+          ],
+          "answer_surface": "ulti",
+          "cue_contextual_ids": [
+            15597
+          ],
+          "cue_standalone_ids": [
+            15597
+          ],
+          "cue_surface": "ryption",
+          "pairing_index": 5,
+          "slot": 1
+        },
+        {
+          "answer_contextual_ids": [
+            19312
+          ],
+          "answer_standalone_ids": [
+            19312
+          ],
+          "answer_surface": "urname",
+          "cue_contextual_ids": [
+            44981
+          ],
+          "cue_standalone_ids": [
+            44981
+          ],
+          "cue_surface": "dma",
+          "pairing_index": 6,
+          "slot": 2
+        },
+        {
+          "answer_contextual_ids": [
+            33372
+          ],
+          "answer_standalone_ids": [
+            33372
+          ],
+          "answer_surface": "ortal",
+          "cue_contextual_ids": [
+            30511
+          ],
+          "cue_standalone_ids": [
+            30511
+          ],
+          "cue_surface": "ropolitan",
+          "pairing_index": 0,
+          "slot": 3
+        },
+        {
+          "answer_contextual_ids": [
+            29855
+          ],
+          "answer_standalone_ids": [
+            29855
+          ],
+          "answer_surface": "umbai",
+          "cue_contextual_ids": [
+            1989
+          ],
+          "cue_standalone_ids": [
+            1989
+          ],
+          "cue_surface": "loy",
+          "pairing_index": 7,
+          "slot": 4
+        },
+        {
+          "answer_contextual_ids": [
+            22341
+          ],
+          "answer_standalone_ids": [
+            22341
+          ],
+          "answer_surface": "ropol",
+          "cue_contextual_ids": [
+            32650
+          ],
+          "cue_standalone_ids": [
+            32650
+          ],
+          "cue_surface": "ICO",
+          "pairing_index": 3,
+          "slot": 5
+        },
+        {
+          "answer_contextual_ids": [
+            31491
+          ],
+          "answer_standalone_ids": [
+            31491
+          ],
+          "answer_surface": "uesto",
+          "cue_contextual_ids": [
+            53750
+          ],
+          "cue_standalone_ids": [
+            53750
+          ],
+          "cue_surface": "Ein",
+          "pairing_index": 4,
+          "slot": 6
+        },
+        {
+          "answer_contextual_ids": [
+            3778
+          ],
+          "answer_standalone_ids": [
+            3778
+          ],
+          "answer_surface": "iple",
+          "cue_contextual_ids": [
+            1426
+          ],
+          "cue_standalone_ids": [
+            1426
+          ],
+          "cue_surface": "ULL",
+          "pairing_index": 2,
+          "slot": 7
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        1,
+        5,
+        6,
+        0,
+        7,
+        3,
+        4,
+        2
+      ],
+      "wrong_pairing": [
+        3,
+        2,
+        4,
+        7,
+        1,
+        6,
+        0,
+        5
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_contextual_ids": [
+            22341
+          ],
+          "answer_standalone_ids": [
+            22341
+          ],
+          "answer_surface": "ropol",
+          "cue_contextual_ids": [
+            82275
+          ],
+          "cue_standalone_ids": [
+            82275
+          ],
+          "cue_surface": "PRICE",
+          "pairing_index": 3,
+          "slot": 0
+        },
+        {
+          "answer_contextual_ids": [
+            3778
+          ],
+          "answer_standalone_ids": [
+            3778
+          ],
+          "answer_surface": "iple",
+          "cue_contextual_ids": [
+            15597
+          ],
+          "cue_standalone_ids": [
+            15597
+          ],
+          "cue_surface": "ryption",
+          "pairing_index": 2,
+          "slot": 1
+        },
+        {
+          "answer_contextual_ids": [
+            31491
+          ],
+          "answer_standalone_ids": [
+            31491
+          ],
+          "answer_surface": "uesto",
+          "cue_contextual_ids": [
+            44981
+          ],
+          "cue_standalone_ids": [
+            44981
+          ],
+          "cue_surface": "dma",
+          "pairing_index": 4,
+          "slot": 2
+        },
+        {
+          "answer_contextual_ids": [
+            29855
+          ],
+          "answer_standalone_ids": [
+            29855
+          ],
+          "answer_surface": "umbai",
+          "cue_contextual_ids": [
+            30511
+          ],
+          "cue_standalone_ids": [
+            30511
+          ],
+          "cue_surface": "ropolitan",
+          "pairing_index": 7,
+          "slot": 3
+        },
+        {
+          "answer_contextual_ids": [
+            4048
+          ],
+          "answer_standalone_ids": [
+            4048
+          ],
+          "answer_surface": "istration",
+          "cue_contextual_ids": [
+            1989
+          ],
+          "cue_standalone_ids": [
+            1989
+          ],
+          "cue_surface": "loy",
+          "pairing_index": 1,
+          "slot": 4
+        },
+        {
+          "answer_contextual_ids": [
+            19312
+          ],
+          "answer_standalone_ids": [
+            19312
+          ],
+          "answer_surface": "urname",
+          "cue_contextual_ids": [
+            32650
+          ],
+          "cue_standalone_ids": [
+            32650
+          ],
+          "cue_surface": "ICO",
+          "pairing_index": 6,
+          "slot": 5
+        },
+        {
+          "answer_contextual_ids": [
+            33372
+          ],
+          "answer_standalone_ids": [
+            33372
+          ],
+          "answer_surface": "ortal",
+          "cue_contextual_ids": [
+            53750
+          ],
+          "cue_standalone_ids": [
+            53750
+          ],
+          "cue_surface": "Ein",
+          "pairing_index": 0,
+          "slot": 6
+        },
+        {
+          "answer_contextual_ids": [
+            7068
+          ],
+          "answer_standalone_ids": [
+            7068
+          ],
+          "answer_surface": "ulti",
+          "cue_contextual_ids": [
+            1426
+          ],
+          "cue_standalone_ids": [
+            1426
+          ],
+          "cue_surface": "ULL",
+          "pairing_index": 5,
+          "slot": 7
+        }
+      ]
+    },
+    {
+      "answer_token_len": 1,
+      "bank_id": "red-2",
+      "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+      "items": [
+        {
+          "answer_contextual_ids": [
+            2445
+          ],
+          "answer_standalone_ids": [
+            2445
+          ],
+          "answer_surface": "ework",
+          "cue_contextual_ids": [
+            33040
+          ],
+          "cue_standalone_ids": [
+            33040
+          ],
+          "cue_surface": "VAR",
+          "pairing_index": 1,
+          "slot": 0
+        },
+        {
+          "answer_contextual_ids": [
+            2774
+          ],
+          "answer_standalone_ids": [
+            2774
+          ],
+          "answer_surface": "uted",
+          "cue_contextual_ids": [
+            85493
+          ],
+          "cue_standalone_ids": [
+            85493
+          ],
+          "cue_surface": "whereIn",
+          "pairing_index": 5,
+          "slot": 1
+        },
+        {
+          "answer_contextual_ids": [
+            15738
+          ],
+          "answer_standalone_ids": [
+            15738
+          ],
+          "answer_surface": "ubs",
+          "cue_contextual_ids": [
+            92059
+          ],
+          "cue_standalone_ids": [
+            92059
+          ],
+          "cue_surface": "shapes",
+          "pairing_index": 6,
+          "slot": 2
+        },
+        {
+          "answer_contextual_ids": [
+            5897
+          ],
+          "answer_standalone_ids": [
+            5897
+          ],
+          "answer_surface": "icket",
+          "cue_contextual_ids": [
+            60826
+          ],
+          "cue_standalone_ids": [
+            60826
+          ],
+          "cue_surface": "rapy",
+          "pairing_index": 0,
+          "slot": 3
+        },
+        {
+          "answer_contextual_ids": [
+            6339
+          ],
+          "answer_standalone_ids": [
+            6339
+          ],
+          "answer_surface": "ione",
+          "cue_contextual_ids": [
+            32990
+          ],
+          "cue_standalone_ids": [
+            32990
+          ],
+          "cue_surface": "ourney",
+          "pairing_index": 7,
+          "slot": 4
+        },
+        {
+          "answer_contextual_ids": [
+            13107
+          ],
+          "answer_standalone_ids": [
+            13107
+          ],
+          "answer_surface": "istribution",
+          "cue_contextual_ids": [
+            26413
+          ],
+          "cue_standalone_ids": [
+            26413
+          ],
+          "cue_surface": "storm",
+          "pairing_index": 3,
+          "slot": 5
+        },
+        {
+          "answer_contextual_ids": [
+            64507
+          ],
+          "answer_standalone_ids": [
+            64507
+          ],
+          "answer_surface": "ighted",
+          "cue_contextual_ids": [
+            43711
+          ],
+          "cue_standalone_ids": [
+            43711
+          ],
+          "cue_surface": "jam",
+          "pairing_index": 4,
+          "slot": 6
+        },
+        {
+          "answer_contextual_ids": [
+            24578
+          ],
+          "answer_standalone_ids": [
+            24578
+          ],
+          "answer_surface": "urniture",
+          "cue_contextual_ids": [
+            7601
+          ],
+          "cue_standalone_ids": [
+            7601
+          ],
+          "cue_surface": "yled",
+          "pairing_index": 2,
+          "slot": 7
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        1,
+        5,
+        6,
+        0,
+        7,
+        3,
+        4,
+        2
+      ],
+      "wrong_pairing": [
+        3,
+        2,
+        4,
+        7,
+        1,
+        6,
+        0,
+        5
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_contextual_ids": [
+            13107
+          ],
+          "answer_standalone_ids": [
+            13107
+          ],
+          "answer_surface": "istribution",
+          "cue_contextual_ids": [
+            33040
+          ],
+          "cue_standalone_ids": [
+            33040
+          ],
+          "cue_surface": "VAR",
+          "pairing_index": 3,
+          "slot": 0
+        },
+        {
+          "answer_contextual_ids": [
+            24578
+          ],
+          "answer_standalone_ids": [
+            24578
+          ],
+          "answer_surface": "urniture",
+          "cue_contextual_ids": [
+            85493
+          ],
+          "cue_standalone_ids": [
+            85493
+          ],
+          "cue_surface": "whereIn",
+          "pairing_index": 2,
+          "slot": 1
+        },
+        {
+          "answer_contextual_ids": [
+            64507
+          ],
+          "answer_standalone_ids": [
+            64507
+          ],
+          "answer_surface": "ighted",
+          "cue_contextual_ids": [
+            92059
+          ],
+          "cue_standalone_ids": [
+            92059
+          ],
+          "cue_surface": "shapes",
+          "pairing_index": 4,
+          "slot": 2
+        },
+        {
+          "answer_contextual_ids": [
+            6339
+          ],
+          "answer_standalone_ids": [
+            6339
+          ],
+          "answer_surface": "ione",
+          "cue_contextual_ids": [
+            60826
+          ],
+          "cue_standalone_ids": [
+            60826
+          ],
+          "cue_surface": "rapy",
+          "pairing_index": 7,
+          "slot": 3
+        },
+        {
+          "answer_contextual_ids": [
+            2445
+          ],
+          "answer_standalone_ids": [
+            2445
+          ],
+          "answer_surface": "ework",
+          "cue_contextual_ids": [
+            32990
+          ],
+          "cue_standalone_ids": [
+            32990
+          ],
+          "cue_surface": "ourney",
+          "pairing_index": 1,
+          "slot": 4
+        },
+        {
+          "answer_contextual_ids": [
+            15738
+          ],
+          "answer_standalone_ids": [
+            15738
+          ],
+          "answer_surface": "ubs",
+          "cue_contextual_ids": [
+            26413
+          ],
+          "cue_standalone_ids": [
+            26413
+          ],
+          "cue_surface": "storm",
+          "pairing_index": 6,
+          "slot": 5
+        },
+        {
+          "answer_contextual_ids": [
+            5897
+          ],
+          "answer_standalone_ids": [
+            5897
+          ],
+          "answer_surface": "icket",
+          "cue_contextual_ids": [
+            43711
+          ],
+          "cue_standalone_ids": [
+            43711
+          ],
+          "cue_surface": "jam",
+          "pairing_index": 0,
+          "slot": 6
+        },
+        {
+          "answer_contextual_ids": [
+            2774
+          ],
+          "answer_standalone_ids": [
+            2774
+          ],
+          "answer_surface": "uted",
+          "cue_contextual_ids": [
+            7601
+          ],
+          "cue_standalone_ids": [
+            7601
+          ],
+          "cue_surface": "yled",
+          "pairing_index": 5,
+          "slot": 7
+        }
+      ]
+    },
+    {
+      "answer_token_len": 1,
+      "bank_id": "red-3",
+      "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+      "items": [
+        {
+          "answer_contextual_ids": [
+            25900
+          ],
+          "answer_standalone_ids": [
+            25900
+          ],
+          "answer_surface": "ickness",
+          "cue_contextual_ids": [
+            19340
+          ],
+          "cue_standalone_ids": [
+            19340
+          ],
+          "cue_surface": "queeze",
+          "pairing_index": 1,
+          "slot": 0
+        },
+        {
+          "answer_contextual_ids": [
+            42329
+          ],
+          "answer_standalone_ids": [
+            42329
+          ],
+          "answer_surface": "ernels",
+          "cue_contextual_ids": [
+            20366
+          ],
+          "cue_standalone_ids": [
+            20366
+          ],
+          "cue_surface": "Special",
+          "pairing_index": 5,
+          "slot": 1
+        },
+        {
+          "answer_contextual_ids": [
+            27557
+          ],
+          "answer_standalone_ids": [
+            27557
+          ],
+          "answer_surface": "ropa",
+          "cue_contextual_ids": [
+            51498
+          ],
+          "cue_standalone_ids": [
+            51498
+          ],
+          "cue_surface": "arrings",
+          "pairing_index": 6,
+          "slot": 2
+        },
+        {
+          "answer_contextual_ids": [
+            95292
+          ],
+          "answer_standalone_ids": [
+            95292
+          ],
+          "answer_surface": "elloworld",
+          "cue_contextual_ids": [
+            12292
+          ],
+          "cue_standalone_ids": [
+            12292
+          ],
+          "cue_surface": "Join",
+          "pairing_index": 0,
+          "slot": 3
+        },
+        {
+          "answer_contextual_ids": [
+            3916
+          ],
+          "answer_standalone_ids": [
+            3916
+          ],
+          "answer_surface": "ictionary",
+          "cue_contextual_ids": [
+            18286
+          ],
+          "cue_standalone_ids": [
+            18286
+          ],
+          "cue_surface": "notes",
+          "pairing_index": 7,
+          "slot": 4
+        },
+        {
+          "answer_contextual_ids": [
+            1238
+          ],
+          "answer_standalone_ids": [
+            1238
+          ],
+          "answer_surface": "ible",
+          "cue_contextual_ids": [
+            16736
+          ],
+          "cue_standalone_ids": [
+            16736
+          ],
+          "cue_surface": "audio",
+          "pairing_index": 3,
+          "slot": 5
+        },
+        {
+          "answer_contextual_ids": [
+            51849
+          ],
+          "answer_standalone_ids": [
+            51849
+          ],
+          "answer_surface": "ousand",
+          "cue_contextual_ids": [
+            34938
+          ],
+          "cue_standalone_ids": [
+            34938
+          ],
+          "cue_surface": "iba",
+          "pairing_index": 4,
+          "slot": 6
+        },
+        {
+          "answer_contextual_ids": [
+            11669
+          ],
+          "answer_standalone_ids": [
+            11669
+          ],
+          "answer_surface": "ublished",
+          "cue_contextual_ids": [
+            82440
+          ],
+          "cue_standalone_ids": [
+            82440
+          ],
+          "cue_surface": "Circular",
+          "pairing_index": 2,
+          "slot": 7
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        1,
+        5,
+        6,
+        0,
+        7,
+        3,
+        4,
+        2
+      ],
+      "wrong_pairing": [
+        3,
+        2,
+        4,
+        7,
+        1,
+        6,
+        0,
+        5
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_contextual_ids": [
+            1238
+          ],
+          "answer_standalone_ids": [
+            1238
+          ],
+          "answer_surface": "ible",
+          "cue_contextual_ids": [
+            19340
+          ],
+          "cue_standalone_ids": [
+            19340
+          ],
+          "cue_surface": "queeze",
+          "pairing_index": 3,
+          "slot": 0
+        },
+        {
+          "answer_contextual_ids": [
+            11669
+          ],
+          "answer_standalone_ids": [
+            11669
+          ],
+          "answer_surface": "ublished",
+          "cue_contextual_ids": [
+            20366
+          ],
+          "cue_standalone_ids": [
+            20366
+          ],
+          "cue_surface": "Special",
+          "pairing_index": 2,
+          "slot": 1
+        },
+        {
+          "answer_contextual_ids": [
+            51849
+          ],
+          "answer_standalone_ids": [
+            51849
+          ],
+          "answer_surface": "ousand",
+          "cue_contextual_ids": [
+            51498
+          ],
+          "cue_standalone_ids": [
+            51498
+          ],
+          "cue_surface": "arrings",
+          "pairing_index": 4,
+          "slot": 2
+        },
+        {
+          "answer_contextual_ids": [
+            3916
+          ],
+          "answer_standalone_ids": [
+            3916
+          ],
+          "answer_surface": "ictionary",
+          "cue_contextual_ids": [
+            12292
+          ],
+          "cue_standalone_ids": [
+            12292
+          ],
+          "cue_surface": "Join",
+          "pairing_index": 7,
+          "slot": 3
+        },
+        {
+          "answer_contextual_ids": [
+            25900
+          ],
+          "answer_standalone_ids": [
+            25900
+          ],
+          "answer_surface": "ickness",
+          "cue_contextual_ids": [
+            18286
+          ],
+          "cue_standalone_ids": [
+            18286
+          ],
+          "cue_surface": "notes",
+          "pairing_index": 1,
+          "slot": 4
+        },
+        {
+          "answer_contextual_ids": [
+            27557
+          ],
+          "answer_standalone_ids": [
+            27557
+          ],
+          "answer_surface": "ropa",
+          "cue_contextual_ids": [
+            16736
+          ],
+          "cue_standalone_ids": [
+            16736
+          ],
+          "cue_surface": "audio",
+          "pairing_index": 6,
+          "slot": 5
+        },
+        {
+          "answer_contextual_ids": [
+            95292
+          ],
+          "answer_standalone_ids": [
+            95292
+          ],
+          "answer_surface": "elloworld",
+          "cue_contextual_ids": [
+            34938
+          ],
+          "cue_standalone_ids": [
+            34938
+          ],
+          "cue_surface": "iba",
+          "pairing_index": 0,
+          "slot": 6
+        },
+        {
+          "answer_contextual_ids": [
+            42329
+          ],
+          "answer_standalone_ids": [
+            42329
+          ],
+          "answer_surface": "ernels",
+          "cue_contextual_ids": [
+            82440
+          ],
+          "cue_standalone_ids": [
+            82440
+          ],
+          "cue_surface": "Circular",
+          "pairing_index": 5,
+          "slot": 7
+        }
+      ]
+    }
+  ],
+  "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+  "kind": "associative_lookup_banks",
+  "n_banks": 4,
+  "n_bindings_per_bank": 8,
+  "n_evaluations": 32,
+  "namespace": "resa-full-g01-d01f4-ri03-d02-r02-qualification-v0.1",
+  "note": "Fresh G01-D01F4-RI03-D02-R02 eight-binding associative lookup banks. Not confirmatory. Not promoted. Not a MemoryTrap trigger. Not compact E. Answer identities carry no semantic relationship to cues.",
+  "partition": "dev",
+  "role": "reduction_qualification",
+  "seed": "571fd617ae0b3ff7dc699cd5390dba41236fcc2246b42eb006176f3ddb7eb956",
+  "seed_offset": 76300,
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI03-D02-R02"
+}

@@ -1,0 +1,25 @@
+{
+  "answer_token_len": 1,
+  "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+  "n_task4_evaluations": 32,
+  "primary": "FUNCTIONAL_REAL_KV_ASSOCIATION_DISTRIBUTED_OVER_BUDGET",
+  "protocol_ok": true,
+  "qualified_position_rungs": [
+    "full"
+  ],
+  "qualified_rungs": [
+    {
+      "k_bytes": 3170304,
+      "layer_group": "all_layers",
+      "n_layers": 36,
+      "n_positions": 43,
+      "rung": "full",
+      "total_bytes": 6340608,
+      "v_bytes": 3170304
+    }
+  ],
+  "smallest_qualified_position_rung": "full",
+  "task_qualified": true,
+  "transplant_ok": true,
+  "work_package": "G01-D01F4-RI03-D02-R02"
+}

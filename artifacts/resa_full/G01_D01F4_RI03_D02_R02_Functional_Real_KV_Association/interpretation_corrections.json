@@ -1,0 +1,13 @@
+{
+  "do_not_reinterpret_r01_as_cache_failure": true,
+  "do_not_rewrite_sealed_reports": true,
+  "r01_classification_preserved": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "r01_failed_because": "the registered FULL-CONTEXT global-vocabulary argmax gate did not qualify",
+  "r01_frozen_gate_not_rewritten": true,
+  "r01_full_context_argmax": "4/8",
+  "r01_mean_full_context_a_b_target_lift_nats": 24.025,
+  "ri03_d01_classification_preserved": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d01_norm_audit": "effective V ceiling violation on 16/16 optimized rows; preserve DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED; do not use a norm-bounded impossibility interpretation",
+  "ri03_d02_proves": "real-cache transplant equivalence under prefix-stable token-by-token continuation",
+  "this_package_is_new_prospective_diagnostic": true
+}

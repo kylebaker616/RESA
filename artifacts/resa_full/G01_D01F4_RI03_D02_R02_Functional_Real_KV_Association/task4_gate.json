@@ -1,0 +1,11 @@
+{
+  "candidate_accuracy_a": 1.0,
+  "candidate_accuracy_b": 0.09375,
+  "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+  "mean_association_margin_a": 7.945312592454684,
+  "mean_logprob_lift_a_minus_b": 14.390178728171122,
+  "median_association_margin_a": 7.500000074505806,
+  "n_evaluations": 32,
+  "open_ended_generation_is_descriptive_only": true,
+  "task_qualified": true
+}

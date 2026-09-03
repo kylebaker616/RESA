@@ -1,0 +1,14 @@
+{
+  "answer_token_len": 1,
+  "calibration_prefix_stable": true,
+  "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+  "frozen_before_qualification_banks_opened": true,
+  "memory_header": "Lookup table:\n",
+  "n_bindings": 8,
+  "n_calibration_evaluations": 8,
+  "note": "Prospectively frozen plain-text associative lookup. Query suffix is the ordinary continuation after the table. No special marker identifies the correct candidate. Pairings are randomly permuted per bank.",
+  "query": "Query:\n{cue} -> ",
+  "row": "{cue} -> {answer}",
+  "selection_rule": "single prospectively registered lookup-table format; calibration used only to verify format/tokenization; no outcome-based template selection",
+  "table_query_gap": "\n\n"
+}

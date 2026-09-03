@@ -1,0 +1,29 @@
+{
+  "authorize_compact_e_to_native_compiler": false,
+  "authorize_early_continuous_memory_tokens_v1": true,
+  "do_not_implement_early_memory_token_architecture_in_this_run": true,
+  "do_not_resume_free_one_layer_kv_optimization": true,
+  "f12_implemented": false,
+  "format_spec": {
+    "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+    "memory_header": "Lookup table:\n",
+    "n_bindings": 8,
+    "note": "Prospectively frozen plain-text associative lookup. Query suffix is the ordinary continuation after the table. No special marker identifies the correct candidate. Pairings are randomly permuted per bank.",
+    "query": "Query:\n{cue} -> ",
+    "row": "{cue} -> {answer}",
+    "table_query_gap": "\n\n"
+  },
+  "next": "genuine functional K/V works but the smallest qualifying state remains distributed and >262144 bytes; authorize EARLY_CONTINUOUS_MEMORY_TOKENS_V1 (bounded E -> shared static decompressor -> small ephemeral continuous token set -> frozen Qwen prefill -> Qwen-generated multilayer K/V -> current query). Do not implement that architecture in this run.",
+  "opened_61000": false,
+  "primary": "FUNCTIONAL_REAL_KV_ASSOCIATION_DISTRIBUTED_OVER_BUDGET",
+  "return_for_cache_probe_review": false,
+  "ri03_classification_unchanged": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri03_d01_classification_unchanged": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d02_classification_unchanged": "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+  "ri03_d02_r01_classification_unchanged": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "scored_memorytrap": false,
+  "trained_governance": false,
+  "trained_reader": false,
+  "trained_semantic_writer": false,
+  "used_compact_e": false
+}

@@ -1,0 +1,203 @@
+{
+  "allowed_classes": [
+    "FUNCTIONAL_REAL_KV_ASSOCIATION_REDUCIBLE_WITHIN_BUDGET",
+    "FUNCTIONAL_REAL_KV_ASSOCIATION_REDUCIBLE_OVER_BUDGET",
+    "FUNCTIONAL_REAL_KV_ASSOCIATION_DISTRIBUTED_OVER_BUDGET",
+    "FUNCTIONAL_REAL_KV_ASSOCIATION_TRANSPLANT_FAILURE",
+    "ASSOCIATIVE_PROBE_NOT_QUALIFIED",
+    "INVALID_CACHE_POSITION_OR_TOKENIZATION_PROTOCOL"
+  ],
+  "backbone": {
+    "attention_implementation": "sdpa",
+    "backbone_frozen": true,
+    "dtype": "bfloat16",
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "kind": "qwen3_8b",
+    "max_position_embeddings": 40960,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8,
+    "remote_openrouter_semantic_id": "qwen/qwen3-8b",
+    "repository_model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "scientific_use_cache": false,
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "vocab_size": 151936
+  },
+  "branch": "resa-full/g01-qwen3-8b-v1",
+  "does_not_implement_f12": true,
+  "does_not_open_61000": true,
+  "does_not_score_memorytrap": true,
+  "does_not_train_governance": true,
+  "does_not_train_reader": true,
+  "does_not_train_semantic_writer": true,
+  "does_not_use_compact_e": true,
+  "fixture_registration": {
+    "calibration_seed_offset": 76050,
+    "dev_namespace": "resa-full-g01-d01f4-ri03-d02-r02-development-v0.1",
+    "development_causal_layer_count": 12,
+    "development_layer_probe_positions": 8,
+    "does_not_open_61000": true,
+    "does_not_rewrite_r01_frozen_gate": true,
+    "eligibility_not_defined_by_model_probability": true,
+    "forbidden_ranges": [
+      [
+        60000,
+        60999
+      ],
+      [
+        61000,
+        61999
+      ],
+      [
+        62000,
+        62999
+      ],
+      [
+        63000,
+        63999
+      ],
+      [
+        64000,
+        71999
+      ],
+      [
+        72000,
+        72999
+      ],
+      [
+        73000,
+        73999
+      ],
+      [
+        74000,
+        74999
+      ],
+      [
+        75000,
+        75999
+      ]
+    ],
+    "format_spec": {
+      "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+      "memory_header": "Lookup table:\n",
+      "n_bindings": 8,
+      "note": "Prospectively frozen plain-text associative lookup. Query suffix is the ordinary continuation after the table. No special marker identifies the correct candidate. Pairings are randomly permuted per bank.",
+      "query": "Query:\n{cue} -> ",
+      "row": "{cue} -> {answer}",
+      "table_query_gap": "\n\n"
+    },
+    "free_gen_seed_offset": 76600,
+    "gates": {
+      "donor_specificity_min": 0.75,
+      "full_context_candidate_acc_min": 0.875,
+      "full_context_mean_logprob_lift_min_nats": 1.0,
+      "full_context_mean_margin_min_nats": 1.0,
+      "full_context_median_margin_min": 0.0,
+      "no_memory_candidate_acc_max": 0.25,
+      "reduction_candidate_acc_min": 0.875,
+      "reduction_logprob_retain_min": 0.75,
+      "reduction_margin_retain_min": 0.75,
+      "sham_logprob_tolerance": 0.5,
+      "transplant_agree_a_min": 0.9,
+      "transplant_candidate_acc_min": 0.875,
+      "transplant_logprob_recovery_min": 0.9,
+      "transplant_margin_recovery_min": 0.9
+    },
+    "intervention_seed_offset": 76400,
+    "layer_dev_seed_offset": 76500,
+    "layer_group_names": [
+      "all_layers",
+      "early_middle",
+      "middle_late",
+      "late_half"
+    ],
+    "localization_dev_seed_offset": 76200,
+    "max_answer_token_len": 2,
+    "min_qual_evaluations": 32,
+    "n_bindings": 8,
+    "n_calibration_banks": 1,
+    "n_localization_dev_banks": 1,
+    "n_reduction_qual_banks": 4,
+    "n_task4_qual_banks": 4,
+    "pom_inherited_state_ceiling_bytes": 262144,
+    "position_policy_primary": "prefix_append_token_by_token",
+    "position_selection_algorithm": {
+      "development_fixtures_only_for_algorithm_and_layer_group_freeze": true,
+      "id": "mean_bank_restoration_correct_logprob_rank_v1",
+      "k_policy": "k is taken from the frozen reduction ladder; never chosen per qualification item from that item's candidate-accuracy outcome",
+      "one_ranking_per_bank_not_per_answer": true,
+      "qualification_applies_frozen_algorithm": true,
+      "rank": "descending mean restoration logprob; ties broken by lower position index",
+      "score": "mean correct-answer sequence logprob across the bank's eight target-cue queries when only that source position's genuine K/V is restored and all other source positions are zeroed"
+    },
+    "preferred_answer_token_len": 1,
+    "qual_namespace": "resa-full-g01-d01f4-ri03-d02-r02-qualification-v0.1",
+    "r01_gate_preserved": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+    "reduction_qual_seed_offset": 76300,
+    "reduction_rungs": [
+      "full",
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "registered_replicate_id": "R0",
+    "seed_namespace": "G01-D01F4-RI03-D02-R02",
+    "task4_qual_seed_offset": 76100,
+    "tokenization_policy": "plain_text_add_special_tokens_false",
+    "work_package": "G01-D01F4-RI03-D02-R02",
+    "wrong_perm_seed_offset": 76700
+  },
+  "format_spec": {
+    "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+    "memory_header": "Lookup table:\n",
+    "n_bindings": 8,
+    "note": "Prospectively frozen plain-text associative lookup. Query suffix is the ordinary continuation after the table. No special marker identifies the correct candidate. Pairings are randomly permuted per bank.",
+    "query": "Query:\n{cue} -> ",
+    "row": "{cue} -> {answer}",
+    "table_query_gap": "\n\n"
+  },
+  "head_commit": "3ec4500957bcdac87e79c6e2ba13e6f958f25c76",
+  "interpretation_corrections": {
+    "do_not_reinterpret_r01_as_cache_failure": true,
+    "do_not_rewrite_sealed_reports": true,
+    "r01_classification_preserved": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+    "r01_failed_because": "the registered FULL-CONTEXT global-vocabulary argmax gate did not qualify",
+    "r01_frozen_gate_not_rewritten": true,
+    "r01_full_context_argmax": "4/8",
+    "r01_mean_full_context_a_b_target_lift_nats": 24.025,
+    "ri03_d01_classification_preserved": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+    "ri03_d01_norm_audit": "effective V ceiling violation on 16/16 optimized rows; preserve DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED; do not use a norm-bounded impossibility interpretation",
+    "ri03_d02_proves": "real-cache transplant equivalence under prefix-stable token-by-token continuation",
+    "this_package_is_new_prospective_diagnostic": true
+  },
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "position_selection_algorithm": {
+    "development_fixtures_only_for_algorithm_and_layer_group_freeze": true,
+    "id": "mean_bank_restoration_correct_logprob_rank_v1",
+    "k_policy": "k is taken from the frozen reduction ladder; never chosen per qualification item from that item's candidate-accuracy outcome",
+    "one_ranking_per_bank_not_per_answer": true,
+    "qualification_applies_frozen_algorithm": true,
+    "rank": "descending mean restoration logprob; ties broken by lower position index",
+    "score": "mean correct-answer sequence logprob across the bank's eight target-cue queries when only that source position's genuine K/V is restored and all other source positions are zeroed"
+  },
+  "r01_preserved_exactly": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "real_kv_are_experimenter_only_oracle_state": true,
+  "ri03_d01_evidence_commit": "6c9fb362a33fb2a8d485efe1525808c76bb53591",
+  "ri03_d01_primary": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d01_report_commit": "4ff5a024884b455496c75f3b80f56b12763f1134",
+  "ri03_d02_evidence_commit": "fd424e67f5c0e1ecf72a67521b1564ed68834632",
+  "ri03_d02_primary": "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+  "ri03_d02_r01_evidence_commit": "72289570b782235ffcedc3e8ffa953e3ca29adee",
+  "ri03_d02_r01_primary": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "ri03_d02_r01_report_commit": "3ec4500957bcdac87e79c6e2ba13e6f958f25c76",
+  "ri03_d02_report_commit": "9d8b434a65f59f9bd7f1cb0d8661f467acc6191c",
+  "ri03_evidence_commit": "39385346431741963361b508fec2b4fcbf35a1a3",
+  "ri03_primary": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri03_report_commit": "c3dc8c719156c43ada366d1e61184766a8933dd6",
+  "tokenization_policy": "plain_text_add_special_tokens_false",
+  "work_package": "G01-D01F4-RI03-D02-R02"
+}

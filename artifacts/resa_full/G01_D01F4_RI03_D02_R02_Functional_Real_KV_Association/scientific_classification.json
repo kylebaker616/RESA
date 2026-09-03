@@ -1,0 +1,56 @@
+{
+  "allowed_classes": [
+    "FUNCTIONAL_REAL_KV_ASSOCIATION_REDUCIBLE_WITHIN_BUDGET",
+    "FUNCTIONAL_REAL_KV_ASSOCIATION_REDUCIBLE_OVER_BUDGET",
+    "FUNCTIONAL_REAL_KV_ASSOCIATION_DISTRIBUTED_OVER_BUDGET",
+    "FUNCTIONAL_REAL_KV_ASSOCIATION_TRANSPLANT_FAILURE",
+    "ASSOCIATIVE_PROBE_NOT_QUALIFIED",
+    "INVALID_CACHE_POSITION_OR_TOKENIZATION_PROTOCOL"
+  ],
+  "answer_token_len": 1,
+  "backbone": {
+    "attention_implementation": "sdpa",
+    "backbone_frozen": true,
+    "dtype": "bfloat16",
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "kind": "qwen3_8b",
+    "max_position_embeddings": 40960,
+    "num_attention_heads": 32,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 8,
+    "remote_openrouter_semantic_id": "qwen/qwen3-8b",
+    "repository_model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "scientific_use_cache": false,
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "vocab_size": 151936
+  },
+  "completed": true,
+  "format_id": "lookup_table_eight_bindings_query_arrow_v1",
+  "n_task4_evaluations": 32,
+  "primary": "FUNCTIONAL_REAL_KV_ASSOCIATION_DISTRIBUTED_OVER_BUDGET",
+  "protocol_ok": true,
+  "qualified_position_rungs": [
+    "full"
+  ],
+  "qualified_rungs": [
+    {
+      "k_bytes": 3170304,
+      "layer_group": "all_layers",
+      "n_layers": 36,
+      "n_positions": 43,
+      "rung": "full",
+      "total_bytes": 6340608,
+      "v_bytes": 3170304
+    }
+  ],
+  "ri03_d01_primary_preserved": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d02_primary_preserved": "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+  "ri03_d02_r01_primary_preserved": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "ri03_primary_preserved": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "smallest_qualified_position_rung": "full",
+  "task_qualified": true,
+  "transplant_ok": true,
+  "work_package": "G01-D01F4-RI03-D02-R02"
+}

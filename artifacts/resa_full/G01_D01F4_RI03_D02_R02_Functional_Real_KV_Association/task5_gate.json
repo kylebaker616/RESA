@@ -1,0 +1,8 @@
+{
+  "agree_c_with_a": 1.0,
+  "candidate_accuracy_c": 1.0,
+  "donor_pass_rate": 1.0,
+  "mean_logprob_recovery": 1.0010563521296043,
+  "mean_margin_recovery": 1.0017788891220465,
+  "transplant_ok": true
+}

@@ -1,0 +1,25 @@
+{
+  "dev_causal_layer_selection": "mean single-layer restoration correct-answer logprob on localization-dev with top-8 restoration-ranked positions",
+  "dev_causal_layers": [
+    34,
+    22,
+    27,
+    29,
+    20,
+    11,
+    9,
+    23,
+    32,
+    26,
+    6,
+    14
+  ],
+  "development_fixtures_only_for_algorithm_and_layer_group_freeze": true,
+  "frozen_before_reduction_holdout": true,
+  "id": "mean_bank_restoration_correct_logprob_rank_v1",
+  "k_policy": "k is taken from the frozen reduction ladder; never chosen per qualification item from that item's candidate-accuracy outcome",
+  "one_ranking_per_bank_not_per_answer": true,
+  "qualification_applies_frozen_algorithm": true,
+  "rank": "descending mean restoration logprob; ties broken by lower position index",
+  "score": "mean correct-answer sequence logprob across the bank's eight target-cue queries when only that source position's genuine K/V is restored and all other source positions are zeroed"
+}
