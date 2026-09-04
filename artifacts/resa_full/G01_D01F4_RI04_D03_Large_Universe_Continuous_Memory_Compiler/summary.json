@@ -1,0 +1,20 @@
+{
+  "compact_semantic_ok": null,
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-020",
+  "e_value_info_ok": true,
+  "f12_implemented": false,
+  "kv_ok": false,
+  "opened_61000": false,
+  "out_dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler",
+  "primary": "LARGE_UNIVERSE_CONTINUOUS_COMPILER_GENERALIZATION_FAILURE",
+  "reader_name": "EARLY_CONTINUOUS_MEMORY_TOKENS_V1",
+  "restore_ok": null,
+  "ri04_d02_evidence_commit": "211cc10aa7125fcc2dc2c681c683811e14aadf87",
+  "ri04_d02_report_commit": "40c6661025bbb42bf065d4f910ed56c55a93aca8",
+  "scored_memorytrap": false,
+  "trained_governance": false,
+  "v_ok": false,
+  "wall_time_s": 26600.90239466261,
+  "winner": null,
+  "work_package": "G01-D01F4-RI04-D03"
+}

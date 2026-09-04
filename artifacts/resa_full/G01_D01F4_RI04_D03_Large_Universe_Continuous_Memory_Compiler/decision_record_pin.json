@@ -1,0 +1,15 @@
+{
+  "019_not_free": true,
+  "allocated": "DR-2026-09-03-RESA-FULL-020",
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-020",
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016",
+    "DR-2026-09-03-RESA-FULL-017",
+    "DR-2026-09-03-RESA-FULL-018",
+    "DR-2026-09-03-RESA-FULL-019"
+  ],
+  "relpath": "docs/resa_full/DR-2026-09-03-RESA-FULL-020_Large_Universe_Continuous_Memory_Compiler.md",
+  "sha256": "9a8f21b4620ff13a8114e1dfa6a2277a4f6ab1007aec3723472abf5eed3445c9"
+}

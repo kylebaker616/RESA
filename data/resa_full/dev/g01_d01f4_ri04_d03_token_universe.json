@@ -1,0 +1,33 @@
+{
+  "exclusion_rule": "V1",
+  "hashes": {
+    "decode_eval": "2e8c7768337ea9f73dcf7452fdf8c249d7ba5c7153fafa36edab811bf8fb38ee",
+    "dev_answers": "142232bf7cb38a0ff7771a8c1ca9207eb7a5eedc5302eb2921f25deebf7dc786",
+    "dev_cues": "53f75fb6aa0e18f570805af80c4cd7424c9d1bd74ed0d6cecdb1f3931ead67f1",
+    "dev_transfer": "3d2c6eac8a1127f5414bad32ab402c56e0fe3359995d3923a028b939ffbac77e",
+    "final_answers": "c029bdead7d0b8031308266d99c2168bce6d25cf7812c399834c89eaa0bf7644",
+    "final_cues": "79c93988b750a2a2fbb36226cfc13caf955282a4b44da32eb782114266a1290d",
+    "final_transfer": "309a9b35023c025e926a7efe5d7179e6d059008260f87f04c5d1e7a1dbaeffc1",
+    "train_answers": "7be51c91d27fbe7023fc383446014dead0d3477c727b676628b7ca9d9f8ad53c"
+  },
+  "kind": "token_universe",
+  "n_eligible": 151511,
+  "namespace": "universe",
+  "partition": "dev",
+  "role": "dev",
+  "seed": "ece5dfd0bc1db16ae1c01a352217fb6224ffcc168ecd501b211eaa13cd341d75",
+  "seed_offset": 80050,
+  "sizes": {
+    "cue_pool": 132503,
+    "decode_eval": 2048,
+    "dev_answers": 64,
+    "dev_cues": 64,
+    "dev_transfer": 64,
+    "final_answers": 128,
+    "final_cues": 128,
+    "final_transfer": 128,
+    "train_answers": 16384
+  },
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI04-D03"
+}

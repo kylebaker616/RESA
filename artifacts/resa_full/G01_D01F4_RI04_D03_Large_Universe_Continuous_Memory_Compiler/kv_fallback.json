@@ -1,0 +1,18 @@
+{
+  "n_answers": 2048,
+  "passed": false,
+  "ran": true,
+  "same_objective": true,
+  "same_partitions": true,
+  "steps": 8192,
+  "trend": {
+    "delta": 0.734375,
+    "largest_acc": 1.0,
+    "largest_n": 8192,
+    "min_delta": 0.05,
+    "positive": true,
+    "second_largest_acc": 0.96875,
+    "smallest_acc": 0.265625,
+    "smallest_n": 128
+  }
+}

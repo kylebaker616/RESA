@@ -1,0 +1,40 @@
+{
+  "KV": {
+    "accuracy": 0.859375,
+    "arm": "KV",
+    "dev_gate": false,
+    "donor_follows": 0.8671875,
+    "erase_removes": 0.96875,
+    "force_no_memory_removes": 0.953125,
+    "mean_margin": 7.069451028102776,
+    "n_evaluations": 128,
+    "paraphrase_acc": 0.8671875,
+    "passed": false,
+    "perm_invariant": 1.0,
+    "random_does_not_reproduce": 0.9140625,
+    "sham_stable": 0.9921875,
+    "slot_selection": 1.0,
+    "swap_success": 0.8515625,
+    "transfer_acc": 0.84375,
+    "unrelated_stable": 0.171875
+  },
+  "V": {
+    "accuracy": 0.9609375,
+    "arm": "V",
+    "dev_gate": true,
+    "donor_follows": 0.96875,
+    "erase_removes": 0.9921875,
+    "force_no_memory_removes": 0.9921875,
+    "mean_margin": 9.98439837573278,
+    "n_evaluations": 128,
+    "paraphrase_acc": 0.9765625,
+    "passed": false,
+    "perm_invariant": 1.0,
+    "random_does_not_reproduce": 0.8984375,
+    "sham_stable": 0.9921875,
+    "slot_selection": 1.0,
+    "swap_success": 0.96875,
+    "transfer_acc": 0.9609375,
+    "unrelated_stable": 0.0546875
+  }
+}

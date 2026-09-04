@@ -1,0 +1,9 @@
+{
+  "frozen_before_final_qualification": true,
+  "n_answers": 2048,
+  "ran": true,
+  "rule": "smallest_v_scale_meeting_development_gate",
+  "steps": 8192,
+  "v_dev_accuracy": 0.96875,
+  "v_dev_gate": true
+}

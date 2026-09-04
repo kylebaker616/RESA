@@ -1,0 +1,178 @@
+{
+  "files": [
+    {
+      "bytes": 8034,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/registration.json",
+      "sha256": "6b00168668110697dfe3f07a79c768205b9c05893f517e5135ca8b7c4e554069"
+    },
+    {
+      "bytes": 556,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/decision_record_pin.json",
+      "sha256": "197fc3bfb256655395f4c52077ffc6fb153ea3254f707e80d07bcd03106de89d"
+    },
+    {
+      "bytes": 1297,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/architecture_manifest.json",
+      "sha256": "65341c9eec77a52bb4d21b61a369308edcf6dadd042712d9a2f8b9d21a5bf54d"
+    },
+    {
+      "bytes": 518,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/interpretation_corrections.json",
+      "sha256": "c95172fc9986b398456d6a9c25aa7da7c4acedb02ea656e43cc0b0d9f54c2e02"
+    },
+    {
+      "bytes": 803,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/token_exclusion_rule.json",
+      "sha256": "2753c4161a5fb42a452c039aa002ce8a577b4de69f231a42c67b7c24aef52352"
+    },
+    {
+      "bytes": 1127,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/token_universe.json",
+      "sha256": "9aec6937bc6e02ab3009211ce4dedd3a9e2709ef731f4b5a98e357fef1af3edb"
+    },
+    {
+      "bytes": 1127,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/partition_hashes.json",
+      "sha256": "9aec6937bc6e02ab3009211ce4dedd3a9e2709ef731f4b5a98e357fef1af3edb"
+    },
+    {
+      "bytes": 290,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/e_value_information.json",
+      "sha256": "23a4738dcda14cbfb896b7221a26796bd2390cf28f581f5e69851abdc0796188"
+    },
+    {
+      "bytes": 542,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/training_scale_registration.json",
+      "sha256": "329f78626e5e38bac197ed6ad0c8b0967a8ec574ca6158e903b5d078c6ecc150"
+    },
+    {
+      "bytes": 610,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/compiler_manifest.json",
+      "sha256": "00b835756cf28071bae28f158b7830bce4397b870d88d6ae6121edac245bb35b"
+    },
+    {
+      "bytes": 6458,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/compiler_training_census.json",
+      "sha256": "0997d317fa9e7340663fe6dbea284b5ba9fc8155ada95697b02732196ba62e01"
+    },
+    {
+      "bytes": 4405516,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/compiler_training.csv",
+      "sha256": "e38ccfe6b606d9d41da5b3b1abe75dd03b32cde54ca078a425d4e65a0a6ae056"
+    },
+    {
+      "bytes": 629,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/compiler_development_scaling.csv",
+      "sha256": "62bfbf33cb18c70eedeaa6087fc4e94ec970babef56279cbcc70ab9a5883924b"
+    },
+    {
+      "bytes": 2117,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/compiler_development_gates.json",
+      "sha256": "18f37e471bed4f706e3707b7fe4599bf55cc6850c4ee8b36bda0722e3ed47dbd"
+    },
+    {
+      "bytes": 207,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/frozen_scale_objective.json",
+      "sha256": "ca221e18ec09f29a41843e24bd7a684fd7ea6e336686bfaf6e8ae0617532d8c8"
+    },
+    {
+      "bytes": 19911,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/compiler_qualification.csv",
+      "sha256": "0ba3d2afbd7faeac885d9f610a1cef5f586d0b1644eb0014940cc748a00b8f5f"
+    },
+    {
+      "bytes": 1048,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/compiler_arm_gates.json",
+      "sha256": "6237c11c7188447d655aa431fd48d102682585b168998f18b860e421fd7ae248"
+    },
+    {
+      "bytes": 266,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/winner_rule.json",
+      "sha256": "a6258ed1398c709f63d16297434b3f1d11643fb450404291c6e03770e23d723e"
+    },
+    {
+      "bytes": 348,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/kv_fallback.json",
+      "sha256": "1530d7f53c9f227b7c90b8c374ed9d176599c78e8fff2ad9f627637ba55d8eed"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/compact_semantic_single_slot.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/compact_semantic_multi_slot.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/restore_replay.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 135,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/ephemeral_state_audit.json",
+      "sha256": "51cbfe3dbe91d4e7228b044e8cec4dd03685dc76fddb4ecd911fdde3951e760e"
+    },
+    {
+      "bytes": 2184,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/state_census.json",
+      "sha256": "001155b394509b4cd667287fa96259eb2f9db9b7adc9d9a13076d45aa1bd491d"
+    },
+    {
+      "bytes": 67,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/hidden_carrier_audit.json",
+      "sha256": "4b889b89e4002e12396bf8c4e79009aab5d8d62992ec31bdc8707526929e4e65"
+    },
+    {
+      "bytes": 1563,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/scientific_classification.json",
+      "sha256": "7ecc33ef457cc40aed62bcb2da225c44c4f75b57fe297429b591dab9585d276f"
+    },
+    {
+      "bytes": 1520,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/next_stage_readiness.json",
+      "sha256": "ba5fc9d8ee657f0a940f72a0dc7169da58e7c5b36ded6893813ee11c9b4c03ad"
+    },
+    {
+      "bytes": 450,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/resource_snapshot.json",
+      "sha256": "2b843b488e1b62f2e773b6e9dbeca6d19882a72df4218cc896bbafc98747b5e7"
+    },
+    {
+      "bytes": 781,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/summary.json",
+      "sha256": "9d016caa6d745bf8b2f0dc90b7f5cb94fa16d67dfb3c3b1fc14cc5e18f286ac5"
+    }
+  ]
+}

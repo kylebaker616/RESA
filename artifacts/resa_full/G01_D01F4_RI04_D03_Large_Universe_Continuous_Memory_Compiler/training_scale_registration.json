@@ -1,0 +1,20 @@
+{
+  "cues_per_answer": 4,
+  "final_qual_unopened_until_scale_frozen": true,
+  "min_exposures_per_answer": 4,
+  "optional_rule": "Register 16384 BEFORE seeing its outcomes if and only if V candidate accuracy at 8192 exceeds accuracy at 2048 by any positive amount AND wall time so far is under 10800 seconds.",
+  "optional_scale": 16384,
+  "registered_before_qualification_outcomes": true,
+  "scales": [
+    128,
+    512,
+    2048,
+    8192
+  ],
+  "steps_by_scale": {
+    "128": 512,
+    "2048": 8192,
+    "512": 2048,
+    "8192": 32768
+  }
+}

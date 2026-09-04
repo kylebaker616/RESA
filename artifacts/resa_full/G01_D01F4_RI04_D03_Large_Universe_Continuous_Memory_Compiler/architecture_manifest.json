@@ -1,0 +1,40 @@
+{
+  "answers_are_token_ids": true,
+  "candidate_scoring": "logP(token_id_j | identical query prefix)",
+  "canonical_state": "{E,S}",
+  "compiler_architecture": "Linear(in,4096)->SiLU->Linear(4096,4096)->RMSNorm->bound_row_l2",
+  "compiler_arms": [
+    "V",
+    "KV"
+  ],
+  "compiler_input_dims": {
+    "KV": 2048,
+    "V": 1024
+  },
+  "compiler_not_enlarged": true,
+  "compiler_static_shared": true,
+  "continuous_tokens_ephemeral": true,
+  "does_not_redesign_reader": true,
+  "does_not_rewrite_ri04": true,
+  "does_not_rewrite_ri04_d01": true,
+  "does_not_rewrite_ri04_d02": true,
+  "does_not_synthesize_final_kv": true,
+  "e_key_already_canonical": true,
+  "exact_d01_family": true,
+  "expected_e_bytes": 131456,
+  "expected_s_bytes": 128,
+  "expected_total_bytes": 131584,
+  "hard_ceiling_bytes": 262144,
+  "kv_compiler_input_adds_zero_inherited_bytes": true,
+  "no_learned_e_addressing": true,
+  "no_new_persistent_field": true,
+  "no_query_projection_in_compiler": true,
+  "norm_ceiling": 1.7871910333633423,
+  "primary_compiler_arm": "V",
+  "qwen_kv_ephemeral": true,
+  "reader_family": "early_continuous_input_embeddings_v1",
+  "reader_name": "EARLY_CONTINUOUS_MEMORY_TOKENS_V1",
+  "scaffold_id": "relevant_memory_current_query_v1",
+  "schema_version": "0.3",
+  "selected_token_count": 1
+}

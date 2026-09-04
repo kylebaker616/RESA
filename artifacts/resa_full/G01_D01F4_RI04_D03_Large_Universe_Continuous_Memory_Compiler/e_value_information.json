@@ -1,0 +1,12 @@
+{
+  "diagnostic_only": true,
+  "exclusion_rule": "V1",
+  "identities_not_used_for_compiler_training": true,
+  "n_eval": 2048,
+  "passed": true,
+  "probe": "A_alt_b_lm_head",
+  "threshold": 0.95,
+  "top1_full_vocab": 0.97509765625,
+  "top8_full_vocab": 0.97802734375,
+  "trainable": false
+}

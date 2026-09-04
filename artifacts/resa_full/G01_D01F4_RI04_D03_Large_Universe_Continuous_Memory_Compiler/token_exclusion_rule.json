@@ -1,0 +1,19 @@
+{
+  "active_rule": "V1",
+  "frozen_before_outputs": true,
+  "v1": {
+    "frozen_before_outputs": true,
+    "n_eligible": 151511,
+    "n_excluded_bad_unembed": 0,
+    "n_excluded_control": 132,
+    "n_excluded_empty": 0,
+    "n_excluded_model_reserved_surface": 0,
+    "n_excluded_reserved_or_special": 0,
+    "n_special_or_reserved_ids": 26,
+    "requires_printable": false,
+    "requires_roundtrip": false,
+    "rule": "exclude tokenizer special ids, pad/bos/eos/unk/mask ids, added special tokens, Qwen <|...|> reserved content, empty decode, unicode-control-only decode, and unembedding rows with non-finite or non-positive L2. Do not require printable surfaces. Do not require decode/re-encode round-trip. Do not use token text as the answer identity.",
+    "vocab_size": 151643
+  },
+  "v2": null
+}

@@ -1,0 +1,10 @@
+{
+  "compact_e_value_answer_information": "HELD_OUT_DECODABLE",
+  "historical_ri04_d02_class_not_rewritten": true,
+  "historical_ri04_d02_class_preserved": "E_VALUE_DECODABLE_COMPILER_GENERALIZATION_FAILURE",
+  "recorded_before_outputs": true,
+  "ri04_d02_complete_causal_qualification_battery_failed": true,
+  "ri04_d02_did_not_test_registered_512_2048_8192_compiler_scales": true,
+  "ri04_d02_does_not_establish_that_shared_compiler_scaling_fails": true,
+  "ri04_d02_v_accuracy_47_of_64_is_descriptive_only": true
+}

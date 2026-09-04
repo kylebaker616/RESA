@@ -1,0 +1,9 @@
+{
+  "canonical_only": [
+    "E",
+    "S"
+  ],
+  "continuous_tokens_cross_pom": false,
+  "passed": true,
+  "qwen_kv_cross_pom": false
+}

@@ -1,0 +1,31 @@
+{
+  "activation": "silu",
+  "architecture": "Linear(in,4096)->SiLU->Linear(4096,4096)->RMSNorm->bound_row_l2",
+  "arms": [
+    "V"
+  ],
+  "aux": {
+    "margin_tau": 1.0,
+    "margin_weight": 0.5,
+    "random_weight": 0.5,
+    "swap_weight": 0.5
+  },
+  "bias": false,
+  "causal_paired_ab": true,
+  "exact_d01_family": true,
+  "input_dims": {
+    "KV": 2048,
+    "V": 1024
+  },
+  "kv_deferred": true,
+  "lr": 0.001,
+  "n_tokens": 1,
+  "no_oracle_vector_regression": true,
+  "not_enlarged": true,
+  "optimizer": "adam",
+  "parameter_counts": {
+    "KV": 25169920,
+    "V": 20975616
+  },
+  "static_shared": true
+}

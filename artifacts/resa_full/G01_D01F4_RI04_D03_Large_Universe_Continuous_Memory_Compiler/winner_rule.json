@@ -1,0 +1,8 @@
+{
+  "frozen_before_qualification": true,
+  "kv_fallback_only_if_v_positive_trend_and_final_fail": true,
+  "no_architecture_search": true,
+  "no_checkpoint_selection_after_qualification": true,
+  "not_chosen_from_semantic_results": true,
+  "v_only_initially": true
+}

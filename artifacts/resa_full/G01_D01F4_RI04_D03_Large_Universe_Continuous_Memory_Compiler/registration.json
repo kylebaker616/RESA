@@ -1,0 +1,218 @@
+{
+  "allowed_classes": [
+    "VALUE_ONLY_CONTINUOUS_COMPILER_PASS",
+    "KEY_VALUE_CONTINUOUS_COMPILER_PASS",
+    "LARGE_UNIVERSE_CONTINUOUS_COMPILER_GENERALIZATION_FAILURE",
+    "BROAD_TOKEN_E_VALUE_INFORMATION_FAILURE",
+    "COMPACT_E_CONTINUOUS_SEMANTIC_STATE_FAILURE",
+    "CONTINUOUS_READER_MULTI_SLOT_FAILURE",
+    "CONTINUOUS_READER_POM_BOUNDARY_FAILURE",
+    "INVALID_DATA_LEAKAGE_OR_CAUSAL_CONTROL_FAILURE"
+  ],
+  "branch": "resa-full/g01-qwen3-8b-v1",
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-020",
+  "does_not_implement_f12": true,
+  "does_not_increase_m": true,
+  "does_not_open_61000": true,
+  "does_not_redesign_reader": true,
+  "does_not_rewrite_ri04": true,
+  "does_not_rewrite_ri04_d01": true,
+  "does_not_rewrite_ri04_d02": true,
+  "does_not_score_memorytrap": true,
+  "does_not_train_fevg": true,
+  "does_not_train_governance": true,
+  "does_not_train_history_to_e_writer": true,
+  "e_value_decodable_compiler_generalization_failure_preserved": true,
+  "generator": {
+    "alt_b_lm_head_top1_min": 0.95,
+    "answers_are_token_ids": true,
+    "compiler": {
+      "activation": "silu",
+      "arms": [
+        "V",
+        "KV"
+      ],
+      "bias": false,
+      "exact_d01_family": true,
+      "grad_clip": 1.0,
+      "kv_fallback_only": true,
+      "lr": 0.001,
+      "no_query_conditioning": true,
+      "not_enlarged": true,
+      "optimizer": "adam",
+      "primary_arm": "V",
+      "use_rmsnorm": true,
+      "weight_decay": 0.0
+    },
+    "compiler_train_seed_offset": 80500,
+    "cues_per_answer": 4,
+    "decode_eval_answers": 2048,
+    "decode_eval_seed_offset": 80100,
+    "dev_eval_seed_offset": 80300,
+    "dev_namespace": "resa-full-g01-d01f4-ri04-d03-development-v0.1",
+    "direct_eopt": {
+      "grad_clip": 1.0,
+      "init": "zeros",
+      "lr": 0.05,
+      "optimizer": "adam",
+      "steps": 40,
+      "weight_decay": 0.0
+    },
+    "does_not_open_61000": true,
+    "does_not_rewrite_ri04": true,
+    "does_not_rewrite_ri04_d01": true,
+    "does_not_rewrite_ri04_d02": true,
+    "eligible_token_target_min": 16384,
+    "exclusion_rule_v1": "exclude tokenizer special ids, pad/bos/eos/unk/mask ids, added special tokens, Qwen <|...|> reserved content, empty decode, unicode-control-only decode, and unembedding rows with non-finite or non-positive L2. Do not require printable surfaces. Do not require decode/re-encode round-trip. Do not use token text as the answer identity.",
+    "exclusion_rule_v2": "V1 plus unembedding L2 at or above the 10th percentile of the V1-eligible pool. Mechanical encoder-assumption filter only. Not selected from compiler outcomes.",
+    "expected_e_bytes": 131456,
+    "expected_s_bytes": 128,
+    "expected_total_bytes": 131584,
+    "final_qual_unopened_until_scale_frozen": true,
+    "forbidden_ranges": [
+      [
+        60000,
+        60999
+      ],
+      [
+        61000,
+        61999
+      ],
+      [
+        62000,
+        62999
+      ],
+      [
+        63000,
+        63999
+      ],
+      [
+        64000,
+        79999
+      ]
+    ],
+    "gates": {
+      "alt_b_lm_head_top1_min": 0.95,
+      "candidate_acc_min": 0.875,
+      "mean_margin_min_nats": 1.0,
+      "slot_selection_min": 0.875,
+      "tf_mean_delta_min": 0.1,
+      "tf_positive_frac_min": 0.75,
+      "tf_prefix_tokens": 128
+    },
+    "held_out_query_template_specs": [
+      [
+        "ask",
+        "ask ",
+        " -> "
+      ],
+      [
+        "find",
+        "find ",
+        " -> "
+      ]
+    ],
+    "kv_fallback_rule": "Open KV only if V shows a clear positive scale trend (largest-minus-smallest candidate accuracy >= 0.05 and largest >= second-largest) AND V then fails FINAL qualification.",
+    "margin_aux_weight": 0.5,
+    "margin_tau_nats": 1.0,
+    "min_exposures_per_answer": 4,
+    "min_qual_evaluations": 128,
+    "n_bindings": 8,
+    "n_dev_eval_banks": 8,
+    "n_qual_banks": 16,
+    "n_train_query_paraphrases": 3,
+    "no_checkpoint_selection_after_qualification": true,
+    "no_decode_reencode_roundtrip": true,
+    "no_direct_oracle_vector_regression": true,
+    "no_token_text_answer_correctness": true,
+    "occupancy_choices": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "optional_16384_rule": "Register 16384 BEFORE seeing its outcomes if and only if V candidate accuracy at 8192 exceeds accuracy at 2048 by any positive amount AND wall time so far is under 10800 seconds.",
+    "optional_answer_scale": 16384,
+    "partition_seed_offset": 80050,
+    "pom_inherited_state_ceiling_bytes": 262144,
+    "positive_scale_trend_min_delta": 0.05,
+    "qual_namespace": "resa-full-g01-d01f4-ri04-d03-qualification-v0.1",
+    "qual_seed_offset": 80400,
+    "query_template_specs": [
+      [
+        "canonical",
+        "",
+        " -> "
+      ],
+      [
+        "query",
+        "query ",
+        " -> "
+      ],
+      [
+        "lookup",
+        "lookup ",
+        " -> "
+      ]
+    ],
+    "random_aux_weight": 0.5,
+    "registered_answer_scales": [
+      128,
+      512,
+      2048,
+      8192
+    ],
+    "registered_replicate_id": "R0",
+    "restore_seed_offset": 80900,
+    "scale_selection_rule": "smallest V development scale with candidate accuracy >= 0.875, held-out paraphrase accuracy >= 0.875, donor/swap success >= 0.875, and clean erase / force_no_memory / random controls; else the largest registered scale. No post-hoc checkpoint selection.",
+    "seed_namespace": "G01-D01F4-RI04-D03",
+    "selected_m": 1,
+    "semantic_crn_seed_offset": 80700,
+    "sham_logprob_tolerance": 0.5,
+    "steps_rule": "n_answers * MIN_EXPOSURES_PER_ANSWER",
+    "swap_aux_weight": 0.5,
+    "train_universe_seed_offset": 80200,
+    "unrelated_prompt_margin_max": 1.0,
+    "winner_rule": "V only initially. KV opened only if V shows a clear positive scale trend and then fails FINAL qualification. One matched KV arm at the frozen scale. No architecture search.",
+    "work_package": "G01-D01F4-RI04-D03",
+    "wrong_perm_seed_offset": 80800
+  },
+  "head_commit": "40c6661025bbb42bf065d4f910ed56c55a93aca8",
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016",
+    "DR-2026-09-03-RESA-FULL-017",
+    "DR-2026-09-03-RESA-FULL-018",
+    "DR-2026-09-03-RESA-FULL-019"
+  ],
+  "interpretation_corrections": {
+    "compact_e_value_answer_information": "HELD_OUT_DECODABLE",
+    "historical_ri04_d02_class_not_rewritten": true,
+    "historical_ri04_d02_class_preserved": "E_VALUE_DECODABLE_COMPILER_GENERALIZATION_FAILURE",
+    "recorded_before_outputs": true,
+    "ri04_d02_complete_causal_qualification_battery_failed": true,
+    "ri04_d02_did_not_test_registered_512_2048_8192_compiler_scales": true,
+    "ri04_d02_does_not_establish_that_shared_compiler_scaling_fails": true,
+    "ri04_d02_v_accuracy_47_of_64_is_descriptive_only": true
+  },
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "memory_prefix_text": "Relevant memory:\n",
+  "query_prefix_text": "\nCurrent query:\n",
+  "reader_name": "EARLY_CONTINUOUS_MEMORY_TOKENS_V1",
+  "ri03_d01_primary": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d02_primary": "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+  "ri03_d02_r01_primary": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "ri03_d02_r02_primary": "FUNCTIONAL_REAL_KV_ASSOCIATION_DISTRIBUTED_OVER_BUDGET",
+  "ri03_primary": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri04_d01_evidence_commit": "2ca1532635dbdf6ec2cc688b808e3b0802817561",
+  "ri04_d01_primary": "ORACLE_CONTINUOUS_STATE_NONIDENTIFIABLE",
+  "ri04_d02_evidence_commit": "211cc10aa7125fcc2dc2c681c683811e14aadf87",
+  "ri04_d02_primary": "E_VALUE_DECODABLE_COMPILER_GENERALIZATION_FAILURE",
+  "ri04_d02_primary_preserved": "E_VALUE_DECODABLE_COMPILER_GENERALIZATION_FAILURE",
+  "ri04_d02_report_commit": "40c6661025bbb42bf065d4f910ed56c55a93aca8",
+  "ri04_evidence_commit": "fa8dd7bb5d52a80b4defe4d9ce85a87ecd5b942c",
+  "ri04_primary": "E_TO_CONTINUOUS_TOKEN_COMPILER_GENERALIZATION_FAILURE",
+  "scaffold_id": "relevant_memory_current_query_v1",
+  "work_package": "G01-D01F4-RI04-D03"
+}

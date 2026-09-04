@@ -1,0 +1,1073 @@
+{
+  "answers_are_token_ids": true,
+  "banks": [
+    {
+      "bank_id": "d03deveval-0",
+      "items": [
+        {
+          "answer_token_id": 48246,
+          "cue_token_id": 22007,
+          "pairing_index": 4,
+          "slot": 0,
+          "transfer_cue_token_id": 38905
+        },
+        {
+          "answer_token_id": 29927,
+          "cue_token_id": 34842,
+          "pairing_index": 3,
+          "slot": 1,
+          "transfer_cue_token_id": 66720
+        },
+        {
+          "answer_token_id": 57499,
+          "cue_token_id": 72576,
+          "pairing_index": 7,
+          "slot": 2,
+          "transfer_cue_token_id": 31160
+        },
+        {
+          "answer_token_id": 52576,
+          "cue_token_id": 137197,
+          "pairing_index": 6,
+          "slot": 3,
+          "transfer_cue_token_id": 48811
+        },
+        {
+          "answer_token_id": 69007,
+          "cue_token_id": 142264,
+          "pairing_index": 0,
+          "slot": 4,
+          "transfer_cue_token_id": 139017
+        },
+        {
+          "answer_token_id": 125541,
+          "cue_token_id": 32727,
+          "pairing_index": 2,
+          "slot": 5,
+          "transfer_cue_token_id": 120143
+        },
+        {
+          "answer_token_id": 111026,
+          "cue_token_id": 96734,
+          "pairing_index": 5,
+          "slot": 6,
+          "transfer_cue_token_id": 18356
+        },
+        {
+          "answer_token_id": 1054,
+          "cue_token_id": 61700,
+          "pairing_index": 1,
+          "slot": 7,
+          "transfer_cue_token_id": 58058
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        4,
+        3,
+        7,
+        6,
+        0,
+        2,
+        5,
+        1
+      ],
+      "wrong_pairing": [
+        3,
+        7,
+        1,
+        5,
+        2,
+        4,
+        6,
+        0
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_token_id": 29927,
+          "cue_token_id": 22007,
+          "pairing_index": 3,
+          "slot": 0
+        },
+        {
+          "answer_token_id": 57499,
+          "cue_token_id": 34842,
+          "pairing_index": 7,
+          "slot": 1
+        },
+        {
+          "answer_token_id": 1054,
+          "cue_token_id": 72576,
+          "pairing_index": 1,
+          "slot": 2
+        },
+        {
+          "answer_token_id": 111026,
+          "cue_token_id": 137197,
+          "pairing_index": 5,
+          "slot": 3
+        },
+        {
+          "answer_token_id": 125541,
+          "cue_token_id": 142264,
+          "pairing_index": 2,
+          "slot": 4
+        },
+        {
+          "answer_token_id": 48246,
+          "cue_token_id": 32727,
+          "pairing_index": 4,
+          "slot": 5
+        },
+        {
+          "answer_token_id": 52576,
+          "cue_token_id": 96734,
+          "pairing_index": 6,
+          "slot": 6
+        },
+        {
+          "answer_token_id": 69007,
+          "cue_token_id": 61700,
+          "pairing_index": 0,
+          "slot": 7
+        }
+      ]
+    },
+    {
+      "bank_id": "d03deveval-1",
+      "items": [
+        {
+          "answer_token_id": 1185,
+          "cue_token_id": 41489,
+          "pairing_index": 0,
+          "slot": 0,
+          "transfer_cue_token_id": 74201
+        },
+        {
+          "answer_token_id": 59761,
+          "cue_token_id": 49332,
+          "pairing_index": 7,
+          "slot": 1,
+          "transfer_cue_token_id": 29294
+        },
+        {
+          "answer_token_id": 87670,
+          "cue_token_id": 47991,
+          "pairing_index": 6,
+          "slot": 2,
+          "transfer_cue_token_id": 2070
+        },
+        {
+          "answer_token_id": 120419,
+          "cue_token_id": 57917,
+          "pairing_index": 4,
+          "slot": 3,
+          "transfer_cue_token_id": 128418
+        },
+        {
+          "answer_token_id": 132306,
+          "cue_token_id": 17124,
+          "pairing_index": 3,
+          "slot": 4,
+          "transfer_cue_token_id": 47493
+        },
+        {
+          "answer_token_id": 129012,
+          "cue_token_id": 42620,
+          "pairing_index": 2,
+          "slot": 5,
+          "transfer_cue_token_id": 145660
+        },
+        {
+          "answer_token_id": 40640,
+          "cue_token_id": 54667,
+          "pairing_index": 1,
+          "slot": 6,
+          "transfer_cue_token_id": 71490
+        },
+        {
+          "answer_token_id": 51786,
+          "cue_token_id": 108015,
+          "pairing_index": 5,
+          "slot": 7,
+          "transfer_cue_token_id": 42605
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        0,
+        7,
+        6,
+        4,
+        3,
+        2,
+        1,
+        5
+      ],
+      "wrong_pairing": [
+        3,
+        2,
+        0,
+        5,
+        1,
+        4,
+        6,
+        7
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_token_id": 132306,
+          "cue_token_id": 41489,
+          "pairing_index": 3,
+          "slot": 0
+        },
+        {
+          "answer_token_id": 129012,
+          "cue_token_id": 49332,
+          "pairing_index": 2,
+          "slot": 1
+        },
+        {
+          "answer_token_id": 1185,
+          "cue_token_id": 47991,
+          "pairing_index": 0,
+          "slot": 2
+        },
+        {
+          "answer_token_id": 51786,
+          "cue_token_id": 57917,
+          "pairing_index": 5,
+          "slot": 3
+        },
+        {
+          "answer_token_id": 40640,
+          "cue_token_id": 17124,
+          "pairing_index": 1,
+          "slot": 4
+        },
+        {
+          "answer_token_id": 120419,
+          "cue_token_id": 42620,
+          "pairing_index": 4,
+          "slot": 5
+        },
+        {
+          "answer_token_id": 87670,
+          "cue_token_id": 54667,
+          "pairing_index": 6,
+          "slot": 6
+        },
+        {
+          "answer_token_id": 59761,
+          "cue_token_id": 108015,
+          "pairing_index": 7,
+          "slot": 7
+        }
+      ]
+    },
+    {
+      "bank_id": "d03deveval-2",
+      "items": [
+        {
+          "answer_token_id": 110290,
+          "cue_token_id": 111209,
+          "pairing_index": 4,
+          "slot": 0,
+          "transfer_cue_token_id": 98826
+        },
+        {
+          "answer_token_id": 37125,
+          "cue_token_id": 76639,
+          "pairing_index": 0,
+          "slot": 1,
+          "transfer_cue_token_id": 90017
+        },
+        {
+          "answer_token_id": 125222,
+          "cue_token_id": 149716,
+          "pairing_index": 1,
+          "slot": 2,
+          "transfer_cue_token_id": 35684
+        },
+        {
+          "answer_token_id": 128716,
+          "cue_token_id": 41109,
+          "pairing_index": 7,
+          "slot": 3,
+          "transfer_cue_token_id": 28235
+        },
+        {
+          "answer_token_id": 39024,
+          "cue_token_id": 131571,
+          "pairing_index": 3,
+          "slot": 4,
+          "transfer_cue_token_id": 33022
+        },
+        {
+          "answer_token_id": 50425,
+          "cue_token_id": 43554,
+          "pairing_index": 2,
+          "slot": 5,
+          "transfer_cue_token_id": 31379
+        },
+        {
+          "answer_token_id": 32995,
+          "cue_token_id": 102645,
+          "pairing_index": 5,
+          "slot": 6,
+          "transfer_cue_token_id": 108215
+        },
+        {
+          "answer_token_id": 57944,
+          "cue_token_id": 133662,
+          "pairing_index": 6,
+          "slot": 7,
+          "transfer_cue_token_id": 47383
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        4,
+        0,
+        1,
+        7,
+        3,
+        2,
+        5,
+        6
+      ],
+      "wrong_pairing": [
+        2,
+        4,
+        3,
+        1,
+        5,
+        7,
+        6,
+        0
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_token_id": 50425,
+          "cue_token_id": 111209,
+          "pairing_index": 2,
+          "slot": 0
+        },
+        {
+          "answer_token_id": 110290,
+          "cue_token_id": 76639,
+          "pairing_index": 4,
+          "slot": 1
+        },
+        {
+          "answer_token_id": 39024,
+          "cue_token_id": 149716,
+          "pairing_index": 3,
+          "slot": 2
+        },
+        {
+          "answer_token_id": 125222,
+          "cue_token_id": 41109,
+          "pairing_index": 1,
+          "slot": 3
+        },
+        {
+          "answer_token_id": 32995,
+          "cue_token_id": 131571,
+          "pairing_index": 5,
+          "slot": 4
+        },
+        {
+          "answer_token_id": 128716,
+          "cue_token_id": 43554,
+          "pairing_index": 7,
+          "slot": 5
+        },
+        {
+          "answer_token_id": 57944,
+          "cue_token_id": 102645,
+          "pairing_index": 6,
+          "slot": 6
+        },
+        {
+          "answer_token_id": 37125,
+          "cue_token_id": 133662,
+          "pairing_index": 0,
+          "slot": 7
+        }
+      ]
+    },
+    {
+      "bank_id": "d03deveval-3",
+      "items": [
+        {
+          "answer_token_id": 63934,
+          "cue_token_id": 60419,
+          "pairing_index": 5,
+          "slot": 0,
+          "transfer_cue_token_id": 41724
+        },
+        {
+          "answer_token_id": 91200,
+          "cue_token_id": 105021,
+          "pairing_index": 6,
+          "slot": 1,
+          "transfer_cue_token_id": 142744
+        },
+        {
+          "answer_token_id": 9357,
+          "cue_token_id": 134388,
+          "pairing_index": 0,
+          "slot": 2,
+          "transfer_cue_token_id": 31420
+        },
+        {
+          "answer_token_id": 111235,
+          "cue_token_id": 127179,
+          "pairing_index": 3,
+          "slot": 3,
+          "transfer_cue_token_id": 59826
+        },
+        {
+          "answer_token_id": 40501,
+          "cue_token_id": 20476,
+          "pairing_index": 7,
+          "slot": 4,
+          "transfer_cue_token_id": 38300
+        },
+        {
+          "answer_token_id": 81652,
+          "cue_token_id": 65016,
+          "pairing_index": 1,
+          "slot": 5,
+          "transfer_cue_token_id": 105685
+        },
+        {
+          "answer_token_id": 79705,
+          "cue_token_id": 119126,
+          "pairing_index": 2,
+          "slot": 6,
+          "transfer_cue_token_id": 129441
+        },
+        {
+          "answer_token_id": 58356,
+          "cue_token_id": 44669,
+          "pairing_index": 4,
+          "slot": 7,
+          "transfer_cue_token_id": 2853
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        5,
+        6,
+        0,
+        3,
+        7,
+        1,
+        2,
+        4
+      ],
+      "wrong_pairing": [
+        0,
+        5,
+        6,
+        1,
+        4,
+        3,
+        7,
+        2
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_token_id": 9357,
+          "cue_token_id": 60419,
+          "pairing_index": 0,
+          "slot": 0
+        },
+        {
+          "answer_token_id": 63934,
+          "cue_token_id": 105021,
+          "pairing_index": 5,
+          "slot": 1
+        },
+        {
+          "answer_token_id": 91200,
+          "cue_token_id": 134388,
+          "pairing_index": 6,
+          "slot": 2
+        },
+        {
+          "answer_token_id": 81652,
+          "cue_token_id": 127179,
+          "pairing_index": 1,
+          "slot": 3
+        },
+        {
+          "answer_token_id": 58356,
+          "cue_token_id": 20476,
+          "pairing_index": 4,
+          "slot": 4
+        },
+        {
+          "answer_token_id": 111235,
+          "cue_token_id": 65016,
+          "pairing_index": 3,
+          "slot": 5
+        },
+        {
+          "answer_token_id": 40501,
+          "cue_token_id": 119126,
+          "pairing_index": 7,
+          "slot": 6
+        },
+        {
+          "answer_token_id": 79705,
+          "cue_token_id": 44669,
+          "pairing_index": 2,
+          "slot": 7
+        }
+      ]
+    },
+    {
+      "bank_id": "d03deveval-4",
+      "items": [
+        {
+          "answer_token_id": 4150,
+          "cue_token_id": 40230,
+          "pairing_index": 3,
+          "slot": 0,
+          "transfer_cue_token_id": 3633
+        },
+        {
+          "answer_token_id": 15951,
+          "cue_token_id": 93058,
+          "pairing_index": 5,
+          "slot": 1,
+          "transfer_cue_token_id": 8409
+        },
+        {
+          "answer_token_id": 81644,
+          "cue_token_id": 96594,
+          "pairing_index": 6,
+          "slot": 2,
+          "transfer_cue_token_id": 141882
+        },
+        {
+          "answer_token_id": 51682,
+          "cue_token_id": 28209,
+          "pairing_index": 1,
+          "slot": 3,
+          "transfer_cue_token_id": 43903
+        },
+        {
+          "answer_token_id": 70725,
+          "cue_token_id": 139726,
+          "pairing_index": 2,
+          "slot": 4,
+          "transfer_cue_token_id": 65033
+        },
+        {
+          "answer_token_id": 60859,
+          "cue_token_id": 131582,
+          "pairing_index": 0,
+          "slot": 5,
+          "transfer_cue_token_id": 9060
+        },
+        {
+          "answer_token_id": 14551,
+          "cue_token_id": 55488,
+          "pairing_index": 4,
+          "slot": 6,
+          "transfer_cue_token_id": 110232
+        },
+        {
+          "answer_token_id": 24628,
+          "cue_token_id": 138971,
+          "pairing_index": 7,
+          "slot": 7,
+          "transfer_cue_token_id": 113892
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        3,
+        5,
+        6,
+        1,
+        2,
+        0,
+        4,
+        7
+      ],
+      "wrong_pairing": [
+        1,
+        0,
+        3,
+        4,
+        7,
+        5,
+        6,
+        2
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_token_id": 51682,
+          "cue_token_id": 40230,
+          "pairing_index": 1,
+          "slot": 0
+        },
+        {
+          "answer_token_id": 60859,
+          "cue_token_id": 93058,
+          "pairing_index": 0,
+          "slot": 1
+        },
+        {
+          "answer_token_id": 4150,
+          "cue_token_id": 96594,
+          "pairing_index": 3,
+          "slot": 2
+        },
+        {
+          "answer_token_id": 14551,
+          "cue_token_id": 28209,
+          "pairing_index": 4,
+          "slot": 3
+        },
+        {
+          "answer_token_id": 24628,
+          "cue_token_id": 139726,
+          "pairing_index": 7,
+          "slot": 4
+        },
+        {
+          "answer_token_id": 15951,
+          "cue_token_id": 131582,
+          "pairing_index": 5,
+          "slot": 5
+        },
+        {
+          "answer_token_id": 81644,
+          "cue_token_id": 55488,
+          "pairing_index": 6,
+          "slot": 6
+        },
+        {
+          "answer_token_id": 70725,
+          "cue_token_id": 138971,
+          "pairing_index": 2,
+          "slot": 7
+        }
+      ]
+    },
+    {
+      "bank_id": "d03deveval-5",
+      "items": [
+        {
+          "answer_token_id": 30621,
+          "cue_token_id": 102958,
+          "pairing_index": 3,
+          "slot": 0,
+          "transfer_cue_token_id": 80950
+        },
+        {
+          "answer_token_id": 63435,
+          "cue_token_id": 95987,
+          "pairing_index": 2,
+          "slot": 1,
+          "transfer_cue_token_id": 49437
+        },
+        {
+          "answer_token_id": 121242,
+          "cue_token_id": 127232,
+          "pairing_index": 7,
+          "slot": 2,
+          "transfer_cue_token_id": 143877
+        },
+        {
+          "answer_token_id": 77404,
+          "cue_token_id": 16897,
+          "pairing_index": 0,
+          "slot": 3,
+          "transfer_cue_token_id": 11580
+        },
+        {
+          "answer_token_id": 2413,
+          "cue_token_id": 127016,
+          "pairing_index": 1,
+          "slot": 4,
+          "transfer_cue_token_id": 24336
+        },
+        {
+          "answer_token_id": 131821,
+          "cue_token_id": 136159,
+          "pairing_index": 6,
+          "slot": 5,
+          "transfer_cue_token_id": 49784
+        },
+        {
+          "answer_token_id": 135587,
+          "cue_token_id": 144076,
+          "pairing_index": 5,
+          "slot": 6,
+          "transfer_cue_token_id": 89853
+        },
+        {
+          "answer_token_id": 2556,
+          "cue_token_id": 118406,
+          "pairing_index": 4,
+          "slot": 7,
+          "transfer_cue_token_id": 63039
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        3,
+        2,
+        7,
+        0,
+        1,
+        6,
+        5,
+        4
+      ],
+      "wrong_pairing": [
+        1,
+        7,
+        4,
+        6,
+        0,
+        2,
+        3,
+        5
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_token_id": 2413,
+          "cue_token_id": 102958,
+          "pairing_index": 1,
+          "slot": 0
+        },
+        {
+          "answer_token_id": 121242,
+          "cue_token_id": 95987,
+          "pairing_index": 7,
+          "slot": 1
+        },
+        {
+          "answer_token_id": 2556,
+          "cue_token_id": 127232,
+          "pairing_index": 4,
+          "slot": 2
+        },
+        {
+          "answer_token_id": 131821,
+          "cue_token_id": 16897,
+          "pairing_index": 6,
+          "slot": 3
+        },
+        {
+          "answer_token_id": 77404,
+          "cue_token_id": 127016,
+          "pairing_index": 0,
+          "slot": 4
+        },
+        {
+          "answer_token_id": 63435,
+          "cue_token_id": 136159,
+          "pairing_index": 2,
+          "slot": 5
+        },
+        {
+          "answer_token_id": 30621,
+          "cue_token_id": 144076,
+          "pairing_index": 3,
+          "slot": 6
+        },
+        {
+          "answer_token_id": 135587,
+          "cue_token_id": 118406,
+          "pairing_index": 5,
+          "slot": 7
+        }
+      ]
+    },
+    {
+      "bank_id": "d03deveval-6",
+      "items": [
+        {
+          "answer_token_id": 93785,
+          "cue_token_id": 116727,
+          "pairing_index": 2,
+          "slot": 0,
+          "transfer_cue_token_id": 42891
+        },
+        {
+          "answer_token_id": 106866,
+          "cue_token_id": 51551,
+          "pairing_index": 1,
+          "slot": 1,
+          "transfer_cue_token_id": 90854
+        },
+        {
+          "answer_token_id": 61629,
+          "cue_token_id": 142974,
+          "pairing_index": 3,
+          "slot": 2,
+          "transfer_cue_token_id": 126278
+        },
+        {
+          "answer_token_id": 135053,
+          "cue_token_id": 52578,
+          "pairing_index": 5,
+          "slot": 3,
+          "transfer_cue_token_id": 86952
+        },
+        {
+          "answer_token_id": 144493,
+          "cue_token_id": 44206,
+          "pairing_index": 4,
+          "slot": 4,
+          "transfer_cue_token_id": 11904
+        },
+        {
+          "answer_token_id": 101327,
+          "cue_token_id": 21085,
+          "pairing_index": 7,
+          "slot": 5,
+          "transfer_cue_token_id": 79082
+        },
+        {
+          "answer_token_id": 129772,
+          "cue_token_id": 95235,
+          "pairing_index": 0,
+          "slot": 6,
+          "transfer_cue_token_id": 151397
+        },
+        {
+          "answer_token_id": 3548,
+          "cue_token_id": 54712,
+          "pairing_index": 6,
+          "slot": 7,
+          "transfer_cue_token_id": 103800
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        2,
+        1,
+        3,
+        5,
+        4,
+        7,
+        0,
+        6
+      ],
+      "wrong_pairing": [
+        4,
+        2,
+        7,
+        0,
+        6,
+        5,
+        3,
+        1
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_token_id": 144493,
+          "cue_token_id": 116727,
+          "pairing_index": 4,
+          "slot": 0
+        },
+        {
+          "answer_token_id": 93785,
+          "cue_token_id": 51551,
+          "pairing_index": 2,
+          "slot": 1
+        },
+        {
+          "answer_token_id": 101327,
+          "cue_token_id": 142974,
+          "pairing_index": 7,
+          "slot": 2
+        },
+        {
+          "answer_token_id": 129772,
+          "cue_token_id": 52578,
+          "pairing_index": 0,
+          "slot": 3
+        },
+        {
+          "answer_token_id": 3548,
+          "cue_token_id": 44206,
+          "pairing_index": 6,
+          "slot": 4
+        },
+        {
+          "answer_token_id": 135053,
+          "cue_token_id": 21085,
+          "pairing_index": 5,
+          "slot": 5
+        },
+        {
+          "answer_token_id": 61629,
+          "cue_token_id": 95235,
+          "pairing_index": 3,
+          "slot": 6
+        },
+        {
+          "answer_token_id": 106866,
+          "cue_token_id": 54712,
+          "pairing_index": 1,
+          "slot": 7
+        }
+      ]
+    },
+    {
+      "bank_id": "d03deveval-7",
+      "items": [
+        {
+          "answer_token_id": 25095,
+          "cue_token_id": 4934,
+          "pairing_index": 4,
+          "slot": 0,
+          "transfer_cue_token_id": 38854
+        },
+        {
+          "answer_token_id": 82352,
+          "cue_token_id": 146556,
+          "pairing_index": 5,
+          "slot": 1,
+          "transfer_cue_token_id": 107294
+        },
+        {
+          "answer_token_id": 79678,
+          "cue_token_id": 24598,
+          "pairing_index": 0,
+          "slot": 2,
+          "transfer_cue_token_id": 64413
+        },
+        {
+          "answer_token_id": 10392,
+          "cue_token_id": 106409,
+          "pairing_index": 6,
+          "slot": 3,
+          "transfer_cue_token_id": 52546
+        },
+        {
+          "answer_token_id": 135578,
+          "cue_token_id": 144147,
+          "pairing_index": 1,
+          "slot": 4,
+          "transfer_cue_token_id": 75229
+        },
+        {
+          "answer_token_id": 127536,
+          "cue_token_id": 12173,
+          "pairing_index": 7,
+          "slot": 5,
+          "transfer_cue_token_id": 135635
+        },
+        {
+          "answer_token_id": 112528,
+          "cue_token_id": 56102,
+          "pairing_index": 3,
+          "slot": 6,
+          "transfer_cue_token_id": 45386
+        },
+        {
+          "answer_token_id": 102907,
+          "cue_token_id": 99099,
+          "pairing_index": 2,
+          "slot": 7,
+          "transfer_cue_token_id": 119716
+        }
+      ],
+      "n_bindings": 8,
+      "pairing": [
+        4,
+        5,
+        0,
+        6,
+        1,
+        7,
+        3,
+        2
+      ],
+      "wrong_pairing": [
+        5,
+        4,
+        7,
+        1,
+        2,
+        0,
+        6,
+        3
+      ],
+      "wrong_valid_donor_items": [
+        {
+          "answer_token_id": 82352,
+          "cue_token_id": 4934,
+          "pairing_index": 5,
+          "slot": 0
+        },
+        {
+          "answer_token_id": 25095,
+          "cue_token_id": 146556,
+          "pairing_index": 4,
+          "slot": 1
+        },
+        {
+          "answer_token_id": 127536,
+          "cue_token_id": 24598,
+          "pairing_index": 7,
+          "slot": 2
+        },
+        {
+          "answer_token_id": 135578,
+          "cue_token_id": 106409,
+          "pairing_index": 1,
+          "slot": 3
+        },
+        {
+          "answer_token_id": 102907,
+          "cue_token_id": 144147,
+          "pairing_index": 2,
+          "slot": 4
+        },
+        {
+          "answer_token_id": 79678,
+          "cue_token_id": 12173,
+          "pairing_index": 0,
+          "slot": 5
+        },
+        {
+          "answer_token_id": 10392,
+          "cue_token_id": 56102,
+          "pairing_index": 6,
+          "slot": 6
+        },
+        {
+          "answer_token_id": 112528,
+          "cue_token_id": 99099,
+          "pairing_index": 3,
+          "slot": 7
+        }
+      ]
+    }
+  ],
+  "kind": "compiler_dev_eval_banks",
+  "n_banks": 8,
+  "n_bindings_per_bank": 8,
+  "namespace": "dev_eval",
+  "note": "Fresh G01-D01F4-RI04-D03 development/qualification banks. Token-ID answers. Not confirmatory. Not promoted. Not a MemoryTrap trigger. Disjoint from RI04/D01/D02 qualification.",
+  "partition": "dev",
+  "role": "dev",
+  "seed": "3ba5f58230ed190e968b88ac17e7c6e3369e8150743efe5c5c3128e4a4fb25d4",
+  "seed_offset": 80300,
+  "sha256_answers": "142232bf7cb38a0ff7771a8c1ca9207eb7a5eedc5302eb2921f25deebf7dc786",
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI04-D03"
+}
