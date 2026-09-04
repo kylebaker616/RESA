@@ -1,0 +1,21 @@
+{
+  "compact_semantic_ok": null,
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-018",
+  "f12_implemented": false,
+  "k_ok": false,
+  "kv_ok": false,
+  "opened_61000": false,
+  "oracle_transfer": "answer_identity",
+  "out_dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D01_Continuous_Memory_Token_Compiler_Autopsy",
+  "primary": "ORACLE_CONTINUOUS_STATE_NONIDENTIFIABLE",
+  "reader_name": "EARLY_CONTINUOUS_MEMORY_TOKENS_V1",
+  "restore_ok": null,
+  "ri04_evidence_commit": "fa8dd7bb5d52a80b4defe4d9ce85a87ecd5b942c",
+  "ri04_report_commit": "d73391a90a44bd1364f3234d352b0a49d5a98822",
+  "scored_memorytrap": false,
+  "trained_governance": false,
+  "v_ok": false,
+  "wall_time_s": 1925.946544910781,
+  "winner": null,
+  "work_package": "G01-D01F4-RI04-D01"
+}

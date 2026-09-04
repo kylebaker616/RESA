@@ -1,0 +1,9 @@
+{
+  "donor_binding_accuracy": 1.0,
+  "geometry_not_used_for_this_conclusion": true,
+  "primary": "answer_identity",
+  "same_answer_different_cue_accuracy": 1.0,
+  "same_cue_wrong_answer_accuracy": 0.0,
+  "transfers_by_answer_identity": true,
+  "transfers_by_complete_binding_identity": false
+}

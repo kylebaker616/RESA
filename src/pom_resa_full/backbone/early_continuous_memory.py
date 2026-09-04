@@ -107,6 +107,77 @@ class StaticEValueDecompressor(nn.Module):
         return bound
 
 
+COMPILER_ARMS: tuple[str, ...] = ("V", "K", "KV")
+COMPILER_INPUT_DIMS: dict[str, int] = {"V": G01_8B_E_DIM, "K": G01_8B_E_DIM, "KV": 2 * G01_8B_E_DIM}
+COMPILER_ACTIVATION = "silu"
+
+
+class NonlinearSharedCompiler(nn.Module):
+    """Shared static compiler: Linear -> SiLU -> Linear -> RMSNorm -> bound_row_l2.
+
+    Output is exactly one 4096-d continuous token (M=1). Weights are shared
+    model parameters, not trajectory state. Used by G01-D01F4-RI04-D01.
+    Does not rewrite the RI04 V1 linear decompressor.
+    """
+
+    def __init__(
+        self,
+        *,
+        input_dim: int,
+        hidden: int = QWEN3_8B_HIDDEN,
+        activation: str = COMPILER_ACTIVATION,
+        bias: bool = False,
+    ) -> None:
+        super().__init__()
+        if input_dim not in {G01_8B_E_DIM, 2 * G01_8B_E_DIM}:
+            raise InvalidConfigError(f"unregistered compiler input_dim {input_dim}")
+        if bias:
+            raise InvalidConfigError("D01 compiler bias is not prospectively justified")
+        if activation != "silu":
+            raise InvalidConfigError("D01 compiler activation is frozen as SiLU")
+        self.input_dim = int(input_dim)
+        self.hidden = int(hidden)
+        self.n_tokens = 1
+        self.fc1 = nn.Linear(self.input_dim, self.hidden, bias=False)
+        self.fc2 = nn.Linear(self.hidden, self.hidden, bias=False)
+        self.activation = nn.SiLU()
+        self.rmsnorm = PerTokenRMSNorm(self.hidden)
+
+    def parameter_count(self) -> int:
+        return int(sum(p.numel() for p in self.parameters()))
+
+    def forward(self, features: torch.Tensor, *, ceiling: float) -> torch.Tensor:
+        if features.ndim == 1:
+            x = features.unsqueeze(0)
+            squeeze = True
+        else:
+            x = features
+            squeeze = False
+        if int(x.shape[-1]) != self.input_dim:
+            raise InvalidConfigError(
+                f"compiler expected last dim {self.input_dim}, got {int(x.shape[-1])}"
+            )
+        hidden = self.activation(self.fc1(x.float()))
+        hidden = self.fc2(hidden)
+        tokens = hidden.view(x.shape[0], self.n_tokens, self.hidden)
+        tokens = self.rmsnorm(tokens)
+        bound = bound_row_l2(tokens, ceiling)
+        if squeeze:
+            return bound[0]
+        return bound
+
+
+def compiler_features(arm: str, key: torch.Tensor, value: torch.Tensor) -> torch.Tensor:
+    name = str(arm)
+    if name not in COMPILER_INPUT_DIMS:
+        raise InvalidConfigError(f"unregistered compiler arm {name}")
+    if name == "V":
+        return value
+    if name == "K":
+        return key
+    return torch.cat([key, value], dim=-1)
+
+
 @dataclass(frozen=True)
 class FrozenScaffold:
     """Content-independent token embeddings around the continuous payload."""

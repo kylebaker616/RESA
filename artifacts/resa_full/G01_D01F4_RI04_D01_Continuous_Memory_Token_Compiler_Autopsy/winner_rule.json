@@ -1,0 +1,8 @@
+{
+  "frozen_before_qualification": true,
+  "k_requires_leakage_audit": true,
+  "kv_allowed_if_v_fails": true,
+  "no_checkpoint_selection_after_qualification": true,
+  "not_chosen_from_semantic_results": true,
+  "v_preferred_over_kv": true
+}

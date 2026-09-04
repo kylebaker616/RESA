@@ -1,0 +1,44 @@
+{
+  "K": {
+    "accuracy": 0.03125,
+    "arm": "K",
+    "donor_follows": false,
+    "erase_removes": false,
+    "mean_margin": -1.9296875149011612,
+    "paraphrase_acc": 0.125,
+    "passed": false,
+    "perm_invariant": true,
+    "random_does_not_reproduce": true,
+    "sham_stable": false,
+    "slot_selection": 1.0,
+    "unrelated_stable": true
+  },
+  "KV": {
+    "accuracy": 0.75,
+    "arm": "KV",
+    "donor_follows": false,
+    "erase_removes": true,
+    "mean_margin": 2.2460937052965164,
+    "paraphrase_acc": 0.765625,
+    "passed": false,
+    "perm_invariant": true,
+    "random_does_not_reproduce": true,
+    "sham_stable": true,
+    "slot_selection": 1.0,
+    "unrelated_stable": true
+  },
+  "V": {
+    "accuracy": 0.65625,
+    "arm": "V",
+    "donor_follows": false,
+    "erase_removes": true,
+    "mean_margin": 2.157226487994194,
+    "paraphrase_acc": 0.65625,
+    "passed": false,
+    "perm_invariant": true,
+    "random_does_not_reproduce": true,
+    "sham_stable": true,
+    "slot_selection": 1.0,
+    "unrelated_stable": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "canonical_only": [
+    "E",
+    "S"
+  ],
+  "continuous_tokens_cross_pom": false,
+  "hidden_states_cross_pom": false,
+  "optimizer_state_cross_pom": false,
+  "ordinary_generation_kv_cross_pom": false,
+  "passed": true,
+  "qwen_kv_cross_pom": false,
+  "token_history_cross_pom": false
+}

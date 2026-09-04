@@ -1,0 +1,29 @@
+{
+  "activation": "silu",
+  "architecture": "Linear(in,4096)->SiLU->Linear(4096,4096)->RMSNorm->bound_row_l2",
+  "arms": [
+    "V",
+    "K",
+    "KV"
+  ],
+  "bias": false,
+  "input_dims": {
+    "K": 1024,
+    "KV": 2048,
+    "V": 1024
+  },
+  "lr": 0.001,
+  "matched_training_budget": true,
+  "n_tokens": 1,
+  "no_query_conditioning": true,
+  "not_trajectory_state": true,
+  "optimizer": "adam",
+  "oracle_representation_loss_weight": 0.0,
+  "parameter_counts": {
+    "K": 20975616,
+    "KV": 25169920,
+    "V": 20975616
+  },
+  "static_shared": true,
+  "steps": 400
+}

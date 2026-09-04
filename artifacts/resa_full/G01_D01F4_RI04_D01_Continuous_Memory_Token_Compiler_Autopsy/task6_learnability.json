@@ -1,0 +1,61 @@
+{
+  "behavioral_equivalence_rate": 1.0,
+  "e_upper_bound_ok": true,
+  "init_accuracies": [
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "mean_pairwise_cosine": 0.213666296719263,
+  "n_bindings": 8,
+  "n_independent_inits": 4,
+  "oracle_nonidentifiable": true,
+  "per_binding_kv_upper_bound_accuracy": 1.0,
+  "per_binding_parameters_not_deployable": true,
+  "ran": true
+}

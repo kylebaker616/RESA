@@ -1,0 +1,13 @@
+{
+  "017_not_free": true,
+  "allocated": "DR-2026-09-03-RESA-FULL-018",
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-018",
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016",
+    "DR-2026-09-03-RESA-FULL-017"
+  ],
+  "relpath": "docs/resa_full/DR-2026-09-03-RESA-FULL-018_Continuous_Memory_Token_Compiler_Autopsy.md",
+  "sha256": "b3207b81750a8d204636ec253b4d25af6d42bc4131e63ecdfa7cb6599ec2f014"
+}

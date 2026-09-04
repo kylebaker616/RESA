@@ -1298,6 +1298,44 @@ def _cmd_g01_d01f4_ri04_restore_worker(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_g01_d01f4_ri04_d01(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri04_d01_run import run_g01_d01f4_ri04_d01
+
+    _ = args
+    result = run_g01_d01f4_ri04_d01()
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-RI04-D01",
+            "stage": "D01F4_RI04_D01_CONTINUOUS_MEMORY_TOKEN_COMPILER_AUTOPSY",
+            "primary": result["primary"],
+            "winner": result.get("winner"),
+            "trained_semantic_writer": False,
+            "trained_governance": False,
+            "scored_memorytrap": False,
+            "opened_61000": False,
+            "f12_implemented": False,
+            "out_dir": result["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_g01_d01f4_ri04_d01_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri04_d01_run import run_restore_worker
+
+    run_restore_worker(
+        snapshot=Path(args.snapshot),
+        compiler_path=Path(args.compiler),
+        arm=str(args.arm),
+        ceiling=float(args.ceiling),
+        out_dir_path=Path(args.out),
+    )
+    return 0
+
+
 def _cmd_g01_d01f4_ri03_restore_worker(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01f4_ri03 import run_restore_worker
 
@@ -2056,6 +2094,27 @@ def build_parser() -> argparse.ArgumentParser:
     ri04_restore.add_argument("--ceiling", required=True)
     ri04_restore.add_argument("--out", required=True)
     ri04_restore.set_defaults(func=_cmd_g01_d01f4_ri04_restore_worker)
+
+    g01_d01f4_ri04_d01 = sub.add_parser(
+        "experiment-g01-d01f4-ri04-d01",
+        help=(
+            "G01-D01F4-RI04-D01 continuous memory token compiler autopsy "
+            "(V/K/KV nonlinear behavioral distillation; no semantic writer, "
+            "no governance, no MemoryTrap, no 61000, no F12)"
+        ),
+    )
+    g01_d01f4_ri04_d01.set_defaults(func=_cmd_experiment_g01_d01f4_ri04_d01)
+
+    ri04_d01_restore = sub.add_parser(
+        "g01-d01f4-ri04-d01-restore-worker",
+        help="Fresh-process RI04-D01 continuous-token compiler restore worker",
+    )
+    ri04_d01_restore.add_argument("--snapshot", required=True)
+    ri04_d01_restore.add_argument("--compiler", required=True)
+    ri04_d01_restore.add_argument("--arm", required=True)
+    ri04_d01_restore.add_argument("--ceiling", required=True)
+    ri04_d01_restore.add_argument("--out", required=True)
+    ri04_d01_restore.set_defaults(func=_cmd_g01_d01f4_ri04_d01_restore_worker)
 
     ri03_restore = sub.add_parser(
         "g01-d01f4-ri03-restore-worker",
