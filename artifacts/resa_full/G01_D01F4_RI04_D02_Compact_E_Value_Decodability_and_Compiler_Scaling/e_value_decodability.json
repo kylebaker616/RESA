@@ -1,0 +1,50 @@
+{
+  "diagnostic_only": true,
+  "disjoint_identities": true,
+  "n_available": 412,
+  "n_eval": 82,
+  "n_train": 330,
+  "not_part_of_resa": true,
+  "probes": {
+    "A": {
+      "mean_cosine": 0.00013939672498963773,
+      "nn_identity": 0.0,
+      "probe": "A_alt_b_lm_head",
+      "ran": true,
+      "top1": 1.0,
+      "top1_full_vocab_lm_head": 1.0,
+      "top8": 1.0,
+      "trainable": false
+    },
+    "B": {
+      "mean_cosine": 0.11817646026611328,
+      "nn_identity": 0.0,
+      "probe": "B_ridge",
+      "ran": true,
+      "ridge_lambda": 1.0,
+      "top1": 0.6585366129875183,
+      "top8": 0.9268292784690857,
+      "trainable": true
+    },
+    "C": {
+      "mean_cosine": 0.039799898862838745,
+      "n_parameters": 5242880,
+      "nn_identity": 0.0,
+      "not_part_of_resa": true,
+      "probe": "C_nonlinear_diagnostic",
+      "ran": true,
+      "top1": 0.19512194395065308,
+      "top8": 0.47560974955558777,
+      "trainable": true
+    }
+  },
+  "registered_eval_min": 512,
+  "registered_train_min": 4096,
+  "substantial": true,
+  "substantial_by_probe": {
+    "A": true,
+    "B": true,
+    "C": false
+  },
+  "tokenizer_capped": true
+}

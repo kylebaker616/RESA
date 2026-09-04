@@ -1,0 +1,11 @@
+{
+  "aux_weight": 0.0,
+  "frozen_before_final_qualification": true,
+  "n_answers": 128,
+  "objective": "nll",
+  "ran": true,
+  "rule": "highest_v_development_accuracy_ties_larger",
+  "train_kv": true,
+  "v_dev_accuracy": 0.8125,
+  "v_dev_gate": false
+}

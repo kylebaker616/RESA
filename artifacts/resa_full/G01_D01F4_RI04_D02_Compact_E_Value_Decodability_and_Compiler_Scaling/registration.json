@@ -1,0 +1,205 @@
+{
+  "allowed_classes": [
+    "VALUE_ONLY_CONTINUOUS_COMPILER_PASS",
+    "KEY_VALUE_CONTINUOUS_COMPILER_PASS",
+    "E_VALUE_DECODABLE_COMPILER_GENERALIZATION_FAILURE",
+    "COMPACT_E_VALUE_INFORMATION_NOT_QUALIFIED",
+    "COMPACT_E_CONTINUOUS_SEMANTIC_STATE_FAILURE",
+    "CONTINUOUS_READER_MULTI_SLOT_FAILURE",
+    "CONTINUOUS_READER_POM_BOUNDARY_FAILURE",
+    "INVALID_LEAKAGE_OR_DATA_CONTAMINATION"
+  ],
+  "branch": "resa-full/g01-qwen3-8b-v1",
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-019",
+  "does_not_implement_f12": true,
+  "does_not_increase_m": true,
+  "does_not_open_61000": true,
+  "does_not_redesign_reader": true,
+  "does_not_rewrite_ri04": true,
+  "does_not_rewrite_ri04_d01": true,
+  "does_not_score_memorytrap": true,
+  "does_not_train_fevg": true,
+  "does_not_train_governance": true,
+  "does_not_train_history_to_e_writer": true,
+  "entry_compact_e_information_sufficiency": "UNRESOLVED",
+  "generator": {
+    "aux_embedding_loss": "cosine",
+    "aux_weight_if_task1_passes": 0.05,
+    "aux_weight_unused": 0.0,
+    "canonical_query_template": "{cue} -> ",
+    "compiler": {
+      "activation": "silu",
+      "arms": [
+        "V",
+        "KV"
+      ],
+      "bias": false,
+      "exact_d01_family": true,
+      "grad_clip": 1.0,
+      "k_only_not_repeated": true,
+      "lr": 0.001,
+      "no_query_conditioning": true,
+      "not_enlarged": true,
+      "optimizer": "adam",
+      "use_rmsnorm": true,
+      "weight_decay": 0.0
+    },
+    "compiler_held_out_paraphrase_templates": [
+      "ask {cue} -> ",
+      "find {cue} -> "
+    ],
+    "compiler_steps_by_scale": {
+      "128": 512,
+      "2048": 2048,
+      "512": 1024,
+      "8192": 4096
+    },
+    "compiler_train_query_templates": [
+      "{cue} -> ",
+      "query {cue} -> ",
+      "lookup {cue} -> "
+    ],
+    "compiler_train_seed_offset": 79500,
+    "cues_per_answer": 4,
+    "decode_eval_answers_min": 512,
+    "decode_eval_seed_offset": 79150,
+    "decode_substantial": {
+      "cosine_min": 0.5,
+      "nn_min": 0.5,
+      "top1_min": 0.25,
+      "top8_min": 0.5
+    },
+    "decode_train_answers_min": 4096,
+    "decode_train_seed_offset": 79100,
+    "dev_eval_seed_offset": 79300,
+    "dev_namespace": "resa-full-g01-d01f4-ri04-d02-development-v0.1",
+    "direct_eopt": {
+      "grad_clip": 1.0,
+      "init": "zeros",
+      "lr": 0.05,
+      "optimizer": "adam",
+      "steps": 40,
+      "weight_decay": 0.0
+    },
+    "does_not_open_61000": true,
+    "does_not_rewrite_ri04": true,
+    "does_not_rewrite_ri04_d01": true,
+    "entry_compact_e_information_sufficiency": "UNRESOLVED",
+    "expected_e_bytes": 131456,
+    "expected_s_bytes": 128,
+    "expected_total_bytes": 131584,
+    "final_qual_unopened_until_scale_frozen": true,
+    "forbidden_ranges": [
+      [
+        60000,
+        60999
+      ],
+      [
+        61000,
+        61999
+      ],
+      [
+        62000,
+        62999
+      ],
+      [
+        63000,
+        63999
+      ],
+      [
+        64000,
+        78999
+      ]
+    ],
+    "gates": {
+      "candidate_acc_min": 0.875,
+      "mean_margin_min_nats": 1.0,
+      "slot_selection_min": 0.875,
+      "tf_mean_delta_min": 0.1,
+      "tf_positive_frac_min": 0.75,
+      "tf_prefix_tokens": 128
+    },
+    "min_qual_evaluations": 64,
+    "n_bindings": 8,
+    "n_dev_eval_banks": 4,
+    "n_qual_banks": 8,
+    "n_task1_banks": 4,
+    "nested_train_scales": true,
+    "no_checkpoint_selection_after_qualification": true,
+    "no_final_qualification_reuse_across_scales": true,
+    "objective_selection_rule": "if TASK 1 passes, train with-aux at the selected scale on development; freeze the higher development candidate accuracy, ties to no-aux",
+    "occupancy_choices": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "pom_inherited_state_ceiling_bytes": 262144,
+    "probe_hidden": 1024,
+    "probe_steps": 2000,
+    "probe_train_seed_offset": 79600,
+    "qual_namespace": "resa-full-g01-d01f4-ri04-d02-qualification-v0.1",
+    "qual_seed_offset": 79400,
+    "registered_answer_scales": [
+      128,
+      512,
+      2048,
+      8192
+    ],
+    "registered_replicate_id": "R0",
+    "restore_seed_offset": 79900,
+    "ridge_lambda": 1.0,
+    "scale_selection_rule": "smallest V development scale meeting compact nonce gate; else highest V development candidate accuracy, ties larger; KV trained at frozen scale only if V missed the development gate; final qualification opened exactly once",
+    "seed_namespace": "G01-D01F4-RI04-D02",
+    "selected_m": 1,
+    "semantic_crn_seed_offset": 79700,
+    "sham_logprob_tolerance": 0.5,
+    "task1_paraphrase_templates": [
+      "query {cue} -> ",
+      "lookup {cue} -> "
+    ],
+    "task1_seed_offset": 79050,
+    "train_universe_seed_offset": 79200,
+    "unique_cues_per_answer": 3,
+    "unrelated_prompt_margin_max": 1.0,
+    "winner_rule": "V preferred if it passes; KV allowed only if V fails and KV passes",
+    "work_package": "G01-D01F4-RI04-D02",
+    "wrong_perm_seed_offset": 79800
+  },
+  "head_commit": "6cd5c6fec3b3c9fcd6f8d16746f749a78893769e",
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016",
+    "DR-2026-09-03-RESA-FULL-017",
+    "DR-2026-09-03-RESA-FULL-018"
+  ],
+  "interpretation_corrections": {
+    "compact_e_information_sufficiency_at_entry": "UNRESOLVED",
+    "d01_compiler_objective_was_behavioral_nll": true,
+    "historical_ri04_d01_class_preserved": "ORACLE_CONTINUOUS_STATE_NONIDENTIFIABLE",
+    "oracle_nonidentifiability_demonstrated": true,
+    "oracle_nonidentifiability_does_not_explain_shared_compiler_failure": true,
+    "per_binding_nonlinear_upper_bound_does_not_establish_compact_e_sufficiency": true,
+    "per_binding_parameters_can_memorize_independently_of_input": true,
+    "recorded_before_outputs": true
+  },
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "memory_prefix_text": "Relevant memory:\n",
+  "oracle_nonidentifiable_preserved": true,
+  "query_prefix_text": "\nCurrent query:\n",
+  "reader_name": "EARLY_CONTINUOUS_MEMORY_TOKENS_V1",
+  "ri03_d01_primary": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d02_primary": "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+  "ri03_d02_r01_primary": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "ri03_d02_r02_primary": "FUNCTIONAL_REAL_KV_ASSOCIATION_DISTRIBUTED_OVER_BUDGET",
+  "ri03_primary": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri04_d01_evidence_commit": "2ca1532635dbdf6ec2cc688b808e3b0802817561",
+  "ri04_d01_primary": "ORACLE_CONTINUOUS_STATE_NONIDENTIFIABLE",
+  "ri04_d01_primary_preserved": "ORACLE_CONTINUOUS_STATE_NONIDENTIFIABLE",
+  "ri04_d01_report_commit": "6cd5c6fec3b3c9fcd6f8d16746f749a78893769e",
+  "ri04_evidence_commit": "fa8dd7bb5d52a80b4defe4d9ce85a87ecd5b942c",
+  "ri04_primary": "E_TO_CONTINUOUS_TOKEN_COMPILER_GENERALIZATION_FAILURE",
+  "scaffold_id": "relevant_memory_current_query_v1",
+  "work_package": "G01-D01F4-RI04-D02"
+}

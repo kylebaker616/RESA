@@ -1,6 +1,6 @@
 {
   "active_hard_ceiling_usd": 200.0,
-  "cumulative_accelerator_hours": 15.52366177667361,
+  "cumulative_accelerator_hours": 15.78658595946477,
   "cumulative_rental_usd": 42.339999999999996,
   "entries": [
     {
@@ -1459,6 +1459,25 @@
       "stage_d_authorization": false,
       "throughput_tokens_per_s": 0.0,
       "work_package": "G01-D01F4-RI04-D01"
+    },
+    {
+      "accelerator_hours": 0.26292418279115937,
+      "charged_usd": 0.0,
+      "charged_usd_status": "pending_user_observed_billing",
+      "description": "G01-D01F4-RI04-D02 compact-E value decodability and compiler scaling",
+      "entry_kind": "scientific",
+      "failed_run": false,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "hard_stop_authorization": false,
+      "peak_vram_bytes": 19034868224,
+      "provider": "RunPod",
+      "quoted_usd_per_hour": 0.74,
+      "recorded_at": "2026-09-04T12:43:20.071405+00:00",
+      "review_authorization": false,
+      "stage_c_authorization": false,
+      "stage_d_authorization": false,
+      "throughput_tokens_per_s": 0.0,
+      "work_package": "G01-D01F4-RI04-D02"
     }
   ],
   "failed_run_usd": 0.0,

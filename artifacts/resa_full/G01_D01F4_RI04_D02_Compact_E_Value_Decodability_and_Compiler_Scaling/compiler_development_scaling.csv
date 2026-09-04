@@ -1,0 +1,2 @@
+ran,n_answers,arm,aux_weight,v_dev_gate,v_dev_accuracy,v_dev_margin,v_dev_paraphrase,v_dev_transfer,v_dev_slot,steps
+True,128,V,0.0,False,0.8125,4.231933596776798,0.84375,0.8125,1.0,512

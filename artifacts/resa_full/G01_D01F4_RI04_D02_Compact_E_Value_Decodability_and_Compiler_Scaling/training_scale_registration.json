@@ -1,0 +1,19 @@
+{
+  "cues_per_answer": 4,
+  "final_qual_unopened_until_scale_frozen": true,
+  "nested_prefixes": true,
+  "no_final_qualification_reuse_across_scales": true,
+  "registered_before_qualification_outcomes": true,
+  "scales": [
+    128,
+    512,
+    2048,
+    8192
+  ],
+  "steps_by_scale": {
+    "128": 512,
+    "2048": 2048,
+    "512": 1024,
+    "8192": 4096
+  }
+}

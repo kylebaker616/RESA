@@ -1,0 +1,4 @@
+top1,top8,mean_cosine,nn_identity,top1_full_vocab_lm_head,probe,trainable,ran,ridge_lambda,n_parameters,not_part_of_resa
+1.0,1.0,0.00013939672498963773,0.0,1.0,A_alt_b_lm_head,False,True,,,
+0.6585366129875183,0.9268292784690857,0.11817646026611328,0.0,,B_ridge,True,True,1.0,,
+0.19512194395065308,0.47560974955558777,0.039799898862838745,0.0,,C_nonlinear_diagnostic,True,True,,5242880,True

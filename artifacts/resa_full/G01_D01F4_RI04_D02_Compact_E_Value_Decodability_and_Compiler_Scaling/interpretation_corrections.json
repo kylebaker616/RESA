@@ -1,0 +1,10 @@
+{
+  "compact_e_information_sufficiency_at_entry": "UNRESOLVED",
+  "d01_compiler_objective_was_behavioral_nll": true,
+  "historical_ri04_d01_class_preserved": "ORACLE_CONTINUOUS_STATE_NONIDENTIFIABLE",
+  "oracle_nonidentifiability_demonstrated": true,
+  "oracle_nonidentifiability_does_not_explain_shared_compiler_failure": true,
+  "per_binding_nonlinear_upper_bound_does_not_establish_compact_e_sufficiency": true,
+  "per_binding_parameters_can_memorize_independently_of_input": true,
+  "recorded_before_outputs": true
+}

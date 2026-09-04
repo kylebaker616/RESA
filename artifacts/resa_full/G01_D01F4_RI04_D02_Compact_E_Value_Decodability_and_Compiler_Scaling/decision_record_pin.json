@@ -1,0 +1,14 @@
+{
+  "018_not_free": true,
+  "allocated": "DR-2026-09-03-RESA-FULL-019",
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-019",
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016",
+    "DR-2026-09-03-RESA-FULL-017",
+    "DR-2026-09-03-RESA-FULL-018"
+  ],
+  "relpath": "docs/resa_full/DR-2026-09-03-RESA-FULL-019_Compact_E_Value_Decodability_and_Shared_Compiler_Scaling.md",
+  "sha256": "ff89287b7ff30e413c145c8c1f1cb2841ab54252b8652fa0c22920e3ffa74e6c"
+}

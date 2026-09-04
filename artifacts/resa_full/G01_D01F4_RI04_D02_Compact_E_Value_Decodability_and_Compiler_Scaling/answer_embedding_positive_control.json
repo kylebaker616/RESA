@@ -1,0 +1,16 @@
+{
+  "accuracy": 0.75,
+  "canonical_answer_embedding_payload_pass": false,
+  "does_not_claim_semantic_memory_sufficiency": true,
+  "donor_follows": false,
+  "e_not_under_test": true,
+  "erase_removes": true,
+  "force_no_memory_removes": true,
+  "mean_margin": 2.3847656846046448,
+  "no_optimization": true,
+  "paraphrase_acc": 0.71875,
+  "passed": false,
+  "random_does_not_reproduce": false,
+  "sham_stable": true,
+  "unrelated_stable": true
+}

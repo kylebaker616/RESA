@@ -1,0 +1,172 @@
+{
+  "files": [
+    {
+      "bytes": 6915,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/registration.json",
+      "sha256": "e6667f2a01f6dbda40dc0416d5a2c8448da0e1e7245807cede1aecbdd7d615e7"
+    },
+    {
+      "bytes": 536,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/decision_record_pin.json",
+      "sha256": "06d5c7f6cef8dee1c3d9c66a2562f4dc19104cd7514f1298bba7158d8828669b"
+    },
+    {
+      "bytes": 1179,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/architecture_manifest.json",
+      "sha256": "fe85c15b5c74d6ae4ddde78be27a1776c5b22bf33db555532aeb2f1bcedbcd0b"
+    },
+    {
+      "bytes": 521,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/interpretation_corrections.json",
+      "sha256": "f1cfaeb18cb823df20fa9a9b24a9d69c313abc8045215e86de60ca82438b7880"
+    },
+    {
+      "bytes": 444,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/answer_embedding_positive_control.json",
+      "sha256": "ef5f3fcdd03bbb6c0b8f6cf50a45e3ae28d0792adfacbb75e2973503b1204305"
+    },
+    {
+      "bytes": 2186,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/answer_embedding_nonce.csv",
+      "sha256": "7b19345bf2b3145e5b7cb763d3677af443146a28ae48cabfc59c323d9845e380"
+    },
+    {
+      "bytes": 1151,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/e_value_decodability.json",
+      "sha256": "ed3e11959d1e98b67c130a476c012dc9f9852ba70d46b82f156b7ddf3506426f"
+    },
+    {
+      "bytes": 394,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/e_value_decodability.csv",
+      "sha256": "3187f5dc4a3cdb2fe4abc5165bd20f747798e3d49bf7c412773d38d5838143a0"
+    },
+    {
+      "bytes": 361,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/training_scale_registration.json",
+      "sha256": "f6871143c72899690095f00ca26e21bbe25d93f0184ab545831cd073660508aa"
+    },
+    {
+      "bytes": 548,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/compiler_manifest.json",
+      "sha256": "bc7669a9e20a3bf554c80a6c9d7974696530fcfdb9bbe4fba26a72f3cf780c77"
+    },
+    {
+      "bytes": 2290,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/compiler_training_census.json",
+      "sha256": "8196c8b9c0c9b5499f7edc02da6c9303dee15bda2b12e271f709084a132dc034"
+    },
+    {
+      "bytes": 54795,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/compiler_training.csv",
+      "sha256": "71731c2c1b7cf25961e34b712472103388ac9a598946c0eae268ca87356b0964"
+    },
+    {
+      "bytes": 188,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/compiler_development_scaling.csv",
+      "sha256": "90d0677ba7aea6e173d0cdfbdc19c4b01fa9a8d700143d20c5aa6d03bddf2490"
+    },
+    {
+      "bytes": 617,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/compiler_development_gates.json",
+      "sha256": "669c4b6a9fde8e18febef61bcad68fdca27446981e03c32b41d9d1dfd958440c"
+    },
+    {
+      "bytes": 253,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/frozen_scale_objective.json",
+      "sha256": "bf42821d8bdd8143e4c2bf5cdaea470959219b95f40ddd266b2d77c557ef7870"
+    },
+    {
+      "bytes": 8847,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/compiler_qualification.csv",
+      "sha256": "ca1454297b477a098ec3c9ec99784cea1bd123ead18f9d11f7b671ede6e80479"
+    },
+    {
+      "bytes": 850,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/compiler_arm_gates.json",
+      "sha256": "2dad7221fbcf47e3ae357d90922e0851e435c9cec4659cb2d61433f4967daec1"
+    },
+    {
+      "bytes": 236,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/winner_rule.json",
+      "sha256": "876e1e8c2649ef49f766c18ff80d6239ec17da3e722039df3d3c9a12e2342572"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/compact_semantic_single_slot.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/compact_semantic_multi_slot.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/restore_replay.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 290,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/ephemeral_state_audit.json",
+      "sha256": "fbb761912fb6880a8b3cfbe0eef6c509299fccfe5d7bbafed8a52a3be81ea7c5"
+    },
+    {
+      "bytes": 2232,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/state_census.json",
+      "sha256": "16fe1cd15d5b95c425bbdb82638304c8a2b82b3660f0b538bca3fe80a888163c"
+    },
+    {
+      "bytes": 67,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/hidden_carrier_audit.json",
+      "sha256": "4b889b89e4002e12396bf8c4e79009aab5d8d62992ec31bdc8707526929e4e65"
+    },
+    {
+      "bytes": 1593,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/scientific_classification.json",
+      "sha256": "52b4603b304a3a071369cc9e5deafbd2a39e46ed6784e55ba0a9d3cf79dc9ee8"
+    },
+    {
+      "bytes": 1453,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/next_stage_readiness.json",
+      "sha256": "144ed2ae3bd47352dd120d5921637159452251f3a5f439d5eacb593326254336"
+    },
+    {
+      "bytes": 452,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/resource_snapshot.json",
+      "sha256": "e31177c61a68249cab3facb4970bcb3aee413c4b5cd361f887fbfb37e4c77649"
+    },
+    {
+      "bytes": 806,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling/summary.json",
+      "sha256": "0b6aa70f301734cb41f5cba7c9cf2fc3dbbd7ea456a74f02fed2703b8d585bdf"
+    }
+  ]
+}

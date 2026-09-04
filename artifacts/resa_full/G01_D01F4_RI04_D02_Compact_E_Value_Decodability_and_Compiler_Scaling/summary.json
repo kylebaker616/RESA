@@ -1,0 +1,21 @@
+{
+  "compact_semantic_ok": null,
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-019",
+  "f12_implemented": false,
+  "kv_ok": false,
+  "opened_61000": false,
+  "out_dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D02_Compact_E_Value_Decodability_and_Compiler_Scaling",
+  "primary": "E_VALUE_DECODABLE_COMPILER_GENERALIZATION_FAILURE",
+  "reader_name": "EARLY_CONTINUOUS_MEMORY_TOKENS_V1",
+  "restore_ok": null,
+  "ri04_d01_evidence_commit": "2ca1532635dbdf6ec2cc688b808e3b0802817561",
+  "ri04_d01_report_commit": "6cd5c6fec3b3c9fcd6f8d16746f749a78893769e",
+  "scored_memorytrap": false,
+  "task1_pass": false,
+  "task2_substantial": true,
+  "trained_governance": false,
+  "v_ok": false,
+  "wall_time_s": 946.5270580481738,
+  "winner": null,
+  "work_package": "G01-D01F4-RI04-D02"
+}

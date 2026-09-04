@@ -1,0 +1,28 @@
+{
+  "frozen": {
+    "aux_weight": 0.0,
+    "frozen_before_final_qualification": true,
+    "n_answers": 128,
+    "objective": "nll",
+    "ran": true,
+    "rule": "highest_v_development_accuracy_ties_larger",
+    "train_kv": true,
+    "v_dev_accuracy": 0.8125,
+    "v_dev_gate": false
+  },
+  "scales": [
+    {
+      "arm": "V",
+      "aux_weight": 0.0,
+      "n_answers": 128,
+      "ran": true,
+      "steps": 512,
+      "v_dev_accuracy": 0.8125,
+      "v_dev_gate": false,
+      "v_dev_margin": 4.231933596776798,
+      "v_dev_paraphrase": 0.84375,
+      "v_dev_slot": 1.0,
+      "v_dev_transfer": 0.8125
+    }
+  ]
+}
