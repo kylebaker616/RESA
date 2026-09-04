@@ -130,6 +130,17 @@ class FrozenDecoder:
         with torch.no_grad():
             return cast(torch.Tensor, table(ids))
 
+    def input_embedding_weight(self) -> torch.Tensor:
+        """Frozen input-embedding table [vocab, hidden]."""
+        self.assert_still_frozen()
+        getter = getattr(self.module, "get_input_embeddings", None)
+        if not callable(getter):
+            raise InvalidConfigError("decoder has no get_input_embeddings")
+        table = getter()
+        if table is None:
+            raise InvalidConfigError("decoder input embedding table is missing")
+        return cast(torch.Tensor, table.weight.detach())
+
     def unembedding_weight(self) -> torch.Tensor:
         """Frozen LM-head weight [vocab, hidden]. Used only by the oracle builder."""
         self.assert_still_frozen()
@@ -138,15 +149,57 @@ class FrozenDecoder:
             raise InvalidConfigError("decoder has no lm_head")
         return cast(torch.Tensor, head.weight.detach())
 
-    def forward_from_embeds(self, inputs_embeds: torch.Tensor) -> DecoderOutput:
-        """Scientific-path forward from embeddings (ephemeral prefix; no KV cache)."""
+    def _enable_input_checkpointing(self) -> None:
+        """Checkpoint activations so grads can reach injected embeds."""
+        enable = getattr(self.module, "gradient_checkpointing_enable", None)
+        if not callable(enable):
+            return
+        try:
+            enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        except TypeError:
+            enable()
+
+    def _disable_input_checkpointing(self) -> None:
+        disable = getattr(self.module, "gradient_checkpointing_disable", None)
+        if callable(disable):
+            disable()
+
+    def forward_from_embeds(
+        self, inputs_embeds: torch.Tensor, *, allow_grad: bool = False
+    ) -> DecoderOutput:
+        """Scientific-path forward from embeddings (ephemeral prefix; no KV cache).
+
+        ``allow_grad`` is training-only (DirectTokenOpt / decompressor). Backbone
+        weights remain frozen; the graph may flow to injected embedding tensors.
+        Gradient checkpointing is enabled only on that path so an 8B backward
+        can fit; inference stays a plain no-grad forward.
+        """
         self.assert_still_frozen()
         embeds = inputs_embeds.to(device=self.device)
+        attn = torch.ones(embeds.shape[:2], dtype=torch.long, device=embeds.device)
         kwargs = scientific_forward_kwargs(
             inputs_embeds=embeds,
+            attention_mask=attn,
             use_cache=False,
-            output_hidden_states=True,
+            output_hidden_states=not allow_grad,
         )
+        if allow_grad:
+            was_training = bool(self.module.training)
+            self._enable_input_checkpointing()
+            self.module.train(True)
+            try:
+                self.assert_still_frozen()
+                outputs = self.module(**kwargs)
+            finally:
+                self.module.train(was_training)
+                self._disable_input_checkpointing()
+                self.module.eval()
+            logits = cast(torch.Tensor, outputs.logits)
+            hidden = getattr(outputs, "last_hidden_state", None)
+            if hidden is None:
+                hidden = logits
+            assert_no_kv_in_outputs(outputs, context="FrozenDecoder.forward_from_embeds")
+            return DecoderOutput(logits=logits, hidden=cast(torch.Tensor, hidden))
         with torch.no_grad():
             outputs = self.module(**kwargs)
         assert_no_kv_in_outputs(outputs, context="FrozenDecoder.forward_from_embeds")

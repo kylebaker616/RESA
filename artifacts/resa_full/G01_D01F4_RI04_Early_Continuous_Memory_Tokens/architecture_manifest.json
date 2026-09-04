@@ -1,0 +1,22 @@
+{
+  "canonical_state": "{E,S}",
+  "continuous_tokens_ephemeral": true,
+  "decompressor_static_shared": true,
+  "does_not_synthesize_final_kv": true,
+  "expected_e_bytes": 131456,
+  "expected_s_bytes": 128,
+  "expected_total_bytes": 131584,
+  "hard_ceiling_bytes": 262144,
+  "insertion": "before_layer_0_inputs_embeds",
+  "no_learned_e_addressing": true,
+  "no_new_persistent_field": true,
+  "no_query_projection_in_decompressor": true,
+  "no_transformer_inside_decompressor": true,
+  "norm_ceiling": 1.7871910333633423,
+  "qwen_kv_ephemeral": true,
+  "reader_family": "early_continuous_input_embeddings_v1",
+  "reader_name": "EARLY_CONTINUOUS_MEMORY_TOKENS_V1",
+  "scaffold_id": "relevant_memory_current_query_v1",
+  "schema_version": "0.3",
+  "selected_token_count": 1
+}

@@ -1,0 +1,35 @@
+{
+  "backbone_frozen": true,
+  "effective_norm_mechanically_capped": true,
+  "embed_stats": {
+    "max": 1.9475764036178589,
+    "mean": 1.3758325576782227,
+    "min": 0.009555045515298843,
+    "n_rows": 151936.0,
+    "p50": 1.4512062072753906,
+    "p95": 1.7263721227645874,
+    "p99": 1.7871910333633423,
+    "std": 0.3140026330947876
+  },
+  "frozen_before_outputs": true,
+  "grad_clip": 1.0,
+  "init": "random_embedding_table_rows",
+  "lr": 0.01,
+  "no_compact_e_in_direct_opt": true,
+  "norm_ceiling": 1.7871910333633423,
+  "norm_ceiling_rule": "p99 of frozen Qwen embedding-table row L2 norms",
+  "optimizer": "adam",
+  "records_per_forward": [
+    "raw_parameter_norm",
+    "effective_injected_embedding_norm",
+    "registered_ceiling"
+  ],
+  "registered_token_counts": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "steps": 150,
+  "weight_decay": 0.0
+}

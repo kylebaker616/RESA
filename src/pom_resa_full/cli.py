@@ -1260,6 +1260,44 @@ def _cmd_experiment_g01_d01f4_ri03_d02_r02(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_g01_d01f4_ri04(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri04_run import run_g01_d01f4_ri04
+
+    _ = args
+    result = run_g01_d01f4_ri04()
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-RI04",
+            "stage": "D01F4_RI04_EARLY_CONTINUOUS_MEMORY_TOKENS",
+            "primary": result["primary"],
+            "selected_m": result.get("selected_m"),
+            "trained_semantic_writer": False,
+            "trained_governance": False,
+            "scored_memorytrap": False,
+            "opened_61000": False,
+            "f12_implemented": False,
+            "out_dir": result["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_g01_d01f4_ri04_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri04_run import run_restore_worker
+
+    run_restore_worker(
+        snapshot=Path(args.snapshot),
+        decompressor_path=Path(args.decompressor),
+        n_tokens=int(args.n_tokens),
+        ceiling=float(args.ceiling),
+        out_dir_path=Path(args.out),
+    )
+    return 0
+
+
 def _cmd_g01_d01f4_ri03_restore_worker(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01f4_ri03 import run_restore_worker
 
@@ -1997,6 +2035,27 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     g01_d01f4_ri03_d02_r02.set_defaults(func=_cmd_experiment_g01_d01f4_ri03_d02_r02)
+
+    g01_d01f4_ri04 = sub.add_parser(
+        "experiment-g01-d01f4-ri04",
+        help=(
+            "G01-D01F4-RI04 early continuous memory tokens V1 "
+            "(bounded E -> ephemeral input-space tokens -> frozen Qwen; "
+            "no semantic writer, no governance, no MemoryTrap, no 61000, no F12)"
+        ),
+    )
+    g01_d01f4_ri04.set_defaults(func=_cmd_experiment_g01_d01f4_ri04)
+
+    ri04_restore = sub.add_parser(
+        "g01-d01f4-ri04-restore-worker",
+        help="Fresh-process RI04 early continuous memory restore worker",
+    )
+    ri04_restore.add_argument("--snapshot", required=True)
+    ri04_restore.add_argument("--decompressor", required=True)
+    ri04_restore.add_argument("--n-tokens", required=True)
+    ri04_restore.add_argument("--ceiling", required=True)
+    ri04_restore.add_argument("--out", required=True)
+    ri04_restore.set_defaults(func=_cmd_g01_d01f4_ri04_restore_worker)
 
     ri03_restore = sub.add_parser(
         "g01-d01f4-ri03-restore-worker",

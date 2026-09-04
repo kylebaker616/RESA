@@ -1,0 +1,11 @@
+{
+  "direct_nonce_ok": true,
+  "registered_counts": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "rule": "smallest M in {1,4,8,16} passing complete nonce gate",
+  "selected_m": 1
+}

@@ -1,0 +1,14 @@
+{
+  "architecture": "Linear(1024, M*4096) + per-token RMSNorm",
+  "bias": false,
+  "e_dim": 1024,
+  "hidden": 4096,
+  "lr": 0.001,
+  "n_tokens": 1,
+  "not_trajectory_state": true,
+  "optimizer": "adam",
+  "parameter_count": 4198400,
+  "static_shared": true,
+  "steps": 400,
+  "use_rmsnorm": true
+}

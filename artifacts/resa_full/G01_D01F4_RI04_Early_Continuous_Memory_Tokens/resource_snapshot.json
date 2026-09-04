@@ -1,0 +1,15 @@
+{
+  "accelerator_hours": 1.3089276989916754,
+  "api_usage": {
+    "gpt_judge": 0
+  },
+  "charged_status": "pending_user_observed_billing",
+  "charged_usd": 0.0,
+  "failed_run_hours": 0.0,
+  "gpt_judge_calls": 0,
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "note": "stale user-observed billing anchor; not updated from this run",
+  "peak_vram_bytes": 18878436352,
+  "remaining_to_hard_stop_usd": 157.66,
+  "wall_time_s": 4712.139716370031
+}

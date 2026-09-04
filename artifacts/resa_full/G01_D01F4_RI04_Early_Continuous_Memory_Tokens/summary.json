@@ -1,0 +1,21 @@
+{
+  "compact_nonce_ok": false,
+  "compact_semantic_ok": false,
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-017",
+  "direct_nonce_ok": true,
+  "direct_semantic_ok": true,
+  "embedding_ok": true,
+  "f12_implemented": false,
+  "opened_61000": false,
+  "out_dir": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_Early_Continuous_Memory_Tokens",
+  "primary": "E_TO_CONTINUOUS_TOKEN_COMPILER_GENERALIZATION_FAILURE",
+  "r02_evidence_commit": "a4ed5a0cc53afc1dcc6740753e8625bdb7223065",
+  "r02_report_commit": "35419fb09c9e941e3485e58cce47234fc7145174",
+  "reader_name": "EARLY_CONTINUOUS_MEMORY_TOKENS_V1",
+  "restore_ok": null,
+  "scored_memorytrap": false,
+  "selected_m": 1,
+  "trained_governance": false,
+  "wall_time_s": 4712.139716370031,
+  "work_package": "G01-D01F4-RI04"
+}

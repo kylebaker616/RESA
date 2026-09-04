@@ -1,0 +1,152 @@
+{
+  "allowed_classes": [
+    "EARLY_CONTINUOUS_MEMORY_TOKENS_SELECTIVE_SEMANTIC_PASS",
+    "EARLY_MEMORY_EMBEDDING_INTERFACE_FAILURE",
+    "DIRECT_CONTINUOUS_MEMORY_STATE_NOT_DEMONSTRATED",
+    "CONTINUOUS_MEMORY_SEMANTIC_STATE_FAILURE",
+    "E_TO_CONTINUOUS_TOKEN_COMPILER_GENERALIZATION_FAILURE",
+    "COMPACT_E_CONTINUOUS_READER_SEMANTIC_STATE_FAILURE",
+    "SEMANTIC_E_ADDRESSABILITY_FAILURE",
+    "EARLY_CONTINUOUS_MEMORY_POM_BOUNDARY_FAILURE",
+    "INVALID_HIDDEN_CARRIER_OR_LEAKAGE"
+  ],
+  "branch": "resa-full/g01-qwen3-8b-v1",
+  "decision_record_id": "DR-2026-09-03-RESA-FULL-017",
+  "decision_record_relpath": "docs/resa_full/DR-2026-09-03-RESA-FULL-017_Early_Continuous_Memory_Tokens_V1.md",
+  "does_not_implement_f12": true,
+  "does_not_open_61000": true,
+  "does_not_score_memorytrap": true,
+  "does_not_synthesize_final_kv": true,
+  "does_not_train_fevg": true,
+  "does_not_train_governance": true,
+  "generator": {
+    "canonical_query_template": "{cue} -> ",
+    "compact_qual_seed_offset": 77600,
+    "decomp_pool_seed_offset": 77550,
+    "decomp_train_seed_offset": 77500,
+    "decompressor": {
+      "batch_size": 1,
+      "bias": false,
+      "grad_clip": 1.0,
+      "lr": 0.001,
+      "optimizer": "adam",
+      "steps": 400,
+      "use_rmsnorm": true,
+      "weight_decay": 0.0
+    },
+    "dev_namespace": "resa-full-g01-d01f4-ri04-development-v0.1",
+    "direct_dev_seed_offset": 77100,
+    "direct_eopt": {
+      "grad_clip": 1.0,
+      "init": "zeros",
+      "lr": 0.05,
+      "optimizer": "adam",
+      "steps": 40,
+      "weight_decay": 0.0
+    },
+    "direct_opt_seed_offset": 77300,
+    "direct_qual_seed_offset": 77200,
+    "direct_token_opt": {
+      "grad_clip": 1.0,
+      "init": "random_embedding_table_rows",
+      "lr": 0.01,
+      "optimizer": "adam",
+      "steps": 150,
+      "weight_decay": 0.0
+    },
+    "does_not_open_61000": true,
+    "does_not_reuse_r02_qualification_as_ri04_qualification": true,
+    "embedding_interface_seed_offset": 77050,
+    "forbidden_ranges": [
+      [
+        60000,
+        60999
+      ],
+      [
+        61000,
+        61999
+      ],
+      [
+        62000,
+        62999
+      ],
+      [
+        63000,
+        63999
+      ],
+      [
+        64000,
+        76999
+      ]
+    ],
+    "gates": {
+      "candidate_acc_min": 0.875,
+      "embedding_interface_max_abs_logit": 0.05,
+      "embedding_interface_mean_abs_margin_delta": 0.05,
+      "mean_margin_min_nats": 1.0,
+      "no_memory_acc_max": 0.25,
+      "slot_selection_min": 0.875,
+      "tf_mean_delta_min": 0.1,
+      "tf_positive_frac_min": 0.75,
+      "tf_prefix_tokens": 128
+    },
+    "intervention_seed_offset": 77800,
+    "min_qual_evaluations": 32,
+    "n_bindings": 8,
+    "n_compact_qual_banks": 4,
+    "n_direct_dev_banks": 1,
+    "n_direct_qual_banks": 4,
+    "paraphrase_seed_offset": 77400,
+    "paraphrase_templates": [
+      "query {cue} -> ",
+      "lookup {cue} -> "
+    ],
+    "pom_inherited_state_ceiling_bytes": 262144,
+    "qual_namespace": "resa-full-g01-d01f4-ri04-qualification-v0.1",
+    "registered_replicate_id": "R0",
+    "registered_token_counts": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "restore_seed_offset": 77900,
+    "seed_namespace": "G01-D01F4-RI04",
+    "semantic_crn_seed_offset": 77700,
+    "smallest_passing_rule": true,
+    "work_package": "G01-D01F4-RI04",
+    "wrong_perm_seed_offset": 77850
+  },
+  "head_commit": "35419fb09c9e941e3485e58cce47234fc7145174",
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016"
+  ],
+  "last_user_observed_cumulative_rental_usd": 42.34,
+  "memory_prefix_text": "Relevant memory:\n",
+  "query_prefix_text": "\nCurrent query:\n",
+  "r02_evidence_commit": "a4ed5a0cc53afc1dcc6740753e8625bdb7223065",
+  "r02_primary": "FUNCTIONAL_REAL_KV_ASSOCIATION_DISTRIBUTED_OVER_BUDGET",
+  "r02_primary_preserved": "FUNCTIONAL_REAL_KV_ASSOCIATION_DISTRIBUTED_OVER_BUDGET",
+  "r02_report_commit": "35419fb09c9e941e3485e58cce47234fc7145174",
+  "reader_name": "EARLY_CONTINUOUS_MEMORY_TOKENS_V1",
+  "ri03_d01_evidence_commit": "6c9fb362a33fb2a8d485efe1525808c76bb53591",
+  "ri03_d01_primary": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d01_primary_preserved": "DIRECT_NATIVE_KV_STATE_NOT_DEMONSTRATED",
+  "ri03_d01_report_commit": "4ff5a024884b455496c75f3b80f56b12763f1134",
+  "ri03_d02_evidence_commit": "fd424e67f5c0e1ecf72a67521b1564ed68834632",
+  "ri03_d02_primary": "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+  "ri03_d02_primary_preserved": "REAL_PREFILL_KV_TRANSPLANT_PASS_DISTRIBUTED_ONLY",
+  "ri03_d02_r01_evidence_commit": "72289570b782235ffcedc3e8ffa953e3ca29adee",
+  "ri03_d02_r01_primary": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "ri03_d02_r01_primary_preserved": "FULL_CONTEXT_NONCE_TASK_NOT_QUALIFIED",
+  "ri03_d02_r01_report_commit": "3ec4500957bcdac87e79c6e2ba13e6f958f25c76",
+  "ri03_d02_report_commit": "9d8b434a65f59f9bd7f1cb0d8661f467acc6191c",
+  "ri03_evidence_commit": "39385346431741963361b508fec2b4fcbf35a1a3",
+  "ri03_primary": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri03_primary_preserved": "NATIVE_MEMORY_KV_INTERFACE_NOT_QUALIFIED",
+  "ri03_report_commit": "c3dc8c719156c43ada366d1e61184766a8933dd6",
+  "scaffold_id": "relevant_memory_current_query_v1",
+  "work_package": "G01-D01F4-RI04"
+}
