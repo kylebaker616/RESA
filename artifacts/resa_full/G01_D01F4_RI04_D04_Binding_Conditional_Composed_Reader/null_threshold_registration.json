@@ -1,0 +1,742 @@
+{
+  "curve": [
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.696243166923523,
+      "unmatched_rejection": 0.0
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.7253175973892212,
+      "unmatched_rejection": 0.0078125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.7626503705978394,
+      "unmatched_rejection": 0.015625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.7752147912979126,
+      "unmatched_rejection": 0.0234375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.7940462231636047,
+      "unmatched_rejection": 0.03125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.7946572303771973,
+      "unmatched_rejection": 0.0390625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8076476454734802,
+      "unmatched_rejection": 0.046875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8088697195053101,
+      "unmatched_rejection": 0.0546875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8144043684005737,
+      "unmatched_rejection": 0.0625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8236773610115051,
+      "unmatched_rejection": 0.0703125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8251686096191406,
+      "unmatched_rejection": 0.078125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8298650979995728,
+      "unmatched_rejection": 0.0859375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8323920369148254,
+      "unmatched_rejection": 0.09375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8359658718109131,
+      "unmatched_rejection": 0.1015625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8367308378219604,
+      "unmatched_rejection": 0.109375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8368765711784363,
+      "unmatched_rejection": 0.1171875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.839118480682373,
+      "unmatched_rejection": 0.125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8423189520835876,
+      "unmatched_rejection": 0.1328125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8480297923088074,
+      "unmatched_rejection": 0.140625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8486109972000122,
+      "unmatched_rejection": 0.1484375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8515394330024719,
+      "unmatched_rejection": 0.15625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8536301255226135,
+      "unmatched_rejection": 0.1640625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8543708920478821,
+      "unmatched_rejection": 0.171875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8554706573486328,
+      "unmatched_rejection": 0.1796875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8573322892189026,
+      "unmatched_rejection": 0.1875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8593118190765381,
+      "unmatched_rejection": 0.1953125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8593520522117615,
+      "unmatched_rejection": 0.203125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8610743284225464,
+      "unmatched_rejection": 0.2109375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8620917797088623,
+      "unmatched_rejection": 0.21875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8623948693275452,
+      "unmatched_rejection": 0.2265625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8627306222915649,
+      "unmatched_rejection": 0.234375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.865942120552063,
+      "unmatched_rejection": 0.2421875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8666399717330933,
+      "unmatched_rejection": 0.25
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8678405284881592,
+      "unmatched_rejection": 0.2578125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8683363795280457,
+      "unmatched_rejection": 0.265625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8686264753341675,
+      "unmatched_rejection": 0.2734375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8752319812774658,
+      "unmatched_rejection": 0.28125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8760058879852295,
+      "unmatched_rejection": 0.2890625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8765089511871338,
+      "unmatched_rejection": 0.296875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8778775930404663,
+      "unmatched_rejection": 0.3046875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8779399394989014,
+      "unmatched_rejection": 0.3125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.879794716835022,
+      "unmatched_rejection": 0.3203125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8818019032478333,
+      "unmatched_rejection": 0.328125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8819014430046082,
+      "unmatched_rejection": 0.3359375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8830462098121643,
+      "unmatched_rejection": 0.34375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.884598970413208,
+      "unmatched_rejection": 0.3515625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.886425256729126,
+      "unmatched_rejection": 0.359375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8916901350021362,
+      "unmatched_rejection": 0.3671875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8921258449554443,
+      "unmatched_rejection": 0.375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.893609344959259,
+      "unmatched_rejection": 0.3828125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8950861096382141,
+      "unmatched_rejection": 0.390625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8952116966247559,
+      "unmatched_rejection": 0.3984375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.895277738571167,
+      "unmatched_rejection": 0.40625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8970150947570801,
+      "unmatched_rejection": 0.4140625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.897344172000885,
+      "unmatched_rejection": 0.421875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.8977738618850708,
+      "unmatched_rejection": 0.4296875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9023365378379822,
+      "unmatched_rejection": 0.4375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9024547338485718,
+      "unmatched_rejection": 0.4453125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9030535221099854,
+      "unmatched_rejection": 0.453125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9035447835922241,
+      "unmatched_rejection": 0.4609375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9040307998657227,
+      "unmatched_rejection": 0.46875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9046016931533813,
+      "unmatched_rejection": 0.4765625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9070031642913818,
+      "unmatched_rejection": 0.484375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9070575833320618,
+      "unmatched_rejection": 0.4921875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9074065685272217,
+      "unmatched_rejection": 0.5
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9092214107513428,
+      "unmatched_rejection": 0.5078125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9094128012657166,
+      "unmatched_rejection": 0.515625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9097617864608765,
+      "unmatched_rejection": 0.5234375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9103071689605713,
+      "unmatched_rejection": 0.53125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9103792309761047,
+      "unmatched_rejection": 0.5390625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9123954176902771,
+      "unmatched_rejection": 0.546875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9143358469009399,
+      "unmatched_rejection": 0.5546875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9151936173439026,
+      "unmatched_rejection": 0.5625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9167146682739258,
+      "unmatched_rejection": 0.5703125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9168598651885986,
+      "unmatched_rejection": 0.578125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9178943634033203,
+      "unmatched_rejection": 0.5859375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9180307388305664,
+      "unmatched_rejection": 0.59375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9181219339370728,
+      "unmatched_rejection": 0.6015625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9194618463516235,
+      "unmatched_rejection": 0.609375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9211082458496094,
+      "unmatched_rejection": 0.6171875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9230284690856934,
+      "unmatched_rejection": 0.625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9231507182121277,
+      "unmatched_rejection": 0.6328125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9243810772895813,
+      "unmatched_rejection": 0.640625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9247628450393677,
+      "unmatched_rejection": 0.6484375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9249671697616577,
+      "unmatched_rejection": 0.65625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9271469712257385,
+      "unmatched_rejection": 0.6640625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9307786226272583,
+      "unmatched_rejection": 0.671875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9315195083618164,
+      "unmatched_rejection": 0.6796875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9319136738777161,
+      "unmatched_rejection": 0.6875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9324891567230225,
+      "unmatched_rejection": 0.6953125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9341725707054138,
+      "unmatched_rejection": 0.703125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9354841113090515,
+      "unmatched_rejection": 0.7109375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9355208873748779,
+      "unmatched_rejection": 0.71875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9355547428131104,
+      "unmatched_rejection": 0.7265625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9358862638473511,
+      "unmatched_rejection": 0.734375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9359074831008911,
+      "unmatched_rejection": 0.7421875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9376283288002014,
+      "unmatched_rejection": 0.75
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9389660358428955,
+      "unmatched_rejection": 0.7578125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.942062497138977,
+      "unmatched_rejection": 0.765625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9425670504570007,
+      "unmatched_rejection": 0.7734375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9447704553604126,
+      "unmatched_rejection": 0.78125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9450539946556091,
+      "unmatched_rejection": 0.7890625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9454694986343384,
+      "unmatched_rejection": 0.796875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.94561767578125,
+      "unmatched_rejection": 0.8046875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9462250471115112,
+      "unmatched_rejection": 0.8125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9465449452400208,
+      "unmatched_rejection": 0.8203125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9465501308441162,
+      "unmatched_rejection": 0.828125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9468322992324829,
+      "unmatched_rejection": 0.8359375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9472365379333496,
+      "unmatched_rejection": 0.84375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9476019144058228,
+      "unmatched_rejection": 0.8515625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9478004574775696,
+      "unmatched_rejection": 0.859375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9479051828384399,
+      "unmatched_rejection": 0.8671875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9490149021148682,
+      "unmatched_rejection": 0.875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9495702981948853,
+      "unmatched_rejection": 0.8828125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9499510526657104,
+      "unmatched_rejection": 0.890625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9501217603683472,
+      "unmatched_rejection": 0.8984375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9509445428848267,
+      "unmatched_rejection": 0.90625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.952853798866272,
+      "unmatched_rejection": 0.9140625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9564444422721863,
+      "unmatched_rejection": 0.921875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9597960114479065,
+      "unmatched_rejection": 0.9296875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9601110816001892,
+      "unmatched_rejection": 0.9375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.962191641330719,
+      "unmatched_rejection": 0.9453125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9629427194595337,
+      "unmatched_rejection": 0.953125
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9639474153518677,
+      "unmatched_rejection": 0.9609375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9643670916557312,
+      "unmatched_rejection": 0.96875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.96518474817276,
+      "unmatched_rejection": 0.9765625
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9662442207336426,
+      "unmatched_rejection": 0.984375
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9727236032485962,
+      "unmatched_rejection": 0.9921875
+    },
+    {
+      "matched_recall": 0.9722222222222222,
+      "tau": 0.9999982714653015,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.9682539682539683,
+      "tau": 0.9999983310699463,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.9444444444444444,
+      "tau": 0.9999983906745911,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.9246031746031746,
+      "tau": 0.9999984502792358,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.8849206349206349,
+      "tau": 0.9999985098838806,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.8333333333333334,
+      "tau": 0.9999985694885254,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.7301587301587301,
+      "tau": 0.9999986290931702,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.6547619047619048,
+      "tau": 0.9999986886978149,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.5238095238095238,
+      "tau": 0.9999987483024597,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.4523809523809524,
+      "tau": 0.9999988079071045,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.31746031746031744,
+      "tau": 0.9999988675117493,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.24206349206349206,
+      "tau": 0.999998927116394,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.15079365079365079,
+      "tau": 0.9999989867210388,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.09126984126984126,
+      "tau": 0.9999990463256836,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.051587301587301584,
+      "tau": 0.9999991059303284,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.01984126984126984,
+      "tau": 0.9999991655349731,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.007936507936507936,
+      "tau": 0.9999992251396179,
+      "unmatched_rejection": 1.0
+    },
+    {
+      "matched_recall": 0.003968253968253968,
+      "tau": 0.9999992847442627,
+      "unmatched_rejection": 1.0
+    }
+  ],
+  "failure": null,
+  "matched_recall": 0.9722222222222222,
+  "n_candidates": 146,
+  "n_qualifying": 8,
+  "ok": true,
+  "rule": "lowest_tau_unmatched_rej_then_highest_matched_recall_then_lowest_tau",
+  "tau": 0.9629427194595337,
+  "unmatched_rejection": 0.953125
+}

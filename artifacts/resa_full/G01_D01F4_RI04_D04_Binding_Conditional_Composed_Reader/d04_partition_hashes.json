@@ -1,0 +1,44 @@
+{
+  "exclusion_census": {
+    "frozen_before_outputs": true,
+    "n_eligible": 151511,
+    "n_excluded_bad_unembed": 0,
+    "n_excluded_control": 132,
+    "n_excluded_empty": 0,
+    "n_excluded_model_reserved_surface": 0,
+    "n_excluded_reserved_or_special": 0,
+    "n_special_or_reserved_ids": 26,
+    "requires_printable": false,
+    "requires_roundtrip": false,
+    "rule": "exclude tokenizer special ids, pad/bos/eos/unk/mask ids, added special tokens, Qwen <|...|> reserved content, empty decode, unicode-control-only decode, and unembedding rows with non-finite or non-positive L2. Do not require printable surfaces. Do not require decode/re-encode round-trip. Do not use token text as the answer identity.",
+    "vocab_size": 151643
+  },
+  "exclusion_rule": "V1",
+  "final_unopened_until_tau_frozen": true,
+  "hashes": {
+    "FINAL_answers": "9426eb8404c63b8e2a5c83acbf88f72b40448dd01c84aa1d7566a71763701a27",
+    "FINAL_matched_cues": "4ac1c60a8c998243a9efe18d8bc78b6f9d12bdf51dc744fc6076f7c3a75a62d2",
+    "FINAL_transfer_cues": "8819cedb229aed74f87141f7f6081f7fed9dbd35982c453987f9582486ab9688",
+    "FINAL_unmatched_cues": "9031f9b5ffe854c18e28640f8b7c8cf97d7988666dd37dcdaa1b3061b5b0943e",
+    "routing_development_answers": "60560031f03f13d84034e5c8cbbbeeecb64b37a23014100fee9a74dbba3416ac",
+    "routing_development_cues": "75aeb1eea938c88da229175362e548daa349b2e86bac45a8784df40027e67ffa",
+    "routing_development_transfer": "7aaa5ed279096c2bdd90df04acb39d8b0ce86e534690e86de39747275c31045f",
+    "routing_development_unmatched_cues": "9e740a784d95298a2011ea58814a9aa486f55754ebec2ec863aee434ecfb6121"
+  },
+  "n_d03_blocked_answers": 18624,
+  "n_d03_blocked_cues": 65920,
+  "n_eligible_v1": 151511,
+  "n_pool_after_block": 66967,
+  "same_eligibility_as_d03": true,
+  "sizes": {
+    "FINAL_answers": 384,
+    "FINAL_matched_cues": 252,
+    "FINAL_transfer_cues": 252,
+    "FINAL_unmatched_cues": 128,
+    "routing_development_answers": 384,
+    "routing_development_cues": 252,
+    "routing_development_transfer": 252,
+    "routing_development_unmatched_cues": 128
+  },
+  "zero_overlap_final_vs_d03_and_dev": true
+}

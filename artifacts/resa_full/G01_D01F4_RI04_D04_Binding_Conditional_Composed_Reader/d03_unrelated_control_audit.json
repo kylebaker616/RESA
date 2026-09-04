@@ -1,0 +1,22 @@
+{
+  "artifact_evidence": {
+    "compiler_arm_gates_unrelated_v": 0.0546875,
+    "compiler_qualification_csv": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/compiler_qualification.csv",
+    "report": "docs/progress/resa_full/g01_d01f4_ri04_d03_large_universe_continuous_memory_compiler.md"
+  },
+  "characterization": "original cue A -> compile E.value_A -> token_A; unrelated cue B + SAME token_A; no ordinary E.key retrieval for cue B",
+  "code_locations": {
+    "qualify_arm": "src/pom_resa_full/g01_d01f4_ri04_d03_run.py:_qualify_arm",
+    "token_compile": "_compile_payload(compiler, arm, key, value, ...) -> token_by_slot[slot]",
+    "unrelated_payload": "_eval_token_candidates(..., tokens.cpu(), u_ids, ...)",
+    "unrelated_query": "u_item = items[(slot + 3) % N_BINDINGS]; u_ids = _query_ids(...)"
+  },
+  "d03_unrelated_changed_query": true,
+  "d03_unrelated_reran_key_retrieval": false,
+  "d03_unrelated_reused_compiled_token": true,
+  "d03_unrelated_reused_e_value": true,
+  "d03_unrelated_reused_selected_slot": true,
+  "source_excerpt_present": true,
+  "stop_if_unverified_class": "D03_UNRELATED_CONTROL_REINTERPRETATION_INVALID",
+  "verified": true
+}

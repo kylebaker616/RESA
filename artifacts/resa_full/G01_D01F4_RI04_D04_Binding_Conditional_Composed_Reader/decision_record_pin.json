@@ -1,0 +1,16 @@
+{
+  "020_not_free": true,
+  "allocated": "DR-2026-09-04-RESA-FULL-021",
+  "decision_record_id": "DR-2026-09-04-RESA-FULL-021",
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016",
+    "DR-2026-09-03-RESA-FULL-017",
+    "DR-2026-09-03-RESA-FULL-018",
+    "DR-2026-09-03-RESA-FULL-019",
+    "DR-2026-09-03-RESA-FULL-020"
+  ],
+  "relpath": "docs/resa_full/DR-2026-09-04-RESA-FULL-021_Binding_Conditional_Composed_Reader.md",
+  "sha256": "164dfb199bdc3b0baa788daa6a6f192b7b5c0f2c8d901acb38ad99ba104f79d5"
+}

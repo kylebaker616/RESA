@@ -1336,6 +1336,44 @@ def _cmd_g01_d01f4_ri04_d01_restore_worker(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_g01_d01f4_ri04_d04(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri04_d04_run import run_g01_d01f4_ri04_d04
+
+    _ = args
+    result = run_g01_d01f4_ri04_d04()
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-RI04-D04",
+            "stage": "D01F4_RI04_D04_BINDING_CONDITIONAL_COMPOSED_READER",
+            "primary": result["primary"],
+            "trained_semantic_writer": False,
+            "trained_governance": False,
+            "scored_memorytrap": False,
+            "opened_61000": False,
+            "f12_implemented": False,
+            "out_dir": result["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_g01_d01f4_ri04_d04_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri04_d04_run import run_restore_worker
+
+    run_restore_worker(
+        snapshot=Path(args.snapshot),
+        compiler_path=Path(args.compiler),
+        arm=str(args.arm),
+        ceiling=float(args.ceiling),
+        tau=float(args.tau),
+        out_dir_path=Path(args.out),
+    )
+    return 0
+
+
 def _cmd_experiment_g01_d01f4_ri04_d03(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01f4_ri04_d03_run import run_g01_d01f4_ri04_d03
 
@@ -2211,6 +2249,28 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     g01_d01f4_ri04_d03.set_defaults(func=_cmd_experiment_g01_d01f4_ri04_d03)
+
+    g01_d01f4_ri04_d04 = sub.add_parser(
+        "experiment-g01-d01f4-ri04-d04",
+        help=(
+            "G01-D01F4-RI04-D04 binding-conditional composed reader "
+            "(frozen D03 V n=2048, no new compiler, no semantic writer, "
+            "no governance, no MemoryTrap, no 61000, no F12)"
+        ),
+    )
+    g01_d01f4_ri04_d04.set_defaults(func=_cmd_experiment_g01_d01f4_ri04_d04)
+
+    ri04_d04_restore = sub.add_parser(
+        "g01-d01f4-ri04-d04-restore-worker",
+        help="Fresh-process RI04-D04 composed-reader restore worker",
+    )
+    ri04_d04_restore.add_argument("--snapshot", required=True)
+    ri04_d04_restore.add_argument("--compiler", required=True)
+    ri04_d04_restore.add_argument("--arm", required=True)
+    ri04_d04_restore.add_argument("--ceiling", required=True)
+    ri04_d04_restore.add_argument("--tau", required=True)
+    ri04_d04_restore.add_argument("--out", required=True)
+    ri04_d04_restore.set_defaults(func=_cmd_g01_d01f4_ri04_d04_restore_worker)
 
     ri04_d03_restore = sub.add_parser(
         "g01-d01f4-ri04-d03-restore-worker",

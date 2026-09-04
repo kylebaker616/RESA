@@ -1,0 +1,184 @@
+{
+  "files": [
+    {
+      "bytes": 8432,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/registration.json",
+      "sha256": "6cd1de0c5063e3eb81a8d49244d1b2b11a004b2bc3d03cb934bc91510e8ee024"
+    },
+    {
+      "bytes": 585,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/decision_record_pin.json",
+      "sha256": "95c9b5b427123161b0e7b356197b29aedbfefbf5786726a3a740867462a2f626"
+    },
+    {
+      "bytes": 2879,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/provenance.json",
+      "sha256": "188228f815e89de1ea113549303c946d8633d67622ca201f9d4ce2251dab91b8"
+    },
+    {
+      "bytes": 1229,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/d03_unrelated_control_audit.json",
+      "sha256": "6a32e697d4a651838a1b0bc4c55e656a41630519100f8eb946bcbdd4ac377f97"
+    },
+    {
+      "bytes": 2132,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/d04_partition_hashes.json",
+      "sha256": "9b6bde23fb3119abd6d27bb801eb697f9c29cc134c826b1151c5447fe7618536"
+    },
+    {
+      "bytes": 272,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/key_reader_manifest.json",
+      "sha256": "ea2d63aa660efcc212c01deefd2ec943ae2eced66783318911440b238589024e"
+    },
+    {
+      "bytes": 49434,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/routing_development.csv",
+      "sha256": "7e29b1e6243ddc76ba542c0eac9228bb5f362ec38eb5f8bdead7c3bbb3f3638a"
+    },
+    {
+      "bytes": 396,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/routing_score_distributions.json",
+      "sha256": "e2474bfa25e9e98717a7abd79b6e74f366a5d24673cacf0b068adf20d80ca343"
+    },
+    {
+      "bytes": 18877,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/null_threshold_registration.json",
+      "sha256": "660dfec489d4bc3ee65b42d92a3ba87f1037636dfc9510417f23a8e6efc4ab2b"
+    },
+    {
+      "bytes": 1525,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/composed_reader_manifest.json",
+      "sha256": "77b75f6f806e6ef08a50b0fc022eafb7e7f212ecbe19aa672b4f0dea3633f57d"
+    },
+    {
+      "bytes": 37937,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/composition_development.csv",
+      "sha256": "15df879314497638d1114c6ca4381cc48435386619c53ea95c459a1eda860952"
+    },
+    {
+      "bytes": 13395,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/key_value_causal_decomposition.csv",
+      "sha256": "f89a14841989c52d857b3fc6b5b20fe187d721635699a041385c42aa0aa40215"
+    },
+    {
+      "bytes": 21989,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/forced_mismatch_intervention.csv",
+      "sha256": "287e2f82e6b99a693b7be7aa1fb9fb158807978b335da3a8ad556f94ffb8d7e4"
+    },
+    {
+      "bytes": 36411,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/final_composed_nonce.csv",
+      "sha256": "42d107e2398a017b08e2560b35e364ed67aafdb1682cc428d0a93118f6765c75"
+    },
+    {
+      "bytes": 94,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/final_routing_gates.json",
+      "sha256": "98c4dd7aab203d979abe096688b41a2f8ef61031a31a52e2e27d2be94b77da2d"
+    },
+    {
+      "bytes": 182,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/final_payload_gates.json",
+      "sha256": "f368202fdc84d05d60487423c61b7629646d5e11f4ade71787ce306ec0b7fe08"
+    },
+    {
+      "bytes": 340,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/final_null_gates.json",
+      "sha256": "de06bd4ce2ec977d5fe06469b86a53c0b8f08f29ba99da3cf9f917265715a24f"
+    },
+    {
+      "bytes": 287,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/final_causal_gates.json",
+      "sha256": "e3eea95ea135299a414b49afabe7d4494b0d96eaba4f31eb7008a4b2db9851b8"
+    },
+    {
+      "bytes": 318,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/d03_vs_d04_unrelated_comparison.json",
+      "sha256": "48855c0331cc541f28e4e69e9ae40a96aeee0c6b4321ab0acd769daa36e835f9"
+    },
+    {
+      "bytes": 2574,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/semantic_single_slot.csv",
+      "sha256": "cd08a3683533fceaf04c089ba16090411af27f745f7dc0b18c6f7d96372a8261"
+    },
+    {
+      "bytes": 47,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/semantic_multi_slot.csv",
+      "sha256": "eceec2be94c5764b0790780215f1b62034f12a26f62320e390b7060d2940856d"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/restore_replay.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 2194,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/state_census.json",
+      "sha256": "7af5cd237742ad93d310f10a86a23322b4453e3b67aa1cf64af7c5f20ca74867"
+    },
+    {
+      "bytes": 255,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/ephemeral_state_audit.json",
+      "sha256": "5c0d05f0b8194a4af40224f12af7f13bb6f5afa7ef99e06d25b71792fd46b208"
+    },
+    {
+      "bytes": 67,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/hidden_carrier_audit.json",
+      "sha256": "4b889b89e4002e12396bf8c4e79009aab5d8d62992ec31bdc8707526929e4e65"
+    },
+    {
+      "bytes": 1265,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/scientific_classification.json",
+      "sha256": "1eac0319362e464c271482cbc01932d88346a547ed4309a84f27273e2dff1aa0"
+    },
+    {
+      "bytes": 1595,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/next_stage_readiness.json",
+      "sha256": "1e0754d17eb51c319f76c9d47db10408f4d8be8bdb8201c530180fead32f06a5"
+    },
+    {
+      "bytes": 859,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/resource_snapshot.json",
+      "sha256": "88f27d19c14b3c2a7d0d670258b684bdd2d92edb52ad548aa2af4e9404dde10f"
+    },
+    {
+      "bytes": 964,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/summary.json",
+      "sha256": "7a06583b9ebbf78f9cd77b0a5d305cc9e6dfaea420c40d8d1bbc4d00792024cc"
+    },
+    {
+      "bytes": 8441,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/manifest.json",
+      "sha256": "c353a52f89811e5872eb12f6950f10c8b4caf79e192b3fedadf39f110707fd2e"
+    }
+  ]
+}

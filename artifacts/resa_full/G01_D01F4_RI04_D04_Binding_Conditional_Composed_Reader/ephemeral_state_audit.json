@@ -1,0 +1,12 @@
+{
+  "canonical_only": [
+    "E",
+    "S"
+  ],
+  "compiler_not_trajectory_state": true,
+  "continuous_tokens_cross_pom": false,
+  "passed": true,
+  "qwen_kv_cross_pom": false,
+  "selected_slot_cache_cross_call": false,
+  "tau_not_trajectory_state": true
+}

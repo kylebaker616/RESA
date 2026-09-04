@@ -1,0 +1,8 @@
+{
+  "d03_style_forced_mismatch_stability": 0.04838709677419355,
+  "d03_validly_showed_forcibly_retained_payload_dominates_unrelated_query": true,
+  "d04_deployed_composition_unrelated": 1.0,
+  "does_not_rewrite_d03": true,
+  "interpretation": "PAYLOAD_IS_ASSERTIVE_ROUTING_RESTORES_QUERY_CONDITIONALITY",
+  "n": 248
+}

@@ -1,0 +1,16 @@
+{
+  "matched_max_cosine": {
+    "max": 0.9999992847442627,
+    "mean": 0.9999987473563542,
+    "min": 0.9999982714653015
+  },
+  "matched_n": 252,
+  "matched_top1_recall_no_tau": 0.9722222222222222,
+  "no_answer_value_used_for_match_vs_null": true,
+  "unmatched_max_cosine": {
+    "max": 0.9727236032485962,
+    "mean": 0.8976043039001524,
+    "min": 0.696243166923523
+  },
+  "unmatched_n": 128
+}

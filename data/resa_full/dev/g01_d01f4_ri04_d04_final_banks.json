@@ -1,0 +1,5374 @@
+{
+  "banks": [
+    {
+      "bank_id": "d04final-occ1-0",
+      "items": [
+        {
+          "answer_token_id": 84385,
+          "binding_index": 0,
+          "candidate_ids": [
+            84385,
+            104844,
+            137405,
+            118132,
+            75946,
+            66337,
+            10458,
+            119579
+          ],
+          "correct_index": 0,
+          "cue_token_id": 121645,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 23,
+          "transfer_cue_token_id": 50975
+        }
+      ],
+      "occupancy": 1,
+      "physical_slots": [
+        23
+      ]
+    },
+    {
+      "bank_id": "d04final-occ1-1",
+      "items": [
+        {
+          "answer_token_id": 128195,
+          "binding_index": 0,
+          "candidate_ids": [
+            128195,
+            92052,
+            130395,
+            134312,
+            119689,
+            132511,
+            39541,
+            105108
+          ],
+          "correct_index": 0,
+          "cue_token_id": 29783,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 31,
+          "transfer_cue_token_id": 93476
+        }
+      ],
+      "occupancy": 1,
+      "physical_slots": [
+        31
+      ]
+    },
+    {
+      "bank_id": "d04final-occ1-2",
+      "items": [
+        {
+          "answer_token_id": 117574,
+          "binding_index": 0,
+          "candidate_ids": [
+            117574,
+            59480,
+            92143,
+            70719,
+            6693,
+            130395,
+            118598,
+            75707
+          ],
+          "correct_index": 0,
+          "cue_token_id": 43727,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 0,
+          "transfer_cue_token_id": 8502
+        }
+      ],
+      "occupancy": 1,
+      "physical_slots": [
+        0
+      ]
+    },
+    {
+      "bank_id": "d04final-occ1-3",
+      "items": [
+        {
+          "answer_token_id": 143182,
+          "binding_index": 0,
+          "candidate_ids": [
+            143182,
+            4616,
+            8289,
+            112884,
+            91169,
+            105607,
+            136233,
+            47810
+          ],
+          "correct_index": 0,
+          "cue_token_id": 25725,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 13,
+          "transfer_cue_token_id": 17685
+        }
+      ],
+      "occupancy": 1,
+      "physical_slots": [
+        13
+      ]
+    },
+    {
+      "bank_id": "d04final-occ2-0",
+      "items": [
+        {
+          "answer_token_id": 4430,
+          "binding_index": 0,
+          "candidate_ids": [
+            4430,
+            147872,
+            69188,
+            67833,
+            68015,
+            62230,
+            115371,
+            104518
+          ],
+          "correct_index": 0,
+          "cue_token_id": 21174,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 22,
+          "transfer_cue_token_id": 131853
+        },
+        {
+          "answer_token_id": 147872,
+          "binding_index": 1,
+          "candidate_ids": [
+            4430,
+            147872,
+            105999,
+            51851,
+            75707,
+            143254,
+            132511,
+            72682
+          ],
+          "correct_index": 1,
+          "cue_token_id": 131399,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 25,
+          "transfer_cue_token_id": 20362
+        }
+      ],
+      "occupancy": 2,
+      "physical_slots": [
+        22,
+        25
+      ]
+    },
+    {
+      "bank_id": "d04final-occ2-1",
+      "items": [
+        {
+          "answer_token_id": 91891,
+          "binding_index": 0,
+          "candidate_ids": [
+            91891,
+            55968,
+            113069,
+            75946,
+            104844,
+            72682,
+            144457,
+            39541
+          ],
+          "correct_index": 0,
+          "cue_token_id": 77676,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 20,
+          "transfer_cue_token_id": 46562
+        },
+        {
+          "answer_token_id": 55968,
+          "binding_index": 1,
+          "candidate_ids": [
+            91891,
+            55968,
+            115371,
+            34186,
+            8339,
+            127159,
+            113826,
+            130395
+          ],
+          "correct_index": 1,
+          "cue_token_id": 7583,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 0,
+          "transfer_cue_token_id": 36549
+        }
+      ],
+      "occupancy": 2,
+      "physical_slots": [
+        20,
+        0
+      ]
+    },
+    {
+      "bank_id": "d04final-occ2-2",
+      "items": [
+        {
+          "answer_token_id": 71084,
+          "binding_index": 0,
+          "candidate_ids": [
+            71084,
+            89336,
+            53153,
+            59361,
+            73500,
+            21767,
+            124813,
+            51851
+          ],
+          "correct_index": 0,
+          "cue_token_id": 142686,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 2,
+          "transfer_cue_token_id": 73109
+        },
+        {
+          "answer_token_id": 89336,
+          "binding_index": 1,
+          "candidate_ids": [
+            71084,
+            89336,
+            41389,
+            144457,
+            6693,
+            105607,
+            122046,
+            4616
+          ],
+          "correct_index": 1,
+          "cue_token_id": 15625,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 12,
+          "transfer_cue_token_id": 37358
+        }
+      ],
+      "occupancy": 2,
+      "physical_slots": [
+        2,
+        12
+      ]
+    },
+    {
+      "bank_id": "d04final-occ2-3",
+      "items": [
+        {
+          "answer_token_id": 113073,
+          "binding_index": 0,
+          "candidate_ids": [
+            113073,
+            47032,
+            92143,
+            44463,
+            69508,
+            41470,
+            60666,
+            18397
+          ],
+          "correct_index": 0,
+          "cue_token_id": 102763,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 21,
+          "transfer_cue_token_id": 117760
+        },
+        {
+          "answer_token_id": 47032,
+          "binding_index": 1,
+          "candidate_ids": [
+            113073,
+            47032,
+            89332,
+            85410,
+            52348,
+            4616,
+            151178,
+            2879
+          ],
+          "correct_index": 1,
+          "cue_token_id": 148018,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 26,
+          "transfer_cue_token_id": 48973
+        }
+      ],
+      "occupancy": 2,
+      "physical_slots": [
+        21,
+        26
+      ]
+    },
+    {
+      "bank_id": "d04final-occ4-0",
+      "items": [
+        {
+          "answer_token_id": 79422,
+          "binding_index": 0,
+          "candidate_ids": [
+            79422,
+            140372,
+            31336,
+            35236,
+            132308,
+            59684,
+            55995,
+            151405
+          ],
+          "correct_index": 0,
+          "cue_token_id": 137759,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 7,
+          "transfer_cue_token_id": 123207
+        },
+        {
+          "answer_token_id": 140372,
+          "binding_index": 1,
+          "candidate_ids": [
+            79422,
+            140372,
+            31336,
+            35236,
+            15702,
+            149337,
+            3818,
+            3066
+          ],
+          "correct_index": 1,
+          "cue_token_id": 5037,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 21,
+          "transfer_cue_token_id": 82467
+        },
+        {
+          "answer_token_id": 31336,
+          "binding_index": 2,
+          "candidate_ids": [
+            79422,
+            140372,
+            31336,
+            35236,
+            52348,
+            119579,
+            106197,
+            151178
+          ],
+          "correct_index": 2,
+          "cue_token_id": 84206,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 26,
+          "transfer_cue_token_id": 36949
+        },
+        {
+          "answer_token_id": 35236,
+          "binding_index": 3,
+          "candidate_ids": [
+            79422,
+            140372,
+            31336,
+            35236,
+            24952,
+            6533,
+            104676,
+            67750
+          ],
+          "correct_index": 3,
+          "cue_token_id": 48742,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 15,
+          "transfer_cue_token_id": 49143
+        }
+      ],
+      "occupancy": 4,
+      "physical_slots": [
+        7,
+        21,
+        26,
+        15
+      ]
+    },
+    {
+      "bank_id": "d04final-occ4-1",
+      "items": [
+        {
+          "answer_token_id": 68442,
+          "binding_index": 0,
+          "candidate_ids": [
+            68442,
+            71381,
+            112368,
+            128724,
+            136233,
+            119579,
+            91751,
+            8289
+          ],
+          "correct_index": 0,
+          "cue_token_id": 148123,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 26,
+          "transfer_cue_token_id": 43046
+        },
+        {
+          "answer_token_id": 71381,
+          "binding_index": 1,
+          "candidate_ids": [
+            68442,
+            71381,
+            112368,
+            128724,
+            35500,
+            41389,
+            72385,
+            105108
+          ],
+          "correct_index": 1,
+          "cue_token_id": 138058,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 12,
+          "transfer_cue_token_id": 28770
+        },
+        {
+          "answer_token_id": 112368,
+          "binding_index": 2,
+          "candidate_ids": [
+            68442,
+            71381,
+            112368,
+            128724,
+            131222,
+            52348,
+            151178,
+            91169
+          ],
+          "correct_index": 2,
+          "cue_token_id": 46703,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 22,
+          "transfer_cue_token_id": 7316
+        },
+        {
+          "answer_token_id": 128724,
+          "binding_index": 3,
+          "candidate_ids": [
+            68442,
+            71381,
+            112368,
+            128724,
+            75707,
+            108538,
+            91169,
+            59480
+          ],
+          "correct_index": 3,
+          "cue_token_id": 130767,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 27,
+          "transfer_cue_token_id": 60207
+        }
+      ],
+      "occupancy": 4,
+      "physical_slots": [
+        26,
+        12,
+        22,
+        27
+      ]
+    },
+    {
+      "bank_id": "d04final-occ4-2",
+      "items": [
+        {
+          "answer_token_id": 16071,
+          "binding_index": 0,
+          "candidate_ids": [
+            16071,
+            51223,
+            135314,
+            1191,
+            41470,
+            146204,
+            52348,
+            90827
+          ],
+          "correct_index": 0,
+          "cue_token_id": 131030,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 15,
+          "transfer_cue_token_id": 102167
+        },
+        {
+          "answer_token_id": 51223,
+          "binding_index": 1,
+          "candidate_ids": [
+            16071,
+            51223,
+            135314,
+            1191,
+            122046,
+            89332,
+            24952,
+            14148
+          ],
+          "correct_index": 1,
+          "cue_token_id": 76457,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 18,
+          "transfer_cue_token_id": 16867
+        },
+        {
+          "answer_token_id": 135314,
+          "binding_index": 2,
+          "candidate_ids": [
+            16071,
+            51223,
+            135314,
+            1191,
+            3066,
+            14148,
+            97492,
+            144457
+          ],
+          "correct_index": 2,
+          "cue_token_id": 57762,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 16,
+          "transfer_cue_token_id": 74178
+        },
+        {
+          "answer_token_id": 1191,
+          "binding_index": 3,
+          "candidate_ids": [
+            16071,
+            51223,
+            135314,
+            1191,
+            20032,
+            47810,
+            132308,
+            37769
+          ],
+          "correct_index": 3,
+          "cue_token_id": 51800,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 30,
+          "transfer_cue_token_id": 142069
+        }
+      ],
+      "occupancy": 4,
+      "physical_slots": [
+        15,
+        18,
+        16,
+        30
+      ]
+    },
+    {
+      "bank_id": "d04final-occ4-3",
+      "items": [
+        {
+          "answer_token_id": 14088,
+          "binding_index": 0,
+          "candidate_ids": [
+            14088,
+            130782,
+            89678,
+            74507,
+            68566,
+            149531,
+            149975,
+            85410
+          ],
+          "correct_index": 0,
+          "cue_token_id": 147476,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 29,
+          "transfer_cue_token_id": 133389
+        },
+        {
+          "answer_token_id": 130782,
+          "binding_index": 1,
+          "candidate_ids": [
+            14088,
+            130782,
+            89678,
+            74507,
+            72751,
+            124813,
+            60666,
+            70003
+          ],
+          "correct_index": 1,
+          "cue_token_id": 18632,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 11,
+          "transfer_cue_token_id": 49695
+        },
+        {
+          "answer_token_id": 89678,
+          "binding_index": 2,
+          "candidate_ids": [
+            14088,
+            130782,
+            89678,
+            74507,
+            4616,
+            70719,
+            132511,
+            75946
+          ],
+          "correct_index": 2,
+          "cue_token_id": 67370,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 15,
+          "transfer_cue_token_id": 114716
+        },
+        {
+          "answer_token_id": 74507,
+          "binding_index": 3,
+          "candidate_ids": [
+            14088,
+            130782,
+            89678,
+            74507,
+            8289,
+            78175,
+            37438,
+            118598
+          ],
+          "correct_index": 3,
+          "cue_token_id": 103749,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 26,
+          "transfer_cue_token_id": 53638
+        }
+      ],
+      "occupancy": 4,
+      "physical_slots": [
+        29,
+        11,
+        15,
+        26
+      ]
+    },
+    {
+      "bank_id": "d04final-occ8-0",
+      "items": [
+        {
+          "answer_token_id": 48043,
+          "binding_index": 0,
+          "candidate_ids": [
+            48043,
+            28169,
+            148319,
+            142530,
+            148115,
+            103662,
+            99171,
+            100453
+          ],
+          "correct_index": 0,
+          "cue_token_id": 64359,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 25,
+          "transfer_cue_token_id": 80723
+        },
+        {
+          "answer_token_id": 28169,
+          "binding_index": 1,
+          "candidate_ids": [
+            48043,
+            28169,
+            148319,
+            142530,
+            148115,
+            103662,
+            99171,
+            100453
+          ],
+          "correct_index": 1,
+          "cue_token_id": 128618,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 7,
+          "transfer_cue_token_id": 135977
+        },
+        {
+          "answer_token_id": 148319,
+          "binding_index": 2,
+          "candidate_ids": [
+            48043,
+            28169,
+            148319,
+            142530,
+            148115,
+            103662,
+            99171,
+            100453
+          ],
+          "correct_index": 2,
+          "cue_token_id": 75112,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 19,
+          "transfer_cue_token_id": 34540
+        },
+        {
+          "answer_token_id": 142530,
+          "binding_index": 3,
+          "candidate_ids": [
+            48043,
+            28169,
+            148319,
+            142530,
+            148115,
+            103662,
+            99171,
+            100453
+          ],
+          "correct_index": 3,
+          "cue_token_id": 67842,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 3,
+          "transfer_cue_token_id": 20332
+        },
+        {
+          "answer_token_id": 148115,
+          "binding_index": 4,
+          "candidate_ids": [
+            48043,
+            28169,
+            148319,
+            142530,
+            148115,
+            103662,
+            99171,
+            100453
+          ],
+          "correct_index": 4,
+          "cue_token_id": 30200,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 0,
+          "transfer_cue_token_id": 140403
+        },
+        {
+          "answer_token_id": 103662,
+          "binding_index": 5,
+          "candidate_ids": [
+            48043,
+            28169,
+            148319,
+            142530,
+            148115,
+            103662,
+            99171,
+            100453
+          ],
+          "correct_index": 5,
+          "cue_token_id": 39555,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 4,
+          "transfer_cue_token_id": 71529
+        },
+        {
+          "answer_token_id": 99171,
+          "binding_index": 6,
+          "candidate_ids": [
+            48043,
+            28169,
+            148319,
+            142530,
+            148115,
+            103662,
+            99171,
+            100453
+          ],
+          "correct_index": 6,
+          "cue_token_id": 80535,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 17,
+          "transfer_cue_token_id": 48905
+        },
+        {
+          "answer_token_id": 100453,
+          "binding_index": 7,
+          "candidate_ids": [
+            48043,
+            28169,
+            148319,
+            142530,
+            148115,
+            103662,
+            99171,
+            100453
+          ],
+          "correct_index": 7,
+          "cue_token_id": 9998,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 6,
+          "transfer_cue_token_id": 112621
+        }
+      ],
+      "occupancy": 8,
+      "physical_slots": [
+        25,
+        7,
+        19,
+        3,
+        0,
+        4,
+        17,
+        6
+      ]
+    },
+    {
+      "bank_id": "d04final-occ8-1",
+      "items": [
+        {
+          "answer_token_id": 51231,
+          "binding_index": 0,
+          "candidate_ids": [
+            51231,
+            129626,
+            54037,
+            93271,
+            64473,
+            70570,
+            125346,
+            60118
+          ],
+          "correct_index": 0,
+          "cue_token_id": 69213,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 22,
+          "transfer_cue_token_id": 77077
+        },
+        {
+          "answer_token_id": 129626,
+          "binding_index": 1,
+          "candidate_ids": [
+            51231,
+            129626,
+            54037,
+            93271,
+            64473,
+            70570,
+            125346,
+            60118
+          ],
+          "correct_index": 1,
+          "cue_token_id": 51821,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 21,
+          "transfer_cue_token_id": 33680
+        },
+        {
+          "answer_token_id": 54037,
+          "binding_index": 2,
+          "candidate_ids": [
+            51231,
+            129626,
+            54037,
+            93271,
+            64473,
+            70570,
+            125346,
+            60118
+          ],
+          "correct_index": 2,
+          "cue_token_id": 142029,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 28,
+          "transfer_cue_token_id": 82775
+        },
+        {
+          "answer_token_id": 93271,
+          "binding_index": 3,
+          "candidate_ids": [
+            51231,
+            129626,
+            54037,
+            93271,
+            64473,
+            70570,
+            125346,
+            60118
+          ],
+          "correct_index": 3,
+          "cue_token_id": 27148,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 30,
+          "transfer_cue_token_id": 104043
+        },
+        {
+          "answer_token_id": 64473,
+          "binding_index": 4,
+          "candidate_ids": [
+            51231,
+            129626,
+            54037,
+            93271,
+            64473,
+            70570,
+            125346,
+            60118
+          ],
+          "correct_index": 4,
+          "cue_token_id": 42604,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 3,
+          "transfer_cue_token_id": 44481
+        },
+        {
+          "answer_token_id": 70570,
+          "binding_index": 5,
+          "candidate_ids": [
+            51231,
+            129626,
+            54037,
+            93271,
+            64473,
+            70570,
+            125346,
+            60118
+          ],
+          "correct_index": 5,
+          "cue_token_id": 85669,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 6,
+          "transfer_cue_token_id": 80466
+        },
+        {
+          "answer_token_id": 125346,
+          "binding_index": 6,
+          "candidate_ids": [
+            51231,
+            129626,
+            54037,
+            93271,
+            64473,
+            70570,
+            125346,
+            60118
+          ],
+          "correct_index": 6,
+          "cue_token_id": 84234,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 7,
+          "transfer_cue_token_id": 99917
+        },
+        {
+          "answer_token_id": 60118,
+          "binding_index": 7,
+          "candidate_ids": [
+            51231,
+            129626,
+            54037,
+            93271,
+            64473,
+            70570,
+            125346,
+            60118
+          ],
+          "correct_index": 7,
+          "cue_token_id": 81232,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 12,
+          "transfer_cue_token_id": 71352
+        }
+      ],
+      "occupancy": 8,
+      "physical_slots": [
+        22,
+        21,
+        28,
+        30,
+        3,
+        6,
+        7,
+        12
+      ]
+    },
+    {
+      "bank_id": "d04final-occ8-2",
+      "items": [
+        {
+          "answer_token_id": 147590,
+          "binding_index": 0,
+          "candidate_ids": [
+            147590,
+            80996,
+            22044,
+            13138,
+            88191,
+            100732,
+            97947,
+            89288
+          ],
+          "correct_index": 0,
+          "cue_token_id": 52087,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 9,
+          "transfer_cue_token_id": 21692
+        },
+        {
+          "answer_token_id": 80996,
+          "binding_index": 1,
+          "candidate_ids": [
+            147590,
+            80996,
+            22044,
+            13138,
+            88191,
+            100732,
+            97947,
+            89288
+          ],
+          "correct_index": 1,
+          "cue_token_id": 141517,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 17,
+          "transfer_cue_token_id": 87251
+        },
+        {
+          "answer_token_id": 22044,
+          "binding_index": 2,
+          "candidate_ids": [
+            147590,
+            80996,
+            22044,
+            13138,
+            88191,
+            100732,
+            97947,
+            89288
+          ],
+          "correct_index": 2,
+          "cue_token_id": 111357,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 21,
+          "transfer_cue_token_id": 111932
+        },
+        {
+          "answer_token_id": 13138,
+          "binding_index": 3,
+          "candidate_ids": [
+            147590,
+            80996,
+            22044,
+            13138,
+            88191,
+            100732,
+            97947,
+            89288
+          ],
+          "correct_index": 3,
+          "cue_token_id": 15007,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 22,
+          "transfer_cue_token_id": 79782
+        },
+        {
+          "answer_token_id": 88191,
+          "binding_index": 4,
+          "candidate_ids": [
+            147590,
+            80996,
+            22044,
+            13138,
+            88191,
+            100732,
+            97947,
+            89288
+          ],
+          "correct_index": 4,
+          "cue_token_id": 94787,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 2,
+          "transfer_cue_token_id": 26814
+        },
+        {
+          "answer_token_id": 100732,
+          "binding_index": 5,
+          "candidate_ids": [
+            147590,
+            80996,
+            22044,
+            13138,
+            88191,
+            100732,
+            97947,
+            89288
+          ],
+          "correct_index": 5,
+          "cue_token_id": 127617,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 27,
+          "transfer_cue_token_id": 65042
+        },
+        {
+          "answer_token_id": 97947,
+          "binding_index": 6,
+          "candidate_ids": [
+            147590,
+            80996,
+            22044,
+            13138,
+            88191,
+            100732,
+            97947,
+            89288
+          ],
+          "correct_index": 6,
+          "cue_token_id": 107944,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 18,
+          "transfer_cue_token_id": 133810
+        },
+        {
+          "answer_token_id": 89288,
+          "binding_index": 7,
+          "candidate_ids": [
+            147590,
+            80996,
+            22044,
+            13138,
+            88191,
+            100732,
+            97947,
+            89288
+          ],
+          "correct_index": 7,
+          "cue_token_id": 149328,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 16,
+          "transfer_cue_token_id": 100874
+        }
+      ],
+      "occupancy": 8,
+      "physical_slots": [
+        9,
+        17,
+        21,
+        22,
+        2,
+        27,
+        18,
+        16
+      ]
+    },
+    {
+      "bank_id": "d04final-occ8-3",
+      "items": [
+        {
+          "answer_token_id": 37979,
+          "binding_index": 0,
+          "candidate_ids": [
+            37979,
+            136566,
+            77315,
+            133024,
+            144764,
+            1295,
+            59928,
+            54714
+          ],
+          "correct_index": 0,
+          "cue_token_id": 29149,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 8,
+          "transfer_cue_token_id": 111147
+        },
+        {
+          "answer_token_id": 136566,
+          "binding_index": 1,
+          "candidate_ids": [
+            37979,
+            136566,
+            77315,
+            133024,
+            144764,
+            1295,
+            59928,
+            54714
+          ],
+          "correct_index": 1,
+          "cue_token_id": 108748,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 24,
+          "transfer_cue_token_id": 78430
+        },
+        {
+          "answer_token_id": 77315,
+          "binding_index": 2,
+          "candidate_ids": [
+            37979,
+            136566,
+            77315,
+            133024,
+            144764,
+            1295,
+            59928,
+            54714
+          ],
+          "correct_index": 2,
+          "cue_token_id": 149046,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 16,
+          "transfer_cue_token_id": 6389
+        },
+        {
+          "answer_token_id": 133024,
+          "binding_index": 3,
+          "candidate_ids": [
+            37979,
+            136566,
+            77315,
+            133024,
+            144764,
+            1295,
+            59928,
+            54714
+          ],
+          "correct_index": 3,
+          "cue_token_id": 123459,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 31,
+          "transfer_cue_token_id": 47078
+        },
+        {
+          "answer_token_id": 144764,
+          "binding_index": 4,
+          "candidate_ids": [
+            37979,
+            136566,
+            77315,
+            133024,
+            144764,
+            1295,
+            59928,
+            54714
+          ],
+          "correct_index": 4,
+          "cue_token_id": 60662,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 23,
+          "transfer_cue_token_id": 135693
+        },
+        {
+          "answer_token_id": 1295,
+          "binding_index": 5,
+          "candidate_ids": [
+            37979,
+            136566,
+            77315,
+            133024,
+            144764,
+            1295,
+            59928,
+            54714
+          ],
+          "correct_index": 5,
+          "cue_token_id": 108754,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 27,
+          "transfer_cue_token_id": 4044
+        },
+        {
+          "answer_token_id": 59928,
+          "binding_index": 6,
+          "candidate_ids": [
+            37979,
+            136566,
+            77315,
+            133024,
+            144764,
+            1295,
+            59928,
+            54714
+          ],
+          "correct_index": 6,
+          "cue_token_id": 74915,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 29,
+          "transfer_cue_token_id": 40518
+        },
+        {
+          "answer_token_id": 54714,
+          "binding_index": 7,
+          "candidate_ids": [
+            37979,
+            136566,
+            77315,
+            133024,
+            144764,
+            1295,
+            59928,
+            54714
+          ],
+          "correct_index": 7,
+          "cue_token_id": 36404,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 3,
+          "transfer_cue_token_id": 69402
+        }
+      ],
+      "occupancy": 8,
+      "physical_slots": [
+        8,
+        24,
+        16,
+        31,
+        23,
+        27,
+        29,
+        3
+      ]
+    },
+    {
+      "bank_id": "d04final-occ16-0",
+      "items": [
+        {
+          "answer_token_id": 114592,
+          "binding_index": 0,
+          "candidate_ids": [
+            114592,
+            126299,
+            7326,
+            28925,
+            81469,
+            142422,
+            134890,
+            47190
+          ],
+          "correct_index": 0,
+          "cue_token_id": 110335,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 15,
+          "transfer_cue_token_id": 95273
+        },
+        {
+          "answer_token_id": 39636,
+          "binding_index": 1,
+          "candidate_ids": [
+            39636,
+            43212,
+            112155,
+            28925,
+            126299,
+            81469,
+            117990,
+            134890
+          ],
+          "correct_index": 0,
+          "cue_token_id": 85524,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 8,
+          "transfer_cue_token_id": 16694
+        },
+        {
+          "answer_token_id": 117990,
+          "binding_index": 2,
+          "candidate_ids": [
+            117990,
+            126299,
+            134890,
+            112155,
+            114592,
+            47190,
+            2677,
+            81469
+          ],
+          "correct_index": 0,
+          "cue_token_id": 67265,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 22,
+          "transfer_cue_token_id": 9076
+        },
+        {
+          "answer_token_id": 145081,
+          "binding_index": 3,
+          "candidate_ids": [
+            145081,
+            114592,
+            39636,
+            7326,
+            134890,
+            112155,
+            126299,
+            47190
+          ],
+          "correct_index": 0,
+          "cue_token_id": 143410,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 27,
+          "transfer_cue_token_id": 35940
+        },
+        {
+          "answer_token_id": 142422,
+          "binding_index": 4,
+          "candidate_ids": [
+            142422,
+            126299,
+            117990,
+            7326,
+            81469,
+            134890,
+            114592,
+            145081
+          ],
+          "correct_index": 0,
+          "cue_token_id": 100785,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 30,
+          "transfer_cue_token_id": 33786
+        },
+        {
+          "answer_token_id": 47190,
+          "binding_index": 5,
+          "candidate_ids": [
+            47190,
+            142422,
+            112155,
+            106907,
+            145081,
+            28925,
+            126299,
+            2677
+          ],
+          "correct_index": 0,
+          "cue_token_id": 140690,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 11,
+          "transfer_cue_token_id": 126356
+        },
+        {
+          "answer_token_id": 7326,
+          "binding_index": 6,
+          "candidate_ids": [
+            7326,
+            39636,
+            2677,
+            114592,
+            43212,
+            117990,
+            28925,
+            10530
+          ],
+          "correct_index": 0,
+          "cue_token_id": 60119,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 23,
+          "transfer_cue_token_id": 75189
+        },
+        {
+          "answer_token_id": 28925,
+          "binding_index": 7,
+          "candidate_ids": [
+            28925,
+            117990,
+            2677,
+            114592,
+            142422,
+            134890,
+            7326,
+            39636
+          ],
+          "correct_index": 0,
+          "cue_token_id": 100349,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 20,
+          "transfer_cue_token_id": 80330
+        },
+        {
+          "answer_token_id": 126299,
+          "binding_index": 8,
+          "candidate_ids": [
+            126299,
+            142422,
+            81469,
+            117990,
+            134890,
+            2677,
+            28925,
+            47190
+          ],
+          "correct_index": 0,
+          "cue_token_id": 37744,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 6,
+          "transfer_cue_token_id": 55410
+        },
+        {
+          "answer_token_id": 112155,
+          "binding_index": 9,
+          "candidate_ids": [
+            112155,
+            114592,
+            126299,
+            106907,
+            81469,
+            7326,
+            28925,
+            43212
+          ],
+          "correct_index": 0,
+          "cue_token_id": 112028,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 13,
+          "transfer_cue_token_id": 53465
+        },
+        {
+          "answer_token_id": 2677,
+          "binding_index": 10,
+          "candidate_ids": [
+            2677,
+            112155,
+            7326,
+            117990,
+            47190,
+            145081,
+            134890,
+            114592
+          ],
+          "correct_index": 0,
+          "cue_token_id": 79894,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 5,
+          "transfer_cue_token_id": 67051
+        },
+        {
+          "answer_token_id": 106907,
+          "binding_index": 11,
+          "candidate_ids": [
+            106907,
+            134890,
+            10530,
+            39636,
+            117990,
+            47190,
+            2677,
+            81469
+          ],
+          "correct_index": 0,
+          "cue_token_id": 149251,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 1,
+          "transfer_cue_token_id": 97139
+        },
+        {
+          "answer_token_id": 81469,
+          "binding_index": 12,
+          "candidate_ids": [
+            81469,
+            117990,
+            2677,
+            10530,
+            106907,
+            145081,
+            142422,
+            28925
+          ],
+          "correct_index": 0,
+          "cue_token_id": 98112,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 19,
+          "transfer_cue_token_id": 23728
+        },
+        {
+          "answer_token_id": 10530,
+          "binding_index": 13,
+          "candidate_ids": [
+            10530,
+            106907,
+            39636,
+            117990,
+            47190,
+            43212,
+            145081,
+            114592
+          ],
+          "correct_index": 0,
+          "cue_token_id": 143198,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 2,
+          "transfer_cue_token_id": 39072
+        },
+        {
+          "answer_token_id": 43212,
+          "binding_index": 14,
+          "candidate_ids": [
+            43212,
+            28925,
+            47190,
+            106907,
+            145081,
+            112155,
+            39636,
+            7326
+          ],
+          "correct_index": 0,
+          "cue_token_id": 30818,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 31,
+          "transfer_cue_token_id": 129431
+        },
+        {
+          "answer_token_id": 134890,
+          "binding_index": 15,
+          "candidate_ids": [
+            134890,
+            114592,
+            117990,
+            145081,
+            39636,
+            106907,
+            43212,
+            81469
+          ],
+          "correct_index": 0,
+          "cue_token_id": 104854,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 24,
+          "transfer_cue_token_id": 33947
+        }
+      ],
+      "occupancy": 16,
+      "physical_slots": [
+        15,
+        8,
+        22,
+        27,
+        30,
+        11,
+        23,
+        20,
+        6,
+        13,
+        5,
+        1,
+        19,
+        2,
+        31,
+        24
+      ]
+    },
+    {
+      "bank_id": "d04final-occ16-1",
+      "items": [
+        {
+          "answer_token_id": 42495,
+          "binding_index": 0,
+          "candidate_ids": [
+            42495,
+            86012,
+            67130,
+            3396,
+            18077,
+            52850,
+            142727,
+            88224
+          ],
+          "correct_index": 0,
+          "cue_token_id": 72998,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 29,
+          "transfer_cue_token_id": 37581
+        },
+        {
+          "answer_token_id": 108324,
+          "binding_index": 1,
+          "candidate_ids": [
+            108324,
+            42495,
+            88224,
+            29739,
+            3396,
+            129587,
+            67130,
+            18077
+          ],
+          "correct_index": 0,
+          "cue_token_id": 49871,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 2,
+          "transfer_cue_token_id": 41973
+        },
+        {
+          "answer_token_id": 10822,
+          "binding_index": 2,
+          "candidate_ids": [
+            10822,
+            46107,
+            139755,
+            42495,
+            52850,
+            97349,
+            67130,
+            18077
+          ],
+          "correct_index": 0,
+          "cue_token_id": 144419,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 21,
+          "transfer_cue_token_id": 38789
+        },
+        {
+          "answer_token_id": 139755,
+          "binding_index": 3,
+          "candidate_ids": [
+            139755,
+            88224,
+            86012,
+            97349,
+            129587,
+            29739,
+            46107,
+            142727
+          ],
+          "correct_index": 0,
+          "cue_token_id": 32194,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 14,
+          "transfer_cue_token_id": 96595
+        },
+        {
+          "answer_token_id": 3396,
+          "binding_index": 4,
+          "candidate_ids": [
+            3396,
+            46107,
+            129587,
+            10822,
+            142727,
+            54535,
+            52850,
+            42495
+          ],
+          "correct_index": 0,
+          "cue_token_id": 87753,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 23,
+          "transfer_cue_token_id": 85303
+        },
+        {
+          "answer_token_id": 46107,
+          "binding_index": 5,
+          "candidate_ids": [
+            46107,
+            54535,
+            3396,
+            86012,
+            10822,
+            88224,
+            42495,
+            52850
+          ],
+          "correct_index": 0,
+          "cue_token_id": 56616,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 1,
+          "transfer_cue_token_id": 64089
+        },
+        {
+          "answer_token_id": 18077,
+          "binding_index": 6,
+          "candidate_ids": [
+            18077,
+            139755,
+            142727,
+            86012,
+            88224,
+            129587,
+            108324,
+            67130
+          ],
+          "correct_index": 0,
+          "cue_token_id": 72544,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 31,
+          "transfer_cue_token_id": 51367
+        },
+        {
+          "answer_token_id": 97349,
+          "binding_index": 7,
+          "candidate_ids": [
+            97349,
+            29739,
+            10822,
+            142727,
+            108324,
+            67130,
+            52850,
+            18077
+          ],
+          "correct_index": 0,
+          "cue_token_id": 80765,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 24,
+          "transfer_cue_token_id": 108889
+        },
+        {
+          "answer_token_id": 54535,
+          "binding_index": 8,
+          "candidate_ids": [
+            54535,
+            10822,
+            52850,
+            42495,
+            3396,
+            88224,
+            29739,
+            86012
+          ],
+          "correct_index": 0,
+          "cue_token_id": 120457,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 8,
+          "transfer_cue_token_id": 509
+        },
+        {
+          "answer_token_id": 142727,
+          "binding_index": 9,
+          "candidate_ids": [
+            142727,
+            139755,
+            129587,
+            46107,
+            10822,
+            54535,
+            52850,
+            108324
+          ],
+          "correct_index": 0,
+          "cue_token_id": 141274,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 22,
+          "transfer_cue_token_id": 81619
+        },
+        {
+          "answer_token_id": 88224,
+          "binding_index": 10,
+          "candidate_ids": [
+            88224,
+            46107,
+            86012,
+            3396,
+            108324,
+            42495,
+            142727,
+            129587
+          ],
+          "correct_index": 0,
+          "cue_token_id": 29961,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 25,
+          "transfer_cue_token_id": 5081
+        },
+        {
+          "answer_token_id": 86012,
+          "binding_index": 11,
+          "candidate_ids": [
+            86012,
+            108324,
+            97349,
+            10822,
+            139755,
+            18077,
+            46107,
+            3396
+          ],
+          "correct_index": 0,
+          "cue_token_id": 33609,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 27,
+          "transfer_cue_token_id": 111035
+        },
+        {
+          "answer_token_id": 52850,
+          "binding_index": 12,
+          "candidate_ids": [
+            52850,
+            129587,
+            86012,
+            29739,
+            46107,
+            54535,
+            142727,
+            10822
+          ],
+          "correct_index": 0,
+          "cue_token_id": 38311,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 20,
+          "transfer_cue_token_id": 148508
+        },
+        {
+          "answer_token_id": 67130,
+          "binding_index": 13,
+          "candidate_ids": [
+            67130,
+            10822,
+            86012,
+            42495,
+            142727,
+            129587,
+            46107,
+            18077
+          ],
+          "correct_index": 0,
+          "cue_token_id": 15142,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 5,
+          "transfer_cue_token_id": 81607
+        },
+        {
+          "answer_token_id": 29739,
+          "binding_index": 14,
+          "candidate_ids": [
+            29739,
+            18077,
+            97349,
+            139755,
+            129587,
+            88224,
+            46107,
+            54535
+          ],
+          "correct_index": 0,
+          "cue_token_id": 137761,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 9,
+          "transfer_cue_token_id": 10698
+        },
+        {
+          "answer_token_id": 129587,
+          "binding_index": 15,
+          "candidate_ids": [
+            129587,
+            54535,
+            3396,
+            10822,
+            108324,
+            88224,
+            97349,
+            18077
+          ],
+          "correct_index": 0,
+          "cue_token_id": 101752,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 7,
+          "transfer_cue_token_id": 14708
+        }
+      ],
+      "occupancy": 16,
+      "physical_slots": [
+        29,
+        2,
+        21,
+        14,
+        23,
+        1,
+        31,
+        24,
+        8,
+        22,
+        25,
+        27,
+        20,
+        5,
+        9,
+        7
+      ]
+    },
+    {
+      "bank_id": "d04final-occ16-2",
+      "items": [
+        {
+          "answer_token_id": 149103,
+          "binding_index": 0,
+          "candidate_ids": [
+            149103,
+            45794,
+            5647,
+            119761,
+            106516,
+            150902,
+            145074,
+            141023
+          ],
+          "correct_index": 0,
+          "cue_token_id": 86221,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 25,
+          "transfer_cue_token_id": 19973
+        },
+        {
+          "answer_token_id": 106516,
+          "binding_index": 1,
+          "candidate_ids": [
+            106516,
+            127326,
+            113107,
+            150449,
+            45794,
+            135765,
+            141023,
+            35499
+          ],
+          "correct_index": 0,
+          "cue_token_id": 144398,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 0,
+          "transfer_cue_token_id": 40994
+        },
+        {
+          "answer_token_id": 150902,
+          "binding_index": 2,
+          "candidate_ids": [
+            150902,
+            119761,
+            149103,
+            106516,
+            139592,
+            150449,
+            120819,
+            141023
+          ],
+          "correct_index": 0,
+          "cue_token_id": 105725,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 14,
+          "transfer_cue_token_id": 91756
+        },
+        {
+          "answer_token_id": 127326,
+          "binding_index": 3,
+          "candidate_ids": [
+            127326,
+            120819,
+            141558,
+            45794,
+            5647,
+            141023,
+            145074,
+            139592
+          ],
+          "correct_index": 0,
+          "cue_token_id": 46867,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 7,
+          "transfer_cue_token_id": 151213
+        },
+        {
+          "answer_token_id": 119761,
+          "binding_index": 4,
+          "candidate_ids": [
+            119761,
+            141558,
+            113107,
+            150449,
+            35499,
+            45794,
+            150902,
+            149103
+          ],
+          "correct_index": 0,
+          "cue_token_id": 56298,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 1,
+          "transfer_cue_token_id": 59719
+        },
+        {
+          "answer_token_id": 35499,
+          "binding_index": 5,
+          "candidate_ids": [
+            35499,
+            150902,
+            127326,
+            141558,
+            135765,
+            45794,
+            145074,
+            106516
+          ],
+          "correct_index": 0,
+          "cue_token_id": 150739,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 27,
+          "transfer_cue_token_id": 133219
+        },
+        {
+          "answer_token_id": 45794,
+          "binding_index": 6,
+          "candidate_ids": [
+            45794,
+            150902,
+            106516,
+            113107,
+            120819,
+            149103,
+            5647,
+            135765
+          ],
+          "correct_index": 0,
+          "cue_token_id": 133673,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 17,
+          "transfer_cue_token_id": 41129
+        },
+        {
+          "answer_token_id": 113107,
+          "binding_index": 7,
+          "candidate_ids": [
+            113107,
+            150449,
+            127326,
+            106516,
+            145074,
+            150902,
+            120819,
+            119761
+          ],
+          "correct_index": 0,
+          "cue_token_id": 133250,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 22,
+          "transfer_cue_token_id": 17332
+        },
+        {
+          "answer_token_id": 120819,
+          "binding_index": 8,
+          "candidate_ids": [
+            120819,
+            139592,
+            119761,
+            150449,
+            5647,
+            141558,
+            150902,
+            135765
+          ],
+          "correct_index": 0,
+          "cue_token_id": 119288,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 29,
+          "transfer_cue_token_id": 69134
+        },
+        {
+          "answer_token_id": 135765,
+          "binding_index": 9,
+          "candidate_ids": [
+            135765,
+            120819,
+            106516,
+            5647,
+            149103,
+            150449,
+            139592,
+            150902
+          ],
+          "correct_index": 0,
+          "cue_token_id": 50889,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 4,
+          "transfer_cue_token_id": 142708
+        },
+        {
+          "answer_token_id": 150449,
+          "binding_index": 10,
+          "candidate_ids": [
+            150449,
+            150902,
+            145074,
+            45794,
+            127326,
+            141558,
+            35499,
+            120819
+          ],
+          "correct_index": 0,
+          "cue_token_id": 6953,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 9,
+          "transfer_cue_token_id": 116877
+        },
+        {
+          "answer_token_id": 5647,
+          "binding_index": 11,
+          "candidate_ids": [
+            5647,
+            139592,
+            149103,
+            120819,
+            145074,
+            150902,
+            141558,
+            113107
+          ],
+          "correct_index": 0,
+          "cue_token_id": 135121,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 2,
+          "transfer_cue_token_id": 44114
+        },
+        {
+          "answer_token_id": 145074,
+          "binding_index": 12,
+          "candidate_ids": [
+            145074,
+            5647,
+            127326,
+            35499,
+            135765,
+            106516,
+            141558,
+            141023
+          ],
+          "correct_index": 0,
+          "cue_token_id": 37175,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 10,
+          "transfer_cue_token_id": 41117
+        },
+        {
+          "answer_token_id": 139592,
+          "binding_index": 13,
+          "candidate_ids": [
+            139592,
+            106516,
+            150449,
+            135765,
+            120819,
+            127326,
+            145074,
+            119761
+          ],
+          "correct_index": 0,
+          "cue_token_id": 89741,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 13,
+          "transfer_cue_token_id": 8374
+        },
+        {
+          "answer_token_id": 141023,
+          "binding_index": 14,
+          "candidate_ids": [
+            141023,
+            150902,
+            106516,
+            150449,
+            149103,
+            145074,
+            119761,
+            35499
+          ],
+          "correct_index": 0,
+          "cue_token_id": 125127,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 26,
+          "transfer_cue_token_id": 75156
+        },
+        {
+          "answer_token_id": 141558,
+          "binding_index": 15,
+          "candidate_ids": [
+            141558,
+            150449,
+            145074,
+            119761,
+            150902,
+            120819,
+            5647,
+            113107
+          ],
+          "correct_index": 0,
+          "cue_token_id": 71000,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 18,
+          "transfer_cue_token_id": 117737
+        }
+      ],
+      "occupancy": 16,
+      "physical_slots": [
+        25,
+        0,
+        14,
+        7,
+        1,
+        27,
+        17,
+        22,
+        29,
+        4,
+        9,
+        2,
+        10,
+        13,
+        26,
+        18
+      ]
+    },
+    {
+      "bank_id": "d04final-occ16-3",
+      "items": [
+        {
+          "answer_token_id": 72640,
+          "binding_index": 0,
+          "candidate_ids": [
+            72640,
+            62218,
+            20181,
+            41992,
+            59716,
+            109767,
+            70565,
+            34165
+          ],
+          "correct_index": 0,
+          "cue_token_id": 52352,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 16,
+          "transfer_cue_token_id": 24484
+        },
+        {
+          "answer_token_id": 109767,
+          "binding_index": 1,
+          "candidate_ids": [
+            109767,
+            41992,
+            134874,
+            26194,
+            70565,
+            34165,
+            59716,
+            72640
+          ],
+          "correct_index": 0,
+          "cue_token_id": 131183,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 0,
+          "transfer_cue_token_id": 82728
+        },
+        {
+          "answer_token_id": 36959,
+          "binding_index": 2,
+          "candidate_ids": [
+            36959,
+            26194,
+            59716,
+            109767,
+            34165,
+            39753,
+            20181,
+            125536
+          ],
+          "correct_index": 0,
+          "cue_token_id": 120408,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 21,
+          "transfer_cue_token_id": 71032
+        },
+        {
+          "answer_token_id": 59716,
+          "binding_index": 3,
+          "candidate_ids": [
+            59716,
+            36959,
+            62218,
+            39753,
+            109767,
+            20181,
+            26194,
+            134874
+          ],
+          "correct_index": 0,
+          "cue_token_id": 70395,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 26,
+          "transfer_cue_token_id": 116027
+        },
+        {
+          "answer_token_id": 20181,
+          "binding_index": 4,
+          "candidate_ids": [
+            20181,
+            70565,
+            36959,
+            144217,
+            109767,
+            39753,
+            125536,
+            59716
+          ],
+          "correct_index": 0,
+          "cue_token_id": 80340,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 7,
+          "transfer_cue_token_id": 47079
+        },
+        {
+          "answer_token_id": 34165,
+          "binding_index": 5,
+          "candidate_ids": [
+            34165,
+            26194,
+            125536,
+            41992,
+            20181,
+            39753,
+            59716,
+            52929
+          ],
+          "correct_index": 0,
+          "cue_token_id": 140858,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 9,
+          "transfer_cue_token_id": 44540
+        },
+        {
+          "answer_token_id": 39753,
+          "binding_index": 6,
+          "candidate_ids": [
+            39753,
+            144217,
+            41992,
+            70565,
+            58325,
+            62218,
+            34165,
+            59716
+          ],
+          "correct_index": 0,
+          "cue_token_id": 133114,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 5,
+          "transfer_cue_token_id": 95961
+        },
+        {
+          "answer_token_id": 70565,
+          "binding_index": 7,
+          "candidate_ids": [
+            70565,
+            34165,
+            20181,
+            62218,
+            134874,
+            36959,
+            52929,
+            26194
+          ],
+          "correct_index": 0,
+          "cue_token_id": 103363,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 4,
+          "transfer_cue_token_id": 107399
+        },
+        {
+          "answer_token_id": 58325,
+          "binding_index": 8,
+          "candidate_ids": [
+            58325,
+            41992,
+            125536,
+            72640,
+            34165,
+            144217,
+            134874,
+            109767
+          ],
+          "correct_index": 0,
+          "cue_token_id": 11497,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 28,
+          "transfer_cue_token_id": 129660
+        },
+        {
+          "answer_token_id": 52929,
+          "binding_index": 9,
+          "candidate_ids": [
+            52929,
+            70565,
+            134874,
+            39753,
+            59716,
+            34165,
+            125536,
+            109767
+          ],
+          "correct_index": 0,
+          "cue_token_id": 7237,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 15,
+          "transfer_cue_token_id": 11848
+        },
+        {
+          "answer_token_id": 41992,
+          "binding_index": 10,
+          "candidate_ids": [
+            41992,
+            58325,
+            34165,
+            134874,
+            109767,
+            125536,
+            20181,
+            26194
+          ],
+          "correct_index": 0,
+          "cue_token_id": 100383,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 17,
+          "transfer_cue_token_id": 120083
+        },
+        {
+          "answer_token_id": 144217,
+          "binding_index": 11,
+          "candidate_ids": [
+            144217,
+            109767,
+            62218,
+            58325,
+            26194,
+            39753,
+            134874,
+            72640
+          ],
+          "correct_index": 0,
+          "cue_token_id": 106585,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 31,
+          "transfer_cue_token_id": 112799
+        },
+        {
+          "answer_token_id": 125536,
+          "binding_index": 12,
+          "candidate_ids": [
+            125536,
+            70565,
+            34165,
+            52929,
+            26194,
+            59716,
+            58325,
+            36959
+          ],
+          "correct_index": 0,
+          "cue_token_id": 122409,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 30,
+          "transfer_cue_token_id": 38493
+        },
+        {
+          "answer_token_id": 134874,
+          "binding_index": 13,
+          "candidate_ids": [
+            134874,
+            52929,
+            20181,
+            72640,
+            58325,
+            36959,
+            109767,
+            144217
+          ],
+          "correct_index": 0,
+          "cue_token_id": 141699,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 25,
+          "transfer_cue_token_id": 29
+        },
+        {
+          "answer_token_id": 26194,
+          "binding_index": 14,
+          "candidate_ids": [
+            26194,
+            41992,
+            39753,
+            59716,
+            52929,
+            70565,
+            144217,
+            134874
+          ],
+          "correct_index": 0,
+          "cue_token_id": 61514,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 11,
+          "transfer_cue_token_id": 131605
+        },
+        {
+          "answer_token_id": 62218,
+          "binding_index": 15,
+          "candidate_ids": [
+            62218,
+            39753,
+            144217,
+            59716,
+            58325,
+            41992,
+            125536,
+            26194
+          ],
+          "correct_index": 0,
+          "cue_token_id": 79976,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 1,
+          "transfer_cue_token_id": 44594
+        }
+      ],
+      "occupancy": 16,
+      "physical_slots": [
+        16,
+        0,
+        21,
+        26,
+        7,
+        9,
+        5,
+        4,
+        28,
+        15,
+        17,
+        31,
+        30,
+        25,
+        11,
+        1
+      ]
+    },
+    {
+      "bank_id": "d04final-occ32-0",
+      "items": [
+        {
+          "answer_token_id": 140673,
+          "binding_index": 0,
+          "candidate_ids": [
+            140673,
+            4558,
+            77632,
+            118893,
+            21412,
+            146391,
+            41791,
+            84212
+          ],
+          "correct_index": 0,
+          "cue_token_id": 22514,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 4,
+          "transfer_cue_token_id": 112963
+        },
+        {
+          "answer_token_id": 83452,
+          "binding_index": 1,
+          "candidate_ids": [
+            83452,
+            33584,
+            47564,
+            17842,
+            78352,
+            61567,
+            45210,
+            76446
+          ],
+          "correct_index": 0,
+          "cue_token_id": 24701,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 5,
+          "transfer_cue_token_id": 107803
+        },
+        {
+          "answer_token_id": 112006,
+          "binding_index": 2,
+          "candidate_ids": [
+            112006,
+            7218,
+            121771,
+            47564,
+            118893,
+            78352,
+            115552,
+            41791
+          ],
+          "correct_index": 0,
+          "cue_token_id": 14764,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 12,
+          "transfer_cue_token_id": 102253
+        },
+        {
+          "answer_token_id": 78352,
+          "binding_index": 3,
+          "candidate_ids": [
+            78352,
+            32043,
+            102784,
+            21412,
+            45210,
+            41791,
+            121771,
+            41429
+          ],
+          "correct_index": 0,
+          "cue_token_id": 60297,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 11,
+          "transfer_cue_token_id": 147185
+        },
+        {
+          "answer_token_id": 76446,
+          "binding_index": 4,
+          "candidate_ids": [
+            76446,
+            112006,
+            76050,
+            121771,
+            78352,
+            41429,
+            117106,
+            17842
+          ],
+          "correct_index": 0,
+          "cue_token_id": 126284,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 29,
+          "transfer_cue_token_id": 29765
+        },
+        {
+          "answer_token_id": 41429,
+          "binding_index": 5,
+          "candidate_ids": [
+            41429,
+            17842,
+            7218,
+            84212,
+            83452,
+            61567,
+            76446,
+            45210
+          ],
+          "correct_index": 0,
+          "cue_token_id": 150935,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 20,
+          "transfer_cue_token_id": 133378
+        },
+        {
+          "answer_token_id": 4558,
+          "binding_index": 6,
+          "candidate_ids": [
+            4558,
+            121771,
+            78352,
+            7218,
+            33584,
+            17842,
+            117106,
+            47564
+          ],
+          "correct_index": 0,
+          "cue_token_id": 65404,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 17,
+          "transfer_cue_token_id": 4978
+        },
+        {
+          "answer_token_id": 93127,
+          "binding_index": 7,
+          "candidate_ids": [
+            93127,
+            118893,
+            96686,
+            102784,
+            66819,
+            84212,
+            4558,
+            33584
+          ],
+          "correct_index": 0,
+          "cue_token_id": 65955,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 9,
+          "transfer_cue_token_id": 139876
+        },
+        {
+          "answer_token_id": 146391,
+          "binding_index": 8,
+          "candidate_ids": [
+            146391,
+            76446,
+            112006,
+            41791,
+            61567,
+            32043,
+            33584,
+            96686
+          ],
+          "correct_index": 0,
+          "cue_token_id": 7501,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 10,
+          "transfer_cue_token_id": 108549
+        },
+        {
+          "answer_token_id": 102784,
+          "binding_index": 9,
+          "candidate_ids": [
+            102784,
+            121771,
+            4558,
+            118893,
+            77632,
+            117106,
+            17842,
+            83452
+          ],
+          "correct_index": 0,
+          "cue_token_id": 147830,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 26,
+          "transfer_cue_token_id": 96887
+        },
+        {
+          "answer_token_id": 77632,
+          "binding_index": 10,
+          "candidate_ids": [
+            77632,
+            76050,
+            102784,
+            140673,
+            117106,
+            78352,
+            118893,
+            45210
+          ],
+          "correct_index": 0,
+          "cue_token_id": 110463,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 13,
+          "transfer_cue_token_id": 107312
+        },
+        {
+          "answer_token_id": 66819,
+          "binding_index": 11,
+          "candidate_ids": [
+            66819,
+            85148,
+            61567,
+            78352,
+            117106,
+            17842,
+            136112,
+            76446
+          ],
+          "correct_index": 0,
+          "cue_token_id": 43884,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 7,
+          "transfer_cue_token_id": 6979
+        },
+        {
+          "answer_token_id": 32043,
+          "binding_index": 12,
+          "candidate_ids": [
+            32043,
+            4558,
+            136112,
+            66819,
+            96686,
+            102784,
+            76050,
+            50611
+          ],
+          "correct_index": 0,
+          "cue_token_id": 37512,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 18,
+          "transfer_cue_token_id": 36792
+        },
+        {
+          "answer_token_id": 7218,
+          "binding_index": 13,
+          "candidate_ids": [
+            7218,
+            121771,
+            50611,
+            93127,
+            76446,
+            33584,
+            76050,
+            21412
+          ],
+          "correct_index": 0,
+          "cue_token_id": 96466,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 22,
+          "transfer_cue_token_id": 44387
+        },
+        {
+          "answer_token_id": 118893,
+          "binding_index": 14,
+          "candidate_ids": [
+            118893,
+            83452,
+            115552,
+            136112,
+            44151,
+            140673,
+            17842,
+            7218
+          ],
+          "correct_index": 0,
+          "cue_token_id": 56509,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 19,
+          "transfer_cue_token_id": 111569
+        },
+        {
+          "answer_token_id": 21412,
+          "binding_index": 15,
+          "candidate_ids": [
+            21412,
+            44151,
+            41791,
+            78352,
+            61567,
+            85148,
+            17842,
+            118893
+          ],
+          "correct_index": 0,
+          "cue_token_id": 82604,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 30,
+          "transfer_cue_token_id": 18287
+        },
+        {
+          "answer_token_id": 115552,
+          "binding_index": 16,
+          "candidate_ids": [
+            115552,
+            7218,
+            41791,
+            32043,
+            146391,
+            140673,
+            121771,
+            84212
+          ],
+          "correct_index": 0,
+          "cue_token_id": 88249,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 23,
+          "transfer_cue_token_id": 122059
+        },
+        {
+          "answer_token_id": 85148,
+          "binding_index": 17,
+          "candidate_ids": [
+            85148,
+            76050,
+            41791,
+            61567,
+            32043,
+            7218,
+            66819,
+            41429
+          ],
+          "correct_index": 0,
+          "cue_token_id": 122753,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 0,
+          "transfer_cue_token_id": 130109
+        },
+        {
+          "answer_token_id": 121771,
+          "binding_index": 18,
+          "candidate_ids": [
+            121771,
+            61567,
+            112006,
+            45210,
+            118893,
+            47564,
+            4558,
+            7218
+          ],
+          "correct_index": 0,
+          "cue_token_id": 108687,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 21,
+          "transfer_cue_token_id": 45714
+        },
+        {
+          "answer_token_id": 117106,
+          "binding_index": 19,
+          "candidate_ids": [
+            117106,
+            146391,
+            50611,
+            112006,
+            77632,
+            102784,
+            85148,
+            66819
+          ],
+          "correct_index": 0,
+          "cue_token_id": 125980,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 15,
+          "transfer_cue_token_id": 81679
+        },
+        {
+          "answer_token_id": 76050,
+          "binding_index": 20,
+          "candidate_ids": [
+            76050,
+            115552,
+            146391,
+            78352,
+            84212,
+            33584,
+            41429,
+            66819
+          ],
+          "correct_index": 0,
+          "cue_token_id": 115260,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 14,
+          "transfer_cue_token_id": 14244
+        },
+        {
+          "answer_token_id": 44151,
+          "binding_index": 21,
+          "candidate_ids": [
+            44151,
+            118893,
+            61567,
+            121771,
+            146391,
+            41429,
+            21412,
+            77632
+          ],
+          "correct_index": 0,
+          "cue_token_id": 122039,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 1,
+          "transfer_cue_token_id": 12234
+        },
+        {
+          "answer_token_id": 61567,
+          "binding_index": 22,
+          "candidate_ids": [
+            61567,
+            93127,
+            4558,
+            85148,
+            121771,
+            102784,
+            140673,
+            66819
+          ],
+          "correct_index": 0,
+          "cue_token_id": 65912,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 6,
+          "transfer_cue_token_id": 143528
+        },
+        {
+          "answer_token_id": 45210,
+          "binding_index": 23,
+          "candidate_ids": [
+            45210,
+            17842,
+            136112,
+            4558,
+            61567,
+            41429,
+            83452,
+            7218
+          ],
+          "correct_index": 0,
+          "cue_token_id": 95782,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 25,
+          "transfer_cue_token_id": 51991
+        },
+        {
+          "answer_token_id": 96686,
+          "binding_index": 24,
+          "candidate_ids": [
+            96686,
+            32043,
+            33584,
+            7218,
+            117106,
+            112006,
+            102784,
+            41791
+          ],
+          "correct_index": 0,
+          "cue_token_id": 142273,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 27,
+          "transfer_cue_token_id": 117527
+        },
+        {
+          "answer_token_id": 47564,
+          "binding_index": 25,
+          "candidate_ids": [
+            47564,
+            21412,
+            66819,
+            61567,
+            50611,
+            146391,
+            7218,
+            83452
+          ],
+          "correct_index": 0,
+          "cue_token_id": 44945,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 16,
+          "transfer_cue_token_id": 132898
+        },
+        {
+          "answer_token_id": 17842,
+          "binding_index": 26,
+          "candidate_ids": [
+            17842,
+            136112,
+            77632,
+            76050,
+            118893,
+            76446,
+            7218,
+            85148
+          ],
+          "correct_index": 0,
+          "cue_token_id": 92839,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 2,
+          "transfer_cue_token_id": 102780
+        },
+        {
+          "answer_token_id": 33584,
+          "binding_index": 27,
+          "candidate_ids": [
+            33584,
+            66819,
+            50611,
+            85148,
+            21412,
+            32043,
+            41791,
+            45210
+          ],
+          "correct_index": 0,
+          "cue_token_id": 119601,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 31,
+          "transfer_cue_token_id": 82154
+        },
+        {
+          "answer_token_id": 84212,
+          "binding_index": 28,
+          "candidate_ids": [
+            84212,
+            61567,
+            85148,
+            77632,
+            41429,
+            44151,
+            21412,
+            66819
+          ],
+          "correct_index": 0,
+          "cue_token_id": 85505,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 28,
+          "transfer_cue_token_id": 102297
+        },
+        {
+          "answer_token_id": 50611,
+          "binding_index": 29,
+          "candidate_ids": [
+            50611,
+            140673,
+            44151,
+            21412,
+            117106,
+            146391,
+            41791,
+            136112
+          ],
+          "correct_index": 0,
+          "cue_token_id": 48347,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 8,
+          "transfer_cue_token_id": 137985
+        },
+        {
+          "answer_token_id": 136112,
+          "binding_index": 30,
+          "candidate_ids": [
+            136112,
+            45210,
+            93127,
+            77632,
+            4558,
+            115552,
+            50611,
+            117106
+          ],
+          "correct_index": 0,
+          "cue_token_id": 88853,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 24,
+          "transfer_cue_token_id": 62773
+        },
+        {
+          "answer_token_id": 41791,
+          "binding_index": 31,
+          "candidate_ids": [
+            41791,
+            85148,
+            50611,
+            136112,
+            66819,
+            44151,
+            76446,
+            117106
+          ],
+          "correct_index": 0,
+          "cue_token_id": 128626,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 3,
+          "transfer_cue_token_id": 4152
+        }
+      ],
+      "occupancy": 32,
+      "physical_slots": [
+        4,
+        5,
+        12,
+        11,
+        29,
+        20,
+        17,
+        9,
+        10,
+        26,
+        13,
+        7,
+        18,
+        22,
+        19,
+        30,
+        23,
+        0,
+        21,
+        15,
+        14,
+        1,
+        6,
+        25,
+        27,
+        16,
+        2,
+        31,
+        28,
+        8,
+        24,
+        3
+      ]
+    },
+    {
+      "bank_id": "d04final-occ32-1",
+      "items": [
+        {
+          "answer_token_id": 87687,
+          "binding_index": 0,
+          "candidate_ids": [
+            87687,
+            45145,
+            34522,
+            144911,
+            13968,
+            116316,
+            34581,
+            57196
+          ],
+          "correct_index": 0,
+          "cue_token_id": 122960,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 5,
+          "transfer_cue_token_id": 29455
+        },
+        {
+          "answer_token_id": 11246,
+          "binding_index": 1,
+          "candidate_ids": [
+            11246,
+            64946,
+            134739,
+            13968,
+            142032,
+            142483,
+            135873,
+            87687
+          ],
+          "correct_index": 0,
+          "cue_token_id": 96838,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 18,
+          "transfer_cue_token_id": 51443
+        },
+        {
+          "answer_token_id": 26930,
+          "binding_index": 2,
+          "candidate_ids": [
+            26930,
+            64946,
+            87687,
+            105702,
+            83256,
+            64616,
+            63577,
+            116316
+          ],
+          "correct_index": 0,
+          "cue_token_id": 19879,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 21,
+          "transfer_cue_token_id": 76700
+        },
+        {
+          "answer_token_id": 26126,
+          "binding_index": 3,
+          "candidate_ids": [
+            26126,
+            140761,
+            83256,
+            64616,
+            49939,
+            111459,
+            108172,
+            11246
+          ],
+          "correct_index": 0,
+          "cue_token_id": 117884,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 28,
+          "transfer_cue_token_id": 116061
+        },
+        {
+          "answer_token_id": 41339,
+          "binding_index": 4,
+          "candidate_ids": [
+            41339,
+            108172,
+            98646,
+            34581,
+            45145,
+            101058,
+            134739,
+            34522
+          ],
+          "correct_index": 0,
+          "cue_token_id": 117246,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 8,
+          "transfer_cue_token_id": 33370
+        },
+        {
+          "answer_token_id": 64616,
+          "binding_index": 5,
+          "candidate_ids": [
+            64616,
+            41339,
+            64946,
+            111459,
+            26930,
+            13968,
+            45145,
+            147952
+          ],
+          "correct_index": 0,
+          "cue_token_id": 110592,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 0,
+          "transfer_cue_token_id": 71136
+        },
+        {
+          "answer_token_id": 111459,
+          "binding_index": 6,
+          "candidate_ids": [
+            111459,
+            140761,
+            144911,
+            26930,
+            45145,
+            63577,
+            34522,
+            98646
+          ],
+          "correct_index": 0,
+          "cue_token_id": 68789,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 22,
+          "transfer_cue_token_id": 134042
+        },
+        {
+          "answer_token_id": 34522,
+          "binding_index": 7,
+          "candidate_ids": [
+            34522,
+            57196,
+            93806,
+            87687,
+            63577,
+            26930,
+            111459,
+            11246
+          ],
+          "correct_index": 0,
+          "cue_token_id": 146481,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 17,
+          "transfer_cue_token_id": 35996
+        },
+        {
+          "answer_token_id": 91774,
+          "binding_index": 8,
+          "candidate_ids": [
+            91774,
+            101058,
+            105702,
+            111459,
+            142483,
+            134739,
+            48359,
+            11246
+          ],
+          "correct_index": 0,
+          "cue_token_id": 88065,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 25,
+          "transfer_cue_token_id": 41571
+        },
+        {
+          "answer_token_id": 34581,
+          "binding_index": 9,
+          "candidate_ids": [
+            34581,
+            93806,
+            101058,
+            98646,
+            49939,
+            147952,
+            34522,
+            140761
+          ],
+          "correct_index": 0,
+          "cue_token_id": 66876,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 29,
+          "transfer_cue_token_id": 64370
+        },
+        {
+          "answer_token_id": 135873,
+          "binding_index": 10,
+          "candidate_ids": [
+            135873,
+            93806,
+            64946,
+            57196,
+            98646,
+            11246,
+            134739,
+            34522
+          ],
+          "correct_index": 0,
+          "cue_token_id": 145602,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 26,
+          "transfer_cue_token_id": 93853
+        },
+        {
+          "answer_token_id": 63577,
+          "binding_index": 11,
+          "candidate_ids": [
+            63577,
+            49939,
+            83256,
+            108172,
+            144911,
+            147952,
+            26930,
+            34581
+          ],
+          "correct_index": 0,
+          "cue_token_id": 57598,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 27,
+          "transfer_cue_token_id": 50890
+        },
+        {
+          "answer_token_id": 44320,
+          "binding_index": 12,
+          "candidate_ids": [
+            44320,
+            64946,
+            111459,
+            57196,
+            34522,
+            26126,
+            11246,
+            41339
+          ],
+          "correct_index": 0,
+          "cue_token_id": 54541,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 14,
+          "transfer_cue_token_id": 38198
+        },
+        {
+          "answer_token_id": 147952,
+          "binding_index": 13,
+          "candidate_ids": [
+            147952,
+            87687,
+            26930,
+            64946,
+            142032,
+            41339,
+            63577,
+            57196
+          ],
+          "correct_index": 0,
+          "cue_token_id": 8721,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 4,
+          "transfer_cue_token_id": 50968
+        },
+        {
+          "answer_token_id": 13968,
+          "binding_index": 14,
+          "candidate_ids": [
+            13968,
+            44320,
+            91774,
+            87687,
+            142483,
+            57196,
+            140761,
+            26930
+          ],
+          "correct_index": 0,
+          "cue_token_id": 18484,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 30,
+          "transfer_cue_token_id": 111993
+        },
+        {
+          "answer_token_id": 45145,
+          "binding_index": 15,
+          "candidate_ids": [
+            45145,
+            63577,
+            34581,
+            135873,
+            11246,
+            49939,
+            41339,
+            108172
+          ],
+          "correct_index": 0,
+          "cue_token_id": 97384,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 13,
+          "transfer_cue_token_id": 692
+        },
+        {
+          "answer_token_id": 105702,
+          "binding_index": 16,
+          "candidate_ids": [
+            105702,
+            93806,
+            147952,
+            140761,
+            26126,
+            63577,
+            142032,
+            101058
+          ],
+          "correct_index": 0,
+          "cue_token_id": 116847,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 10,
+          "transfer_cue_token_id": 146147
+        },
+        {
+          "answer_token_id": 57196,
+          "binding_index": 17,
+          "candidate_ids": [
+            57196,
+            26930,
+            48359,
+            147952,
+            93806,
+            140761,
+            41339,
+            87687
+          ],
+          "correct_index": 0,
+          "cue_token_id": 28693,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 23,
+          "transfer_cue_token_id": 108083
+        },
+        {
+          "answer_token_id": 93806,
+          "binding_index": 18,
+          "candidate_ids": [
+            93806,
+            83256,
+            49939,
+            111459,
+            63577,
+            91774,
+            64616,
+            11246
+          ],
+          "correct_index": 0,
+          "cue_token_id": 139625,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 2,
+          "transfer_cue_token_id": 77537
+        },
+        {
+          "answer_token_id": 48359,
+          "binding_index": 19,
+          "candidate_ids": [
+            48359,
+            26126,
+            93806,
+            87687,
+            135873,
+            116316,
+            45145,
+            49939
+          ],
+          "correct_index": 0,
+          "cue_token_id": 30357,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 9,
+          "transfer_cue_token_id": 105309
+        },
+        {
+          "answer_token_id": 142483,
+          "binding_index": 20,
+          "candidate_ids": [
+            142483,
+            64946,
+            140761,
+            34522,
+            48359,
+            142032,
+            26930,
+            87687
+          ],
+          "correct_index": 0,
+          "cue_token_id": 116069,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 24,
+          "transfer_cue_token_id": 42263
+        },
+        {
+          "answer_token_id": 116316,
+          "binding_index": 21,
+          "candidate_ids": [
+            116316,
+            144911,
+            26930,
+            134739,
+            57196,
+            105702,
+            91774,
+            34581
+          ],
+          "correct_index": 0,
+          "cue_token_id": 2406,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 1,
+          "transfer_cue_token_id": 129903
+        },
+        {
+          "answer_token_id": 140761,
+          "binding_index": 22,
+          "candidate_ids": [
+            140761,
+            34581,
+            83256,
+            147952,
+            134739,
+            41339,
+            105702,
+            116316
+          ],
+          "correct_index": 0,
+          "cue_token_id": 70860,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 3,
+          "transfer_cue_token_id": 65255
+        },
+        {
+          "answer_token_id": 142032,
+          "binding_index": 23,
+          "candidate_ids": [
+            142032,
+            105702,
+            147952,
+            26126,
+            93806,
+            41339,
+            101058,
+            34522
+          ],
+          "correct_index": 0,
+          "cue_token_id": 44701,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 20,
+          "transfer_cue_token_id": 40712
+        },
+        {
+          "answer_token_id": 83256,
+          "binding_index": 24,
+          "candidate_ids": [
+            83256,
+            93806,
+            147952,
+            26930,
+            41339,
+            111459,
+            26126,
+            64616
+          ],
+          "correct_index": 0,
+          "cue_token_id": 2927,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 12,
+          "transfer_cue_token_id": 97144
+        },
+        {
+          "answer_token_id": 49939,
+          "binding_index": 25,
+          "candidate_ids": [
+            49939,
+            98646,
+            108172,
+            64946,
+            13968,
+            34522,
+            41339,
+            116316
+          ],
+          "correct_index": 0,
+          "cue_token_id": 85174,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 15,
+          "transfer_cue_token_id": 8824
+        },
+        {
+          "answer_token_id": 101058,
+          "binding_index": 26,
+          "candidate_ids": [
+            101058,
+            98646,
+            34581,
+            41339,
+            64946,
+            134739,
+            135873,
+            108172
+          ],
+          "correct_index": 0,
+          "cue_token_id": 70167,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 16,
+          "transfer_cue_token_id": 37650
+        },
+        {
+          "answer_token_id": 144911,
+          "binding_index": 27,
+          "candidate_ids": [
+            144911,
+            87687,
+            45145,
+            83256,
+            13968,
+            44320,
+            26930,
+            64616
+          ],
+          "correct_index": 0,
+          "cue_token_id": 99260,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 11,
+          "transfer_cue_token_id": 26150
+        },
+        {
+          "answer_token_id": 134739,
+          "binding_index": 28,
+          "candidate_ids": [
+            134739,
+            87687,
+            34581,
+            48359,
+            140761,
+            49939,
+            26126,
+            44320
+          ],
+          "correct_index": 0,
+          "cue_token_id": 97030,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 6,
+          "transfer_cue_token_id": 9358
+        },
+        {
+          "answer_token_id": 98646,
+          "binding_index": 29,
+          "candidate_ids": [
+            98646,
+            134739,
+            63577,
+            142483,
+            34522,
+            83256,
+            49939,
+            44320
+          ],
+          "correct_index": 0,
+          "cue_token_id": 120538,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 31,
+          "transfer_cue_token_id": 140326
+        },
+        {
+          "answer_token_id": 64946,
+          "binding_index": 30,
+          "candidate_ids": [
+            64946,
+            142032,
+            87687,
+            11246,
+            57196,
+            144911,
+            64616,
+            26930
+          ],
+          "correct_index": 0,
+          "cue_token_id": 111368,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 7,
+          "transfer_cue_token_id": 145972
+        },
+        {
+          "answer_token_id": 108172,
+          "binding_index": 31,
+          "candidate_ids": [
+            108172,
+            63577,
+            57196,
+            116316,
+            34522,
+            87687,
+            45145,
+            49939
+          ],
+          "correct_index": 0,
+          "cue_token_id": 59552,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 19,
+          "transfer_cue_token_id": 37689
+        }
+      ],
+      "occupancy": 32,
+      "physical_slots": [
+        5,
+        18,
+        21,
+        28,
+        8,
+        0,
+        22,
+        17,
+        25,
+        29,
+        26,
+        27,
+        14,
+        4,
+        30,
+        13,
+        10,
+        23,
+        2,
+        9,
+        24,
+        1,
+        3,
+        20,
+        12,
+        15,
+        16,
+        11,
+        6,
+        31,
+        7,
+        19
+      ]
+    },
+    {
+      "bank_id": "d04final-occ32-2",
+      "items": [
+        {
+          "answer_token_id": 89673,
+          "binding_index": 0,
+          "candidate_ids": [
+            89673,
+            30921,
+            94914,
+            98959,
+            112533,
+            42373,
+            91922,
+            100361
+          ],
+          "correct_index": 0,
+          "cue_token_id": 23660,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 28,
+          "transfer_cue_token_id": 136456
+        },
+        {
+          "answer_token_id": 133835,
+          "binding_index": 1,
+          "candidate_ids": [
+            133835,
+            51733,
+            126554,
+            78313,
+            38514,
+            20715,
+            38237,
+            42373
+          ],
+          "correct_index": 0,
+          "cue_token_id": 43552,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 22,
+          "transfer_cue_token_id": 30842
+        },
+        {
+          "answer_token_id": 98959,
+          "binding_index": 2,
+          "candidate_ids": [
+            98959,
+            9986,
+            23683,
+            133835,
+            126554,
+            112533,
+            75010,
+            42373
+          ],
+          "correct_index": 0,
+          "cue_token_id": 21443,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 12,
+          "transfer_cue_token_id": 134242
+        },
+        {
+          "answer_token_id": 127236,
+          "binding_index": 3,
+          "candidate_ids": [
+            127236,
+            89673,
+            143061,
+            78313,
+            100361,
+            12134,
+            22804,
+            95908
+          ],
+          "correct_index": 0,
+          "cue_token_id": 66645,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 20,
+          "transfer_cue_token_id": 515
+        },
+        {
+          "answer_token_id": 38237,
+          "binding_index": 4,
+          "candidate_ids": [
+            38237,
+            98959,
+            23683,
+            112533,
+            7011,
+            42373,
+            22804,
+            144188
+          ],
+          "correct_index": 0,
+          "cue_token_id": 27803,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 15,
+          "transfer_cue_token_id": 17572
+        },
+        {
+          "answer_token_id": 143061,
+          "binding_index": 5,
+          "candidate_ids": [
+            143061,
+            144188,
+            78313,
+            9986,
+            30921,
+            100361,
+            89673,
+            51733
+          ],
+          "correct_index": 0,
+          "cue_token_id": 129511,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 18,
+          "transfer_cue_token_id": 80736
+        },
+        {
+          "answer_token_id": 42373,
+          "binding_index": 6,
+          "candidate_ids": [
+            42373,
+            122842,
+            133835,
+            38514,
+            12134,
+            38237,
+            98959,
+            89673
+          ],
+          "correct_index": 0,
+          "cue_token_id": 23810,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 7,
+          "transfer_cue_token_id": 89663
+        },
+        {
+          "answer_token_id": 7011,
+          "binding_index": 7,
+          "candidate_ids": [
+            7011,
+            122842,
+            47504,
+            12134,
+            127236,
+            37798,
+            100361,
+            22804
+          ],
+          "correct_index": 0,
+          "cue_token_id": 145280,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 21,
+          "transfer_cue_token_id": 90716
+        },
+        {
+          "answer_token_id": 28898,
+          "binding_index": 8,
+          "candidate_ids": [
+            28898,
+            37798,
+            144188,
+            100361,
+            143061,
+            126554,
+            127236,
+            7011
+          ],
+          "correct_index": 0,
+          "cue_token_id": 56012,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 5,
+          "transfer_cue_token_id": 130784
+        },
+        {
+          "answer_token_id": 47504,
+          "binding_index": 9,
+          "candidate_ids": [
+            47504,
+            30921,
+            40693,
+            89673,
+            143061,
+            23683,
+            38237,
+            12134
+          ],
+          "correct_index": 0,
+          "cue_token_id": 137118,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 31,
+          "transfer_cue_token_id": 32210
+        },
+        {
+          "answer_token_id": 37798,
+          "binding_index": 10,
+          "candidate_ids": [
+            37798,
+            28898,
+            42373,
+            127236,
+            7011,
+            112533,
+            20715,
+            23683
+          ],
+          "correct_index": 0,
+          "cue_token_id": 71313,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 8,
+          "transfer_cue_token_id": 36530
+        },
+        {
+          "answer_token_id": 30921,
+          "binding_index": 11,
+          "candidate_ids": [
+            30921,
+            144188,
+            20715,
+            146730,
+            143061,
+            100361,
+            94914,
+            38237
+          ],
+          "correct_index": 0,
+          "cue_token_id": 118178,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 26,
+          "transfer_cue_token_id": 114207
+        },
+        {
+          "answer_token_id": 40693,
+          "binding_index": 12,
+          "candidate_ids": [
+            40693,
+            23683,
+            12134,
+            94914,
+            28898,
+            75010,
+            122842,
+            126554
+          ],
+          "correct_index": 0,
+          "cue_token_id": 88956,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 17,
+          "transfer_cue_token_id": 141840
+        },
+        {
+          "answer_token_id": 78313,
+          "binding_index": 13,
+          "candidate_ids": [
+            78313,
+            112533,
+            9986,
+            51733,
+            95908,
+            122842,
+            146730,
+            91922
+          ],
+          "correct_index": 0,
+          "cue_token_id": 79339,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 27,
+          "transfer_cue_token_id": 80409
+        },
+        {
+          "answer_token_id": 12134,
+          "binding_index": 14,
+          "candidate_ids": [
+            12134,
+            40693,
+            37798,
+            94914,
+            122842,
+            126554,
+            91922,
+            7011
+          ],
+          "correct_index": 0,
+          "cue_token_id": 137426,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 25,
+          "transfer_cue_token_id": 135242
+        },
+        {
+          "answer_token_id": 94914,
+          "binding_index": 15,
+          "candidate_ids": [
+            94914,
+            78313,
+            38514,
+            40279,
+            28898,
+            47504,
+            100361,
+            146730
+          ],
+          "correct_index": 0,
+          "cue_token_id": 37719,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 16,
+          "transfer_cue_token_id": 110962
+        },
+        {
+          "answer_token_id": 146730,
+          "binding_index": 16,
+          "candidate_ids": [
+            146730,
+            143061,
+            100361,
+            12134,
+            38514,
+            94914,
+            30921,
+            89673
+          ],
+          "correct_index": 0,
+          "cue_token_id": 122363,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 3,
+          "transfer_cue_token_id": 1850
+        },
+        {
+          "answer_token_id": 20715,
+          "binding_index": 17,
+          "candidate_ids": [
+            20715,
+            143061,
+            9986,
+            94914,
+            75010,
+            37798,
+            133835,
+            23683
+          ],
+          "correct_index": 0,
+          "cue_token_id": 6452,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 2,
+          "transfer_cue_token_id": 14746
+        },
+        {
+          "answer_token_id": 122842,
+          "binding_index": 18,
+          "candidate_ids": [
+            122842,
+            127236,
+            20715,
+            91922,
+            98959,
+            22804,
+            38514,
+            47504
+          ],
+          "correct_index": 0,
+          "cue_token_id": 70951,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 14,
+          "transfer_cue_token_id": 87035
+        },
+        {
+          "answer_token_id": 38514,
+          "binding_index": 19,
+          "candidate_ids": [
+            38514,
+            20715,
+            51733,
+            98959,
+            23683,
+            112533,
+            91922,
+            95908
+          ],
+          "correct_index": 0,
+          "cue_token_id": 143718,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 1,
+          "transfer_cue_token_id": 100042
+        },
+        {
+          "answer_token_id": 9986,
+          "binding_index": 20,
+          "candidate_ids": [
+            9986,
+            12134,
+            23683,
+            95908,
+            127236,
+            94914,
+            146730,
+            98959
+          ],
+          "correct_index": 0,
+          "cue_token_id": 144843,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 13,
+          "transfer_cue_token_id": 91786
+        },
+        {
+          "answer_token_id": 95908,
+          "binding_index": 21,
+          "candidate_ids": [
+            95908,
+            38237,
+            47504,
+            75010,
+            22804,
+            94914,
+            122842,
+            51733
+          ],
+          "correct_index": 0,
+          "cue_token_id": 16833,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 19,
+          "transfer_cue_token_id": 117850
+        },
+        {
+          "answer_token_id": 91922,
+          "binding_index": 22,
+          "candidate_ids": [
+            91922,
+            9986,
+            40693,
+            23683,
+            42373,
+            143061,
+            38237,
+            112533
+          ],
+          "correct_index": 0,
+          "cue_token_id": 78252,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 10,
+          "transfer_cue_token_id": 19680
+        },
+        {
+          "answer_token_id": 22804,
+          "binding_index": 23,
+          "candidate_ids": [
+            22804,
+            40693,
+            95908,
+            91922,
+            143061,
+            37798,
+            51733,
+            47504
+          ],
+          "correct_index": 0,
+          "cue_token_id": 51333,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 6,
+          "transfer_cue_token_id": 99668
+        },
+        {
+          "answer_token_id": 40279,
+          "binding_index": 24,
+          "candidate_ids": [
+            40279,
+            75010,
+            38237,
+            126554,
+            98959,
+            40693,
+            94914,
+            30921
+          ],
+          "correct_index": 0,
+          "cue_token_id": 16299,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 30,
+          "transfer_cue_token_id": 44878
+        },
+        {
+          "answer_token_id": 51733,
+          "binding_index": 25,
+          "candidate_ids": [
+            51733,
+            95908,
+            47504,
+            23683,
+            40693,
+            38237,
+            28898,
+            12134
+          ],
+          "correct_index": 0,
+          "cue_token_id": 29267,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 23,
+          "transfer_cue_token_id": 44276
+        },
+        {
+          "answer_token_id": 126554,
+          "binding_index": 26,
+          "candidate_ids": [
+            126554,
+            143061,
+            40693,
+            23683,
+            144188,
+            42373,
+            146730,
+            100361
+          ],
+          "correct_index": 0,
+          "cue_token_id": 127811,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 29,
+          "transfer_cue_token_id": 97935
+        },
+        {
+          "answer_token_id": 112533,
+          "binding_index": 27,
+          "candidate_ids": [
+            112533,
+            28898,
+            98959,
+            143061,
+            38237,
+            122842,
+            78313,
+            51733
+          ],
+          "correct_index": 0,
+          "cue_token_id": 73818,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 24,
+          "transfer_cue_token_id": 110687
+        },
+        {
+          "answer_token_id": 23683,
+          "binding_index": 28,
+          "candidate_ids": [
+            23683,
+            20715,
+            22804,
+            133835,
+            78313,
+            89673,
+            112533,
+            94914
+          ],
+          "correct_index": 0,
+          "cue_token_id": 81396,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 0,
+          "transfer_cue_token_id": 95680
+        },
+        {
+          "answer_token_id": 75010,
+          "binding_index": 29,
+          "candidate_ids": [
+            75010,
+            22804,
+            23683,
+            37798,
+            122842,
+            100361,
+            127236,
+            28898
+          ],
+          "correct_index": 0,
+          "cue_token_id": 40605,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 11,
+          "transfer_cue_token_id": 135122
+        },
+        {
+          "answer_token_id": 100361,
+          "binding_index": 30,
+          "candidate_ids": [
+            100361,
+            89673,
+            75010,
+            30921,
+            9986,
+            37798,
+            144188,
+            78313
+          ],
+          "correct_index": 0,
+          "cue_token_id": 28262,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 4,
+          "transfer_cue_token_id": 77588
+        },
+        {
+          "answer_token_id": 144188,
+          "binding_index": 31,
+          "candidate_ids": [
+            144188,
+            75010,
+            38237,
+            22804,
+            30921,
+            40693,
+            38514,
+            89673
+          ],
+          "correct_index": 0,
+          "cue_token_id": 140632,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 9,
+          "transfer_cue_token_id": 146981
+        }
+      ],
+      "occupancy": 32,
+      "physical_slots": [
+        28,
+        22,
+        12,
+        20,
+        15,
+        18,
+        7,
+        21,
+        5,
+        31,
+        8,
+        26,
+        17,
+        27,
+        25,
+        16,
+        3,
+        2,
+        14,
+        1,
+        13,
+        19,
+        10,
+        6,
+        30,
+        23,
+        29,
+        24,
+        0,
+        11,
+        4,
+        9
+      ]
+    },
+    {
+      "bank_id": "d04final-occ32-3",
+      "items": [
+        {
+          "answer_token_id": 89104,
+          "binding_index": 0,
+          "candidate_ids": [
+            89104,
+            70228,
+            138026,
+            80815,
+            63188,
+            116336,
+            2161,
+            74641
+          ],
+          "correct_index": 0,
+          "cue_token_id": 137671,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 16,
+          "transfer_cue_token_id": 12911
+        },
+        {
+          "answer_token_id": 68772,
+          "binding_index": 1,
+          "candidate_ids": [
+            68772,
+            25116,
+            43820,
+            27348,
+            10041,
+            89104,
+            63161,
+            119679
+          ],
+          "correct_index": 0,
+          "cue_token_id": 24923,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 31,
+          "transfer_cue_token_id": 142628
+        },
+        {
+          "answer_token_id": 80776,
+          "binding_index": 2,
+          "candidate_ids": [
+            80776,
+            27348,
+            19320,
+            25116,
+            63161,
+            118136,
+            9444,
+            119679
+          ],
+          "correct_index": 0,
+          "cue_token_id": 110838,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 29,
+          "transfer_cue_token_id": 103200
+        },
+        {
+          "answer_token_id": 142340,
+          "binding_index": 3,
+          "candidate_ids": [
+            142340,
+            100072,
+            51410,
+            119679,
+            64965,
+            68772,
+            19320,
+            2161
+          ],
+          "correct_index": 0,
+          "cue_token_id": 8642,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 24,
+          "transfer_cue_token_id": 54864
+        },
+        {
+          "answer_token_id": 63643,
+          "binding_index": 4,
+          "candidate_ids": [
+            63643,
+            118136,
+            51410,
+            70228,
+            25116,
+            20041,
+            9444,
+            63188
+          ],
+          "correct_index": 0,
+          "cue_token_id": 4110,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 20,
+          "transfer_cue_token_id": 76344
+        },
+        {
+          "answer_token_id": 48836,
+          "binding_index": 5,
+          "candidate_ids": [
+            48836,
+            89104,
+            118136,
+            80776,
+            142340,
+            51410,
+            68772,
+            27701
+          ],
+          "correct_index": 0,
+          "cue_token_id": 16673,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 2,
+          "transfer_cue_token_id": 92091
+        },
+        {
+          "answer_token_id": 116336,
+          "binding_index": 6,
+          "candidate_ids": [
+            116336,
+            63161,
+            51410,
+            138026,
+            19320,
+            68772,
+            20041,
+            43820
+          ],
+          "correct_index": 0,
+          "cue_token_id": 53886,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 5,
+          "transfer_cue_token_id": 83729
+        },
+        {
+          "answer_token_id": 27701,
+          "binding_index": 7,
+          "candidate_ids": [
+            27701,
+            26229,
+            100072,
+            20041,
+            119679,
+            118136,
+            138026,
+            63643
+          ],
+          "correct_index": 0,
+          "cue_token_id": 126964,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 26,
+          "transfer_cue_token_id": 29645
+        },
+        {
+          "answer_token_id": 74641,
+          "binding_index": 8,
+          "candidate_ids": [
+            74641,
+            25116,
+            119679,
+            9444,
+            73658,
+            19320,
+            26229,
+            89104
+          ],
+          "correct_index": 0,
+          "cue_token_id": 66454,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 13,
+          "transfer_cue_token_id": 121608
+        },
+        {
+          "answer_token_id": 119679,
+          "binding_index": 9,
+          "candidate_ids": [
+            119679,
+            74641,
+            89104,
+            73658,
+            20041,
+            45217,
+            2161,
+            63188
+          ],
+          "correct_index": 0,
+          "cue_token_id": 89027,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 19,
+          "transfer_cue_token_id": 732
+        },
+        {
+          "answer_token_id": 70228,
+          "binding_index": 10,
+          "candidate_ids": [
+            70228,
+            25116,
+            26229,
+            43820,
+            42962,
+            63643,
+            68772,
+            142340
+          ],
+          "correct_index": 0,
+          "cue_token_id": 53111,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 8,
+          "transfer_cue_token_id": 86438
+        },
+        {
+          "answer_token_id": 63188,
+          "binding_index": 11,
+          "candidate_ids": [
+            63188,
+            27348,
+            73658,
+            116336,
+            9444,
+            2161,
+            57488,
+            25116
+          ],
+          "correct_index": 0,
+          "cue_token_id": 129549,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 7,
+          "transfer_cue_token_id": 4223
+        },
+        {
+          "answer_token_id": 25116,
+          "binding_index": 12,
+          "candidate_ids": [
+            25116,
+            63188,
+            64965,
+            45217,
+            2161,
+            20041,
+            142340,
+            42962
+          ],
+          "correct_index": 0,
+          "cue_token_id": 27765,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 0,
+          "transfer_cue_token_id": 54188
+        },
+        {
+          "answer_token_id": 63161,
+          "binding_index": 13,
+          "candidate_ids": [
+            63161,
+            63643,
+            26229,
+            9444,
+            119679,
+            68772,
+            19320,
+            27348
+          ],
+          "correct_index": 0,
+          "cue_token_id": 80429,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 30,
+          "transfer_cue_token_id": 73061
+        },
+        {
+          "answer_token_id": 64965,
+          "binding_index": 14,
+          "candidate_ids": [
+            64965,
+            80815,
+            100072,
+            57488,
+            42962,
+            89104,
+            51410,
+            20041
+          ],
+          "correct_index": 0,
+          "cue_token_id": 6532,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 25,
+          "transfer_cue_token_id": 149385
+        },
+        {
+          "answer_token_id": 20041,
+          "binding_index": 15,
+          "candidate_ids": [
+            20041,
+            2161,
+            10041,
+            9444,
+            80776,
+            48836,
+            142340,
+            119679
+          ],
+          "correct_index": 0,
+          "cue_token_id": 99762,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 22,
+          "transfer_cue_token_id": 75312
+        },
+        {
+          "answer_token_id": 42962,
+          "binding_index": 16,
+          "candidate_ids": [
+            42962,
+            9444,
+            63161,
+            2161,
+            51410,
+            48836,
+            116336,
+            25116
+          ],
+          "correct_index": 0,
+          "cue_token_id": 66114,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 11,
+          "transfer_cue_token_id": 148544
+        },
+        {
+          "answer_token_id": 57488,
+          "binding_index": 17,
+          "candidate_ids": [
+            57488,
+            27701,
+            64965,
+            100072,
+            68772,
+            51410,
+            42962,
+            80776
+          ],
+          "correct_index": 0,
+          "cue_token_id": 72868,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 15,
+          "transfer_cue_token_id": 127009
+        },
+        {
+          "answer_token_id": 2161,
+          "binding_index": 18,
+          "candidate_ids": [
+            2161,
+            138026,
+            80815,
+            48836,
+            73658,
+            19320,
+            9444,
+            51410
+          ],
+          "correct_index": 0,
+          "cue_token_id": 93934,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 9,
+          "transfer_cue_token_id": 99665
+        },
+        {
+          "answer_token_id": 118136,
+          "binding_index": 19,
+          "candidate_ids": [
+            118136,
+            2161,
+            89104,
+            42962,
+            45217,
+            73658,
+            70228,
+            19320
+          ],
+          "correct_index": 0,
+          "cue_token_id": 150220,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 21,
+          "transfer_cue_token_id": 127202
+        },
+        {
+          "answer_token_id": 80815,
+          "binding_index": 20,
+          "candidate_ids": [
+            80815,
+            100072,
+            48836,
+            89104,
+            27348,
+            142340,
+            116336,
+            45217
+          ],
+          "correct_index": 0,
+          "cue_token_id": 119912,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 6,
+          "transfer_cue_token_id": 134900
+        },
+        {
+          "answer_token_id": 26229,
+          "binding_index": 21,
+          "candidate_ids": [
+            26229,
+            10041,
+            9444,
+            138026,
+            43820,
+            89104,
+            25116,
+            19320
+          ],
+          "correct_index": 0,
+          "cue_token_id": 10262,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 12,
+          "transfer_cue_token_id": 145836
+        },
+        {
+          "answer_token_id": 9444,
+          "binding_index": 22,
+          "candidate_ids": [
+            9444,
+            80815,
+            80776,
+            51410,
+            27348,
+            43820,
+            70228,
+            26229
+          ],
+          "correct_index": 0,
+          "cue_token_id": 43821,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 28,
+          "transfer_cue_token_id": 96791
+        },
+        {
+          "answer_token_id": 19320,
+          "binding_index": 23,
+          "candidate_ids": [
+            19320,
+            63188,
+            2161,
+            138026,
+            116336,
+            51410,
+            142340,
+            73658
+          ],
+          "correct_index": 0,
+          "cue_token_id": 43232,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 3,
+          "transfer_cue_token_id": 68200
+        },
+        {
+          "answer_token_id": 27348,
+          "binding_index": 24,
+          "candidate_ids": [
+            27348,
+            89104,
+            118136,
+            100072,
+            9444,
+            64965,
+            42962,
+            51410
+          ],
+          "correct_index": 0,
+          "cue_token_id": 45095,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 4,
+          "transfer_cue_token_id": 52403
+        },
+        {
+          "answer_token_id": 51410,
+          "binding_index": 25,
+          "candidate_ids": [
+            51410,
+            20041,
+            27701,
+            73658,
+            74641,
+            119679,
+            63188,
+            138026
+          ],
+          "correct_index": 0,
+          "cue_token_id": 44607,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 10,
+          "transfer_cue_token_id": 128710
+        },
+        {
+          "answer_token_id": 73658,
+          "binding_index": 26,
+          "candidate_ids": [
+            73658,
+            20041,
+            57488,
+            51410,
+            116336,
+            27701,
+            89104,
+            68772
+          ],
+          "correct_index": 0,
+          "cue_token_id": 75194,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 1,
+          "transfer_cue_token_id": 54916
+        },
+        {
+          "answer_token_id": 100072,
+          "binding_index": 27,
+          "candidate_ids": [
+            100072,
+            70228,
+            51410,
+            20041,
+            89104,
+            25116,
+            26229,
+            63188
+          ],
+          "correct_index": 0,
+          "cue_token_id": 61641,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 17,
+          "transfer_cue_token_id": 82495
+        },
+        {
+          "answer_token_id": 43820,
+          "binding_index": 28,
+          "candidate_ids": [
+            43820,
+            80815,
+            89104,
+            25116,
+            57488,
+            2161,
+            20041,
+            142340
+          ],
+          "correct_index": 0,
+          "cue_token_id": 36644,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 27,
+          "transfer_cue_token_id": 24448
+        },
+        {
+          "answer_token_id": 10041,
+          "binding_index": 29,
+          "candidate_ids": [
+            10041,
+            138026,
+            63188,
+            68772,
+            51410,
+            42962,
+            80815,
+            63161
+          ],
+          "correct_index": 0,
+          "cue_token_id": 65635,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 14,
+          "transfer_cue_token_id": 134330
+        },
+        {
+          "answer_token_id": 45217,
+          "binding_index": 30,
+          "candidate_ids": [
+            45217,
+            26229,
+            100072,
+            138026,
+            25116,
+            10041,
+            57488,
+            2161
+          ],
+          "correct_index": 0,
+          "cue_token_id": 23484,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 23,
+          "transfer_cue_token_id": 81089
+        },
+        {
+          "answer_token_id": 138026,
+          "binding_index": 31,
+          "candidate_ids": [
+            138026,
+            25116,
+            64965,
+            19320,
+            68772,
+            48836,
+            63188,
+            119679
+          ],
+          "correct_index": 0,
+          "cue_token_id": 110019,
+          "distractors_registered_before_scoring": true,
+          "physical_slot": 18,
+          "transfer_cue_token_id": 79442
+        }
+      ],
+      "occupancy": 32,
+      "physical_slots": [
+        16,
+        31,
+        29,
+        24,
+        20,
+        2,
+        5,
+        26,
+        13,
+        19,
+        8,
+        7,
+        0,
+        30,
+        25,
+        22,
+        11,
+        15,
+        9,
+        21,
+        6,
+        12,
+        28,
+        3,
+        4,
+        10,
+        1,
+        17,
+        27,
+        14,
+        23,
+        18
+      ]
+    }
+  ],
+  "kind": "d04_final_banks",
+  "namespace": "qualification",
+  "opened_after_tau_freeze": true,
+  "partition": "dev",
+  "role": "dev",
+  "tau": 0.9629427194595337,
+  "track": "resa-full",
+  "unmatched_cues": [
+    53159,
+    6835,
+    124018,
+    69638,
+    9515,
+    79206,
+    83411,
+    119943,
+    111381,
+    46698,
+    114542,
+    92378,
+    151462,
+    51455,
+    38655,
+    14413,
+    29671,
+    44869,
+    109090,
+    100892,
+    114478,
+    57694,
+    11951,
+    129994,
+    118831,
+    78030,
+    137221,
+    58887,
+    76687,
+    88645,
+    26828,
+    44043,
+    82894,
+    42547,
+    38937,
+    28145,
+    85611,
+    84901,
+    109045,
+    133463,
+    68945,
+    2647,
+    128916,
+    103172,
+    83547,
+    138345,
+    68998,
+    89609,
+    90748,
+    14280,
+    132020,
+    112758,
+    66878,
+    135902,
+    17,
+    96584,
+    37680,
+    134164,
+    37146,
+    37972,
+    6332,
+    151454,
+    52543,
+    74920,
+    105821,
+    135475,
+    16394,
+    21993,
+    43083,
+    64656,
+    87188,
+    120537,
+    145961,
+    120869,
+    96951,
+    125393,
+    110611,
+    113987,
+    8484,
+    33230,
+    21599,
+    6296,
+    112471,
+    64204,
+    102022,
+    114503,
+    69821,
+    27013,
+    56628,
+    85361,
+    97862,
+    9005,
+    138840,
+    151531,
+    69123,
+    116991,
+    133588,
+    75331,
+    57653,
+    95502,
+    47798,
+    34525,
+    148052,
+    102275,
+    89633,
+    46510,
+    63982,
+    34178,
+    141626,
+    90020,
+    43631,
+    54296,
+    32024,
+    127471,
+    88242,
+    10753,
+    53954,
+    147451,
+    50499,
+    33408,
+    127449,
+    30267,
+    143894,
+    111028,
+    150582,
+    125431,
+    113604,
+    46958
+  ],
+  "work_package": "G01-D01F4-RI04-D04"
+}

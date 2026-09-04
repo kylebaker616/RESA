@@ -1,0 +1,6 @@
+{
+  "key_construction": "DualProjectedMatchedKVWriter.encode_key on raw cue token id",
+  "not_redesigned": true,
+  "reader": "select_candidate_without_values cosine-top1 occupied-slot mask",
+  "sha256": "4a2ec8e7668c218de3604d911d685916030f21b6552205f2142ad70b68928534"
+}

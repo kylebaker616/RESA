@@ -1,0 +1,12 @@
+{
+  "erase_removes": 0.9841269841269841,
+  "force_no_memory": 0.9801587301587301,
+  "forced_donor": 1.0,
+  "key_swap": 1.0,
+  "n": 252,
+  "passed": true,
+  "perm_invariant": 0.9682539682539683,
+  "random_e": 0.9126984126984127,
+  "sham_stable": 0.9920634920634921,
+  "value_swap": 1.0
+}

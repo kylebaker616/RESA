@@ -1,0 +1,13 @@
+{
+  "argmax_agreement": 1.0,
+  "false_memory_activation": 0.0234375,
+  "max_abs_logit_delta": 0.0,
+  "mean_abs_logit_delta": 0.0,
+  "n_null_path_eq": 125,
+  "n_unmatched": 128,
+  "no_memory_eq_evaluated_on_null_rows_only": true,
+  "no_memory_eq_ok": true,
+  "passed": true,
+  "tau": 0.9629427194595337,
+  "unmatched_null_rate": 0.9765625
+}
