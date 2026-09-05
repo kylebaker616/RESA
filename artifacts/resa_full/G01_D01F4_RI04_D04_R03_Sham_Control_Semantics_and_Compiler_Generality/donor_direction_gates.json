@@ -1,0 +1,19 @@
+{
+  "epsilon_semantic": 0.001,
+  "erase_eliminated_frac": 0.0,
+  "flip_frac": 0.75,
+  "fnm_eliminated_frac": 0.0,
+  "intact_frac": 0.40625,
+  "n": 32,
+  "n_flip": 24,
+  "n_intact": 13,
+  "n_ok": 13,
+  "ok": false,
+  "ok_frac": 0.40625,
+  "pass_frac_min": 0.875,
+  "random_coherent_frac": 0.03125,
+  "random_must_not_reproduce_donor_direction": true,
+  "reused_r02_unscored_templates": true,
+  "sham_preserves_frac": 1.0,
+  "valid_sham_must_preserve_contrast": true
+}

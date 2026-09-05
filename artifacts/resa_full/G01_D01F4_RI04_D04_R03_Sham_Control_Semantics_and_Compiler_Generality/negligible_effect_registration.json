@@ -1,0 +1,35 @@
+{
+  "eps_floor": 0.001,
+  "epsilon_semantic": 0.001,
+  "metric": "max(0.001, p95(abs(TF_SHAM-TF_E)), p95(abs(TF_N_repeat-TF_N)))",
+  "n_repeat": 128,
+  "n_sham": 128,
+  "never_uses_random_minus_n": true,
+  "never_uses_sham_minus_n": true,
+  "no_memory_repeat": {
+    "max": 0.0,
+    "mean": 0.0,
+    "n": 128.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0
+  },
+  "percentile_q": 0.95,
+  "r02_final_outcomes_not_used": true,
+  "random_minus_n_p95_reported_not_used": 1.465020704269409,
+  "registered_before_r03_development": true,
+  "sham_handling": {
+    "max": 0.0,
+    "mean": 0.0,
+    "n": 128.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0
+  },
+  "sham_minus_n_p95_reported_not_used": 1.32999849319458,
+  "source": "calibration_only",
+  "unstable": false,
+  "unstable_max_p95": 0.05
+}

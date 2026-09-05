@@ -1,0 +1,73 @@
+{
+  "erase_ok": true,
+  "fnm_ok": true,
+  "ok": true,
+  "sham_preserves": true,
+  "stratum": {
+    "by_stratum": {
+      "hallucination": {
+        "mean": 2.7752576445491286,
+        "mean_ok": true,
+        "median": 2.3396083414554596,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 1.0,
+        "positive_frac_ok": true,
+        "std": 1.7497556521558701
+      },
+      "inertia": {
+        "mean": 1.665071789848298,
+        "mean_ok": true,
+        "median": 1.648611769080162,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 1.0,
+        "positive_frac_ok": true,
+        "std": 0.5571878818461818
+      },
+      "number_game": {
+        "mean": 3.1902415006547926,
+        "mean_ok": true,
+        "median": 3.5601289417209045,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 1.0,
+        "positive_frac_ok": true,
+        "std": 0.5424824503220599
+      },
+      "unclear": {
+        "mean": 5.376704036497358,
+        "mean_ok": true,
+        "median": 4.331447049975395,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 1.0,
+        "positive_frac_ok": true,
+        "std": 2.1045493499070687
+      }
+    },
+    "cannot_be_bypassed_by_other_strata": true,
+    "stratum_generality_ok": true,
+    "thresholds": {
+      "mean_delta_tf": "> 0",
+      "positive_frac_min": 0.5
+    }
+  },
+  "utility": {
+    "mean_delta_ok": true,
+    "mean_delta_tf": 3.2518187428873944,
+    "mean_free_delta": 0.07839853206373334,
+    "mean_free_ok": true,
+    "positive_frac": 1.0,
+    "positive_frac_ok": true,
+    "routing_ok": true,
+    "routing_rate": null,
+    "thresholds": {
+      "mean_free_generation_lift": 0.0,
+      "routing_min": null,
+      "tf_mean_delta_min": 0.1,
+      "tf_positive_frac_min": 0.75
+    },
+    "utility_ok": true
+  }
+}

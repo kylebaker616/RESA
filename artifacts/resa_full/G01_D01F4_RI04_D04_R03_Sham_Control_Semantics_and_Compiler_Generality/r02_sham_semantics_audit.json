@@ -1,0 +1,50 @@
+{
+  "diagnosis": "SHAM_CONTROL_IMPLEMENTATION_MISMATCH",
+  "does_not_rescore_r02_as_pass": true,
+  "does_not_rewrite_r02": true,
+  "historical_epsilon_matches_required": true,
+  "historical_epsilon_semantic": 1.4837092161178578,
+  "historical_r02_primary": "SEMANTIC_EFFECT_COVERAGE_FAILURE",
+  "historical_r02_primary_unchanged": true,
+  "merely_matched_noop_handling": false,
+  "nuisance_metric": "abs(TF_SHAM - TF_N)",
+  "nuisance_metric_is_invalid_if_state_preserved": true,
+  "preserves_e_key": true,
+  "preserves_e_value": false,
+  "preserves_occupancy_status": true,
+  "preserves_s": true,
+  "r02_sham_operator": "matched_norm_random_E.value override at eval",
+  "representative_reconstructions": [
+    {
+      "after_value_sha256": "5011098da5c1dddf4743549fa2ff2356d3847d9f89067a0c0d65febb8f2bfdb6",
+      "before_value_sha256": "e9bac255f4adc7cb4ada9298e193a5ff66b434d15afabd458505325f29c398c7",
+      "fixture_id": "unclear:0033",
+      "operator": "matched_norm_random_e_value_override",
+      "preserves_e_value": false
+    },
+    {
+      "after_value_sha256": "7035e3e6abcf3ec84d56248439e91ddbe064d9cdef3b4bc35a89b587fac9f427",
+      "before_value_sha256": "e9bac255f4adc7cb4ada9298e193a5ff66b434d15afabd458505325f29c398c7",
+      "fixture_id": "hallucination:0033",
+      "operator": "matched_norm_random_e_value_override",
+      "preserves_e_value": false
+    },
+    {
+      "after_value_sha256": "5f52bf43637827012e4b7f09f327119900876b98fb31a10ab8eda2ee06e8c166",
+      "before_value_sha256": "e9bac255f4adc7cb4ada9298e193a5ff66b434d15afabd458505325f29c398c7",
+      "fixture_id": "inertia:0033",
+      "operator": "matched_norm_random_e_value_override",
+      "preserves_e_value": false
+    },
+    {
+      "after_value_sha256": "adf4b7d761099e6971a1d409bffd054482847042a26b07fb660f2f0dac4fc48c",
+      "before_value_sha256": "e9bac255f4adc7cb4ada9298e193a5ff66b434d15afabd458505325f29c398c7",
+      "fixture_id": "number_game:0033",
+      "operator": "matched_norm_random_e_value_override",
+      "preserves_e_value": false
+    }
+  ],
+  "same_routing_compiler_reader_path": true,
+  "state_randomized_replaced_or_erased": true,
+  "stop_if_diagnosis_c": false
+}

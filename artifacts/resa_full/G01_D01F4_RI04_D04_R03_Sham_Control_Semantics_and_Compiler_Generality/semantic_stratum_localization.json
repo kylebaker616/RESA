@@ -1,0 +1,103 @@
+{
+  "compact": {
+    "by_stratum": {
+      "hallucination": {
+        "mean": 0.16160520911216736,
+        "mean_ok": true,
+        "median": 0.02914142608642578,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 0.5,
+        "positive_frac_ok": true,
+        "std": 0.5192116414327663
+      },
+      "inertia": {
+        "mean": 0.1103832870721817,
+        "mean_ok": true,
+        "median": 0.10249531269073486,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 0.875,
+        "positive_frac_ok": true,
+        "std": 0.11356750673542279
+      },
+      "number_game": {
+        "mean": 0.5630847811698914,
+        "mean_ok": true,
+        "median": 0.6279269456863403,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 0.875,
+        "positive_frac_ok": true,
+        "std": 0.40226803810027806
+      },
+      "unclear": {
+        "mean": 0.8776557445526123,
+        "mean_ok": true,
+        "median": 0.6959859132766724,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 1.0,
+        "positive_frac_ok": true,
+        "std": 0.7406556744541803
+      }
+    },
+    "cannot_be_bypassed_by_other_strata": true,
+    "stratum_generality_ok": true,
+    "thresholds": {
+      "mean_delta_tf": "> 0",
+      "positive_frac_min": 0.5
+    }
+  },
+  "identical_fixtures": true,
+  "oracle": {
+    "by_stratum": {
+      "hallucination": {
+        "mean": 2.7752576445491286,
+        "mean_ok": true,
+        "median": 2.3396083414554596,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 1.0,
+        "positive_frac_ok": true,
+        "std": 1.7497556521558701
+      },
+      "inertia": {
+        "mean": 1.665071789848298,
+        "mean_ok": true,
+        "median": 1.648611769080162,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 1.0,
+        "positive_frac_ok": true,
+        "std": 0.5571878818461818
+      },
+      "number_game": {
+        "mean": 3.1902415006547926,
+        "mean_ok": true,
+        "median": 3.5601289417209045,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 1.0,
+        "positive_frac_ok": true,
+        "std": 0.5424824503220599
+      },
+      "unclear": {
+        "mean": 5.376704036497358,
+        "mean_ok": true,
+        "median": 4.331447049975395,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 1.0,
+        "positive_frac_ok": true,
+        "std": 2.1045493499070687
+      }
+    },
+    "cannot_be_bypassed_by_other_strata": true,
+    "stratum_generality_ok": true,
+    "thresholds": {
+      "mean_delta_tf": "> 0",
+      "positive_frac_min": 0.5
+    }
+  }
+}

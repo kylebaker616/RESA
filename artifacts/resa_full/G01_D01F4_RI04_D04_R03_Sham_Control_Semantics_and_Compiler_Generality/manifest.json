@@ -1,0 +1,226 @@
+{
+  "files": [
+    {
+      "bytes": 12475,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/registration.json",
+      "sha256": "0b82919babdf1ae9fc715b1413a91659b02326ba2e71a1c1c6aadf1471e599bd"
+    },
+    {
+      "bytes": 710,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/decision_record_pin.json",
+      "sha256": "c95576e2811def335078b4c2ff26dbf2a0e69455b6e3a0a46f8e958a5575399b"
+    },
+    {
+      "bytes": 4250,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/provenance.json",
+      "sha256": "adffa443b72a6711425547e5fb6f65cc1fd3e1bb893e62be8b07ead1ca4b92e9"
+    },
+    {
+      "bytes": 2177,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/r02_sham_semantics_audit.json",
+      "sha256": "9f82fc69f026032ea058a018b6fb2310346fe2eb3a782d0dcff2ae426ca5c033"
+    },
+    {
+      "bytes": 681,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/sham_definition_registration.json",
+      "sha256": "a1da16c107468b499e924d4aaa382f5aaf281c5e1a8a96c4d94a47e98ac669c8"
+    },
+    {
+      "bytes": 18995,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/r03_calibration_manifest.json",
+      "sha256": "e67af32d4f4ddbfcb3c9bda906ba2ff855fbf6abdd0d6e672869a162f5499beb"
+    },
+    {
+      "bytes": 6385,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/sham_handling_noise.csv",
+      "sha256": "6ca361569b4d9d87c05000f392606bc67c983625b72edf3bc0e0721452c6987c"
+    },
+    {
+      "bytes": 3573,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/no_memory_repeat_noise.csv",
+      "sha256": "62257d8131aa5f09fc01f0c4f5f2e5685f0a4055429691bcef98a248983c0d1a"
+    },
+    {
+      "bytes": 827,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/negligible_effect_registration.json",
+      "sha256": "1627cc18828b5f3e081dd7975082a2c6c24b010a427479d38ad80756a21d7469"
+    },
+    {
+      "bytes": 18977,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_localization_manifest.json",
+      "sha256": "375b89ee409e42654d86e2dfb1154d2fcc6c405849f36d6ac4edcc074342483a"
+    },
+    {
+      "bytes": 4358,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_oracle_development.csv",
+      "sha256": "14bb72319bc8bb5b5602c165d6342dfdb329cf612dbe47364306aeccead034ec"
+    },
+    {
+      "bytes": 4807,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_compact_development.csv",
+      "sha256": "91e951f31a3bb16f9cb68869b2768a6770030033f71b823666d9a96212f5b458"
+    },
+    {
+      "bytes": 1803,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_oracle_gates.json",
+      "sha256": "d9080c5182eb193938206be295c0ff428275c014e7322cbd9a3f9ad7d9246d3a"
+    },
+    {
+      "bytes": 2008,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_compact_gates.json",
+      "sha256": "784386e4d9e239e2d1398f5ed0965044536f7d432666c045318c61c7fb54411c"
+    },
+    {
+      "bytes": 2593,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_stratum_localization.json",
+      "sha256": "8f9558ce464f361daddf255f77031dfa2274906a2ba3762c2c2dcd00be849fee"
+    },
+    {
+      "bytes": 23061,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/donor_direction_fixture_manifest.json",
+      "sha256": "9acb044a2f2232b1e3a905992ebedf5fbe247c5dc7a274065dc18bcf0840cca8"
+    },
+    {
+      "bytes": 8468,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/donor_direction_results.csv",
+      "sha256": "fa4722892375367717c6c025c2681c068092d60dbc9a5d1eec8604338234588b"
+    },
+    {
+      "bytes": 467,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/donor_direction_gates.json",
+      "sha256": "8052f8bff9f95fa4efc3c10d298882f53cee63c3e0f436cd54c596c7e11094b1"
+    },
+    {
+      "bytes": 37253,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/r03_final_partition_hashes.json",
+      "sha256": "abf966e081cf93ae6ab6d8bb4e28ea7a65d5d8f78081679edfecc64e0fba2271"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_final.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_final_summary.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_final_strata.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_final_controls.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_final_gates.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_multi_slot.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_multi_slot_gates.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_slot_surgery.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/semantic_revision_diagnostic.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/restore_preboundary.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/restore_replay.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/state_census.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/ephemeral_state_audit.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/hidden_carrier_audit.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 2061,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/scientific_classification.json",
+      "sha256": "dded5dd18d435bfc5fc6dde463d623120b42e133da822789859f491eb1c0e4d5"
+    },
+    {
+      "bytes": 2263,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/next_stage_readiness.json",
+      "sha256": "a8cf7ef7a35a8a7f19903560f474e946472d17e1a80a0cb89703de60f0fd7c52"
+    },
+    {
+      "bytes": 762,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/resource_snapshot.json",
+      "sha256": "abcaa45e7488fa22084e3e856788bea4c2694bd5ad1cc1ddd25952008882775a"
+    },
+    {
+      "bytes": 1503,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R03_Sham_Control_Semantics_and_Compiler_Generality/summary.json",
+      "sha256": "4dda877c08ef2c7be706466eb23e115982b69fa8ccbc30773c2509cb320e5647"
+    }
+  ]
+}

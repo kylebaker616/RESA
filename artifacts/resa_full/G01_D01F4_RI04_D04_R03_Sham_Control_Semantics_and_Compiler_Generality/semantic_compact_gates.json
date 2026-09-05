@@ -1,0 +1,81 @@
+{
+  "bootstrap_mean_ci": {
+    "hi": 0.6477841474115849,
+    "level": 0.95,
+    "lo": 0.2384275272488594,
+    "n_boot": 1000.0
+  },
+  "epsilon_semantic": 0.001,
+  "erase_ok": true,
+  "fnm_ok": true,
+  "identifiability_ok": true,
+  "ok": true,
+  "sham_preserves": true,
+  "stratum": {
+    "by_stratum": {
+      "hallucination": {
+        "mean": 0.16160520911216736,
+        "mean_ok": true,
+        "median": 0.02914142608642578,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 0.5,
+        "positive_frac_ok": true,
+        "std": 0.5192116414327663
+      },
+      "inertia": {
+        "mean": 0.1103832870721817,
+        "mean_ok": true,
+        "median": 0.10249531269073486,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 0.875,
+        "positive_frac_ok": true,
+        "std": 0.11356750673542279
+      },
+      "number_game": {
+        "mean": 0.5630847811698914,
+        "mean_ok": true,
+        "median": 0.6279269456863403,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 0.875,
+        "positive_frac_ok": true,
+        "std": 0.40226803810027806
+      },
+      "unclear": {
+        "mean": 0.8776557445526123,
+        "mean_ok": true,
+        "median": 0.6959859132766724,
+        "n": 8.0,
+        "ok": true,
+        "positive_frac": 1.0,
+        "positive_frac_ok": true,
+        "std": 0.7406556744541803
+      }
+    },
+    "cannot_be_bypassed_by_other_strata": true,
+    "stratum_generality_ok": true,
+    "thresholds": {
+      "mean_delta_tf": "> 0",
+      "positive_frac_min": 0.5
+    }
+  },
+  "utility": {
+    "mean_delta_ok": true,
+    "mean_delta_tf": 0.4281822554767132,
+    "mean_free_delta": 0.010215352514891285,
+    "mean_free_ok": true,
+    "positive_frac": 0.8125,
+    "positive_frac_ok": true,
+    "routing_ok": true,
+    "routing_rate": 1.0,
+    "thresholds": {
+      "mean_free_generation_lift": 0.0,
+      "routing_min": 0.95,
+      "tf_mean_delta_min": 0.1,
+      "tf_positive_frac_min": 0.75
+    },
+    "utility_ok": true
+  }
+}

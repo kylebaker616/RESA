@@ -1,0 +1,25 @@
+{
+  "cpu_clone_preserves_hashes": true,
+  "deterministic_teacher_forced_sham_equals_e": true,
+  "does_not_erase": true,
+  "does_not_randomize": true,
+  "does_not_replace": true,
+  "does_not_use_donor": true,
+  "does_not_zero": true,
+  "exercises_snapshot_copy_check_dispatch_reader": true,
+  "forbidden_as_sham": [
+    "zero",
+    "randomize",
+    "replace",
+    "donor",
+    "erase"
+  ],
+  "integrated_sham_restore_preserves_e_s": true,
+  "ok": true,
+  "preserves_complete_canonical_e_s": true,
+  "preserves_e_key": true,
+  "preserves_e_value": true,
+  "preserves_occupancy_status": true,
+  "preserves_trajectory_dependent_state": true,
+  "registered_before_new_outcomes": true
+}
