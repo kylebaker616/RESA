@@ -1,0 +1,13 @@
+{
+  "do_not_enlarge_to_random_controls": true,
+  "eps_floor": 0.001,
+  "epsilon_semantic": 1.4837092161178578,
+  "n_random": 128,
+  "n_sham": 128,
+  "percentile_q": 0.95,
+  "r01_final_outcomes_not_used": true,
+  "random_p95": 1.4998994708061217,
+  "registered_before_r02_final": true,
+  "sham_p95": 1.4837092161178578,
+  "source": "calibration_only"
+}

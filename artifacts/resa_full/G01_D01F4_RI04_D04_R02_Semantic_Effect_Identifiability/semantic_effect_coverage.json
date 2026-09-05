@@ -1,0 +1,39 @@
+{
+  "by_stratum": {
+    "hallucination": {
+      "fraction": 0.0,
+      "n": 16,
+      "n_effect_bearing": 0,
+      "ok": false
+    },
+    "inertia": {
+      "fraction": 0.0,
+      "n": 16,
+      "n_effect_bearing": 0,
+      "ok": false
+    },
+    "number_game": {
+      "fraction": 0.0,
+      "n": 16,
+      "n_effect_bearing": 0,
+      "ok": false
+    },
+    "unclear": {
+      "fraction": 0.1875,
+      "n": 16,
+      "n_effect_bearing": 3,
+      "ok": false
+    }
+  },
+  "computed_before_donor_sham_filtering": true,
+  "coverage_ok": false,
+  "n": 64,
+  "n_effect_bearing": 3,
+  "overall_fraction": 0.046875,
+  "overall_ok": false,
+  "stratum_ok": false,
+  "thresholds": {
+    "overall_min": 0.75,
+    "stratum_min": 0.5
+  }
+}

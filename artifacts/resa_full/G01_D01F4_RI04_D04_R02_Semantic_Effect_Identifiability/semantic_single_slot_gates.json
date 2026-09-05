@@ -1,0 +1,26 @@
+{
+  "coverage_ok": false,
+  "donor_specificity_ok": false,
+  "epsilon_semantic": 1.4837092161178578,
+  "erase_all_ok": true,
+  "fnm_all_ok": true,
+  "mean_delta_ok": true,
+  "mean_delta_tf": 0.323656702414155,
+  "mean_free_delta": 0.003682508316013879,
+  "mean_free_ok": true,
+  "n": 64,
+  "n_not_identifiable": 61,
+  "positive_frac": 0.828125,
+  "positive_frac_ok": true,
+  "routing_ok": true,
+  "routing_rate": 1.0,
+  "sham_specificity_ok": true,
+  "stratum_ok": false,
+  "thresholds": {
+    "mean_free_generation_lift": 0.0,
+    "semantic_routing_min": 0.75,
+    "tf_mean_delta_min": 0.1,
+    "tf_positive_frac_min": 0.75
+  },
+  "utility_ok": true
+}

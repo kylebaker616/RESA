@@ -1,0 +1,1193 @@
+{
+  "does_not_rescore_r01_as_pass": true,
+  "does_not_rewrite_r01": true,
+  "donor_differences": [
+    {
+      "abs_diff": 0.0193331241607666,
+      "delta_e": 0.9929113388061523,
+      "donor_delta": 0.9735782146453857,
+      "donor_ok": true,
+      "fixture_id": "number_game:0009"
+    },
+    {
+      "abs_diff": 1.6655328273773193,
+      "delta_e": 1.175748586654663,
+      "donor_delta": -0.48978424072265625,
+      "donor_ok": true,
+      "fixture_id": "number_game:0013"
+    },
+    {
+      "abs_diff": 1.27897310256958,
+      "delta_e": 1.5509147644042969,
+      "donor_delta": 0.2719416618347168,
+      "donor_ok": true,
+      "fixture_id": "unclear:0005"
+    },
+    {
+      "abs_diff": 0.09772825241088867,
+      "delta_e": -0.10028409957885742,
+      "donor_delta": -0.1980123519897461,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0009"
+    },
+    {
+      "abs_diff": 0.07918787002563477,
+      "delta_e": 0.11685359477996826,
+      "donor_delta": 0.037665724754333496,
+      "donor_ok": true,
+      "fixture_id": "inertia:0006"
+    },
+    {
+      "abs_diff": 0.1811389923095703,
+      "delta_e": 0.0714409351348877,
+      "donor_delta": -0.10969805717468262,
+      "donor_ok": true,
+      "fixture_id": "inertia:0011"
+    },
+    {
+      "abs_diff": 0.9207942485809326,
+      "delta_e": 0.8404278755187988,
+      "donor_delta": -0.08036637306213379,
+      "donor_ok": true,
+      "fixture_id": "unclear:0007"
+    },
+    {
+      "abs_diff": 0.08681607246398926,
+      "delta_e": -0.026846885681152344,
+      "donor_delta": -0.1136629581451416,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0006"
+    },
+    {
+      "abs_diff": 0.9988689422607422,
+      "delta_e": 0.9180507659912109,
+      "donor_delta": -0.08081817626953125,
+      "donor_ok": true,
+      "fixture_id": "unclear:0014"
+    },
+    {
+      "abs_diff": 0.9445798397064209,
+      "delta_e": 0.8475978374481201,
+      "donor_delta": -0.09698200225830078,
+      "donor_ok": true,
+      "fixture_id": "number_game:0015"
+    },
+    {
+      "abs_diff": 0.23294329643249512,
+      "delta_e": 0.015188932418823242,
+      "donor_delta": -0.21775436401367188,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0020"
+    },
+    {
+      "abs_diff": 0.00704646110534668,
+      "delta_e": 0.019254207611083984,
+      "donor_delta": 0.026300668716430664,
+      "donor_ok": true,
+      "fixture_id": "inertia:0005"
+    },
+    {
+      "abs_diff": 0.24454379081726074,
+      "delta_e": 0.26944828033447266,
+      "donor_delta": 0.024904489517211914,
+      "donor_ok": true,
+      "fixture_id": "number_game:0008"
+    },
+    {
+      "abs_diff": 0.03454303741455078,
+      "delta_e": 0.004319429397583008,
+      "donor_delta": -0.030223608016967773,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0013"
+    },
+    {
+      "abs_diff": 0.15300774574279785,
+      "delta_e": -0.0714864730834961,
+      "donor_delta": -0.22449421882629395,
+      "donor_ok": true,
+      "fixture_id": "number_game:0006"
+    },
+    {
+      "abs_diff": 0.01824679970741272,
+      "delta_e": -0.015422284603118896,
+      "donor_delta": 0.0028245151042938232,
+      "donor_ok": true,
+      "fixture_id": "inertia:0010"
+    },
+    {
+      "abs_diff": 1.4062702655792236,
+      "delta_e": 0.6712334156036377,
+      "donor_delta": -0.7350368499755859,
+      "donor_ok": true,
+      "fixture_id": "number_game:0018"
+    },
+    {
+      "abs_diff": 0.08826136589050293,
+      "delta_e": 0.08048546314239502,
+      "donor_delta": -0.00777590274810791,
+      "donor_ok": true,
+      "fixture_id": "inertia:0014"
+    },
+    {
+      "abs_diff": 0.9026267528533936,
+      "delta_e": 0.7918784618377686,
+      "donor_delta": -0.110748291015625,
+      "donor_ok": true,
+      "fixture_id": "number_game:0020"
+    },
+    {
+      "abs_diff": 0.40760326385498047,
+      "delta_e": -0.036099910736083984,
+      "donor_delta": -0.44370317459106445,
+      "donor_ok": true,
+      "fixture_id": "unclear:0018"
+    },
+    {
+      "abs_diff": 0.12053942680358887,
+      "delta_e": 0.043300628662109375,
+      "donor_delta": -0.07723879814147949,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0011"
+    },
+    {
+      "abs_diff": 0.1909337043762207,
+      "delta_e": -0.008069515228271484,
+      "donor_delta": -0.1990032196044922,
+      "donor_ok": true,
+      "fixture_id": "inertia:0018"
+    },
+    {
+      "abs_diff": 1.4116029739379883,
+      "delta_e": 1.1481773853302002,
+      "donor_delta": -0.2634255886077881,
+      "donor_ok": true,
+      "fixture_id": "number_game:0012"
+    },
+    {
+      "abs_diff": 0.9965119361877441,
+      "delta_e": -0.051082611083984375,
+      "donor_delta": -1.0475945472717285,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0016"
+    },
+    {
+      "abs_diff": 1.191147804260254,
+      "delta_e": 1.0321400165557861,
+      "donor_delta": -0.15900778770446777,
+      "donor_ok": true,
+      "fixture_id": "number_game:0010"
+    },
+    {
+      "abs_diff": 0.05744576454162598,
+      "delta_e": 0.0204465389251709,
+      "donor_delta": -0.03699922561645508,
+      "donor_ok": true,
+      "fixture_id": "inertia:0007"
+    },
+    {
+      "abs_diff": 0.7783641815185547,
+      "delta_e": 0.713374137878418,
+      "donor_delta": -0.06499004364013672,
+      "donor_ok": true,
+      "fixture_id": "unclear:0020"
+    },
+    {
+      "abs_diff": 0.1645066738128662,
+      "delta_e": 0.07421612739562988,
+      "donor_delta": -0.09029054641723633,
+      "donor_ok": true,
+      "fixture_id": "number_game:0014"
+    },
+    {
+      "abs_diff": 0.18954014778137207,
+      "delta_e": -0.15549039840698242,
+      "donor_delta": 0.03404974937438965,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0007"
+    },
+    {
+      "abs_diff": 0.2963087558746338,
+      "delta_e": 0.013905525207519531,
+      "donor_delta": -0.28240323066711426,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0015"
+    },
+    {
+      "abs_diff": 0.10395193099975586,
+      "delta_e": 0.04834246635437012,
+      "donor_delta": -0.05560946464538574,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0017"
+    },
+    {
+      "abs_diff": 0.06637835502624512,
+      "delta_e": 0.06879222393035889,
+      "donor_delta": 0.0024138689041137695,
+      "donor_ok": true,
+      "fixture_id": "inertia:0016"
+    },
+    {
+      "abs_diff": 0.5124030113220215,
+      "delta_e": 0.4059638977050781,
+      "donor_delta": -0.10643911361694336,
+      "donor_ok": true,
+      "fixture_id": "number_game:0019"
+    },
+    {
+      "abs_diff": 0.057654619216918945,
+      "delta_e": 0.1087806224822998,
+      "donor_delta": 0.05112600326538086,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0014"
+    },
+    {
+      "abs_diff": 0.1906125545501709,
+      "delta_e": -0.10622406005859375,
+      "donor_delta": -0.29683661460876465,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0008"
+    },
+    {
+      "abs_diff": 0.14323806762695312,
+      "delta_e": -0.3286247253417969,
+      "donor_delta": -0.18538665771484375,
+      "donor_ok": true,
+      "fixture_id": "unclear:0010"
+    },
+    {
+      "abs_diff": 0.46247076988220215,
+      "delta_e": -0.002011537551879883,
+      "donor_delta": -0.46448230743408203,
+      "donor_ok": true,
+      "fixture_id": "inertia:0020"
+    },
+    {
+      "abs_diff": 0.9120743274688721,
+      "delta_e": 0.7474350929260254,
+      "donor_delta": -0.16463923454284668,
+      "donor_ok": true,
+      "fixture_id": "number_game:0017"
+    },
+    {
+      "abs_diff": 0.05850934982299805,
+      "delta_e": -0.07338762283325195,
+      "donor_delta": -0.13189697265625,
+      "donor_ok": true,
+      "fixture_id": "unclear:0013"
+    },
+    {
+      "abs_diff": 0.036240339279174805,
+      "delta_e": -0.05085921287536621,
+      "donor_delta": -0.08709955215454102,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0012"
+    },
+    {
+      "abs_diff": 0.03291654586791992,
+      "delta_e": 0.28958988189697266,
+      "donor_delta": 0.25667333602905273,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0018"
+    },
+    {
+      "abs_diff": 0.46016979217529297,
+      "delta_e": 0.602217435836792,
+      "donor_delta": 1.062387228012085,
+      "donor_ok": true,
+      "fixture_id": "number_game:0011"
+    },
+    {
+      "abs_diff": 2.607004404067993,
+      "delta_e": 1.0747227668762207,
+      "donor_delta": -1.5322816371917725,
+      "donor_ok": true,
+      "fixture_id": "number_game:0005"
+    },
+    {
+      "abs_diff": 0.06798028945922852,
+      "delta_e": 0.024601459503173828,
+      "donor_delta": 0.09258174896240234,
+      "donor_ok": true,
+      "fixture_id": "inertia:0009"
+    },
+    {
+      "abs_diff": 0.05257749557495117,
+      "delta_e": 0.06299018859863281,
+      "donor_delta": 0.11556768417358398,
+      "donor_ok": true,
+      "fixture_id": "unclear:0019"
+    },
+    {
+      "abs_diff": 1.3245058059692383,
+      "delta_e": 1.6048579216003418,
+      "donor_delta": 0.2803521156311035,
+      "donor_ok": true,
+      "fixture_id": "unclear:0016"
+    },
+    {
+      "abs_diff": 0.46202921867370605,
+      "delta_e": 0.11098718643188477,
+      "donor_delta": -0.3510420322418213,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0005"
+    },
+    {
+      "abs_diff": 0.3887794017791748,
+      "delta_e": 0.11801934242248535,
+      "donor_delta": -0.27076005935668945,
+      "donor_ok": true,
+      "fixture_id": "unclear:0015"
+    },
+    {
+      "abs_diff": 0.0053740739822387695,
+      "delta_e": 0.054956674575805664,
+      "donor_delta": 0.049582600593566895,
+      "donor_ok": true,
+      "fixture_id": "inertia:0019"
+    },
+    {
+      "abs_diff": 1.2028822898864746,
+      "delta_e": 1.1426069736480713,
+      "donor_delta": -0.06027531623840332,
+      "donor_ok": true,
+      "fixture_id": "number_game:0016"
+    },
+    {
+      "abs_diff": 0.0005949735641479492,
+      "delta_e": 0.01170194149017334,
+      "donor_delta": 0.01110696792602539,
+      "donor_ok": false,
+      "fixture_id": "inertia:0012"
+    },
+    {
+      "abs_diff": 1.8878974914550781,
+      "delta_e": 2.6017661094665527,
+      "donor_delta": 0.7138686180114746,
+      "donor_ok": true,
+      "fixture_id": "unclear:0017"
+    },
+    {
+      "abs_diff": 0.021915435791015625,
+      "delta_e": 0.025808334350585938,
+      "donor_delta": 0.0038928985595703125,
+      "donor_ok": true,
+      "fixture_id": "inertia:0017"
+    },
+    {
+      "abs_diff": 0.6829185485839844,
+      "delta_e": 0.09197521209716797,
+      "donor_delta": -0.5909433364868164,
+      "donor_ok": true,
+      "fixture_id": "unclear:0009"
+    },
+    {
+      "abs_diff": 0.0024232864379882812,
+      "delta_e": -0.0055332183837890625,
+      "donor_delta": -0.007956504821777344,
+      "donor_ok": true,
+      "fixture_id": "inertia:0013"
+    },
+    {
+      "abs_diff": 0.1262977123260498,
+      "delta_e": 0.2609264850616455,
+      "donor_delta": 0.1346287727355957,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0010"
+    },
+    {
+      "abs_diff": 0.28893232345581055,
+      "delta_e": 0.432403564453125,
+      "donor_delta": 0.14347124099731445,
+      "donor_ok": true,
+      "fixture_id": "unclear:0011"
+    },
+    {
+      "abs_diff": 0.5376157760620117,
+      "delta_e": 0.2565436363220215,
+      "donor_delta": -0.28107213973999023,
+      "donor_ok": true,
+      "fixture_id": "unclear:0008"
+    },
+    {
+      "abs_diff": 0.026425838470458984,
+      "delta_e": -0.2726426124572754,
+      "donor_delta": -0.2990684509277344,
+      "donor_ok": true,
+      "fixture_id": "hallucination:0019"
+    },
+    {
+      "abs_diff": 0.3956007957458496,
+      "delta_e": 0.4185664653778076,
+      "donor_delta": 0.022965669631958008,
+      "donor_ok": true,
+      "fixture_id": "number_game:0007"
+    },
+    {
+      "abs_diff": 0.35599255561828613,
+      "delta_e": 0.41019225120544434,
+      "donor_delta": 0.0541996955871582,
+      "donor_ok": true,
+      "fixture_id": "unclear:0012"
+    },
+    {
+      "abs_diff": 1.3022270202636719,
+      "delta_e": 3.035533905029297,
+      "donor_delta": 1.733306884765625,
+      "donor_ok": true,
+      "fixture_id": "unclear:0006"
+    },
+    {
+      "abs_diff": 0.017833471298217773,
+      "delta_e": -0.08139896392822266,
+      "donor_delta": -0.09923243522644043,
+      "donor_ok": true,
+      "fixture_id": "inertia:0008"
+    },
+    {
+      "abs_diff": 0.008153915405273438,
+      "delta_e": 0.008790254592895508,
+      "donor_delta": 0.016944169998168945,
+      "donor_ok": true,
+      "fixture_id": "inertia:0015"
+    }
+  ],
+  "donor_fail_ids": [
+    "inertia:0012"
+  ],
+  "donor_fail_row": {
+    "abs_diff": 0.0005949735641479492,
+    "delta_e": 0.01170194149017334,
+    "donor_delta": 0.01110696792602539,
+    "donor_ok": false,
+    "fixture_id": "inertia:0012"
+  },
+  "donor_metric": "abs(donor_delta - delta_e) > 0.001",
+  "donor_n_pass": 63,
+  "eps": 0.001,
+  "expected_donor_fail_id": "inertia:0012",
+  "expected_sham_fail_id": "hallucination:0013",
+  "failing_rows_reproduced": true,
+  "historical_r01_primary": "SEMANTIC_SINGLE_SLOT_DONOR_CONTROL_FAILURE",
+  "historical_r01_primary_unchanged": true,
+  "intact_delta_e": [
+    {
+      "delta_e": 0.9929113388061523,
+      "fixture_id": "number_game:0009"
+    },
+    {
+      "delta_e": 1.175748586654663,
+      "fixture_id": "number_game:0013"
+    },
+    {
+      "delta_e": 1.5509147644042969,
+      "fixture_id": "unclear:0005"
+    },
+    {
+      "delta_e": -0.10028409957885742,
+      "fixture_id": "hallucination:0009"
+    },
+    {
+      "delta_e": 0.11685359477996826,
+      "fixture_id": "inertia:0006"
+    },
+    {
+      "delta_e": 0.0714409351348877,
+      "fixture_id": "inertia:0011"
+    },
+    {
+      "delta_e": 0.8404278755187988,
+      "fixture_id": "unclear:0007"
+    },
+    {
+      "delta_e": -0.026846885681152344,
+      "fixture_id": "hallucination:0006"
+    },
+    {
+      "delta_e": 0.9180507659912109,
+      "fixture_id": "unclear:0014"
+    },
+    {
+      "delta_e": 0.8475978374481201,
+      "fixture_id": "number_game:0015"
+    },
+    {
+      "delta_e": 0.015188932418823242,
+      "fixture_id": "hallucination:0020"
+    },
+    {
+      "delta_e": 0.019254207611083984,
+      "fixture_id": "inertia:0005"
+    },
+    {
+      "delta_e": 0.26944828033447266,
+      "fixture_id": "number_game:0008"
+    },
+    {
+      "delta_e": 0.004319429397583008,
+      "fixture_id": "hallucination:0013"
+    },
+    {
+      "delta_e": -0.0714864730834961,
+      "fixture_id": "number_game:0006"
+    },
+    {
+      "delta_e": -0.015422284603118896,
+      "fixture_id": "inertia:0010"
+    },
+    {
+      "delta_e": 0.6712334156036377,
+      "fixture_id": "number_game:0018"
+    },
+    {
+      "delta_e": 0.08048546314239502,
+      "fixture_id": "inertia:0014"
+    },
+    {
+      "delta_e": 0.7918784618377686,
+      "fixture_id": "number_game:0020"
+    },
+    {
+      "delta_e": -0.036099910736083984,
+      "fixture_id": "unclear:0018"
+    },
+    {
+      "delta_e": 0.043300628662109375,
+      "fixture_id": "hallucination:0011"
+    },
+    {
+      "delta_e": -0.008069515228271484,
+      "fixture_id": "inertia:0018"
+    },
+    {
+      "delta_e": 1.1481773853302002,
+      "fixture_id": "number_game:0012"
+    },
+    {
+      "delta_e": -0.051082611083984375,
+      "fixture_id": "hallucination:0016"
+    },
+    {
+      "delta_e": 1.0321400165557861,
+      "fixture_id": "number_game:0010"
+    },
+    {
+      "delta_e": 0.0204465389251709,
+      "fixture_id": "inertia:0007"
+    },
+    {
+      "delta_e": 0.713374137878418,
+      "fixture_id": "unclear:0020"
+    },
+    {
+      "delta_e": 0.07421612739562988,
+      "fixture_id": "number_game:0014"
+    },
+    {
+      "delta_e": -0.15549039840698242,
+      "fixture_id": "hallucination:0007"
+    },
+    {
+      "delta_e": 0.013905525207519531,
+      "fixture_id": "hallucination:0015"
+    },
+    {
+      "delta_e": 0.04834246635437012,
+      "fixture_id": "hallucination:0017"
+    },
+    {
+      "delta_e": 0.06879222393035889,
+      "fixture_id": "inertia:0016"
+    },
+    {
+      "delta_e": 0.4059638977050781,
+      "fixture_id": "number_game:0019"
+    },
+    {
+      "delta_e": 0.1087806224822998,
+      "fixture_id": "hallucination:0014"
+    },
+    {
+      "delta_e": -0.10622406005859375,
+      "fixture_id": "hallucination:0008"
+    },
+    {
+      "delta_e": -0.3286247253417969,
+      "fixture_id": "unclear:0010"
+    },
+    {
+      "delta_e": -0.002011537551879883,
+      "fixture_id": "inertia:0020"
+    },
+    {
+      "delta_e": 0.7474350929260254,
+      "fixture_id": "number_game:0017"
+    },
+    {
+      "delta_e": -0.07338762283325195,
+      "fixture_id": "unclear:0013"
+    },
+    {
+      "delta_e": -0.05085921287536621,
+      "fixture_id": "hallucination:0012"
+    },
+    {
+      "delta_e": 0.28958988189697266,
+      "fixture_id": "hallucination:0018"
+    },
+    {
+      "delta_e": 0.602217435836792,
+      "fixture_id": "number_game:0011"
+    },
+    {
+      "delta_e": 1.0747227668762207,
+      "fixture_id": "number_game:0005"
+    },
+    {
+      "delta_e": 0.024601459503173828,
+      "fixture_id": "inertia:0009"
+    },
+    {
+      "delta_e": 0.06299018859863281,
+      "fixture_id": "unclear:0019"
+    },
+    {
+      "delta_e": 1.6048579216003418,
+      "fixture_id": "unclear:0016"
+    },
+    {
+      "delta_e": 0.11098718643188477,
+      "fixture_id": "hallucination:0005"
+    },
+    {
+      "delta_e": 0.11801934242248535,
+      "fixture_id": "unclear:0015"
+    },
+    {
+      "delta_e": 0.054956674575805664,
+      "fixture_id": "inertia:0019"
+    },
+    {
+      "delta_e": 1.1426069736480713,
+      "fixture_id": "number_game:0016"
+    },
+    {
+      "delta_e": 0.01170194149017334,
+      "fixture_id": "inertia:0012"
+    },
+    {
+      "delta_e": 2.6017661094665527,
+      "fixture_id": "unclear:0017"
+    },
+    {
+      "delta_e": 0.025808334350585938,
+      "fixture_id": "inertia:0017"
+    },
+    {
+      "delta_e": 0.09197521209716797,
+      "fixture_id": "unclear:0009"
+    },
+    {
+      "delta_e": -0.0055332183837890625,
+      "fixture_id": "inertia:0013"
+    },
+    {
+      "delta_e": 0.2609264850616455,
+      "fixture_id": "hallucination:0010"
+    },
+    {
+      "delta_e": 0.432403564453125,
+      "fixture_id": "unclear:0011"
+    },
+    {
+      "delta_e": 0.2565436363220215,
+      "fixture_id": "unclear:0008"
+    },
+    {
+      "delta_e": -0.2726426124572754,
+      "fixture_id": "hallucination:0019"
+    },
+    {
+      "delta_e": 0.4185664653778076,
+      "fixture_id": "number_game:0007"
+    },
+    {
+      "delta_e": 0.41019225120544434,
+      "fixture_id": "unclear:0012"
+    },
+    {
+      "delta_e": 3.035533905029297,
+      "fixture_id": "unclear:0006"
+    },
+    {
+      "delta_e": -0.08139896392822266,
+      "fixture_id": "inertia:0008"
+    },
+    {
+      "delta_e": 0.008790254592895508,
+      "fixture_id": "inertia:0015"
+    }
+  ],
+  "n": 64,
+  "sham_differences": [
+    {
+      "abs_diff": 2.1025209426879883,
+      "delta_e": 0.9929113388061523,
+      "fixture_id": "number_game:0009",
+      "sham_delta": -1.109609603881836,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 2.2667758464813232,
+      "delta_e": 1.175748586654663,
+      "fixture_id": "number_game:0013",
+      "sham_delta": -1.0910272598266602,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 2.229884624481201,
+      "delta_e": 1.5509147644042969,
+      "fixture_id": "unclear:0005",
+      "sham_delta": -0.6789698600769043,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.13723230361938477,
+      "delta_e": -0.10028409957885742,
+      "fixture_id": "hallucination:0009",
+      "sham_delta": -0.2375164031982422,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.17264032363891602,
+      "delta_e": 0.11685359477996826,
+      "fixture_id": "inertia:0006",
+      "sham_delta": -0.055786728858947754,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.1317615509033203,
+      "delta_e": 0.0714409351348877,
+      "fixture_id": "inertia:0011",
+      "sham_delta": -0.06032061576843262,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.8066082000732422,
+      "delta_e": 0.8404278755187988,
+      "fixture_id": "unclear:0007",
+      "sham_delta": -0.9661803245544434,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.5286145210266113,
+      "delta_e": -0.026846885681152344,
+      "fixture_id": "hallucination:0006",
+      "sham_delta": -0.5554614067077637,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.23674774169921875,
+      "delta_e": 0.9180507659912109,
+      "fixture_id": "unclear:0014",
+      "sham_delta": 0.6813030242919922,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.9646704196929932,
+      "delta_e": 0.8475978374481201,
+      "fixture_id": "number_game:0015",
+      "sham_delta": -1.117072582244873,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.1132059097290039,
+      "delta_e": 0.015188932418823242,
+      "fixture_id": "hallucination:0020",
+      "sham_delta": -0.09801697731018066,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.07343268394470215,
+      "delta_e": 0.019254207611083984,
+      "fixture_id": "inertia:0005",
+      "sham_delta": -0.054178476333618164,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.07335591316223145,
+      "delta_e": 0.26944828033447266,
+      "fixture_id": "number_game:0008",
+      "sham_delta": 0.1960923671722412,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.0009403228759765625,
+      "delta_e": 0.004319429397583008,
+      "fixture_id": "hallucination:0013",
+      "sham_delta": 0.00525975227355957,
+      "sham_ok": false
+    },
+    {
+      "abs_diff": 0.12971901893615723,
+      "delta_e": -0.0714864730834961,
+      "fixture_id": "number_game:0006",
+      "sham_delta": -0.20120549201965332,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.0652233362197876,
+      "delta_e": -0.015422284603118896,
+      "fixture_id": "inertia:0010",
+      "sham_delta": -0.0806456208229065,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 2.3831655979156494,
+      "delta_e": 0.6712334156036377,
+      "fixture_id": "number_game:0018",
+      "sham_delta": -1.7119321823120117,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.08668041229248047,
+      "delta_e": 0.08048546314239502,
+      "fixture_id": "inertia:0014",
+      "sham_delta": -0.006194949150085449,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.7683942317962646,
+      "delta_e": 0.7918784618377686,
+      "fixture_id": "number_game:0020",
+      "sham_delta": -0.9765157699584961,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.2215576171875,
+      "delta_e": -0.036099910736083984,
+      "fixture_id": "unclear:0018",
+      "sham_delta": -1.257657527923584,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.0405583381652832,
+      "delta_e": 0.043300628662109375,
+      "fixture_id": "hallucination:0011",
+      "sham_delta": 0.08385896682739258,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.022864222526550293,
+      "delta_e": -0.008069515228271484,
+      "fixture_id": "inertia:0018",
+      "sham_delta": -0.030933737754821777,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.4470162391662598,
+      "delta_e": 1.1481773853302002,
+      "fixture_id": "number_game:0012",
+      "sham_delta": -0.29883885383605957,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.31458282470703125,
+      "delta_e": -0.051082611083984375,
+      "fixture_id": "hallucination:0016",
+      "sham_delta": -0.3656654357910156,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.7082557678222656,
+      "delta_e": 1.0321400165557861,
+      "fixture_id": "number_game:0010",
+      "sham_delta": -0.6761157512664795,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.16053104400634766,
+      "delta_e": 0.0204465389251709,
+      "fixture_id": "inertia:0007",
+      "sham_delta": -0.14008450508117676,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.5994858741760254,
+      "delta_e": 0.713374137878418,
+      "fixture_id": "unclear:0020",
+      "sham_delta": -0.8861117362976074,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.15215039253234863,
+      "delta_e": 0.07421612739562988,
+      "fixture_id": "number_game:0014",
+      "sham_delta": -0.07793426513671875,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.30649423599243164,
+      "delta_e": -0.15549039840698242,
+      "fixture_id": "hallucination:0007",
+      "sham_delta": -0.46198463439941406,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.29885435104370117,
+      "delta_e": 0.013905525207519531,
+      "fixture_id": "hallucination:0015",
+      "sham_delta": -0.28494882583618164,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.17815470695495605,
+      "delta_e": 0.04834246635437012,
+      "fixture_id": "hallucination:0017",
+      "sham_delta": -0.12981224060058594,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.02924799919128418,
+      "delta_e": 0.06879222393035889,
+      "fixture_id": "inertia:0016",
+      "sham_delta": 0.03954422473907471,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.49304652214050293,
+      "delta_e": 0.4059638977050781,
+      "fixture_id": "number_game:0019",
+      "sham_delta": -0.0870826244354248,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.12008023262023926,
+      "delta_e": 0.1087806224822998,
+      "fixture_id": "hallucination:0014",
+      "sham_delta": 0.22886085510253906,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.7221207618713379,
+      "delta_e": -0.10622406005859375,
+      "fixture_id": "hallucination:0008",
+      "sham_delta": -0.8283448219299316,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.08175849914550781,
+      "delta_e": -0.3286247253417969,
+      "fixture_id": "unclear:0010",
+      "sham_delta": -0.4103832244873047,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.054439425468444824,
+      "delta_e": -0.002011537551879883,
+      "fixture_id": "inertia:0020",
+      "sham_delta": -0.05645096302032471,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.2684025764465332,
+      "delta_e": 0.7474350929260254,
+      "fixture_id": "number_game:0017",
+      "sham_delta": -0.5209674835205078,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.12796688079833984,
+      "delta_e": -0.07338762283325195,
+      "fixture_id": "unclear:0013",
+      "sham_delta": 0.05457925796508789,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.4130995273590088,
+      "delta_e": -0.05085921287536621,
+      "fixture_id": "hallucination:0012",
+      "sham_delta": -0.463958740234375,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.21409201622009277,
+      "delta_e": 0.28958988189697266,
+      "fixture_id": "hallucination:0018",
+      "sham_delta": 0.07549786567687988,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.9033641815185547,
+      "delta_e": 0.602217435836792,
+      "fixture_id": "number_game:0011",
+      "sham_delta": -1.3011467456817627,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 2.5646841526031494,
+      "delta_e": 1.0747227668762207,
+      "fixture_id": "number_game:0005",
+      "sham_delta": -1.4899613857269287,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.024120092391967773,
+      "delta_e": 0.024601459503173828,
+      "fixture_id": "inertia:0009",
+      "sham_delta": 0.0004813671112060547,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.0024940967559814453,
+      "delta_e": 0.06299018859863281,
+      "fixture_id": "unclear:0019",
+      "sham_delta": 0.06049609184265137,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.0490598678588867,
+      "delta_e": 1.6048579216003418,
+      "fixture_id": "unclear:0016",
+      "sham_delta": 0.5557980537414551,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.2813253402709961,
+      "delta_e": 0.11098718643188477,
+      "fixture_id": "hallucination:0005",
+      "sham_delta": -0.17033815383911133,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.36484599113464355,
+      "delta_e": 0.11801934242248535,
+      "fixture_id": "unclear:0015",
+      "sham_delta": -0.2468266487121582,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.09741020202636719,
+      "delta_e": 0.054956674575805664,
+      "fixture_id": "inertia:0019",
+      "sham_delta": -0.04245352745056152,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 2.393986701965332,
+      "delta_e": 1.1426069736480713,
+      "fixture_id": "number_game:0016",
+      "sham_delta": -1.2513797283172607,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.13009428977966309,
+      "delta_e": 0.01170194149017334,
+      "fixture_id": "inertia:0012",
+      "sham_delta": -0.11839234828948975,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.3315856456756592,
+      "delta_e": 2.6017661094665527,
+      "fixture_id": "unclear:0017",
+      "sham_delta": 2.2701804637908936,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.11820721626281738,
+      "delta_e": 0.025808334350585938,
+      "fixture_id": "inertia:0017",
+      "sham_delta": -0.09239888191223145,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.7178072929382324,
+      "delta_e": 0.09197521209716797,
+      "fixture_id": "unclear:0009",
+      "sham_delta": -0.6258320808410645,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.02297043800354004,
+      "delta_e": -0.0055332183837890625,
+      "fixture_id": "inertia:0013",
+      "sham_delta": -0.0285036563873291,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.06016874313354492,
+      "delta_e": 0.2609264850616455,
+      "fixture_id": "hallucination:0010",
+      "sham_delta": 0.20075774192810059,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.6965084075927734,
+      "delta_e": 0.432403564453125,
+      "fixture_id": "unclear:0011",
+      "sham_delta": -0.26410484313964844,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.585172176361084,
+      "delta_e": 0.2565436363220215,
+      "fixture_id": "unclear:0008",
+      "sham_delta": -0.3286285400390625,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.2429952621459961,
+      "delta_e": -0.2726426124572754,
+      "fixture_id": "hallucination:0019",
+      "sham_delta": -0.5156378746032715,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.3773291110992432,
+      "delta_e": 0.4185664653778076,
+      "fixture_id": "number_game:0007",
+      "sham_delta": -0.9587626457214355,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 3.445948362350464,
+      "delta_e": 0.41019225120544434,
+      "fixture_id": "unclear:0012",
+      "sham_delta": -3.0357561111450195,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 1.1606016159057617,
+      "delta_e": 3.035533905029297,
+      "fixture_id": "unclear:0006",
+      "sham_delta": 1.8749322891235352,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.08619284629821777,
+      "delta_e": -0.08139896392822266,
+      "fixture_id": "inertia:0008",
+      "sham_delta": 0.004793882369995117,
+      "sham_ok": true
+    },
+    {
+      "abs_diff": 0.21448779106140137,
+      "delta_e": 0.008790254592895508,
+      "fixture_id": "inertia:0015",
+      "sham_delta": -0.20569753646850586,
+      "sham_ok": true
+    }
+  ],
+  "sham_fail_ids": [
+    "hallucination:0013"
+  ],
+  "sham_fail_row": {
+    "abs_diff": 0.0009403228759765625,
+    "delta_e": 0.004319429397583008,
+    "fixture_id": "hallucination:0013",
+    "sham_delta": 0.00525975227355957,
+    "sham_ok": false
+  },
+  "sham_metric": "abs(sham_delta - delta_e) > 0.001",
+  "sham_n_pass": 63
+}

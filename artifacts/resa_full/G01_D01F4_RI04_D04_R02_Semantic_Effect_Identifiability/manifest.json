@@ -1,0 +1,214 @@
+{
+  "files": [
+    {
+      "bytes": 11463,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/registration.json",
+      "sha256": "47f2bce083210e5791cde7ff2446d608e8c47520fff61fd9c3e90e692df59926"
+    },
+    {
+      "bytes": 651,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/decision_record_pin.json",
+      "sha256": "2fb49a6e68535dc5db0b05088c365c1dbc91363ae1ad5580df576543cb8e7a7c"
+    },
+    {
+      "bytes": 3720,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/provenance.json",
+      "sha256": "e4c8d49c39767d6e3983aaafaf0a2e0205af8df638fac6efe298b47ebcba42ec"
+    },
+    {
+      "bytes": 31378,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/r01_failure_audit.json",
+      "sha256": "7fc1288e3ba8544a962b4b1baf4871293877e3d0dafebf1c4c8bd7af53e7d3aa"
+    },
+    {
+      "bytes": 18996,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_calibration_manifest.json",
+      "sha256": "ffbdf76715aec13e05e582cb8530874ecda693b07b6a9c32e295f485ca384b25"
+    },
+    {
+      "bytes": 10553,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_calibration.csv",
+      "sha256": "423f6a6109f1d2cef4866778f4356341fb16a3effe45a7fea2905ae3baa29cf8"
+    },
+    {
+      "bytes": 352,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/negligible_effect_registration.json",
+      "sha256": "2aa1bc5691dfe6ce9770b4a131aa30af4f57fda05063d3bdf0035c9402b726d7"
+    },
+    {
+      "bytes": 3285,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/sham_nuisance_distribution.json",
+      "sha256": "18bdb5ceeb0f89bdef1d5b330f105f506009afb9f81c0f33b9a5b0b600a40466"
+    },
+    {
+      "bytes": 3275,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/random_nuisance_distribution.json",
+      "sha256": "25066d195c0b11cda7086c688506cf8b04067f0040691bbc7af442d609b2812f"
+    },
+    {
+      "bytes": 23136,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/donor_direction_fixture_manifest.json",
+      "sha256": "02b08aa7539a93ec2e5282d6494b13beafe52d27d976aecd736e8f7fa6b0c86f"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/donor_direction_results.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/donor_direction_gates.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 37306,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/r02_final_partition_hashes.json",
+      "sha256": "46d5c17e716b35a32034420e4e8a11435e7145995ffa5bfaa150de9825de6c80"
+    },
+    {
+      "bytes": 20571,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_single_slot.csv",
+      "sha256": "68c48fb9f9aa984678befb52d9035f4fb89b89be5166fe767571f33e9e917f01"
+    },
+    {
+      "bytes": 427,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_single_slot_summary.json",
+      "sha256": "e4bd7b643760f505e773c433908da215292b4709915ec569e13d275d03f14cb4"
+    },
+    {
+      "bytes": 731,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_effect_coverage.json",
+      "sha256": "fc8b04d64c74869f943154362ace76644ebdd7574a23dcfb66d943ac84c92490"
+    },
+    {
+      "bytes": 2530,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_stratum_analysis.json",
+      "sha256": "f5f417f5eb02b7b84ee594626b3b63b26c518475d9c2071d8d66b69006301ce7"
+    },
+    {
+      "bytes": 135,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_erasure_equivalence.json",
+      "sha256": "397e58b67678b12c9019d709c818f4ed5660f0e649bd059d532ce6229a8e7557"
+    },
+    {
+      "bytes": 109,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_fnm_equivalence.json",
+      "sha256": "fae4e1f4b29c21d8c8ede9b08cc886d2349360908cf16e5c0f92e2ffbee6af4f"
+    },
+    {
+      "bytes": 18535,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_sham_specificity.json",
+      "sha256": "300f2016acac386b45ddd5ecda9c263a653d7ee4b2e3f1059aff728da3f02b69"
+    },
+    {
+      "bytes": 18556,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_donor_specificity.json",
+      "sha256": "f600b339dd87d545583456f9a1e0309474f5c7b6f97c3058ced49e8dbf2a9e4c"
+    },
+    {
+      "bytes": 653,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_single_slot_gates.json",
+      "sha256": "ca39f4bc88a0e79d7095404f6e794753c0b1348f04cc4e83bab7469e7b01e101"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_multi_slot.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_multi_slot_gates.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 31,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_slot_surgery.csv",
+      "sha256": "2fc9b69e1bae8dffb2c99ccb54eea2c8a85d87be4f451740ca59f06d95309b36"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/semantic_revision_diagnostic.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/restore_preboundary.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/restore_replay.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/state_census.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/ephemeral_state_audit.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 46,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/hidden_carrier_audit.json",
+      "sha256": "1d57e4d8e9d182c4e4073c9a91c785e6d9aa8c94e4ebcff7f65db65276dfd553"
+    },
+    {
+      "bytes": 1846,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/scientific_classification.json",
+      "sha256": "f6923edc0121b9b60065c14e55b978f5c621bc1a4fd99eaa642924836fcc152e"
+    },
+    {
+      "bytes": 1843,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/next_stage_readiness.json",
+      "sha256": "735955904feabde448d9f4dee28fc07d6094c9bd3975b31bacc84929be716b59"
+    },
+    {
+      "bytes": 818,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/resource_snapshot.json",
+      "sha256": "5cbb899dd113f608604e6a244a9cf871f4daaac6dba3312637417dd659737161"
+    },
+    {
+      "bytes": 1420,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_R02_Semantic_Effect_Identifiability/summary.json",
+      "sha256": "1b698b346e3f1373eca962c7df53e74aeaa394c46c0f04228bec9dd61d91da65"
+    }
+  ]
+}

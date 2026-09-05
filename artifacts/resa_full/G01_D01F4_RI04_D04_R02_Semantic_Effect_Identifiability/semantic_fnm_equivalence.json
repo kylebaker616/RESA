@@ -1,0 +1,7 @@
+{
+  "all_ok": true,
+  "applied_to_all_rows": true,
+  "max_abs_logit_delta": 0.0,
+  "n": 64,
+  "n_pass": 64
+}

@@ -1,0 +1,87 @@
+{
+  "by_stratum": {
+    "hallucination": {
+      "bootstrap_mean_delta_tf": {
+        "hi": 0.0581207275390625,
+        "level": 0.95,
+        "lo": -0.13268843293190002,
+        "n_boot": 1000.0,
+        "secondary_diagnostic_not_a_gate": true
+      },
+      "effect_bearing_frac": 0.0,
+      "mean_delta_tf": -0.02506972849369049,
+      "mean_exceeds_epsilon_semantic": false,
+      "mean_free_delta": 0.014349798062744373,
+      "mean_ok": false,
+      "median_delta_tf": 0.018129467964172363,
+      "n": 16,
+      "ok": false,
+      "positive_frac": 0.5625,
+      "positive_frac_ok": true
+    },
+    "inertia": {
+      "bootstrap_mean_delta_tf": {
+        "hi": 0.05946839600801468,
+        "level": 0.95,
+        "lo": 0.0028633922338485718,
+        "n_boot": 1000.0,
+        "secondary_diagnostic_not_a_gate": true
+      },
+      "effect_bearing_frac": 0.0,
+      "mean_delta_tf": 0.03280176967382431,
+      "mean_exceeds_epsilon_semantic": false,
+      "mean_free_delta": 0.01465204463873047,
+      "mean_ok": true,
+      "median_delta_tf": 0.032739222049713135,
+      "n": 16,
+      "ok": true,
+      "positive_frac": 0.8125,
+      "positive_frac_ok": true
+    },
+    "number_game": {
+      "bootstrap_mean_delta_tf": {
+        "hi": 0.687781810760498,
+        "level": 0.95,
+        "lo": 0.314561128616333,
+        "n_boot": 1000.0,
+        "secondary_diagnostic_not_a_gate": true
+      },
+      "effect_bearing_frac": 0.0,
+      "mean_delta_tf": 0.4992607831954956,
+      "mean_exceeds_epsilon_semantic": false,
+      "mean_free_delta": 0.006281105766697076,
+      "mean_ok": true,
+      "median_delta_tf": 0.4212099313735962,
+      "n": 16,
+      "ok": true,
+      "positive_frac": 0.9375,
+      "positive_frac_ok": true
+    },
+    "unclear": {
+      "bootstrap_mean_delta_tf": {
+        "hi": 1.1405912935733795,
+        "level": 0.95,
+        "lo": 0.49552886188030243,
+        "n_boot": 1000.0,
+        "secondary_diagnostic_not_a_gate": true
+      },
+      "effect_bearing_frac": 0.1875,
+      "mean_delta_tf": 0.7876339852809906,
+      "mean_exceeds_epsilon_semantic": false,
+      "mean_free_delta": -0.0205529152041164,
+      "mean_ok": true,
+      "median_delta_tf": 0.5658448934555054,
+      "n": 16,
+      "ok": true,
+      "positive_frac": 1.0,
+      "positive_frac_ok": true
+    }
+  },
+  "cannot_be_bypassed_by_other_strata": true,
+  "secondary_diagnostic": "mean_exceeds_epsilon_semantic",
+  "stratum_generality_ok": false,
+  "thresholds": {
+    "mean_delta_tf": "> 0",
+    "positive_frac_min": 0.5
+  }
+}

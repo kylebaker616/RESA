@@ -1,0 +1,18 @@
+{
+  "022_not_free": true,
+  "allocated": "DR-2026-09-04-RESA-FULL-023",
+  "decision_record_id": "DR-2026-09-04-RESA-FULL-023",
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016",
+    "DR-2026-09-03-RESA-FULL-017",
+    "DR-2026-09-03-RESA-FULL-018",
+    "DR-2026-09-03-RESA-FULL-019",
+    "DR-2026-09-03-RESA-FULL-020",
+    "DR-2026-09-04-RESA-FULL-021",
+    "DR-2026-09-04-RESA-FULL-022"
+  ],
+  "relpath": "docs/resa_full/DR-2026-09-04-RESA-FULL-023_Semantic_Effect_Identifiability.md",
+  "sha256": "686201b639070002779530a4abb4aec0c40a9977d05129afae0d92523ab99d6f"
+}

@@ -1,0 +1,17 @@
+{
+  "bootstrap_mean_delta_tf": {
+    "hi": 0.46419853530824184,
+    "level": 0.95,
+    "lo": 0.19946768693625927,
+    "n_boot": 1000.0,
+    "secondary_diagnostic_not_a_gate": true
+  },
+  "epsilon_semantic": 1.4837092161178578,
+  "mean": 0.323656702414155,
+  "mean_free_delta": 0.003682508316013879,
+  "median": 0.13029348850250244,
+  "n": 64.0,
+  "positive_frac": 0.828125,
+  "routing_rate": 1.0,
+  "std": 0.5153671748581327
+}

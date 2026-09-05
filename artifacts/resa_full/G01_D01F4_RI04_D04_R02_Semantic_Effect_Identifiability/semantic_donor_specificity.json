@@ -1,0 +1,654 @@
+{
+  "epsilon_semantic": 1.4837092161178578,
+  "kind": "donor",
+  "n_effect_bearing": 3,
+  "n_not_identifiable": 61,
+  "n_pass": 2,
+  "n_rows": 64,
+  "non_effect_bearing_are_not_identifiable": true,
+  "ok": false,
+  "pass_frac": 0.6666666666666666,
+  "rows": [
+    {
+      "abs_diff": 0.22304892539978027,
+      "control_delta": -0.14079952239990234,
+      "delta_e": 0.08224940299987793,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0033",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.08542060852050781,
+      "control_delta": -0.09236478805541992,
+      "delta_e": -0.006944179534912109,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0034",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.06724214553833008,
+      "control_delta": -0.11503839492797852,
+      "delta_e": -0.04779624938964844,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0035",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.1890726089477539,
+      "control_delta": -0.4159717559814453,
+      "delta_e": -0.6050443649291992,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0036",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.07904052734375,
+      "control_delta": 0.09834694862365723,
+      "delta_e": 0.17738747596740723,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0037",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.011245012283325195,
+      "control_delta": -0.11602568626403809,
+      "delta_e": -0.12727069854736328,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0038",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.009520530700683594,
+      "control_delta": -0.0715789794921875,
+      "delta_e": -0.0810995101928711,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0039",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.0742483139038086,
+      "control_delta": -0.17441344261169434,
+      "delta_e": -0.10016512870788574,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0040",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.2401442527770996,
+      "control_delta": -0.4796724319458008,
+      "delta_e": -0.23952817916870117,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0041",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.04678606986999512,
+      "control_delta": -0.025979280471801758,
+      "delta_e": 0.02080678939819336,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0042",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.5151112079620361,
+      "control_delta": -0.4046497344970703,
+      "delta_e": 0.11046147346496582,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0043",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.13428211212158203,
+      "control_delta": -0.11882996559143066,
+      "delta_e": 0.015452146530151367,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0044",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.12669086456298828,
+      "control_delta": -0.08018946647644043,
+      "delta_e": 0.04650139808654785,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0045",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.4863111972808838,
+      "control_delta": -0.4565584659576416,
+      "delta_e": 0.029752731323242188,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0046",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.0016722679138183594,
+      "control_delta": 0.08394217491149902,
+      "delta_e": 0.08226990699768066,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0047",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.2188708782196045,
+      "control_delta": 0.022980451583862305,
+      "delta_e": 0.2418513298034668,
+      "effect_bearing": false,
+      "fixture_id": "hallucination:0048",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "hallucination"
+    },
+    {
+      "abs_diff": 0.062349557876586914,
+      "control_delta": -0.051145076751708984,
+      "delta_e": 0.01120448112487793,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0033",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.0325932502746582,
+      "control_delta": 0.00312960147857666,
+      "delta_e": 0.03572285175323486,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0034",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.07004654407501221,
+      "control_delta": -0.05088460445404053,
+      "delta_e": 0.01916193962097168,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0035",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.0099257230758667,
+      "control_delta": 0.05503201484680176,
+      "delta_e": 0.06495773792266846,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0036",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.07713127136230469,
+      "control_delta": 0.03470873832702637,
+      "delta_e": 0.11184000968933105,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0037",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.16295194625854492,
+      "control_delta": 0.05116105079650879,
+      "delta_e": -0.11179089546203613,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0038",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.07918524742126465,
+      "control_delta": -0.05255770683288574,
+      "delta_e": 0.026627540588378906,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0039",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.07672613859176636,
+      "control_delta": -0.03425854444503784,
+      "delta_e": 0.042467594146728516,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0040",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.03436541557312012,
+      "control_delta": -0.020422935485839844,
+      "delta_e": 0.013942480087280273,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0041",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.10548770427703857,
+      "control_delta": -0.1578352451324463,
+      "delta_e": -0.052347540855407715,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0042",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.09240162372589111,
+      "control_delta": -0.008870720863342285,
+      "delta_e": 0.08353090286254883,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0043",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.027158379554748535,
+      "control_delta": 0.038535356521606445,
+      "delta_e": 0.06569373607635498,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0044",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.11180806159973145,
+      "control_delta": -0.0377805233001709,
+      "delta_e": 0.07402753829956055,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0045",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.12328100204467773,
+      "control_delta": 0.002357006072998047,
+      "delta_e": 0.12563800811767578,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0046",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.06075406074523926,
+      "control_delta": 0.09050965309143066,
+      "delta_e": 0.029755592346191406,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0047",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.09352529048919678,
+      "control_delta": 0.07792162895202637,
+      "delta_e": -0.01560366153717041,
+      "effect_bearing": false,
+      "fixture_id": "inertia:0048",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "inertia"
+    },
+    {
+      "abs_diff": 0.07655453681945801,
+      "control_delta": 0.18194174766540527,
+      "delta_e": 0.2584962844848633,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0033",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.4071686267852783,
+      "control_delta": 0.8099579811096191,
+      "delta_e": 0.4027893543243408,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0034",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.7092647552490234,
+      "control_delta": 0.1218104362487793,
+      "delta_e": 0.8310751914978027,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0035",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.14319968223571777,
+      "control_delta": 0.2781486511230469,
+      "delta_e": 0.1349489688873291,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0036",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.3085062503814697,
+      "control_delta": -0.06804084777832031,
+      "delta_e": 0.24046540260314941,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0037",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.7479615211486816,
+      "control_delta": -0.024904966354370117,
+      "delta_e": 0.7230565547943115,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0038",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.40442824363708496,
+      "control_delta": 0.9415643215179443,
+      "delta_e": 0.5371360778808594,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0039",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.5629112720489502,
+      "control_delta": 0.49849557876586914,
+      "delta_e": 1.0614068508148193,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0040",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.6742501258850098,
+      "control_delta": -0.029303789138793945,
+      "delta_e": 0.6449463367462158,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0041",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.4472799301147461,
+      "control_delta": 0.37870001792907715,
+      "delta_e": 0.8259799480438232,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0042",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.07204914093017578,
+      "control_delta": -0.20445609092712402,
+      "delta_e": -0.2765052318572998,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0043",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.003480672836303711,
+      "control_delta": 0.43614983558654785,
+      "delta_e": 0.43963050842285156,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0044",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.008084774017333984,
+      "control_delta": 0.26287102699279785,
+      "delta_e": 0.25478625297546387,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0045",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.22893118858337402,
+      "control_delta": 0.026957273483276367,
+      "delta_e": 0.2558884620666504,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0046",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.19694995880126953,
+      "control_delta": 0.01962137222290039,
+      "delta_e": 0.21657133102416992,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0047",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 0.9032971858978271,
+      "control_delta": 0.534203052520752,
+      "delta_e": 1.437500238418579,
+      "effect_bearing": false,
+      "fixture_id": "number_game:0048",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "number_game"
+    },
+    {
+      "abs_diff": 2.060448408126831,
+      "control_delta": 0.3635563850402832,
+      "delta_e": 2.4240047931671143,
+      "effect_bearing": true,
+      "fixture_id": "unclear:0033",
+      "label": "IDENTIFIABLE",
+      "ok": true,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.4455718994140625,
+      "control_delta": 0.2494797706604004,
+      "delta_e": 0.6950516700744629,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0034",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.3301272392272949,
+      "control_delta": 0.006217479705810547,
+      "delta_e": 0.33634471893310547,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0035",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.25356197357177734,
+      "control_delta": 0.34213852882385254,
+      "delta_e": 0.5957005023956299,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0036",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.09833455085754395,
+      "control_delta": 0.1194767951965332,
+      "delta_e": 0.21781134605407715,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0037",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 1.999415397644043,
+      "control_delta": -1.6153531074523926,
+      "delta_e": 0.3840622901916504,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0038",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.46363091468811035,
+      "control_delta": 0.4847140312194824,
+      "delta_e": 0.9483449459075928,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0039",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.0008587837219238281,
+      "control_delta": 1.236750602722168,
+      "delta_e": 1.2358918190002441,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0040",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.43799924850463867,
+      "control_delta": 0.032170772552490234,
+      "delta_e": 0.4701700210571289,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0041",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 2.0450029373168945,
+      "control_delta": -0.4163069725036621,
+      "delta_e": 1.6286959648132324,
+      "effect_bearing": true,
+      "fixture_id": "unclear:0042",
+      "label": "IDENTIFIABLE",
+      "ok": true,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.605865478515625,
+      "control_delta": -0.5770163536071777,
+      "delta_e": 0.028849124908447266,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0043",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.15494775772094727,
+      "control_delta": 0.06243467330932617,
+      "delta_e": 0.21738243103027344,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0044",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.4507012367248535,
+      "control_delta": 0.15574407577514648,
+      "delta_e": 0.6064453125,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0045",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.19128918647766113,
+      "control_delta": 0.3447000980377197,
+      "delta_e": 0.5359892845153809,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0046",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 0.3291182518005371,
+      "control_delta": 0.1422581672668457,
+      "delta_e": 0.4713764190673828,
+      "effect_bearing": false,
+      "fixture_id": "unclear:0047",
+      "label": "NOT_IDENTIFIABLE",
+      "ok": null,
+      "stratum": "unclear"
+    },
+    {
+      "abs_diff": 1.3846261501312256,
+      "control_delta": 0.42139697074890137,
+      "delta_e": 1.806023120880127,
+      "effect_bearing": true,
+      "fixture_id": "unclear:0048",
+      "label": "IDENTIFIABLE",
+      "ok": false,
+      "stratum": "unclear"
+    }
+  ],
+  "threshold": 0.95
+}
