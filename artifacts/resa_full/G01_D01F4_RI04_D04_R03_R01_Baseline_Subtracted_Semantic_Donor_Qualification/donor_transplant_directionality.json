@@ -1,0 +1,8 @@
+{
+  "absolute_crossing_frac": 0.21875,
+  "donor_frac": 0.828125,
+  "donor_half_effect_frac": 0.8125,
+  "mean_d_atob": 0.4169747866690159,
+  "mean_d_btoa": 0.41999685391783714,
+  "primary_is_directional_movement": true
+}

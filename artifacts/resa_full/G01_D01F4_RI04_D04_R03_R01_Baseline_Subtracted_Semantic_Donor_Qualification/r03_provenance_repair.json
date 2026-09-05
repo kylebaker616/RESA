@@ -1,0 +1,14 @@
+{
+  "active_git_process_using_index": false,
+  "git_lock_observed_at_r03_r01_start": false,
+  "r03_evidence_already_committed": true,
+  "r03_evidence_commit": "5ef5237543bc29c90ffda37b396823087e6ff6a3",
+  "r03_outputs_modified": false,
+  "r03_primary_preserved": "SEMANTIC_DONOR_DIRECTION_FAILURE",
+  "r03_report_commit": "cbbd1d5460eb97a102b064128e1cfedee080abed",
+  "r03_report_parent": "5ef5237543bc29c90ffda37b396823087e6ff6a3",
+  "r03_rescored": false,
+  "repair_status": "report_committed_from_existing_evidence",
+  "scientific_computation_rerun": false,
+  "stale_index_lock_removed": false
+}

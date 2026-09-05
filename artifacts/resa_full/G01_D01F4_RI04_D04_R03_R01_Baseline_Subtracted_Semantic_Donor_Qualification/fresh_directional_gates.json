@@ -1,0 +1,37 @@
+{
+  "absolute_crossing_frac": 0.21875,
+  "ci_m_a": {
+    "hi": 0.22981123626232147,
+    "level": 0.95,
+    "lo": 0.016623858362436295,
+    "n_boot": 1000.0
+  },
+  "ci_m_b": {
+    "hi": 0.4022761397063732,
+    "level": 0.95,
+    "lo": 0.2101517841219902,
+    "n_boot": 1000.0
+  },
+  "condition_frac_min": 0.95,
+  "donor_frac": 0.828125,
+  "donor_half_effect_frac": 0.8125,
+  "epsilon_semantic": 0.001,
+  "erase_returns_to_c_n_frac": 1.0,
+  "fnm_returns_to_c_n_frac": 1.0,
+  "mean_d_atob": 0.4169747866690159,
+  "mean_d_btoa": 0.41999685391783714,
+  "mean_m_a": 0.11593135818839073,
+  "mean_m_b": 0.3061061352491379,
+  "movement_frac": 0.359375,
+  "n": 64,
+  "n_donor_ok": 53,
+  "n_movement_ok": 23,
+  "n_ok": 23,
+  "ok": false,
+  "ok_frac": 0.359375,
+  "pass_frac_min": 0.875,
+  "r03_panel_cannot_qualify": true,
+  "random_bidir_max": 0.125,
+  "random_coherent_frac": 0.171875,
+  "sham_preserves_frac": 1.0
+}

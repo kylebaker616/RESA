@@ -1,0 +1,33 @@
+{
+  "active_candidate_reader": null,
+  "adopts_early_continuous_memory_tokens_v1": false,
+  "authorizes_61000": false,
+  "authorizes_admission_retention": false,
+  "authorizes_context_distillation_training_in_r03_r01": false,
+  "authorizes_f12": false,
+  "authorizes_fevg_training": false,
+  "authorizes_governance_training": false,
+  "authorizes_history_conditioned_acquisition": false,
+  "authorizes_history_to_e_semantic_writer": false,
+  "authorizes_jeong_m6": false,
+  "authorizes_memorytrap_scoring": false,
+  "candidate_reader_name": null,
+  "candidate_reader_status": "NOT_ADOPTED",
+  "d04_classification_unchanged": "COMPOSED_READER_SEMANTIC_PAYLOAD_FAILURE",
+  "does_not_earn_writer": true,
+  "does_not_rewrite_d04": true,
+  "does_not_rewrite_r01": true,
+  "does_not_rewrite_r02": true,
+  "does_not_rewrite_r03": true,
+  "earns_reader_state_interface_only": false,
+  "primary": "SEMANTIC_BASELINE_SUBTRACTED_DONOR_FAILURE",
+  "r01_classification_unchanged": "SEMANTIC_SINGLE_SLOT_DONOR_CONTROL_FAILURE",
+  "r02_classification_unchanged": "SEMANTIC_EFFECT_COVERAGE_FAILURE",
+  "r03_classification_unchanged": "SEMANTIC_DONOR_DIRECTION_FAILURE",
+  "rationale": "baseline-subtracted directional donor panel failed.",
+  "writer_readiness": {
+    "design_only": true,
+    "not_written": true,
+    "reason": "reader_did_not_qualify"
+  }
+}
