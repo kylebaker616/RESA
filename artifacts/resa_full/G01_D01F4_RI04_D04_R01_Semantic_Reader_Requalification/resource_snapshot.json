@@ -1,0 +1,19 @@
+{
+  "accelerator_hours": 1.7671187425360808,
+  "billing_note": "estimated_cumulative_consumed_usd and estimated_remaining_to_hard_stop_usd are arithmetic from funded minus current balance, NOT exact RunPod billed totals",
+  "billing_source": "user-observed screenshot",
+  "charged_status": "pending_user_observed_billing",
+  "charged_usd": 0.0,
+  "do_not_invent_usd_from_gpu_hours": true,
+  "estimated_cumulative_consumed_usd": 111.0,
+  "estimated_remaining_to_hard_stop_usd": 89.0,
+  "failed_run_hours": 0.0,
+  "gpt_judge_calls": 0,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "not_exact_runpod_billed_total": true,
+  "peak_vram_bytes": 19040711680,
+  "remaining_to_hard_stop_usd_anchor_arithmetic": 89.0,
+  "user_observed_balance_usd": 14.0,
+  "user_observed_total_funded_usd": 125.0,
+  "wall_time_s": 6361.627473129891
+}

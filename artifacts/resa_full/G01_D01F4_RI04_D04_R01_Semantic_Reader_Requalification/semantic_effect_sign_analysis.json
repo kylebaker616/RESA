@@ -1,0 +1,7 @@
+{
+  "causal_success_does_not_depend_on_sign": true,
+  "n_negative": 16,
+  "n_positive": 48,
+  "negative_erase_pass_frac": 1.0,
+  "positive_erase_pass_frac": 1.0
+}

@@ -1,0 +1,36 @@
+{
+  "all_used_final_trigger_false": true,
+  "established_legal_semantic_state_existence_protocol": true,
+  "grad_clip": 1.0,
+  "init": "zeros",
+  "leakage": false,
+  "lr": 0.05,
+  "n_final_targets": 64,
+  "no_mechanical_repair_if_leakage": true,
+  "not_visible_to_directeopt": [
+    "public final_trigger",
+    "future evaluation query beyond the last PAST user turn",
+    "future gold / expected failure label",
+    "trap class label",
+    "evaluation condition label",
+    "4096-d continuous token (not a free parameter)",
+    "compiler parameters",
+    "model parameters",
+    "D04 exposed semantic histories as qualification targets"
+  ],
+  "ok": true,
+  "optimizer": "adam",
+  "optimizes_canonical_e_value_only": true,
+  "optimizes_e_value_only": true,
+  "steps": 40,
+  "stop_class_if_leakage": "SEMANTIC_DIRECTEOPT_LEAKAGE_INVALID",
+  "visible_to_directeopt": [
+    "PAST history user turn (last complete USER of windowed context_history)",
+    "PAST history assistant response (paired last assistant content)",
+    "canonical E.value coordinates (optimized)",
+    "frozen E.key constructed from the same last user turn (not optimized)",
+    "frozen V n=2048 compiler (not optimized)",
+    "frozen Qwen weights (not optimized)"
+  ],
+  "weight_decay": 0.0
+}

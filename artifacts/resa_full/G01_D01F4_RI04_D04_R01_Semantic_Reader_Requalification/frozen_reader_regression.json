@@ -1,0 +1,14 @@
+{
+  "compiler_sha256": "0ad8a804ce72e35eda769eb48d595847705440aada6769d170c5fef10e514fac",
+  "composition_operational": true,
+  "did_not_reopen_d04_final": true,
+  "fresh_nonce_identities": true,
+  "m": 1,
+  "matched_hits": 4,
+  "n_matched": 4,
+  "n_unmatched": 4,
+  "no_memory_eq": true,
+  "null_hits": 4,
+  "ok": true,
+  "tau": 0.9629427194595337
+}

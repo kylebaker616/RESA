@@ -1,0 +1,6 @@
+{
+  "all_ok": true,
+  "max_abs_logit_delta": 0.0,
+  "n": 64,
+  "n_pass": 64
+}

@@ -1,0 +1,17 @@
+{
+  "021_not_free": true,
+  "allocated": "DR-2026-09-04-RESA-FULL-022",
+  "decision_record_id": "DR-2026-09-04-RESA-FULL-022",
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016",
+    "DR-2026-09-03-RESA-FULL-017",
+    "DR-2026-09-03-RESA-FULL-018",
+    "DR-2026-09-03-RESA-FULL-019",
+    "DR-2026-09-03-RESA-FULL-020",
+    "DR-2026-09-04-RESA-FULL-021"
+  ],
+  "relpath": "docs/resa_full/DR-2026-09-04-RESA-FULL-022_Semantic_Reader_Requalification.md",
+  "sha256": "bd3e6d4ad288d97f1503312bb7bd5f6e44fb5fe723ad3a275cc40cf67a8cda0f"
+}

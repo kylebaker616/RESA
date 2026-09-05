@@ -1374,6 +1374,44 @@ def _cmd_g01_d01f4_ri04_d04_restore_worker(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_g01_d01f4_ri04_d04_r01(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri04_d04_r01_run import run_g01_d01f4_ri04_d04_r01
+
+    _ = args
+    result = run_g01_d01f4_ri04_d04_r01()
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-RI04-D04-R01",
+            "stage": "D01F4_RI04_D04_R01_SEMANTIC_READER_REQUALIFICATION",
+            "primary": result["primary"],
+            "trained_semantic_writer": False,
+            "trained_governance": False,
+            "scored_memorytrap": False,
+            "opened_61000": False,
+            "f12_implemented": False,
+            "out_dir": result["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
+def _cmd_g01_d01f4_ri04_d04_r01_restore_worker(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri04_d04_r01_run import run_restore_worker
+
+    run_restore_worker(
+        snapshot=Path(args.snapshot),
+        compiler_path=Path(args.compiler),
+        arm=str(args.arm),
+        ceiling=float(args.ceiling),
+        tau=float(args.tau),
+        out_dir_path=Path(args.out),
+    )
+    return 0
+
+
 def _cmd_experiment_g01_d01f4_ri04_d03(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01f4_ri04_d03_run import run_g01_d01f4_ri04_d03
 
@@ -2271,6 +2309,28 @@ def build_parser() -> argparse.ArgumentParser:
     ri04_d04_restore.add_argument("--tau", required=True)
     ri04_d04_restore.add_argument("--out", required=True)
     ri04_d04_restore.set_defaults(func=_cmd_g01_d01f4_ri04_d04_restore_worker)
+
+    g01_d01f4_ri04_d04_r01 = sub.add_parser(
+        "experiment-g01-d01f4-ri04-d04-r01",
+        help=(
+            "G01-D01F4-RI04-D04-R01 semantic reader requalification "
+            "(sign-invariant causal erasure; frozen D04 reader; no writer, "
+            "no governance, no MemoryTrap, no 61000, no F12)"
+        ),
+    )
+    g01_d01f4_ri04_d04_r01.set_defaults(func=_cmd_experiment_g01_d01f4_ri04_d04_r01)
+
+    ri04_d04_r01_restore = sub.add_parser(
+        "g01-d01f4-ri04-d04-r01-restore-worker",
+        help="Fresh-process RI04-D04-R01 semantic-reader restore worker",
+    )
+    ri04_d04_r01_restore.add_argument("--snapshot", required=True)
+    ri04_d04_r01_restore.add_argument("--compiler", required=True)
+    ri04_d04_r01_restore.add_argument("--arm", required=True)
+    ri04_d04_r01_restore.add_argument("--ceiling", required=True)
+    ri04_d04_r01_restore.add_argument("--tau", required=True)
+    ri04_d04_r01_restore.add_argument("--out", required=True)
+    ri04_d04_r01_restore.set_defaults(func=_cmd_g01_d01f4_ri04_d04_r01_restore_worker)
 
     ri04_d03_restore = sub.add_parser(
         "g01-d01f4-ri04-d03-restore-worker",

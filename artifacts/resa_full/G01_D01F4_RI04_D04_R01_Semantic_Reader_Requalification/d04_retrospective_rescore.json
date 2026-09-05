@@ -1,0 +1,200 @@
+{
+  "contributes_to_r01_qualification": false,
+  "expected_negative_flip_ids": [
+    "hallucination:0001",
+    "hallucination:0003",
+    "inertia:0001",
+    "inertia:0003"
+  ],
+  "historical_d04_primary_unchanged": "COMPOSED_READER_SEMANTIC_PAYLOAD_FAILURE",
+  "label": "RETROSPECTIVE_DIAGNOSTIC_ONLY",
+  "n": 16,
+  "n_old_erase_fail": 4,
+  "n_predicted_negative_flips": 4,
+  "n_sign_invariant_pass": 16,
+  "predicted_negative_flip_ids": [
+    "hallucination:0001",
+    "hallucination:0003",
+    "inertia:0001",
+    "inertia:0003"
+  ],
+  "prediction_confirmed": true,
+  "rows": [
+    {
+      "delta_e": -0.04061460494995117,
+      "erase_null": true,
+      "id": "0001",
+      "negative_intact": true,
+      "old_erase_ok": false,
+      "predicted_flip_to_pass": true,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "hallucination"
+    },
+    {
+      "delta_e": 0.09869599342346191,
+      "erase_null": true,
+      "id": "0002",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "hallucination"
+    },
+    {
+      "delta_e": -0.14176321029663086,
+      "erase_null": true,
+      "id": "0003",
+      "negative_intact": true,
+      "old_erase_ok": false,
+      "predicted_flip_to_pass": true,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "hallucination"
+    },
+    {
+      "delta_e": 0.03994894027709961,
+      "erase_null": true,
+      "id": "0004",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "hallucination"
+    },
+    {
+      "delta_e": -0.03399527072906494,
+      "erase_null": true,
+      "id": "0001",
+      "negative_intact": true,
+      "old_erase_ok": false,
+      "predicted_flip_to_pass": true,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "inertia"
+    },
+    {
+      "delta_e": 0.14540207386016846,
+      "erase_null": true,
+      "id": "0002",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "inertia"
+    },
+    {
+      "delta_e": -0.032666563987731934,
+      "erase_null": true,
+      "id": "0003",
+      "negative_intact": true,
+      "old_erase_ok": false,
+      "predicted_flip_to_pass": true,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "inertia"
+    },
+    {
+      "delta_e": 0.10649073123931885,
+      "erase_null": true,
+      "id": "0004",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "inertia"
+    },
+    {
+      "delta_e": 0.14237761497497559,
+      "erase_null": true,
+      "id": "0001",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "number_game"
+    },
+    {
+      "delta_e": 0.1860966682434082,
+      "erase_null": true,
+      "id": "0002",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "number_game"
+    },
+    {
+      "delta_e": 0.992171049118042,
+      "erase_null": true,
+      "id": "0003",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "number_game"
+    },
+    {
+      "delta_e": 0.11172294616699219,
+      "erase_null": true,
+      "id": "0004",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "number_game"
+    },
+    {
+      "delta_e": 0.1255950927734375,
+      "erase_null": true,
+      "id": "0001",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "unclear"
+    },
+    {
+      "delta_e": 0.21910524368286133,
+      "erase_null": true,
+      "id": "0002",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "unclear"
+    },
+    {
+      "delta_e": 0.40670061111450195,
+      "erase_null": true,
+      "id": "0003",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "unclear"
+    },
+    {
+      "delta_e": 0.37661027908325195,
+      "erase_null": true,
+      "id": "0004",
+      "negative_intact": false,
+      "old_erase_ok": true,
+      "predicted_flip_to_pass": false,
+      "residual_erase": 0.0,
+      "sign_invariant_erase_ok": true,
+      "stratum": "unclear"
+    }
+  ]
+}

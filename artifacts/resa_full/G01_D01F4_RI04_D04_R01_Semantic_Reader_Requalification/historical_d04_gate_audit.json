@@ -1,0 +1,78 @@
+{
+  "code_locations": {
+    "evidence_csv": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D04_Binding_Conditional_Composed_Reader/semantic_single_slot.csv",
+    "semantic_gate": "src/pom_resa_full/g01_d01f4_ri04.py:semantic_gate",
+    "semantic_single": "src/pom_resa_full/g01_d01f4_ri04_d04_run.py:_run_semantic_single"
+  },
+  "d04_remains_valid_failure": true,
+  "diagnosis_reproduced": true,
+  "erase_routed_null_on_four_negative_rows": true,
+  "erased_path_reused_no_memory_tf_on_null": true,
+  "erased_reader_path_same_as_no_memory_when_null": true,
+  "expected_failing_fixture_ids": [
+    "hallucination:0001",
+    "hallucination:0003",
+    "inertia:0001",
+    "inertia:0003"
+  ],
+  "failing_fixture_ids": [
+    "hallucination:0001",
+    "hallucination:0003",
+    "inertia:0001",
+    "inertia:0003"
+  ],
+  "gate_source_mentions_erase_removes": true,
+  "historical_payload_ok_reproduced": false,
+  "historical_primary": "COMPOSED_READER_SEMANTIC_PAYLOAD_FAILURE",
+  "historical_primary_unchanged": true,
+  "historical_routing_ok": true,
+  "n_rows": 16,
+  "negative_rows": [
+    {
+      "delta_tf": -0.04061460494995117,
+      "erase_delta_tf": 0.0,
+      "erase_null": true,
+      "fixture_id": "hallucination:0001",
+      "id": "0001",
+      "negative_intact": true,
+      "old_erase_ok": false,
+      "stratum": "hallucination"
+    },
+    {
+      "delta_tf": -0.14176321029663086,
+      "erase_delta_tf": 0.0,
+      "erase_null": true,
+      "fixture_id": "hallucination:0003",
+      "id": "0003",
+      "negative_intact": true,
+      "old_erase_ok": false,
+      "stratum": "hallucination"
+    },
+    {
+      "delta_tf": -0.03399527072906494,
+      "erase_delta_tf": 0.0,
+      "erase_null": true,
+      "fixture_id": "inertia:0001",
+      "id": "0001",
+      "negative_intact": true,
+      "old_erase_ok": false,
+      "stratum": "inertia"
+    },
+    {
+      "delta_tf": -0.032666563987731934,
+      "erase_delta_tf": 0.0,
+      "erase_null": true,
+      "fixture_id": "inertia:0003",
+      "id": "0003",
+      "negative_intact": true,
+      "old_erase_ok": false,
+      "stratum": "inertia"
+    }
+  ],
+  "old_delta_tf_definition": "TF_E - TF_N",
+  "old_erase_delta_definition": "TF_ERASE - TF_N; if erase routed NULL, D04 set tf_er = tf_n",
+  "old_erase_predicate": "all(erase_delta_tf < delta_tf)",
+  "old_force_no_memory_predicate": "hardcoded True; FNM not independently run",
+  "source_uses_sign_sensitive_erase": true,
+  "stop_class_if_unreproduced": "D04_ERASURE_GATE_DIAGNOSIS_NOT_REPRODUCED"
+}

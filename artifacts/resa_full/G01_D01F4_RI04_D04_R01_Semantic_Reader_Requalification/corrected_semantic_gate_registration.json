@@ -1,0 +1,25 @@
+{
+  "denominator_guard": 1e-06,
+  "does_not_select_tolerance_from_r01_outcomes": true,
+  "donor_specific_eps": 0.001,
+  "new_delta_e": "TF_E(h) - TF_N(h)",
+  "new_residual_erase": "TF_ERASE(h) - TF_N(h)",
+  "new_residual_fnm": "TF_FNM(h) - TF_N(h)",
+  "no_memory_tolerance": 0.05,
+  "old_delta_tf_definition": "TF_E - TF_N  (D04 field delta_tf)",
+  "old_erase_delta_definition": "TF_ERASE - TF_N  (D04 field erase_delta_tf)",
+  "old_erase_predicate": "all(erase_delta_tf < delta_tf)",
+  "old_force_no_memory_predicate": "D04 semantic_gate force_no_memory_removes hardcoded True; FNM was not independently executed on semantic rows",
+  "primary_causal_criterion": "erased path equivalent to independently run no-memory path within D04 no-memory-equivalence tolerance",
+  "registered_before_new_semantic_outcomes": true,
+  "removal_fraction_descriptive_only": true,
+  "require_exact_when_identical_path": true,
+  "sham_does_not_reproduce_eps": 0.001,
+  "sign_invariant": true,
+  "utility_thresholds_unchanged_from_d04": {
+    "mean_delta_tf_min": 0.1,
+    "mean_free_generation_lift": "> 0",
+    "positive_frac_min": 0.75,
+    "semantic_routing_min": 0.75
+  }
+}
