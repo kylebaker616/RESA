@@ -1,0 +1,13 @@
+{
+  "checkpoint": 320,
+  "frozen": true,
+  "lambda_agnostic": 0.25,
+  "lambda_delta": null,
+  "lambda_kl": 1.0,
+  "lambda_pref": 0.1,
+  "local_final_did_not_select": true,
+  "m": 1,
+  "norm_ceiling": 1.7871910333633423,
+  "objective": "OBJ0",
+  "reason": "c2_passed_dev_gate"
+}

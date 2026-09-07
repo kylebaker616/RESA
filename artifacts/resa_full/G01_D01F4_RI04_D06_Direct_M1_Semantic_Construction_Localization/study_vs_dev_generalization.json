@@ -1,0 +1,14 @@
+{
+  "c160_dev_move": 0.78125,
+  "c160_dev_pref": 0.625,
+  "c160_study_kl": 3.5854893888754304,
+  "c160_study_pref": 0.71875,
+  "c320_dev_move": 0.90625,
+  "c320_dev_pref": 0.84375,
+  "c320_study_kl": 2.2421688644972164,
+  "c320_study_pref": 0.90625,
+  "c640_dev_move": null,
+  "c640_dev_pref": null,
+  "c640_study_kl": null,
+  "c640_study_pref": null
+}

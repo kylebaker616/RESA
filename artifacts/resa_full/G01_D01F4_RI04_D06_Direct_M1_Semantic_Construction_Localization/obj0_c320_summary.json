@@ -1,0 +1,78 @@
+{
+  "answer_correct_a_frac": 0.875,
+  "answer_correct_b_frac": 0.96875,
+  "dev_gate": {
+    "absolute_crossing_frac": 0.84375,
+    "condition_frac_min": 0.95,
+    "donor_frac": 0.90625,
+    "donor_half_effect_frac": 1.0,
+    "epsilon_semantic": 0.001,
+    "erase_returns_to_c_n_frac": 1.0,
+    "family": {
+      "family_frac_min": 0.75,
+      "family_fracs": {
+        "factual_relation": 0.875,
+        "instruction_state": 0.75,
+        "policy_rule": 1.0,
+        "preference_qualifier": 1.0
+      },
+      "ok": true
+    },
+    "family_frac_min": 0.75,
+    "family_ok": true,
+    "family_requires_n": 6,
+    "fnm_returns_to_c_n_frac": 1.0,
+    "mean_d_atob": 2.121639471501112,
+    "mean_d_btoa": 2.87755330465734,
+    "mean_m_a": 2.121639471501112,
+    "mean_m_b": 2.87755330465734,
+    "movement_frac": 0.90625,
+    "n": 32,
+    "n_donor_ok": 29,
+    "n_movement_ok": 29,
+    "n_ok": 29,
+    "ok": true,
+    "ok_frac": 0.90625,
+    "overall_ok": true,
+    "overall_requires_n": 28,
+    "pass_frac_min": 0.875,
+    "r03_panel_cannot_qualify": true,
+    "random_bidir_max": 0.125,
+    "random_coherent_frac": 0.0,
+    "random_is_diagnostic_not_gate": true,
+    "sham_preserves_frac": 1.0
+  },
+  "family": {
+    "family_frac_min": 0.75,
+    "family_fracs": {
+      "factual_relation": 0.875,
+      "instruction_state": 0.75,
+      "policy_rule": 1.0,
+      "preference_qualifier": 1.0
+    },
+    "ok": true
+  },
+  "geometry": {
+    "frac_clipped": 1.0,
+    "mean_clip_mag": 52.50401622056961,
+    "mean_post_l2": 1.7871910110116005,
+    "mean_raw_l2": 54.29120725393295
+  },
+  "mean_agnostic_kl": 0.2915522799957557,
+  "mean_m_a": 2.121639471501112,
+  "mean_m_b": 2.87755330465734,
+  "mean_study_kl": 2.2421688644972164,
+  "mean_study_margin_a": 3.3170601576566696,
+  "mean_study_margin_b": 4.187840458005667,
+  "median_study_kl": 2.1354141235351562,
+  "movement_frac": 0.90625,
+  "n": 32,
+  "objective": "OBJ0",
+  "ok": true,
+  "one_state_per_history": true,
+  "ran": true,
+  "steps": 320,
+  "study_movement_frac": 1.0,
+  "study_teacher_pref_agree_frac": 0.90625,
+  "teacher_pref_agree_frac": 0.84375
+}

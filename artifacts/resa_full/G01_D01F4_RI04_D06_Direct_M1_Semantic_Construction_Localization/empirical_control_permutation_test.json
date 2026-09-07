@@ -1,0 +1,18 @@
+{
+  "bootstrap_seed_offset": 87450,
+  "empirical_null_from": [
+    "SHUFFLED_REAL",
+    "UNRELATED_REAL"
+  ],
+  "geometry_diag_seed_offset": 87500,
+  "n_boot": 1000,
+  "no_post_hoc_gate": true,
+  "perm_test": {
+    "n_pairs": 32.0,
+    "n_perm": 10000.0,
+    "observed_mean_delta": 2.470928185619414,
+    "p": 9.999000099990002e-05
+  },
+  "ran": true,
+  "random_is_diagnostic_not_gate": true
+}

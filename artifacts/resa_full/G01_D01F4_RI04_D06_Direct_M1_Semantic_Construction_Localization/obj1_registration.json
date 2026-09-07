@@ -1,0 +1,20 @@
+{
+  "authorized": false,
+  "delta_supervision_study_only": true,
+  "dev_answers_inaccessible": true,
+  "fixed_budget_steps": 320,
+  "fresh_zero_initialization": true,
+  "lambda_delta": 1.0,
+  "lambda_delta_fixed": true,
+  "local_final_answers_inaccessible": true,
+  "m": 1,
+  "no_hyperparameter_sweep": true,
+  "no_ladder": true,
+  "norm_ceiling": 1.787191,
+  "objective": "OBJ1_MEMORY_DELTA_DISTILLATION",
+  "reason": "obj0_selected_or_stop",
+  "registered_before_outcomes": true,
+  "retains_d05_context_agnostic": true,
+  "retains_d05_forward_kl": true,
+  "retains_d05_preference_unless_identical": true
+}

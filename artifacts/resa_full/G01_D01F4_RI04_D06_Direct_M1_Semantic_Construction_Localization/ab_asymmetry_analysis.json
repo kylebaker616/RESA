@@ -1,0 +1,30 @@
+{
+  "c160": {
+    "answer_correct_a": 20,
+    "answer_correct_b": 32,
+    "gap": -0.375,
+    "label": "c160",
+    "mean_m_a": 0.8604666478931904,
+    "mean_m_b": 1.1836449559777975,
+    "n": 32,
+    "ran": true
+  },
+  "c320": {
+    "answer_correct_a": 28,
+    "answer_correct_b": 31,
+    "gap": -0.09375,
+    "label": "c320",
+    "mean_m_a": 2.121639471501112,
+    "mean_m_b": 2.87755330465734,
+    "n": 32,
+    "ran": true
+  },
+  "c640": {
+    "label": "c640",
+    "ran": false
+  },
+  "obj1": {
+    "label": "obj1",
+    "ran": false
+  }
+}

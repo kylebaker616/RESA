@@ -1526,6 +1526,30 @@ def _cmd_g01_d01f4_ri04_d05_restore_worker(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_g01_d01f4_ri04_d06(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri04_d06_run import run_g01_d01f4_ri04_d06
+
+    _ = args
+    result = run_g01_d01f4_ri04_d06()
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-RI04-D06",
+            "stage": "D01F4_RI04_D06_DIRECT_M1_CONSTRUCTION_LOCALIZATION",
+            "primary": result["primary"],
+            "trained_semantic_writer": False,
+            "trained_governance": False,
+            "scored_memorytrap": False,
+            "opened_61000": False,
+            "f12_implemented": False,
+            "out_dir": result["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_experiment_g01_d01f4_ri04_d04_r02(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01f4_ri04_d04_r02_run import run_g01_d01f4_ri04_d04_r02
 
@@ -2538,6 +2562,16 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     g01_d01f4_ri04_d05.set_defaults(func=_cmd_experiment_g01_d01f4_ri04_d05)
+
+    g01_d01f4_ri04_d06 = sub.add_parser(
+        "experiment-g01-d01f4-ri04-d06",
+        help=(
+            "G01-D01F4-RI04-D06 direct M=1 semantic construction localization "
+            "(convergence ladder, teacher-delta challenger; frozen D05; no compact E, "
+            "no writer, no governance, no MemoryTrap, no 61000, no F12)"
+        ),
+    )
+    g01_d01f4_ri04_d06.set_defaults(func=_cmd_experiment_g01_d01f4_ri04_d06)
 
     ri04_d05_restore = sub.add_parser(
         "g01-d01f4-ri04-d05-restore-worker",

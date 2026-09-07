@@ -1,0 +1,9 @@
+{
+  "dev_probes_sha256": "717941d81c8de6cd20015d965826ded1e08b9301f0ce8d3043febac78c402334",
+  "disjoint_from_prior_semantic_sets": true,
+  "hashed_before_scoring": true,
+  "histories_sha256": "60ca064df48feeff98a13ca34ac85e701f3b32b211ba1b9006b650100ef7f214",
+  "local_final_probes_sha256": "8d23cd2458648c86181a17a73fe7e473aeb3ab4b799ad3f82e3ca788b3975298",
+  "semantic_targets_sha256": "0158be049b81a6fdd79f943fe67a304fd1efc70bb9553ac168ed611e40923cd4",
+  "study_templates_sha256": "fa5c5dd6e69df36b9737032f1beabc46a4e335caf4d803b669bc7713dcab3bbe"
+}

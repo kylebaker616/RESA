@@ -1,0 +1,21 @@
+{
+  "absolute_crossing_frac": 1.0,
+  "epsilon_semantic": 0.001,
+  "family_frac_min": 0.75,
+  "family_fracs": {
+    "factual_relation": 1.0,
+    "instruction_state": 1.0,
+    "policy_rule": 1.0,
+    "preference_qualifier": 1.0
+  },
+  "family_ok": true,
+  "frac": 1.0,
+  "mean_t_a": 2.377934940159321,
+  "mean_t_b": 2.3643606156110764,
+  "median_t_a": 2.266134738922119,
+  "median_t_b": 2.4860448837280273,
+  "n": 32,
+  "n_ok": 32,
+  "ok": true,
+  "pass_frac_min": 0.875
+}

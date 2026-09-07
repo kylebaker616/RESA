@@ -1,0 +1,22 @@
+{
+  "026_not_free": true,
+  "allocated": "DR-2026-09-07-RESA-FULL-027",
+  "decision_record_id": "DR-2026-09-07-RESA-FULL-027",
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016",
+    "DR-2026-09-03-RESA-FULL-017",
+    "DR-2026-09-03-RESA-FULL-018",
+    "DR-2026-09-03-RESA-FULL-019",
+    "DR-2026-09-03-RESA-FULL-020",
+    "DR-2026-09-04-RESA-FULL-021",
+    "DR-2026-09-04-RESA-FULL-022",
+    "DR-2026-09-04-RESA-FULL-023",
+    "DR-2026-09-05-RESA-FULL-024",
+    "DR-2026-09-05-RESA-FULL-025",
+    "DR-2026-09-05-RESA-FULL-026"
+  ],
+  "relpath": "docs/resa_full/DR-2026-09-07-RESA-FULL-027_Direct_M1_Semantic_Construction_Localization.md",
+  "sha256": "1af700b567e10bf00e570a5bbee35dda37c641e020c5599cd24956623ccd8200"
+}
