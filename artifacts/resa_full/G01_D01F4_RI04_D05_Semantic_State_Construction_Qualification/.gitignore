@@ -1,0 +1,7 @@
+snapshot/
+worker/
+cache/
+*.safetensors
+*.pt
+run.log
+discarded_pre_amendment_a14/

@@ -1,0 +1,30 @@
+{
+  "cartridges": {
+    "does_not_establish": "RESA state budget or M=1 representation",
+    "supports": "diverse self-study and full-context context distillation"
+  },
+  "frozen_llms_high_norm_semantic_vectors": {
+    "does_not_authorize_increasing_resa_token_norm": true,
+    "motivates": "norm/activation diagnostics only"
+  },
+  "icae": {
+    "supports": "separating information-preservation training from downstream instruction-use"
+  },
+  "implemented_in_d05": false,
+  "jeong": {
+    "ambiguity_recorded": true,
+    "future_adaptation_must_be_called_jeong_inspired": true,
+    "m6": "structural state-dependent write hypothesis",
+    "not_implemented_in_d05": true
+  },
+  "latent_context_compilation": {
+    "differs": "disposable LoRA compilation and portable buffer/KV state",
+    "inspired_agnostic_regularization_only": true,
+    "supports": "content fidelity plus general instruction manifold preservation"
+  },
+  "latentpress": {
+    "does_not_establish": "bounded persistent E, surgical causal state, routing/governance, or lineage",
+    "relevant": "small writer producing continuous input-interface tokens for frozen Qwen-class"
+  },
+  "registered_before_outcomes": true
+}

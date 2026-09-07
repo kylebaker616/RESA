@@ -1,0 +1,21 @@
+{
+  "arm0_movement_frac": 0.15625,
+  "arm1_b2_decision": {
+    "allowed": true,
+    "below_gate": true,
+    "causal_sign": true,
+    "improved": true,
+    "improvement": 0.171875,
+    "improvement_min": 0.05,
+    "registered_before_outcomes": true
+  },
+  "arm1_movement_frac": 0.8125,
+  "arm1_ok": false,
+  "arm1_steps": 160,
+  "arm2_ok": null,
+  "arm2_ran": false,
+  "case": "B",
+  "checkpoint_namespace": "DEV_HOLDOUT",
+  "full_context_ok": true,
+  "imitation_ran": false
+}

@@ -1,0 +1,21 @@
+{
+  "025_not_free": true,
+  "allocated": "DR-2026-09-05-RESA-FULL-026",
+  "decision_record_id": "DR-2026-09-05-RESA-FULL-026",
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016",
+    "DR-2026-09-03-RESA-FULL-017",
+    "DR-2026-09-03-RESA-FULL-018",
+    "DR-2026-09-03-RESA-FULL-019",
+    "DR-2026-09-03-RESA-FULL-020",
+    "DR-2026-09-04-RESA-FULL-021",
+    "DR-2026-09-04-RESA-FULL-022",
+    "DR-2026-09-04-RESA-FULL-023",
+    "DR-2026-09-05-RESA-FULL-024",
+    "DR-2026-09-05-RESA-FULL-025"
+  ],
+  "relpath": "docs/resa_full/DR-2026-09-05-RESA-FULL-026_Semantic_State_Construction_Qualification.md",
+  "sha256": "e37a8c3ca254bec9e7a9e50a952dbd472f426c8c668a18ff31a47c8c9d0c22ec"
+}

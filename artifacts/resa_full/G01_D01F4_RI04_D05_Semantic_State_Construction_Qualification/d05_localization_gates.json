@@ -1,0 +1,24 @@
+{
+  "arm0": {
+    "descriptive_only": true,
+    "movement_frac": 0.15625
+  },
+  "arm1": {
+    "family": {
+      "family_frac_min": 0.75,
+      "family_fracs": {
+        "factual_relation": 0.8125,
+        "instruction_state": 0.75,
+        "policy_rule": 0.75,
+        "preference_qualifier": 0.9375
+      },
+      "ok": true
+    },
+    "movement_frac": 0.8125,
+    "ok": false
+  },
+  "arm2": {
+    "ok": null,
+    "ran": false
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "development_identities_sha256": "d1e62cf68d4a8b4fde71e5a7e54e0fbe8ba61c2890b7e04683d6a7bd1da3b6d1",
+  "disjoint_from_r02_r03_r03r01": true,
+  "hashed_before_scoring": true,
+  "study_templates_sha256": "daf179c2a85164cb46e82485f54a6a1b78db8c954c784439904147daf791d09a"
+}

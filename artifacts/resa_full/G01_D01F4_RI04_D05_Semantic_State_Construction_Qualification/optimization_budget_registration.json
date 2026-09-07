@@ -1,0 +1,14 @@
+{
+  "arm0_steps": 40,
+  "b1_steps": 40,
+  "b2_open_requires_b1_below_gate": true,
+  "b2_open_requires_b1_correct_causal_sign": true,
+  "b2_open_requires_improvement_ge": 0.05,
+  "b2_steps": 160,
+  "checkpoint_selection_uses_dev_holdout_only": true,
+  "final_holdout_cannot_select_budget": true,
+  "freeze_smallest_passing_budget": true,
+  "no_further_step_search": true,
+  "no_hyperparameter_sweep": true,
+  "registered_before_outcomes": true
+}
