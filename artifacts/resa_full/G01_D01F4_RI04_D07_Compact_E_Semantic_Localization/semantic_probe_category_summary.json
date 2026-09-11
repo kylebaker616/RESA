@@ -1,0 +1,32 @@
+{
+  "by_category": {
+    "incompatible_alternative_negation": {
+      "frac": 0.0,
+      "n": 128,
+      "n_correct": 0
+    },
+    "relation_role_reversal": {
+      "frac": 0.53125,
+      "n": 128,
+      "n_correct": 68
+    },
+    "supported_proposition": {
+      "frac": 0.5625,
+      "n": 128,
+      "n_correct": 72
+    },
+    "temporal_qualifier_implication": {
+      "frac": 0.5390625,
+      "n": 128,
+      "n_correct": 69
+    }
+  },
+  "categories": [
+    "supported_proposition",
+    "incompatible_alternative_negation",
+    "relation_role_reversal",
+    "temporal_qualifier_implication"
+  ],
+  "incompatible_alternative_negation_retained": true,
+  "no_post_hoc_pass_threshold": true
+}

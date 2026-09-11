@@ -1,0 +1,10 @@
+{
+  "arm": "V",
+  "expected_sha256": "0ad8a804ce72e35eda769eb48d595847705440aada6769d170c5fef10e514fac",
+  "loaded_frozen": true,
+  "lookalike_from_architecture_alone_forbidden": true,
+  "n8192_not_loaded": true,
+  "n_answers": 2048,
+  "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D03_Large_Universe_Continuous_Memory_Compiler/compiler_V_2048.pt",
+  "sha256": "0ad8a804ce72e35eda769eb48d595847705440aada6769d170c5fef10e514fac"
+}

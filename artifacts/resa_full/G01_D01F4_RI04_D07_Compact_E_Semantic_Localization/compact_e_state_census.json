@@ -1,0 +1,16 @@
+{
+  "ceiling_bytes": 262144,
+  "e_value_shape": [
+    1024
+  ],
+  "expected_e_bytes": 131456,
+  "expected_s_bytes": 128,
+  "expected_total_bytes": 131584,
+  "m1_not_counted_as_inherited": true,
+  "n_slots": 32,
+  "no_native_cross_boundary_kv": true,
+  "occupied_slots": 1,
+  "qwen_kv_not_counted_as_inherited": true,
+  "total_bytes": 131584,
+  "under_ceiling": true
+}

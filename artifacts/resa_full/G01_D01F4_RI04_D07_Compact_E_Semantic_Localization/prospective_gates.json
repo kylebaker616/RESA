@@ -1,0 +1,21 @@
+{
+  "absolute_crossing_not_required": true,
+  "canonical_e_steps": 40,
+  "does_not_create_post_hoc_threshold": true,
+  "empirical_null_from": [
+    "SHUFFLED_REAL",
+    "UNRELATED_REAL"
+  ],
+  "epsilon_is_detectability_floor_only": true,
+  "epsilon_semantic": 0.001,
+  "family_pass_frac": 0.75,
+  "family_pass_n": 12,
+  "n_holdout_probes": 4,
+  "n_perm": 10000,
+  "one_state_per_history": true,
+  "overall_pass_frac": 0.875,
+  "overall_pass_n": 56,
+  "random_is_diagnostic_not_gate": true,
+  "registered_before_outcomes": true,
+  "specificity_p_max": 0.01
+}

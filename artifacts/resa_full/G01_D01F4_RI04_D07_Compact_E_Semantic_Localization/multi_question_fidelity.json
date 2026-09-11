@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "1": 94,
+    "2": 71,
+    "3": 44,
+    "4": 0
+  },
+  "frac_4_of_4": 0.0,
+  "frac_ge_1_of_4": 0.734375,
+  "frac_ge_2_of_4": 0.5546875,
+  "frac_ge_3_of_4": 0.34375,
+  "n_histories": 128,
+  "no_post_hoc_pass_threshold": true,
+  "same_e_state_all_probes": true
+}

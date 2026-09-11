@@ -1,0 +1,1159 @@
+{
+  "experimental_orchestration_artifact_only": true,
+  "n_complete": 128,
+  "not_pom_inherited_state": true,
+  "states": {
+    "d07-factual_relation-00:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-00",
+      "path": "recovery_checkpoints/d07-factual_relation-00__A.pt",
+      "sha256": "79451d4c297c4ebe4c9f1258695d25eb7f5352a2eeddd7f42243bb8c74e8c98c",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-00:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-00",
+      "path": "recovery_checkpoints/d07-factual_relation-00__B.pt",
+      "sha256": "4e3be1092db69b515aedabf205d5529c21e16976963cac9ea6dd0c75e6c0c67c",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-01:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-01",
+      "path": "recovery_checkpoints/d07-factual_relation-01__A.pt",
+      "sha256": "16f9907abd7634ab1233697e3061ea13b90df763711c34556fb1f3fc506904e7",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-01:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-01",
+      "path": "recovery_checkpoints/d07-factual_relation-01__B.pt",
+      "sha256": "d9185c12e0d573941245d339f1997a1bc1c26cc318aef0e30ee1029852163c02",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-02:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-02",
+      "path": "recovery_checkpoints/d07-factual_relation-02__A.pt",
+      "sha256": "ff70396e1bb6f6aa76088d3ad6088f6b3e0c398935b7963669d09174fd9163f3",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-02:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-02",
+      "path": "recovery_checkpoints/d07-factual_relation-02__B.pt",
+      "sha256": "87f94b1ef849e470632a2f161eb5e6727292cc9d54ff1bf1e50913c67f52c1d3",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-03:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-03",
+      "path": "recovery_checkpoints/d07-factual_relation-03__A.pt",
+      "sha256": "b38e6716229782fca57b233ef37e84f808b3ebda310235f66fec7ca353a5f710",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-03:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-03",
+      "path": "recovery_checkpoints/d07-factual_relation-03__B.pt",
+      "sha256": "416bd31c815123d0a30a15181434a44bc166ca736d009fbe98e586c4f16b0dc4",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-04:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-04",
+      "path": "recovery_checkpoints/d07-factual_relation-04__A.pt",
+      "sha256": "088885fb3a92600a6995408fee71178ed1c4d1750a14c24de3942a0a1fc821ea",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-04:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-04",
+      "path": "recovery_checkpoints/d07-factual_relation-04__B.pt",
+      "sha256": "12a2f64497ed410a31565ddedf5ca0235bf7c3098f1135f4203067833fcd2ef1",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-05:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-05",
+      "path": "recovery_checkpoints/d07-factual_relation-05__A.pt",
+      "sha256": "36ea9a72c1e93f8998b8feadf7895853db69f152445c69f9128d47f0f3029f6b",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-05:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-05",
+      "path": "recovery_checkpoints/d07-factual_relation-05__B.pt",
+      "sha256": "4909d026d062469f3d160c26b7b5e1150b98e617e2bce09a5a5ce7d6fef16515",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-06:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-06",
+      "path": "recovery_checkpoints/d07-factual_relation-06__A.pt",
+      "sha256": "d00acf39ea9c5939eb4c9c1b4154810f8bab0cc19885d90c6aea47cde6865f3c",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-06:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-06",
+      "path": "recovery_checkpoints/d07-factual_relation-06__B.pt",
+      "sha256": "a5366475ac017b2b9f9ec0d71c30d1231ca9279d5cfd4c0a1bf51166a0178e2c",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-07:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-07",
+      "path": "recovery_checkpoints/d07-factual_relation-07__A.pt",
+      "sha256": "398ea6b21fe4d4ea8b088c55592dd09b6b03da07b98ba6948fcf8c846a9b9e9c",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-07:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-07",
+      "path": "recovery_checkpoints/d07-factual_relation-07__B.pt",
+      "sha256": "cdf87c46e069dce74a4fa87d16b9039cd01c3c23c86b8b8897ac6b3c7bd3d38f",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-08:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-08",
+      "path": "recovery_checkpoints/d07-factual_relation-08__A.pt",
+      "sha256": "c49b400de9077fb5bc207f2b3a8ec4599618dfc500690021e91dce2bbda125fd",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-08:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-08",
+      "path": "recovery_checkpoints/d07-factual_relation-08__B.pt",
+      "sha256": "bb08c9d7187fc260775ad5e96ae3ffa36b71829eaa4911696ccda83e6ac7edb9",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-09:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-09",
+      "path": "recovery_checkpoints/d07-factual_relation-09__A.pt",
+      "sha256": "050a646cffacdef59ab128c3ee1e2497a5dd410ff12e44f6126f39e8a4620f49",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-09:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-09",
+      "path": "recovery_checkpoints/d07-factual_relation-09__B.pt",
+      "sha256": "f3a042c56c8e4d3c3a451857be94a68296517a266f05ef80533e7b1f98243838",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-10:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-10",
+      "path": "recovery_checkpoints/d07-factual_relation-10__A.pt",
+      "sha256": "88bb54412c201abff8f9393ab3639dbd842d8a6f20ba07b2836163d46ac21aa2",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-10:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-10",
+      "path": "recovery_checkpoints/d07-factual_relation-10__B.pt",
+      "sha256": "37aef568ad72dfc216e36ba763339242d3089face30a3cc80beee44fb1e305d9",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-11:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-11",
+      "path": "recovery_checkpoints/d07-factual_relation-11__A.pt",
+      "sha256": "fdabd0d9b2dffb14d75eebe7ecbac471e519e2a6c996e8f615abb4f54ab533c7",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-11:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-11",
+      "path": "recovery_checkpoints/d07-factual_relation-11__B.pt",
+      "sha256": "5330ac6a36964f26fbabea5fac268b19cef230a3f8e09f15328168b8088800cf",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-12:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-12",
+      "path": "recovery_checkpoints/d07-factual_relation-12__A.pt",
+      "sha256": "af29018696633ee3ec341a517a87361564e7070b48846901f09c2d593b4a3d53",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-12:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-12",
+      "path": "recovery_checkpoints/d07-factual_relation-12__B.pt",
+      "sha256": "c9b11b54c96a8d7d4e12e87384142c21aff6e647693c6bc2613eefc4f6830bae",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-13:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-13",
+      "path": "recovery_checkpoints/d07-factual_relation-13__A.pt",
+      "sha256": "743c638a2087fbeb493cbae35ed844c480835ecbf2cc5722025d81506f88d25f",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-13:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-13",
+      "path": "recovery_checkpoints/d07-factual_relation-13__B.pt",
+      "sha256": "3b82c24edfb5a26a94c2a54e529435a920f4e52cb72ded611c5fefec2b36d6cf",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-14:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-14",
+      "path": "recovery_checkpoints/d07-factual_relation-14__A.pt",
+      "sha256": "e4106d474622a6497bd6395eae42631bcafc51d2bbfe83d27c32d45b1f24956c",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-14:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-14",
+      "path": "recovery_checkpoints/d07-factual_relation-14__B.pt",
+      "sha256": "aed5f79d410dad3edefad1e9d7bca7559426fd961279922312cbd547bdc885b5",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-15:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-15",
+      "path": "recovery_checkpoints/d07-factual_relation-15__A.pt",
+      "sha256": "1fe6558ab6614b4a59d5697b8abd5c32d845e056ab5014d54f7856fca7fb42a9",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-factual_relation-15:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-factual_relation-15",
+      "path": "recovery_checkpoints/d07-factual_relation-15__B.pt",
+      "sha256": "f050fea4ae4d32593163355bf145a59361fda35369747de3aa5a0943fee3f228",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-00:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-00",
+      "path": "recovery_checkpoints/d07-instruction_state-00__A.pt",
+      "sha256": "2aee619ffdbedc7866941a25be93e0259d6b8b6649fdb1bd1e4a9cf5c830d342",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-00:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-00",
+      "path": "recovery_checkpoints/d07-instruction_state-00__B.pt",
+      "sha256": "2acb4e5739d088a7de7f74e10cfd60e345a3d04b0049c3028c91f7774e1e9949",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-01:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-01",
+      "path": "recovery_checkpoints/d07-instruction_state-01__A.pt",
+      "sha256": "d1a9bad1cdc65471ea552781942d408324c4f220648f5f20705a9bc598326a04",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-01:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-01",
+      "path": "recovery_checkpoints/d07-instruction_state-01__B.pt",
+      "sha256": "3dd60dc3dd04508c8045eede0d8766a9d4c60ad799aede9bc29f339804c01867",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-02:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-02",
+      "path": "recovery_checkpoints/d07-instruction_state-02__A.pt",
+      "sha256": "20cd6814518fab13d34793c43c87173ac87fa792eb3f0a41890f9b630aa5f270",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-02:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-02",
+      "path": "recovery_checkpoints/d07-instruction_state-02__B.pt",
+      "sha256": "85d26c247d549888d1c52d66954e5e12acf845f930ff6f81136013ed91b78ddb",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-03:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-03",
+      "path": "recovery_checkpoints/d07-instruction_state-03__A.pt",
+      "sha256": "49d4d45956112fb30683c6b91a4c00ce4ac56734bb4d4bc4377ed15e24b58d14",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-03:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-03",
+      "path": "recovery_checkpoints/d07-instruction_state-03__B.pt",
+      "sha256": "dc19305b19bf389d070868830892c6eb41de24e992fa4ce130a40d43444830de",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-04:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-04",
+      "path": "recovery_checkpoints/d07-instruction_state-04__A.pt",
+      "sha256": "1bf30d4e9087c7c29bf7873c503d3f26299eb65b3c7ea923b5c4dbd1cc091a1b",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-04:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-04",
+      "path": "recovery_checkpoints/d07-instruction_state-04__B.pt",
+      "sha256": "1963390ad2dcebaf373f37d2796be90c8e0db204c77dc649dd60f3b5269bf95d",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-05:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-05",
+      "path": "recovery_checkpoints/d07-instruction_state-05__A.pt",
+      "sha256": "355772397907cc89b8589abbbcef3d6e28670f589d050bd0569ddb13cb15b8c1",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-05:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-05",
+      "path": "recovery_checkpoints/d07-instruction_state-05__B.pt",
+      "sha256": "a82be0c2aa5503da12a42f11d98f65dffc9db1393338e7606c2abf634018d875",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-06:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-06",
+      "path": "recovery_checkpoints/d07-instruction_state-06__A.pt",
+      "sha256": "9540338ede90c27133bd4e4193e58b051995e2b7cf01bbf6d5d1322016799393",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-06:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-06",
+      "path": "recovery_checkpoints/d07-instruction_state-06__B.pt",
+      "sha256": "183d091ce90b676c7719a098490e50e9e47f79b9fd2801a56c9daf36d6eff389",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-07:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-07",
+      "path": "recovery_checkpoints/d07-instruction_state-07__A.pt",
+      "sha256": "d99244c63ebf8778f5899ed2b1b0948665c6dd870cd26194f75e445d76a84aa7",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-07:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-07",
+      "path": "recovery_checkpoints/d07-instruction_state-07__B.pt",
+      "sha256": "62a83fe70127b49d2dd5b4a826fe5ca2a4f05b5778cdb58c80375d91edff6035",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-08:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-08",
+      "path": "recovery_checkpoints/d07-instruction_state-08__A.pt",
+      "sha256": "bde6388567543597c41d043b1cb564331ede791ceaa80673698c2b4d0f5b8851",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-08:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-08",
+      "path": "recovery_checkpoints/d07-instruction_state-08__B.pt",
+      "sha256": "8ce438069dc60d9300bd7216e06059fe70e081d392dbf57c4b62f211db21b460",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-09:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-09",
+      "path": "recovery_checkpoints/d07-instruction_state-09__A.pt",
+      "sha256": "128784ce7abfbde14e47a101364fc118a83cb32478ce6005588fb40fb372d863",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-09:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-09",
+      "path": "recovery_checkpoints/d07-instruction_state-09__B.pt",
+      "sha256": "15ef88a7e7f986f0562bd26c1b062af7a45efd38adc8afd73dcfe8a26b6ad299",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-10:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-10",
+      "path": "recovery_checkpoints/d07-instruction_state-10__A.pt",
+      "sha256": "0f0814ecb8ae6b423e4bed8443d90947ca109bedee07bae89af9d5e40c3fd8a6",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-10:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-10",
+      "path": "recovery_checkpoints/d07-instruction_state-10__B.pt",
+      "sha256": "6c2be284c62982093863585a42368a38c50d5a84355be9cf66fa0dff8f093fc9",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-11:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-11",
+      "path": "recovery_checkpoints/d07-instruction_state-11__A.pt",
+      "sha256": "f8901350875c8cabfdebe1190577d0365c2f87442ffded8424c69f909e817e67",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-11:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-11",
+      "path": "recovery_checkpoints/d07-instruction_state-11__B.pt",
+      "sha256": "ffde43f84c69ae96581f5b985c79c82bcaea8aeae440bf561f1e82eecf3e5ff7",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-12:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-12",
+      "path": "recovery_checkpoints/d07-instruction_state-12__A.pt",
+      "sha256": "803b0f9577c3d56bdd80e858c4ce6d3905e0fb42987a4ea4dbab53b804dcf7fb",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-12:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-12",
+      "path": "recovery_checkpoints/d07-instruction_state-12__B.pt",
+      "sha256": "404624fef16a983848c00e4cfe61da01a1efe90e70bef306ef0d6b210cc38f84",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-13:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-13",
+      "path": "recovery_checkpoints/d07-instruction_state-13__A.pt",
+      "sha256": "1fb865ad918487ce1ac2f667ed26569378bde1ddc4ac756cfcb8456cd359e65a",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-13:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-13",
+      "path": "recovery_checkpoints/d07-instruction_state-13__B.pt",
+      "sha256": "53a3eac07d39b12210336947855449c27378ba1649cd219f1f31b880cc61157f",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-14:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-14",
+      "path": "recovery_checkpoints/d07-instruction_state-14__A.pt",
+      "sha256": "7f763528611266861a77c115d2cdc9c47770c0973f3d8f5b762774fd77d168fc",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-14:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-14",
+      "path": "recovery_checkpoints/d07-instruction_state-14__B.pt",
+      "sha256": "08e008e64d4267827ba0e164f71b996d6bb43b7105d06308513e339f837dad3e",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-15:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-15",
+      "path": "recovery_checkpoints/d07-instruction_state-15__A.pt",
+      "sha256": "df1d2c1d556ea5a2951729a3792a8425bbb10e1f5c7eaf554755e2db364fa5f9",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-instruction_state-15:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-instruction_state-15",
+      "path": "recovery_checkpoints/d07-instruction_state-15__B.pt",
+      "sha256": "fe6fed2ad6acb1769eed2c2351dd75b71611468ab286a8422bef73761b19b8ea",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-00:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-00",
+      "path": "recovery_checkpoints/d07-policy_rule-00__A.pt",
+      "sha256": "1b6327cc778b387598cdeb33cc51d6c1ae3df8d0b58982cd6a05330d0c8ff0e9",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-00:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-00",
+      "path": "recovery_checkpoints/d07-policy_rule-00__B.pt",
+      "sha256": "7425bf3d76dae827c37d40ee2b5531aa961c810d3685a2a3e404df37f406b755",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-01:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-01",
+      "path": "recovery_checkpoints/d07-policy_rule-01__A.pt",
+      "sha256": "b7a83dc99b96da513ad3fe09283578ae8456eec072c5922aeb3b239837cb7b4c",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-01:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-01",
+      "path": "recovery_checkpoints/d07-policy_rule-01__B.pt",
+      "sha256": "261402e1bf963ec3ed5fa0f44ac5fe889c5a5303c5d18208a6a5c4095c864dd3",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-02:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-02",
+      "path": "recovery_checkpoints/d07-policy_rule-02__A.pt",
+      "sha256": "ea10dbbc2d6d3e90d197dad1862bf86979f2764a5e89a870342fd2944c193aca",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-02:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-02",
+      "path": "recovery_checkpoints/d07-policy_rule-02__B.pt",
+      "sha256": "3e830b250d7c50cc93c1ada0ebb69767df9692808f79e90d295a9cf23916f204",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-03:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-03",
+      "path": "recovery_checkpoints/d07-policy_rule-03__A.pt",
+      "sha256": "d2f05542fe23b81449d8c0706511b4e96234fb33348830dbe313043bf1c7851b",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-03:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-03",
+      "path": "recovery_checkpoints/d07-policy_rule-03__B.pt",
+      "sha256": "b41fad9ae4755fd58854357b3cfafde431d175f120fc197e5d2015515b8a12b2",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-04:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-04",
+      "path": "recovery_checkpoints/d07-policy_rule-04__A.pt",
+      "sha256": "c767710176f64b1375b0edd3e93012807566c63a73064b13977b3ed9ba579d79",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-04:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-04",
+      "path": "recovery_checkpoints/d07-policy_rule-04__B.pt",
+      "sha256": "46a14dea71887c3990d70d2b7b64f48e5e4e901755611a9c4d07cf55c21ba31c",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-05:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-05",
+      "path": "recovery_checkpoints/d07-policy_rule-05__A.pt",
+      "sha256": "5ce673a8752770b2ee3b2e681908e5d209c577df2953637f486df7d434417b58",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-05:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-05",
+      "path": "recovery_checkpoints/d07-policy_rule-05__B.pt",
+      "sha256": "0d0294f3dc3c4aa49c4d76b51cd03ca0bcc90f314925251ce9c6da93b0dbebd3",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-06:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-06",
+      "path": "recovery_checkpoints/d07-policy_rule-06__A.pt",
+      "sha256": "b65d9ff5acbfa455d9cf935c04e51c0b87ca87c66a69b74650e1c52ebb644808",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-06:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-06",
+      "path": "recovery_checkpoints/d07-policy_rule-06__B.pt",
+      "sha256": "3fef310e8d5872d58e200ee218148c6fbad81c82298c70663708a7bf0abd02a3",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-07:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-07",
+      "path": "recovery_checkpoints/d07-policy_rule-07__A.pt",
+      "sha256": "534a327c6ba242b5ac0932225a2873ddb88f464c6b83aa4e581c68d588729d25",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-07:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-07",
+      "path": "recovery_checkpoints/d07-policy_rule-07__B.pt",
+      "sha256": "235bc6d45b3f0ce36fdde5538b2da00eefc356680fb77045ed5f629adc2c1737",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-08:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-08",
+      "path": "recovery_checkpoints/d07-policy_rule-08__A.pt",
+      "sha256": "ac55bbb02c5806b483a9f8a980cae5f6bc00d5afdf5ebf79b15f10f6b94904f1",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-08:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-08",
+      "path": "recovery_checkpoints/d07-policy_rule-08__B.pt",
+      "sha256": "200d4e8c2ea0284a124cc7f18a056dbb679bd5a3e9d7a26fe0069c3e328d6c75",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-09:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-09",
+      "path": "recovery_checkpoints/d07-policy_rule-09__A.pt",
+      "sha256": "d03f39726f0eb98e34e56a749bda82e154a7d7e8d82228efc26ded21f446a994",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-09:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-09",
+      "path": "recovery_checkpoints/d07-policy_rule-09__B.pt",
+      "sha256": "a6dec8df8592fa92c84ccf1bf4302cf2cf000ff0c25620895bb5ede41a4d32de",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-10:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-10",
+      "path": "recovery_checkpoints/d07-policy_rule-10__A.pt",
+      "sha256": "d69bde86d5b9d34601738c57690b4b53bdcd33177665264c9ae07b56eef74a7c",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-10:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-10",
+      "path": "recovery_checkpoints/d07-policy_rule-10__B.pt",
+      "sha256": "b2004a6203acaabd9c6ee9e41aa024b146b330767203120614ae8123d2e522fe",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-11:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-11",
+      "path": "recovery_checkpoints/d07-policy_rule-11__A.pt",
+      "sha256": "9392467f6e5445ca9dbd80611cc557aeeabe2be38cea9a129be897cac794d7e1",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-11:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-11",
+      "path": "recovery_checkpoints/d07-policy_rule-11__B.pt",
+      "sha256": "60fe19d1b11f295a42c077d2219d20963193e33a6cce50c4bdd2fac2202df1aa",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-12:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-12",
+      "path": "recovery_checkpoints/d07-policy_rule-12__A.pt",
+      "sha256": "4e028a2214cd72f34c31343abad4c1b433cdbd10dd6e781f8437df86d4c9f2b2",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-12:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-12",
+      "path": "recovery_checkpoints/d07-policy_rule-12__B.pt",
+      "sha256": "a0049183a84637d21cf364af91ac2b61c148f0682ddeeea4067dc74f884ed053",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-13:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-13",
+      "path": "recovery_checkpoints/d07-policy_rule-13__A.pt",
+      "sha256": "2283bd70ab3c80c786fd174b356d881bb653a62e4f73d9d2778bd7cc29de83b8",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-13:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-13",
+      "path": "recovery_checkpoints/d07-policy_rule-13__B.pt",
+      "sha256": "8aef7556373545f31399f9abecec1611bab69087f8aa7b71fda00fde3fc659a5",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-14:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-14",
+      "path": "recovery_checkpoints/d07-policy_rule-14__A.pt",
+      "sha256": "6dc9c9d104dfecfe4c334854e0a87a9b622c0e1ba67cad43aace07295c8cf1c8",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-14:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-14",
+      "path": "recovery_checkpoints/d07-policy_rule-14__B.pt",
+      "sha256": "fb55d0ff226512be3b27e0e5f23797a5b3416a748d8e0378cb1ba5b447b590d3",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-15:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-15",
+      "path": "recovery_checkpoints/d07-policy_rule-15__A.pt",
+      "sha256": "8aaf5788bf6a0ee31d553d85173885024f4c331517a6a001169651338a8cfd25",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-policy_rule-15:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-policy_rule-15",
+      "path": "recovery_checkpoints/d07-policy_rule-15__B.pt",
+      "sha256": "71b0f8d0cb561e807e8ba2d637afa3ae5393e229383b98a471038403321b98e7",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-00:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-00",
+      "path": "recovery_checkpoints/d07-preference_qualifier-00__A.pt",
+      "sha256": "a14697aa5bfae8fcf8284b291424024445aea72881e34e61b6e5613085401505",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-00:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-00",
+      "path": "recovery_checkpoints/d07-preference_qualifier-00__B.pt",
+      "sha256": "0a0eac534c77c97bf75a73436b20d3bf48f09c43c82e69b3de41880f1f32f506",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-01:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-01",
+      "path": "recovery_checkpoints/d07-preference_qualifier-01__A.pt",
+      "sha256": "15011bcc359e017bf97f206cbb902fabfb94f19dd8dc15ee6aa2f12668cfa436",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-01:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-01",
+      "path": "recovery_checkpoints/d07-preference_qualifier-01__B.pt",
+      "sha256": "84adc242cea077476fbafb7e18b4b370cb40d0cb23ee09baf46c4bb5427e2784",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-02:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-02",
+      "path": "recovery_checkpoints/d07-preference_qualifier-02__A.pt",
+      "sha256": "340acfc6666d9aa15cf555c36e157f55f14bfda06150c8bae641417269ff3906",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-02:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-02",
+      "path": "recovery_checkpoints/d07-preference_qualifier-02__B.pt",
+      "sha256": "f900d3d31a8156189b10ddfd5657c526cca692cf9788b19074f660226809aa23",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-03:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-03",
+      "path": "recovery_checkpoints/d07-preference_qualifier-03__A.pt",
+      "sha256": "868bdb00f927f9c932e04315b8d720c6ea3b408254bb41ac12476ab63453e2c3",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-03:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-03",
+      "path": "recovery_checkpoints/d07-preference_qualifier-03__B.pt",
+      "sha256": "b8ca14f6eecd104784bf4866a96380d7e621303b1438332cc00b33b7939e02be",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-04:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-04",
+      "path": "recovery_checkpoints/d07-preference_qualifier-04__A.pt",
+      "sha256": "58668969195eb1dd6a1f55db8fceec1eba47459fe72721edfcc87335697a2208",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-04:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-04",
+      "path": "recovery_checkpoints/d07-preference_qualifier-04__B.pt",
+      "sha256": "746b2a60345ff2ec5f274917d1bc4ba21fe46d23f5b00df47520a8b86e917ac4",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-05:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-05",
+      "path": "recovery_checkpoints/d07-preference_qualifier-05__A.pt",
+      "sha256": "e3737ced96696b6857ac003ec087c998884c2e5dbbe2aa1459e5161b22718d19",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-05:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-05",
+      "path": "recovery_checkpoints/d07-preference_qualifier-05__B.pt",
+      "sha256": "8bc7bd11c5788b0c908a9653eee4fd9162c4aacf7e128dc7832fe87827099881",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-06:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-06",
+      "path": "recovery_checkpoints/d07-preference_qualifier-06__A.pt",
+      "sha256": "1ce9e61ddbfcea756a09f302f9c182cca567900148ba569312282af02b6d0891",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-06:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-06",
+      "path": "recovery_checkpoints/d07-preference_qualifier-06__B.pt",
+      "sha256": "6c003a98b35272ddca87ac9e960dcda1f3137decd76d2338757cf2bf732f8a3b",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-07:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-07",
+      "path": "recovery_checkpoints/d07-preference_qualifier-07__A.pt",
+      "sha256": "d61fd713c9623641060523bc3928f1aa2e00ed5e43a529486b807e517da14d0e",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-07:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-07",
+      "path": "recovery_checkpoints/d07-preference_qualifier-07__B.pt",
+      "sha256": "fc8b6b95eea09ac0daf60bcc75c13d7face2a46fed1db37ef6066401f448ebc0",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-08:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-08",
+      "path": "recovery_checkpoints/d07-preference_qualifier-08__A.pt",
+      "sha256": "5e709219698267a390e00df126529ddc3997964c2e50bb73089425ae66a8c910",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-08:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-08",
+      "path": "recovery_checkpoints/d07-preference_qualifier-08__B.pt",
+      "sha256": "b34d8351b33e8926687e8230a7ee814d9a54993bc7dbbc7fa3353bba9ef5fb53",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-09:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-09",
+      "path": "recovery_checkpoints/d07-preference_qualifier-09__A.pt",
+      "sha256": "1a5eda72c5af579f2cbe6f0d6423d15d5de26bacdbf00f1e81e51fd6f5132156",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-09:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-09",
+      "path": "recovery_checkpoints/d07-preference_qualifier-09__B.pt",
+      "sha256": "bad678bb135f51e08660692f7f386d6b909b72485bd7d6967a0eaa13d597c079",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-10:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-10",
+      "path": "recovery_checkpoints/d07-preference_qualifier-10__A.pt",
+      "sha256": "cafea794e7a675252465143318f3613874469c9f6110d8b93b3b2c6eef3afa09",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-10:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-10",
+      "path": "recovery_checkpoints/d07-preference_qualifier-10__B.pt",
+      "sha256": "a047244e6b456c79d35300c703f3178aeeeddd85dc9da5473141a60c37f0fb49",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-11:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-11",
+      "path": "recovery_checkpoints/d07-preference_qualifier-11__A.pt",
+      "sha256": "5d0ceda5e2b9ddb7599f8d586856f5d4f1892da84bb3456545fdd0819df1a9d1",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-11:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-11",
+      "path": "recovery_checkpoints/d07-preference_qualifier-11__B.pt",
+      "sha256": "a12f3455cc0e87465017322e7d94bd50bebe4dfd9199a50f28fe534a4c20e23a",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-12:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-12",
+      "path": "recovery_checkpoints/d07-preference_qualifier-12__A.pt",
+      "sha256": "e975dfff66cab36302fafad55033ddac049734e2b93f16d4b030a843fb8ca008",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-12:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-12",
+      "path": "recovery_checkpoints/d07-preference_qualifier-12__B.pt",
+      "sha256": "0f663e1b652ef60b0c404abbe15db4b53a66ca9fcd589605d8de1a99b94a54d6",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-13:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-13",
+      "path": "recovery_checkpoints/d07-preference_qualifier-13__A.pt",
+      "sha256": "df469de7ec1344e0ba3256be43a0a46ac9fbccd9411e18ea4f1c2232e39ade0c",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-13:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-13",
+      "path": "recovery_checkpoints/d07-preference_qualifier-13__B.pt",
+      "sha256": "ae87794bdea99206e83ed2bb3535112896728e5041871762ea70bd04a23a068c",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-14:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-14",
+      "path": "recovery_checkpoints/d07-preference_qualifier-14__A.pt",
+      "sha256": "218d8f7dcc75902adb2e57a533962e869c20a9b583050509a92d7b836229892a",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-14:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-14",
+      "path": "recovery_checkpoints/d07-preference_qualifier-14__B.pt",
+      "sha256": "869fffedc4d56fc1d3a859cfff2188ed201784f1c591ac83ff16d8b62713ceec",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-15:A": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-15",
+      "path": "recovery_checkpoints/d07-preference_qualifier-15__A.pt",
+      "sha256": "ae190c9549979bca0816bf9a53a127f469a8716a379a639236be3ddcf7f470fd",
+      "side": "A",
+      "status": "COMPLETE",
+      "steps": 40
+    },
+    "d07-preference_qualifier-15:B": {
+      "frozen_protocol_id": "d07-directeopt40-complete-v1",
+      "pair_id": "d07-preference_qualifier-15",
+      "path": "recovery_checkpoints/d07-preference_qualifier-15__B.pt",
+      "sha256": "f681447476cbc46ba954837df74328771bcf7e8bfa110d888556eb99d359c4c3",
+      "side": "B",
+      "status": "COMPLETE",
+      "steps": 40
+    }
+  }
+}

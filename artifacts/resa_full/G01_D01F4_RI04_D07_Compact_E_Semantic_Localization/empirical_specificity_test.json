@@ -1,0 +1,20 @@
+{
+  "effect_size_mean_delta": 0.021944909123703837,
+  "empirical_null_from": [
+    "SHUFFLED_REAL",
+    "UNRELATED_REAL"
+  ],
+  "n_boot": 1000,
+  "ok": false,
+  "p_max": 0.01,
+  "perm_test": {
+    "n_pairs": 64.0,
+    "n_perm": 10000.0,
+    "observed_mean_delta": 0.021944909123703837,
+    "p": 0.07339266073392661
+  },
+  "permutation_frozen_before_scoring": true,
+  "ran": true,
+  "random_is_diagnostic_not_gate": true,
+  "sham_preserves_frac": 1.0
+}

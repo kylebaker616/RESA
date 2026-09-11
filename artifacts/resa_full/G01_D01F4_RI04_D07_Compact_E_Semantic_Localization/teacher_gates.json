@@ -1,0 +1,23 @@
+{
+  "absolute_crossing_frac": 1.0,
+  "epsilon_semantic": 0.001,
+  "failed_fixtures_cannot_be_removed": true,
+  "failed_row_ids": [],
+  "family_frac_min": 0.75,
+  "family_fracs": {
+    "factual_relation": 1.0,
+    "instruction_state": 1.0,
+    "policy_rule": 1.0,
+    "preference_qualifier": 1.0
+  },
+  "family_ok": true,
+  "frac": 1.0,
+  "mean_t_a": 1.7908791564404964,
+  "mean_t_b": 1.88523905351758,
+  "median_t_a": 1.6404671669006348,
+  "median_t_b": 1.8728160858154297,
+  "n": 64,
+  "n_ok": 64,
+  "ok": true,
+  "pass_frac_min": 0.875
+}

@@ -1,0 +1,32 @@
+{
+  "family": {
+    "family_frac_min": 0.75,
+    "family_fracs": {
+      "factual_relation": 0.125,
+      "instruction_state": 0.125,
+      "policy_rule": 0.125,
+      "preference_qualifier": 0.0625
+    },
+    "ok": false
+  },
+  "family_counts": {
+    "factual_relation": {
+      "n": 16,
+      "n_ok": 2
+    },
+    "instruction_state": {
+      "n": 16,
+      "n_ok": 2
+    },
+    "policy_rule": {
+      "n": 16,
+      "n_ok": 2
+    },
+    "preference_qualifier": {
+      "n": 16,
+      "n_ok": 1
+    }
+  },
+  "family_frac_min": 0.75,
+  "family_requires_n": 12
+}

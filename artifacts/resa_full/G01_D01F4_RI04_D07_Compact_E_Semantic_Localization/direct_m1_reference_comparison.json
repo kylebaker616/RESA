@@ -1,0 +1,93 @@
+{
+  "d06_r01": {
+    "evidence_commit": "7d6efd8f6a7f6591aedd1eb8d15d85cf9dd5da35",
+    "family_counts": {
+      "factual_relation": {
+        "n": 16,
+        "n_ok": 16
+      },
+      "instruction_state": {
+        "n": 16,
+        "n_ok": 15
+      },
+      "policy_rule": {
+        "n": 16,
+        "n_ok": 14
+      },
+      "preference_qualifier": {
+        "n": 16,
+        "n_ok": 16
+      }
+    },
+    "mean_m_a": 1.9172682277858257,
+    "mean_m_b": 2.022470196709037,
+    "multi_4_of_4": 0.0625,
+    "multi_ge_3_of_4": 0.7734375,
+    "not_formal_noninferiority": true,
+    "overall_frac": 0.953125,
+    "overall_n": 64,
+    "overall_n_ok": 61,
+    "primary": "DIRECT_M1_SEMANTIC_CONSTRUCTION_QUALIFIED",
+    "sham_preserves_frac": 1.0,
+    "source": "sealed D06-R01 artifacts; not rerun",
+    "specificity_p": 9.999000099990002e-05,
+    "wording": "behavioral localization relative to the independently qualified direct-M1 ceiling"
+  },
+  "d06_r01_not_rerun": true,
+  "d07": {
+    "family_counts": {
+      "factual_relation": {
+        "n": 16,
+        "n_ok": 2
+      },
+      "instruction_state": {
+        "n": 16,
+        "n_ok": 2
+      },
+      "policy_rule": {
+        "n": 16,
+        "n_ok": 2
+      },
+      "preference_qualifier": {
+        "n": 16,
+        "n_ok": 1
+      }
+    },
+    "mean_m_a": -0.042142435908317566,
+    "mean_m_b": 0.07350127678364515,
+    "multi_4_of_4": 0.0,
+    "multi_ge_3_of_4": 0.34375,
+    "overall_frac": 0.109375,
+    "overall_n": 64,
+    "overall_n_ok": 7,
+    "sham_preserves_frac": 1.0,
+    "specificity_p": 0.07339266073392661
+  },
+  "family_delta": {
+    "factual_relation": {
+      "d06r01_n_ok": 16,
+      "d07_n_ok": 2,
+      "delta": -14
+    },
+    "instruction_state": {
+      "d06r01_n_ok": 15,
+      "d07_n_ok": 2,
+      "delta": -13
+    },
+    "policy_rule": {
+      "d06r01_n_ok": 14,
+      "d07_n_ok": 2,
+      "delta": -12
+    },
+    "preference_qualifier": {
+      "d06r01_n_ok": 16,
+      "d07_n_ok": 1,
+      "delta": -15
+    }
+  },
+  "not_formal_noninferiority": true,
+  "not_proof_of_representational_equivalence": true,
+  "overall_delta_n_ok": -54,
+  "specificity_p_d07_minus_d06r01": 0.07329267073292671,
+  "wording": "behavioral localization relative to the independently qualified direct-M1 ceiling"
+}
