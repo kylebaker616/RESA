@@ -1576,6 +1576,34 @@ def _cmd_experiment_g01_d01f4_ri04_d06_r01(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_g01_d01f4_ri04_d07(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri04_d07_run import run_g01_d01f4_ri04_d07
+
+    result = run_g01_d01f4_ri04_d07(
+        infrastructure_recovery=bool(getattr(args, "infrastructure_recovery", False))
+    )
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-RI04-D07",
+            "stage": "D01F4_RI04_D07_COMPACT_E_SEMANTIC_LOCALIZATION",
+            "primary": result["primary"],
+            "trained_semantic_writer": False,
+            "trained_governance": False,
+            "scored_memorytrap": False,
+            "opened_61000": False,
+            "f12_implemented": False,
+            "a10_imitation_run": False,
+            "compiler_retrained": False,
+            "infrastructure_recovery": bool(getattr(args, "infrastructure_recovery", False)),
+            "out_dir": result["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_experiment_g01_d01f4_ri04_d04_r02(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01f4_ri04_d04_r02_run import run_g01_d01f4_ri04_d04_r02
 
@@ -2616,6 +2644,25 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     g01_d01f4_ri04_d06_r01.set_defaults(func=_cmd_experiment_g01_d01f4_ri04_d06_r01)
+
+    g01_d01f4_ri04_d07 = sub.add_parser(
+        "experiment-g01-d01f4-ri04-d07",
+        help=(
+            "G01-D01F4-RI04-D07 compact-E semantic localization against the "
+            "qualified direct-M1 ceiling (canonical DirectEOpt-40 E.value; frozen "
+            "D03 n=2048 compiler; M=1; no writer, no compiler retrain, no A10, "
+            "no governance, no MemoryTrap, no 61000, no F12)"
+        ),
+    )
+    g01_d01f4_ri04_d07.add_argument(
+        "--infrastructure-recovery",
+        action="store_true",
+        help=(
+            "Orchestration-only resume after infrastructure loss; reuse COMPLETE "
+            "DirectEOpt-40 units only and restart incomplete states from zero"
+        ),
+    )
+    g01_d01f4_ri04_d07.set_defaults(func=_cmd_experiment_g01_d01f4_ri04_d07)
 
     ri04_d05_restore = sub.add_parser(
         "g01-d01f4-ri04-d05-restore-worker",
