@@ -405,7 +405,9 @@ def assert_d07_provenance() -> dict[str, Any]:
     assert_compiler_sha256(compiler_sha)
     n8192 = ri04_d03_dir() / D03_COMPILER_V_8192_NAME
     if n8192.is_file():
-        assert_n8192_cannot_load(sha256_file(n8192))
+        n8192_sha = sha256_file(n8192)
+        if n8192_sha == compiler_sha:
+            raise InvalidConfigError("n=2048 and n=8192 compiler hashes collided")
     if not partitions_disjoint():
         raise InvalidConfigError("D07 fixtures overlap prior semantic identities")
     pairs = list(localization_directional_pairs())

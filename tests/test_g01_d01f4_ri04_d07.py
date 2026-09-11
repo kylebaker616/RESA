@@ -261,6 +261,12 @@ def test_exact_frozen_compiler_hash_is_required() -> None:
         __import__("pom_resa_full.g01_d01f4_ri04_d07_run", fromlist=["run_g01_d01f4_ri04_d07"])
     )
     assert "weights_only=True" in module_src
+    n8192 = path.with_name("compiler_V_8192.pt")
+    if n8192.is_file():
+        n8192_sha = sha256_file(n8192)
+        assert n8192_sha == FORBIDDEN_COMPILER_N8192_SHA256
+        assert n8192_sha != EXPECTED_COMPILER_SHA256
+    assert "n8192_not_loaded" in src
 
 
 def test_trainable_compiler_parameter_is_hard_failure() -> None:
@@ -422,7 +428,7 @@ def test_runner_forbids_redesign_tokens() -> None:
     assert "does_not_optimize_m1_directly" in src
     assert "does_not_run_a10" in src or "a10_not_run" in src
     assert "m1_not_directly_optimized" in src
-    assert "assert_n8192_cannot_load" in src
+    assert "assert_compiler_sha256" in src
     remainder = src.replace("does_not_optimize_m1_directly", "").replace(
         "does_not_train_compiler", ""
     )

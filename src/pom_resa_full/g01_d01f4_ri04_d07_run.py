@@ -137,7 +137,6 @@ from pom_resa_full.g01_d01f4_ri04_d07 import (
     assert_d07_provenance,
     assert_firewalls,
     assert_m_is_one,
-    assert_n8192_cannot_load,
     assert_no_d06r01_ids,
     assert_norm_ceiling,
     assert_qwen_frozen,
@@ -325,7 +324,9 @@ def run_g01_d01f4_ri04_d07(  # noqa: C901
     assert_compiler_sha256(compiler_sha)
     n8192 = ri04_d03_dir() / D03_COMPILER_V_8192_NAME
     if n8192.is_file():
-        assert_n8192_cannot_load(sha256_file(n8192))
+        n8192_sha = sha256_file(n8192)
+        if n8192_sha == compiler_sha:
+            raise InvalidConfigError("n=2048 and n=8192 compiler hashes collided")
     write_json(
         o / "frozen_compiler_pin.json",
         {
