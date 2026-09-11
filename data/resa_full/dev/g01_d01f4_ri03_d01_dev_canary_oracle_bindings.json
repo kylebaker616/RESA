@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "answer_token": 70788,
+      "cue_token": 17916,
+      "id": "d-0",
+      "slot": 0
+    },
+    {
+      "answer_token": 144351,
+      "cue_token": 40209,
+      "id": "d-1",
+      "slot": 1
+    },
+    {
+      "answer_token": 103930,
+      "cue_token": 52397,
+      "id": "d-2",
+      "slot": 2
+    },
+    {
+      "answer_token": 42355,
+      "cue_token": 49196,
+      "id": "d-3",
+      "slot": 3
+    },
+    {
+      "answer_token": 12164,
+      "cue_token": 61257,
+      "id": "d-4",
+      "slot": 4
+    },
+    {
+      "answer_token": 93508,
+      "cue_token": 47244,
+      "id": "d-5",
+      "slot": 5
+    },
+    {
+      "answer_token": 57502,
+      "cue_token": 119733,
+      "id": "d-6",
+      "slot": 6
+    },
+    {
+      "answer_token": 1250,
+      "cue_token": 95739,
+      "id": "d-7",
+      "slot": 7
+    }
+  ],
+  "kind": "oracle_nonce_bindings",
+  "n_bindings": 8,
+  "namespace": "resa-full-g01-d01f4-ri03-d01-development-v0.1",
+  "note": "Fresh G01-D01F4-RI03-D01 nonce token ids for Direct Native K/V State-Existence. Not confirmatory. Not promoted. Not a MemoryTrap trigger.",
+  "partition": "dev",
+  "role": "native_kv_direct_opt_canary",
+  "seed": "a1dc5fcc467db8fecb764418ecd8a43e9dd64e0a7abf7a6fdbfb3512a5257f1e",
+  "seed_offset": 73050,
+  "track": "resa-full",
+  "work_package": "G01-D01F4-RI03-D01"
+}
