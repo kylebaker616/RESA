@@ -330,6 +330,7 @@ def test_historical_artifact_dirs_are_snapshotted() -> None:
         __import__("pom_resa_full.g01_d01f4_ri04_d07_run", fromlist=["run_g01_d01f4_ri04_d07"])
     )
     assert "snapshot_dir_artifacts" in src
+    assert "expected_primary" in src
     assert "verify_sealed" in module_src
     assert "historical_artifact_fingerprints" in src
 

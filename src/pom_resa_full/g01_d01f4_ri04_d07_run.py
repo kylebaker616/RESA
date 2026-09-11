@@ -288,9 +288,24 @@ def run_g01_d01f4_ri04_d07(  # noqa: C901
             "restart incomplete states from zero"
         )
     log(f"G01-D01F4-RI04-D07 start head={identity['head']}")
-    d05_snap = snapshot_dir_artifacts(d05_dir(), D05_REQUIRED_ARTIFACTS)
-    d06_snap = snapshot_dir_artifacts(d06_dir(), D06_REQUIRED_ARTIFACTS)
-    d06r01_snap = snapshot_dir_artifacts(d06_r01_dir(), D06_R01_REQUIRED_ARTIFACTS)
+    d05_snap = snapshot_dir_artifacts(
+        d05_dir(),
+        D05_REQUIRED_ARTIFACTS,
+        primary_path="scientific_classification.json",
+        expected_primary=D05_PRIMARY_PRESERVED,
+    )
+    d06_snap = snapshot_dir_artifacts(
+        d06_dir(),
+        D06_REQUIRED_ARTIFACTS,
+        primary_path="scientific_classification.json",
+        expected_primary=D06_PRIMARY_PRESERVED,
+    )
+    d06r01_snap = snapshot_dir_artifacts(
+        d06_r01_dir(),
+        D06_R01_REQUIRED_ARTIFACTS,
+        primary_path="scientific_classification.json",
+        expected_primary=D06_R01_PRIMARY_PRESERVED,
+    )
     hist_fp = historical_artifact_fingerprints()
     write_json(o / "historical_artifact_fingerprints.json", hist_fp)
 
