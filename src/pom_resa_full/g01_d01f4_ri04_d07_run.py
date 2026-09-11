@@ -168,7 +168,12 @@ from pom_resa_full.g01_d01f4_ri04_d07_checkpoints import (
     resume_or_construct,
 )
 from pom_resa_full.paths import artifacts_dir, repo_root
-from pom_resa_full.state.schema import G01_8B_N_SLOTS, IntegratedMemoryState, empty_context
+from pom_resa_full.state.schema import (
+    G01_8B_N_SLOTS,
+    G01_8B_SCHEMA_VERSION,
+    IntegratedMemoryState,
+    empty_adopted_8b_state,
+)
 from pom_resa_full.telemetry.artifact_manifest import (
     file_record,
     sha256_file,
@@ -843,9 +848,11 @@ def run_g01_d01f4_ri04_d07(  # noqa: C901
     )
 
     sample = states[0]
+    base = empty_adopted_8b_state(work_package=WORK_PACKAGE)
     census_state = IntegratedMemoryState(
+        schema_version=G01_8B_SCHEMA_VERSION,
         E=_single_slot_state(sample["key_a"], sample["value_a"]),
-        S=empty_context(),
+        S=base.S,
         work_package=WORK_PACKAGE,
     )
     census_bytes = int(compact_es_bytes(census_state))
