@@ -5,3 +5,4 @@ recovery_checkpoints/
 *.pt
 run.log
 stdout.log
+pid.txt
