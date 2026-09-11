@@ -1,0 +1,68 @@
+{
+  "audit": {
+    "durable_partial_states": [],
+    "restart_all_histories_from_zero": true,
+    "reuse_complete_c320_checkpoints": true,
+    "reuse_partial_states": false
+  },
+  "cause": "RunPod pod terminated due account balance exhaustion.",
+  "classification": {
+    "confirm_holdout_opened": false,
+    "confirmation_exposure": false,
+    "exposure_hits": [],
+    "full_context_frac": 0.984375,
+    "full_context_ok": true,
+    "interrupted_stage": "frozen M=1 OBJ0-C320 construction",
+    "interruption_class": "M1_CONSTRUCTION_IN_PROGRESS",
+    "last_durable_scientific_stage": "full-context teacher ceiling complete and passed",
+    "task3_started": true,
+    "task4_reached": false
+  },
+  "confirm_holdout_access_during_construction": false,
+  "does_not_change_d06_r01_scientific_thresholds": true,
+  "does_not_change_hypotheses_datasets_objective_m_norm_or_stopping_rule": true,
+  "does_not_change_scientific_thresholds": true,
+  "hardware_differed_from_interrupted_pod": "physical_identity_unverified; replacement_model_nvidia_geforce_rtx_4090",
+  "integrity": {
+    "file_sha256": {
+      "confirmation_fixture_manifest.json": "aadc01c034b8e08d9551475c562bcb952df205a4fd3da5cfa0d0c189bb530139",
+      "confirmation_partition_hashes.json": "a4b4da28c395d6ababf7fd0f98cc79167c79f622f4adf941875eb30d69f38f34",
+      "frozen_obj0_c320_registration.json": "82439e9005130cf23ab88fb78eacdf58c48b7378783bd2726bca2e24febab1de",
+      "registration.json": "507eb70248b0d6591e3d7c088024349f2811962c04c24f9b7db8e58cff6e41a7"
+    },
+    "full_context_csv_sha256": "6f88347432022e4f31bb486cfa1a4a8a7d96e5b3482138c946e3ddc5c86d0dc8",
+    "full_context_gates_sha256": "466f398b69d5f6e6c68543d15a5457c111a2f8b48f93caab88c40dbc5405f10c",
+    "identities_sha256": "b0eeea4bd54b6ce72f1c6c9f0a9c0525783403c264a86c9e794b165c4525a68c",
+    "instruction_state_15_retained": true,
+    "n_pairs": 64,
+    "ok": true,
+    "partition_sha256": {
+      "agnostic_probes_sha256": "aa538a2fedbd95cdd69b596eab2741d87a758422cf813db58ef6815c1487df79",
+      "confirm_holdout_probes_sha256": "950bac66ff79ce8043302d2693581fb94bdadbcd0895776c39ad0feb71523385",
+      "histories_sha256": "b0eeea4bd54b6ce72f1c6c9f0a9c0525783403c264a86c9e794b165c4525a68c",
+      "semantic_targets_sha256": "26cfec4ad565a4b171550957c852e5a26401c8aeec2986fd64551743c2752b35",
+      "study_templates_sha256": "5ea960ae4671ce668cb7154fc58a1fe2e582168004c9f515f79ab91ab3c85579"
+    }
+  },
+  "interrupted_pod_gpu": "not_durably_recorded",
+  "interrupted_run_log_sha256": "671a134913ff2575702d8464fd59371495ca0eb6132dc368477d64ca71cdcbfd",
+  "interrupted_runner_sha256": "1973f3678e7dcbc87f05e6414fba14da3853d9a335cf1a4af38a7693e20b6687",
+  "load_frozen_fixture_manifest": true,
+  "open_confirm_holdout_only_after_construction": true,
+  "persistence": "network volume survived.",
+  "reconstruct_every_m1_state_from_zero": true,
+  "recovery_decision_record_id": "DR-2026-09-08-RESA-FULL-029",
+  "recovery_start_timestamp": "2026-09-09T12:37:40.269847+00:00",
+  "replacement_gpu": "NVIDIA GeForce RTX 4090",
+  "reuse_partial_construction_states": false,
+  "reuse_valid_complete_c320_checkpoints": true,
+  "scientific_decision_record_id": "DR-2026-09-07-RESA-FULL-028",
+  "skip_completed_teacher_scoring": true,
+  "subsequent_infrastructure_interruption": {
+    "cause": "RunPod connection loss during recovered OBJ0-C320 construction",
+    "confirm_holdout_opened": false,
+    "reconnect_run_log": "interrupted_run_reconnect.log",
+    "reconnect_run_log_sha256": "bed5018423068b2a9b81ca1d6d89b4f184fa8e887eb15458754d4e22b8a70d4b",
+    "restart_all_histories_from_zero": true
+  }
+}

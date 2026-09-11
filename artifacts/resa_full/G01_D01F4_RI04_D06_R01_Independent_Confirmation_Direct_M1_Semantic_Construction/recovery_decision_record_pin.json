@@ -1,0 +1,26 @@
+{
+  "028_not_free": true,
+  "allocated": "DR-2026-09-08-RESA-FULL-029",
+  "decision_record_id": "DR-2026-09-08-RESA-FULL-029",
+  "does_not_change_scientific_thresholds": true,
+  "inspected_occupied_ids": [
+    "DR-2026-09-03-RESA-FULL-014",
+    "DR-2026-09-03-RESA-FULL-015",
+    "DR-2026-09-03-RESA-FULL-016",
+    "DR-2026-09-03-RESA-FULL-017",
+    "DR-2026-09-03-RESA-FULL-018",
+    "DR-2026-09-03-RESA-FULL-019",
+    "DR-2026-09-03-RESA-FULL-020",
+    "DR-2026-09-04-RESA-FULL-021",
+    "DR-2026-09-04-RESA-FULL-022",
+    "DR-2026-09-04-RESA-FULL-023",
+    "DR-2026-09-05-RESA-FULL-024",
+    "DR-2026-09-05-RESA-FULL-025",
+    "DR-2026-09-05-RESA-FULL-026",
+    "DR-2026-09-07-RESA-FULL-027",
+    "DR-2026-09-07-RESA-FULL-028"
+  ],
+  "relpath": "docs/resa_full/DR-2026-09-08-RESA-FULL-029_Infrastructure_Recovery_D06_R01_M1_Construction.md",
+  "scientific_decision_record_id": "DR-2026-09-07-RESA-FULL-028",
+  "sha256": "cf901a66ec2c4721455e3b480c28d099fe513293305f8440a0702f55563dc796"
+}

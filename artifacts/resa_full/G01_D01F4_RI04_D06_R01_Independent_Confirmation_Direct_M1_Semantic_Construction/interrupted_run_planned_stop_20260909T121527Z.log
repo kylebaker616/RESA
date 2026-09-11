@@ -1,0 +1,11 @@
+[G01-D01F4-RI04-D06-R01] INFRASTRUCTURE RECOVERY: M1_CONSTRUCTION_IN_PROGRESS
+[G01-D01F4-RI04-D06-R01] confirm_holdout_opened=false
+[G01-D01F4-RI04-D06-R01] interrupted_run_log_sha256=671a134913ff2575702d8464fd59371495ca0eb6132dc368477d64ca71cdcbfd
+[G01-D01F4-RI04-D06-R01] reuse existing verified registration and fixture artifacts
+[G01-D01F4-RI04-D06-R01] norm ceiling (embed p99)=1.787191 tau=0.9629427194595337
+[G01-D01F4-RI04-D06-R01] TASK 1: load the exact frozen fixture manifest
+[G01-D01F4-RI04-D06-R01] TASK 2: skip completed teacher scoring; reuse full-context artifacts
+[G01-D01F4-RI04-D06-R01] TASK 2 full-context frac=0.9844 ok=True reused=True
+[G01-D01F4-RI04-D06-R01] TASK 3: frozen M=1 OBJ0 construction for exactly 320 steps
+[G01-D01F4-RI04-D06-R01] reconstruct every M1 state from zero for all histories
+[G01-D01F4-RI04-D06-R01]   OBJ0-C320 d06r01-policy_rule-00 A

@@ -1550,6 +1550,32 @@ def _cmd_experiment_g01_d01f4_ri04_d06(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_experiment_g01_d01f4_ri04_d06_r01(args: argparse.Namespace) -> int:
+    from pom_resa_full.g01_d01f4_ri04_d06_r01_run import run_g01_d01f4_ri04_d06_r01
+
+    result = run_g01_d01f4_ri04_d06_r01(
+        infrastructure_recovery=bool(getattr(args, "infrastructure_recovery", False))
+    )
+    json.dump(
+        {
+            "ok": True,
+            "work_package": "G01-D01F4-RI04-D06-R01",
+            "stage": "D01F4_RI04_D06_R01_INDEPENDENT_CONFIRMATION_DIRECT_M1",
+            "primary": result["primary"],
+            "trained_semantic_writer": False,
+            "trained_governance": False,
+            "scored_memorytrap": False,
+            "opened_61000": False,
+            "f12_implemented": False,
+            "infrastructure_recovery": bool(getattr(args, "infrastructure_recovery", False)),
+            "out_dir": result["out_dir"],
+        },
+        sys.stdout,
+    )
+    sys.stdout.write("\n")
+    return 0
+
+
 def _cmd_experiment_g01_d01f4_ri04_d04_r02(args: argparse.Namespace) -> int:
     from pom_resa_full.g01_d01f4_ri04_d04_r02_run import run_g01_d01f4_ri04_d04_r02
 
@@ -2572,6 +2598,24 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     g01_d01f4_ri04_d06.set_defaults(func=_cmd_experiment_g01_d01f4_ri04_d06)
+
+    g01_d01f4_ri04_d06_r01 = sub.add_parser(
+        "experiment-g01-d01f4-ri04-d06-r01",
+        help=(
+            "G01-D01F4-RI04-D06-R01 independent confirmation of frozen OBJ0-C320 "
+            "(64-pair CONFIRM_HOLDOUT; no DEV, no C160 selection, no compact E, "
+            "no writer, no governance, no MemoryTrap, no 61000, no F12)"
+        ),
+    )
+    g01_d01f4_ri04_d06_r01.add_argument(
+        "--infrastructure-recovery",
+        action="store_true",
+        help=(
+            "Orchestration-only resume after infrastructure loss before "
+            "CONFIRM_HOLDOUT open; restarts all M=1 construction from zero"
+        ),
+    )
+    g01_d01f4_ri04_d06_r01.set_defaults(func=_cmd_experiment_g01_d01f4_ri04_d06_r01)
 
     ri04_d05_restore = sub.add_parser(
         "g01-d01f4-ri04-d05-restore-worker",

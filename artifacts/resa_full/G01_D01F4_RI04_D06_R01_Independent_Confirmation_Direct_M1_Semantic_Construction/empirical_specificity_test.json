@@ -1,0 +1,26 @@
+{
+  "effect_size_ci": {
+    "hi": 2.3182208992075175,
+    "level": 0.95,
+    "lo": 1.599246418569237,
+    "n_boot": 1000.0
+  },
+  "effect_size_mean_delta": 1.9381420819554478,
+  "empirical_null_from": [
+    "SHUFFLED_REAL",
+    "UNRELATED_REAL"
+  ],
+  "n_boot": 1000,
+  "ok": true,
+  "p_max": 0.01,
+  "perm_test": {
+    "n_pairs": 64.0,
+    "n_perm": 10000.0,
+    "observed_mean_delta": 1.9381420819554478,
+    "p": 9.999000099990002e-05
+  },
+  "permutation_frozen_before_scoring": true,
+  "ran": true,
+  "random_is_diagnostic_not_gate": true,
+  "sham_preserves_frac": 1.0
+}

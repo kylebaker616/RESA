@@ -1,0 +1,15 @@
+{
+  "archived_log": "interrupted_run_planned_stop_20260909T121527Z.log",
+  "confirm_holdout_opened": false,
+  "last_logged_state": "d06r01-policy_rule-00 A",
+  "pids_terminated": [
+    100158,
+    100135,
+    100121
+  ],
+  "planned_stop": true,
+  "process_start_time": "2026-09-09T12:11:18Z",
+  "process_stop_time": "2026-09-09T12:15:27Z",
+  "reason": "planned stop to add crash-safe infrastructure checkpointing",
+  "signal": "SIGTERM"
+}

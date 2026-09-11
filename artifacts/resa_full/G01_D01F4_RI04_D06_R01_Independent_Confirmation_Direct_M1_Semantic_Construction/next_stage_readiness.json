@@ -1,0 +1,37 @@
+{
+  "adopts_early_continuous_memory_tokens_v1": false,
+  "authorizes_61000": false,
+  "authorizes_admission_retention": false,
+  "authorizes_compact_e_in_this_package": false,
+  "authorizes_compiler_training": false,
+  "authorizes_d07_compact_e_localization": true,
+  "authorizes_f12": false,
+  "authorizes_fevg_training": false,
+  "authorizes_governance_training": false,
+  "authorizes_history_conditioned_acquisition": false,
+  "authorizes_history_to_e_semantic_writer": false,
+  "authorizes_jeong_m6": false,
+  "authorizes_m_gt1": false,
+  "authorizes_memorytrap_scoring": false,
+  "candidate_reader_status": "NOT_ADOPTED",
+  "d05_classification_unchanged": "M1_SELF_STUDY_DIRECTIONAL_STATE_FAILURE",
+  "d06_classification_unchanged": "M1_CONSTRUCTION_DEVELOPMENT_CANDIDATE",
+  "d07_design_only": {
+    "compare": [
+      "DIRECT M1 (this qualified ceiling)",
+      "canonical E.value -> frozen D03 compiler -> M=1"
+    ],
+    "do_not_run_here": true,
+    "freeze_qualified_obj0_c320_target": true,
+    "if_compact_e_fails": "open the already designed behavioral-imitation localization before training a new compiler",
+    "title": "COMPACT-E LOCALIZATION",
+    "work_package": "G01-D01F4-RI04-D07"
+  },
+  "does_not_rescore_d05_as_pass": true,
+  "does_not_rescore_d06": true,
+  "does_not_rewrite_d05": true,
+  "does_not_rewrite_d06": true,
+  "primary": "DIRECT_M1_SEMANTIC_CONSTRUCTION_QUALIFIED",
+  "qualifies_direct_m1_construction_procedure_only": true,
+  "rationale": "Independent confirmation passed practical directional and empirical specificity gates. Direct M=1 construction is qualified. Compact E remains closed until D07."
+}

@@ -1,0 +1,190 @@
+{
+  "files": [
+    {
+      "bytes": 5297,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/registration.json",
+      "sha256": "507eb70248b0d6591e3d7c088024349f2811962c04c24f9b7db8e58cff6e41a7"
+    },
+    {
+      "bytes": 851,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/decision_record_pin.json",
+      "sha256": "f9394deac49fcb7a39cc7490ca4b62e9a937280470709a8b3472e3bb03a1334a"
+    },
+    {
+      "bytes": 2941,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/provenance.json",
+      "sha256": "c8f66983219d32f0f6ad65f09a20081103e9cc9f0820592b1d92084364d14037"
+    },
+    {
+      "bytes": 53164,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/confirmation_fixture_manifest.json",
+      "sha256": "aadc01c034b8e08d9551475c562bcb952df205a4fd3da5cfa0d0c189bb530139"
+    },
+    {
+      "bytes": 591,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/confirmation_partition_hashes.json",
+      "sha256": "a4b4da28c395d6ababf7fd0f98cc79167c79f622f4adf941875eb30d69f38f34"
+    },
+    {
+      "bytes": 10330,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/full_context_confirmation.csv",
+      "sha256": "6f88347432022e4f31bb486cfa1a4a8a7d96e5b3482138c946e3ddc5c86d0dc8"
+    },
+    {
+      "bytes": 730,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/full_context_confirmation_gates.json",
+      "sha256": "466f398b69d5f6e6c68543d15a5457c111a2f8b48f93caab88c40dbc5405f10c"
+    },
+    {
+      "bytes": 766,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/frozen_obj0_c320_registration.json",
+      "sha256": "82439e9005130cf23ab88fb78eacdf58c48b7378783bd2726bca2e24febab1de"
+    },
+    {
+      "bytes": 28023,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/construction_diagnostics.csv",
+      "sha256": "489ac07282be24c9d10eb03ccb8476af695f99b6a748e73cda9850fd4c12b242"
+    },
+    {
+      "bytes": 36937,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/confirmation_results.csv",
+      "sha256": "d7bc80625e6a4c7f52735b15cd7ec1d33f52cc0f2b034d1dd2ae5955a9db3cc4"
+    },
+    {
+      "bytes": 1943,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/confirmation_gates.json",
+      "sha256": "64046c21052615e7acf6a81125d10d2465b59c3a716f8b4761f062a7fe1239f1"
+    },
+    {
+      "bytes": 562,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/confirmation_family_summary.json",
+      "sha256": "a3489c080a923d2e4c5bcafbe10c3765326bc9c87b1c3c3deba7dccf765814bc"
+    },
+    {
+      "bytes": 252,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/multi_question_fidelity.json",
+      "sha256": "506e81f9e68ea569187e25cb61dbfb9eec2df8979ed863556cd77085defa2f42"
+    },
+    {
+      "bytes": 644,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/semantic_probe_category_summary.json",
+      "sha256": "179b80a6185bfe4607047f631e2bce1684f22cdf736dff526b167b465dd17d0c"
+    },
+    {
+      "bytes": 6507,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/sham_controls.csv",
+      "sha256": "1d80ef71fffa703d390e85bc978346b04c30f7162abf44b240af65dfbd6c1f24"
+    },
+    {
+      "bytes": 13608,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/empirical_real_state_controls.csv",
+      "sha256": "e248cdf5ce82bfe1a7450e3afd17815bde05122c7ef368b1966465587f2bcf14"
+    },
+    {
+      "bytes": 575,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/empirical_specificity_test.json",
+      "sha256": "d365519abe9c984bd509475c8c2d8da3818753b2c9c73ff416e3c7d1d9960723"
+    },
+    {
+      "bytes": 49441,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/token_geometry_replication.json",
+      "sha256": "8bf4c651d7ab4b70e3e7c47ce05f54d0e80a1bd63f15509b53f0d8884a3c1eef"
+    },
+    {
+      "bytes": 267687,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/optimization_diagnostics.json",
+      "sha256": "6c29d759de0f94258d8639449c3d0a873f02a604ad6a8c95d7d37389145cb225"
+    },
+    {
+      "bytes": 1661,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/scientific_classification.json",
+      "sha256": "db28b7484bfef19bad8ab33073105b187895e6829dcea057b7d042f080d82a4d"
+    },
+    {
+      "bytes": 1640,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/next_stage_readiness.json",
+      "sha256": "e79e31f591ebca9a6c9eb49fcd7e4eae38a0ddaf7d67609a44a1049e11164ec9"
+    },
+    {
+      "bytes": 945,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/resource_snapshot.json",
+      "sha256": "4cdb9432450e6b1fba732f06faef77e4d5ecd7e16249e309ea3f603f2598884b"
+    },
+    {
+      "bytes": 1355,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/summary.json",
+      "sha256": "6339e3b58eb50cb3a5ab87adf6b36b10aa14c6b23236f3392809bbd28b596ff1"
+    },
+    {
+      "bytes": 3630,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/infrastructure_recovery_record.json",
+      "sha256": "4a066c08fd5cc05c7794accab75a6392f2bc303550a44556842e4688a0dacfde"
+    },
+    {
+      "bytes": 992,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/recovery_decision_record_pin.json",
+      "sha256": "670b4d3b1208d41c045eda4cbda8b0e42d83942c97033b9be7c129353b1c2531"
+    },
+    {
+      "bytes": 1065,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/checkpoint_amendment_decision_record_pin.json",
+      "sha256": "def86829bb4a40afebba3ade715d5a8209b9ffae2339510ed096035bdbaae863"
+    },
+    {
+      "bytes": 12524,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/interrupted_run.log",
+      "sha256": "671a134913ff2575702d8464fd59371495ca0eb6132dc368477d64ca71cdcbfd"
+    },
+    {
+      "bytes": 7662,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/interrupted_run_reconnect.log",
+      "sha256": "bed5018423068b2a9b81ca1d6d89b4f184fa8e887eb15458754d4e22b8a70d4b"
+    },
+    {
+      "bytes": 2758,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/interrupted_provenance.json",
+      "sha256": "eb8fe004616a1778ad29e3330d07421c99ee3d3d34da21eaf531cc4d1d0dad6f"
+    },
+    {
+      "bytes": 48855,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/construction_checkpoint_manifest.json",
+      "sha256": "bf07ba8fcab2caf53d264fca0f2d2fb72f4ffcb1628807a607e5fd3d1ae72d17"
+    },
+    {
+      "bytes": 439,
+      "git_tracked": null,
+      "path": "/workspace/pom/pom-resa-full/artifacts/resa_full/G01_D01F4_RI04_D06_R01_Independent_Confirmation_Direct_M1_Semantic_Construction/planned_stop_checkpointing_amendment.json",
+      "sha256": "a363cd2cc3d7357b1f2215bf5dc4871dd5886c336e65c9886e71b97470a8063c"
+    }
+  ]
+}
